@@ -53,7 +53,13 @@ class SchwabingWestTests(unittest.TestCase):
 
     def test_runtime_catalog_holds_exactly_the_verified_movements(self):
         runtime = {j['id']: j for j in batch.checks.review.read(batch.checks.REPO / 'backend/src/big_junctions.json')['junctions']}
+        # Later app activations may replace a junction in place (e.g. K105 in batch 18).
+        replaced = {i for path in batch.checks.ROOT.glob('review-batch-*-app-activation.json')
+                    for i in batch.checks.review.read(path).get('replaced', [])}
         for junction in self.proposal['junctions']:
+            if junction['id'] in replaced:
+                self.assertIn(junction['id'], runtime)
+                continue
             self.assertEqual(runtime[junction['id']], junction)
         record = runtime['osm-junction-1955522']
         move = next(m for m in record['movements'] if m['id'] == 'north-east-left-entry-1-exit-2')

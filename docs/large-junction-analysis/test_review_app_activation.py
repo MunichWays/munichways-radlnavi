@@ -14,7 +14,8 @@ import activate_app_checks as app
 from junction_review.model import geometry_fingerprint
 from src.big_junctions import catalog, validate_catalog
 
-ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app')
+ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
+               'review-batch-18-k105-app')
 
 
 def read(path):
@@ -145,6 +146,27 @@ class Batch17Tests(AppActivation, unittest.TestCase):
         self.assertFalse(app._matches_enabled(junction, dict(hit, movement='left')))
         shifted = [partner['exit'][0] + 0.00013, partner['exit'][1]]  # about 10 m east
         self.assertFalse(app._matches_enabled(junction, dict(hit, exit=dict(location=shifted))))
+
+class Batch18Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-18-k105-app', 'batch-18'
+    NUMBERS, VERSION = {105}, '2.4.26'
+    REPLAY = (8, 7)
+
+    def test_k105_replaced_in_place_with_supplemented_osm_ways(self):
+        self.assertEqual(self.manifest['replaced'], ['osm-junction-21632176'])
+        self.assertEqual(self.manifest['assignedNumbers'], {})
+        ids = [j['id'] for j in catalog()['junctions']]
+        self.assertEqual(ids.count('osm-junction-21632176'), 1)
+        result = read(app.ROOT / self.PREFIX / self.manifest['activated'][0]['appCheckFolder'] / 'result.json')
+        self.assertEqual((result['standard'], result['passed'], result['attempted']), (True, 8, 10))
+        moves = {(m['entryLabel'], m['exitLabel']) for m in self.records[0]['movements'] if m.get('enabled')}
+        # Previously blocked only by the three ways missing from the 22.11. snapshot.
+        for pair in (('Entry-5', 'Exit-2'), ('Entry-5', 'Exit-3'), ('Entry-1', 'Exit-3'), ('Entry-1', 'Exit-4'), ('Entry-2', 'Exit-4')):
+            self.assertIn(pair, moves)
+        # Helmholtzstraße carriageway Entry-3 is never routed; Entry-2 covers it.
+        self.assertFalse(any(entry == 'Entry-3' for entry, _ in moves))
+        self.assertEqual(len(moves), 8)
+
 
 if __name__ == '__main__':
     unittest.main()

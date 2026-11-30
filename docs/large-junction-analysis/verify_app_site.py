@@ -159,7 +159,10 @@ def connector_candidates(site, report, fixtures, support):
         if len(hits) != 2:
             return None
         corridor = [hits[0]['location'], *line[hits[0]['geometrySegmentIndex']+1:hits[1]['geometrySegmentIndex']+1], hits[1]['location']]
-        for point in corridor:
+        # Vertices are often junction nodes shared by several ways; the midpoint of
+        # each route segment names the one way the segment actually runs on.
+        midpoints = [[(a[0]+b[0])/2, (a[1]+b[1])/2] for a, b in zip(corridor, corridor[1:])]
+        for point in corridor + midpoints:
             if min((_segment_distance(point, a, b) for a, b, _ in edges), default=math.inf) <= TOLERANCE:
                 continue
             gaps = {wid: min(_segment_distance(point, [a['lon'], a['lat']], [b['lon'], b['lat']])

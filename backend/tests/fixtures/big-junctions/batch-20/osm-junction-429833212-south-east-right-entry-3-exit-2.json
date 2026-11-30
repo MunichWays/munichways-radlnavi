@@ -1,0 +1,377 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              2353180436,
+              652680202,
+              652680203,
+              652680204,
+              652680207,
+              652680209,
+              652680211,
+              652680212,
+              12852686126,
+              652680215,
+              1038235781,
+              11981243335
+            ],
+            "distance": [
+              9.872590773,
+              20.53613949,
+              12.91149471,
+              11.03042771,
+              11.52754114,
+              12.91582823,
+              17.36215767,
+              10.12108864,
+              3.164886382,
+              21.65808461,
+              34.12909146
+            ]
+          },
+          "duration": 43.1,
+          "summary": "Schleißheimer Straße, Petuelring",
+          "weight": 82.6,
+          "distance": 165.2,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    19
+                  ],
+                  "location": [
+                    11.567593,
+                    48.175939
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    45,
+                    195,
+                    240
+                  ],
+                  "location": [
+                    11.567806,
+                    48.176513
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    60,
+                    180,
+                    240
+                  ],
+                  "location": [
+                    11.567815,
+                    48.176629
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    75,
+                    180,
+                    255
+                  ],
+                  "location": [
+                    11.567825,
+                    48.176785
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.567593,
+                    48.175939
+                  ],
+                  [
+                    11.567636,
+                    48.176023
+                  ],
+                  [
+                    11.567704,
+                    48.176202
+                  ],
+                  [
+                    11.567737,
+                    48.176316
+                  ],
+                  [
+                    11.56776,
+                    48.176414
+                  ],
+                  [
+                    11.567806,
+                    48.176513
+                  ],
+                  [
+                    11.567815,
+                    48.176629
+                  ],
+                  [
+                    11.567825,
+                    48.176785
+                  ],
+                  [
+                    11.567822,
+                    48.176876
+                  ],
+                  [
+                    11.567795,
+                    48.176898
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 19,
+                "bearing_before": 0,
+                "location": [
+                  11.567593,
+                  48.175939
+                ],
+                "type": "depart"
+              },
+              "name": "Schleißheimer Straße",
+              "mode": "cycling",
+              "weight": 68.7,
+              "duration": 32,
+              "distance": 109.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.567795,
+                    48.176898
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.567795,
+                    48.176898
+                  ],
+                  [
+                    11.568073,
+                    48.176956
+                  ],
+                  [
+                    11.568496,
+                    48.177075
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 71,
+                "bearing_before": 345,
+                "location": [
+                  11.567795,
+                  48.176898
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Petuelring",
+              "mode": "cycling",
+              "weight": 13.9,
+              "duration": 11.1,
+              "distance": 55.8
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    247
+                  ],
+                  "location": [
+                    11.568496,
+                    48.177075
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.568496,
+                    48.177075
+                  ],
+                  [
+                    11.568496,
+                    48.177075
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 67,
+                "location": [
+                  11.568496,
+                  48.177075
+                ],
+                "type": "arrive"
+              },
+              "name": "Petuelring",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.567593,
+            48.175939
+          ],
+          [
+            11.567636,
+            48.176023
+          ],
+          [
+            11.567704,
+            48.176202
+          ],
+          [
+            11.567737,
+            48.176316
+          ],
+          [
+            11.56776,
+            48.176414
+          ],
+          [
+            11.567806,
+            48.176513
+          ],
+          [
+            11.567815,
+            48.176629
+          ],
+          [
+            11.567825,
+            48.176785
+          ],
+          [
+            11.567822,
+            48.176876
+          ],
+          [
+            11.567795,
+            48.176898
+          ],
+          [
+            11.568073,
+            48.176956
+          ],
+          [
+            11.568496,
+            48.177075
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 82.6,
+      "duration": 43.1,
+      "distance": 165.2
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "nxsAgP___39CAAAAbgAAAB0AAAD4AAAAc29uQSL2HUHuKNBAvgVgQh4AAAAyAAAADQAAAHAAAAC1AgAA6YGwAEMb3wLpgbAAQxvfAgIALwEAAAAA",
+      "location": [
+        11.567593,
+        48.175939
+      ],
+      "name": "Schleißheimer Straße",
+      "distance": 0
+    },
+    {
+      "hint": "wPEFgMTyBYBVAAAAggAAADYAAAAAAAAAMYQIQoBvT0LCQ61BAAAAAEQAAABoAAAAKwAAAAAAAAC1AgAAcIWwALMf3wJwhbAAsx_fAgIAPwQAAAAA",
+      "location": [
+        11.568496,
+        48.177075
+      ],
+      "name": "Petuelring",
+      "distance": 0
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              601264188,
+              613086269,
+              1072805379,
+              601264189,
+              622114342,
+              268264574
+            ],
+            "distance": [
+              14.16655084,
+              27.03656689,
+              7.045346616,
+              4.992874128,
+              56.02994325
+            ]
+          },
+          "duration": 24.7,
+          "summary": "Ifflandstraße",
+          "weight": 43.3,
+          "distance": 109.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    303
+                  ],
+                  "location": [
+                    11.598372,
+                    48.149336
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.598372,
+                    48.149336
+                  ],
+                  [
+                    11.598213,
+                    48.149406
+                  ],
+                  [
+                    11.597908,
+                    48.149538
+                  ],
+                  [
+                    11.597848,
+                    48.149587
+                  ],
+                  [
+                    11.59781,
+                    48.149624
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 303,
+                "bearing_before": 0,
+                "location": [
+                  11.598372,
+                  48.149336
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 29.3,
+              "duration": 13.5,
+              "distance": 53.2
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    150,
+                    210,
+                    315
+                  ],
+                  "location": [
+                    11.59781,
+                    48.149624
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.59781,
+                    48.149624
+                  ],
+                  [
+                    11.598212,
+                    48.15005
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 30,
+                "bearing_before": 322,
+                "location": [
+                  11.59781,
+                  48.149624
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Ifflandstraße",
+              "mode": "cycling",
+              "weight": 14,
+              "duration": 11.2,
+              "distance": 56
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    212
+                  ],
+                  "location": [
+                    11.598212,
+                    48.15005
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.598212,
+                    48.15005
+                  ],
+                  [
+                    11.598212,
+                    48.15005
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 32,
+                "location": [
+                  11.598212,
+                  48.15005
+                ],
+                "type": "arrive"
+              },
+              "name": "Ifflandstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.598372,
+            48.149336
+          ],
+          [
+            11.598213,
+            48.149406
+          ],
+          [
+            11.597908,
+            48.149538
+          ],
+          [
+            11.597848,
+            48.149587
+          ],
+          [
+            11.59781,
+            48.149624
+          ],
+          [
+            11.598212,
+            48.15005
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 43.3,
+      "duration": 24.7,
+      "distance": 109.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "iwAAgP___39WAQAAnAEAABQAAACtAAAAAHKKQjGqYkFEhJBAlUwcQpkAAAC5AAAACQAAAE4AAAC1AgAAJPqwAFiz3gIk-rAAWLPeAgIA_xIAAAAA",
+      "location": [
+        11.598372,
+        48.149336
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "PAEAgP___3-MAAAAqgAAAAAAAAAAAAAAqR5gQvZjPUEAAAAAAAAAAHAAAACIAAAAAAAAAAAAAAC1AgAAhPmwACK23gKE-bAAIrbeAgAADwIAAAAA",
+      "location": [
+        11.598212,
+        48.15005
+      ],
+      "name": "Ifflandstraße",
+      "distance": 0
+    }
+  ]
+}

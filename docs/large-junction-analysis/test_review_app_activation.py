@@ -15,7 +15,8 @@ from junction_review.model import geometry_fingerprint
 from src.big_junctions import catalog, validate_catalog
 
 ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
-               'review-batch-18-k105-app', 'review-batch-19-two-way-app')
+               'review-batch-18-k105-app', 'review-batch-19-two-way-app',
+               'review-batch-20-ba10-ba12-app')
 
 
 def read(path):
@@ -187,6 +188,29 @@ class Batch19Tests(AppActivation, unittest.TestCase):
                 self.assertIn(move['instructionTemplate'], ('two-way-left-near', 'two-way-straight-opposite'))
                 self.assertEqual(move['targetWayType'], 'two-way-cycleway')
                 self.assertEqual(move['targetCyclingSide'], 'left-against-traffic')
+
+
+class Batch20Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-20-ba10-ba12-app', 'batch-20'
+    NUMBERS, VERSION = {62, 121, 122, 123, 124, 125}, '2.4.28'
+    REPLAY = (68, 36)
+    TEMPLATES = {'lane-candidate-1955132': 2, 'osm-junction-440608': 2, 'osm-junction-295521': 2,
+                 'osm-junction-13665131': 0, 'osm-junction-429833212': 2, 'osm-junction-27323267': 2}
+
+    def test_k62_replaced_and_new_numbers_with_two_way_templates(self):
+        self.assertEqual(self.manifest['replaced'], ['lane-candidate-1955132'])
+        self.assertEqual(set(self.manifest['assignedNumbers'].values()), {121, 122, 123, 124, 125})
+        runtime = {j['id']: j for j in catalog()['junctions']}
+        for site_id, count in self.TEMPLATES.items():
+            special = [m for m in runtime[site_id]['movements'] if m.get('enabled') and m.get('instructionTemplate')]
+            self.assertEqual(len(special), count, site_id)
+            self.assertTrue(all(m['targetWayType'] == 'two-way-cycleway' for m in special))
+
+    def test_p10_inner_connectors_found_via_segment_midpoints(self):
+        item = next(a for a in self.manifest['activated'] if a['id'] == 'osm-junction-27323267')
+        result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+        self.assertEqual(result['connectors'], [19446386, 150582542, 156822492, 177207777, 1455393265])
+        self.assertEqual((result['passed'], result['attempted'], result['rightVerified']), (14, 14, 8))
 
 
 if __name__ == '__main__':

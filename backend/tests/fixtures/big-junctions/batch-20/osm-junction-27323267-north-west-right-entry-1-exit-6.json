@@ -1,0 +1,238 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1515361909,
+              601266227,
+              1120430165,
+              1120430167,
+              2176816808
+            ],
+            "distance": [
+              56.30786847,
+              39.41049161,
+              17.37357075,
+              1.545910991
+            ]
+          },
+          "duration": 27.4,
+          "summary": "Ifflandstraße",
+          "weight": 39.5,
+          "distance": 114.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    213
+                  ],
+                  "location": [
+                    11.597766,
+                    48.150247
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.597766,
+                    48.150247
+                  ],
+                  [
+                    11.597359,
+                    48.14982
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 213,
+                "bearing_before": 0,
+                "location": [
+                  11.597766,
+                  48.150247
+                ],
+                "type": "depart"
+              },
+              "name": "Ifflandstraße",
+              "mode": "cycling",
+              "weight": 23,
+              "duration": 15.7,
+              "distance": 56.3
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.597359,
+                    48.14982
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.597359,
+                    48.14982
+                  ],
+                  [
+                    11.596924,
+                    48.150022
+                  ],
+                  [
+                    11.596732,
+                    48.150111
+                  ],
+                  [
+                    11.596715,
+                    48.150119
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 303,
+                "bearing_before": 212,
+                "location": [
+                  11.597359,
+                  48.14982
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 16.5,
+              "duration": 11.7,
+              "distance": 58.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    125
+                  ],
+                  "location": [
+                    11.596715,
+                    48.150119
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.596715,
+                    48.150119
+                  ],
+                  [
+                    11.596715,
+                    48.150119
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 305,
+                "location": [
+                  11.596715,
+                  48.150119
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.597766,
+            48.150247
+          ],
+          [
+            11.597359,
+            48.14982
+          ],
+          [
+            11.596924,
+            48.150022
+          ],
+          [
+            11.596732,
+            48.150111
+          ],
+          [
+            11.596715,
+            48.150119
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 39.5,
+      "duration": 27.4,
+      "distance": 114.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "hgwEgP___39XAAAA5AAAAHIBAAAAAAAAza8LQkI7YUL98RNDAAAAAEUAAAC2AAAAJwEAAAAAAAC1AgAAxvewAOe23gLG97AA57beAgQATw0AAAAA",
+      "location": [
+        11.597766,
+        48.150247
+      ],
+      "name": "Ifflandstraße",
+      "distance": 0
+    },
+    {
+      "hint": "MwwEgP___38DAAAALgAAAKIAAAAAAAAAaeDFPyQkhkHiImNCAAAAAAMAAAAlAAAAcgAAAAAAAAC1AgAAq_OwAGe23gKr87AAZ7beAgQALxMAAAAA",
+      "location": [
+        11.596715,
+        48.150119
+      ],
+      "name": "",
+      "distance": 0
+    }
+  ]
+}

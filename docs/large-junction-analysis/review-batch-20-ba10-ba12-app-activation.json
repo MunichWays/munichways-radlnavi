@@ -1,0 +1,98 @@
+{
+  "backendVersion": "2.4.28",
+  "catalogVersion": "munich-big-junctions-v28",
+  "status": "branch-ready",
+  "authorization": "Thomas 2026-11-30: K62 Zweirichtungsansage 'aktivieren und deployen'; BA10 P2/P3, BA11 P3/P4, BA12 P10 bestätigt und technisch geprüft 'aktivieren', 'alles deployen und abschließen'",
+  "batch": "batch-20",
+  "activated": [
+    {
+      "id": "lane-candidate-1955132",
+      "projectId": "munich",
+      "number": 62,
+      "movements": 10,
+      "appCheckFolder": "lane-candidate-1955132-v2-20261130T125121Z",
+      "reviewBinding": {
+        "geometryFingerprint": "b3941787ef520e8007dd62844d6a5bba06e70c00e5fecc80a43d4e340bedb7e0",
+        "sourceFingerprint": "4e7a87a95325dcc597ed95c903d2646cff31d331a74fd1b853138d684d501084"
+      },
+      "geometryRevision": 2
+    },
+    {
+      "id": "osm-junction-440608",
+      "projectId": "area-12dc037d796fa62a",
+      "number": 121,
+      "movements": 10,
+      "appCheckFolder": "osm-junction-440608-v1-20261130T095332Z",
+      "reviewBinding": {
+        "geometryFingerprint": "9c85fed442dd4c3236a962da897c78710e6a7d0fdd3e106ced24265e53342f3c",
+        "sourceFingerprint": "bf7e160657b1766438b9bee72835fab79a0d67ad2a813af08590be720bacb516"
+      },
+      "geometryRevision": 1
+    },
+    {
+      "id": "osm-junction-295521",
+      "projectId": "area-12dc037d796fa62a",
+      "number": 122,
+      "movements": 12,
+      "appCheckFolder": "osm-junction-295521-v1-20261130T095357Z",
+      "reviewBinding": {
+        "geometryFingerprint": "4db0c12eaa1e9ac4c41bcb0dba22990e7879dbb6a510878cb6663747240979c2",
+        "sourceFingerprint": "d5cec7fa0bfcb4fc18e21c893d837889fa6be11715568727fcd9ebe9792c0441"
+      },
+      "geometryRevision": 1
+    },
+    {
+      "id": "osm-junction-13665131",
+      "projectId": "area-baf26c80f906c4e1",
+      "number": 123,
+      "movements": 8,
+      "appCheckFolder": "osm-junction-13665131-v1-20261130T095034Z",
+      "reviewBinding": {
+        "geometryFingerprint": "efb6ab6e66447af067f9f634996aca2434676fde7903bba641b5d3e7b9076997",
+        "sourceFingerprint": "98f0688324f64d6928bff94e201d4fb7ac350744dcfc219552f098e951f37b52"
+      },
+      "geometryRevision": 1
+    },
+    {
+      "id": "osm-junction-429833212",
+      "projectId": "area-baf26c80f906c4e1",
+      "number": 124,
+      "movements": 14,
+      "appCheckFolder": "osm-junction-429833212-v3-20261130T095224Z",
+      "reviewBinding": {
+        "geometryFingerprint": "7d9d5a95f8dfcd108d4f8f34a97a63d3d40b064fa510808e26a874baa719d50e",
+        "sourceFingerprint": "ec79d4eec76c4316c89c94acd8e9c8aec25270a522ada6d7ae7b7ed1b176d3d0"
+      },
+      "geometryRevision": 3
+    },
+    {
+      "id": "osm-junction-27323267",
+      "projectId": "area-a514e35f51c33621",
+      "number": 125,
+      "movements": 14,
+      "appCheckFolder": "osm-junction-27323267-v4-20261130T134954Z",
+      "reviewBinding": {
+        "geometryFingerprint": "0ee0d4dd493cce47c2d0891b55cdf26e4b6fd1d31c7293299f4974bf85a8851f",
+        "sourceFingerprint": "d41870e187bbdd688967a4a197200a2b384bde71141c351589f5f994c003b785"
+      },
+      "geometryRevision": 4
+    }
+  ],
+  "assignedNumbers": {
+    "osm-junction-440608": 121,
+    "osm-junction-295521": 122,
+    "osm-junction-13665131": 123,
+    "osm-junction-429833212": 124,
+    "osm-junction-27323267": 125
+  },
+  "replaced": [
+    "lane-candidate-1955132"
+  ],
+  "acceptedSpecialCases": [],
+  "replay": {
+    "positive": 68,
+    "others": 36
+  },
+  "activeJunctions": 96,
+  "activeMovements": 807
+}

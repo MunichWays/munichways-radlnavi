@@ -59,6 +59,29 @@ class DuplicateTests(unittest.TestCase):
         # Nearby junctions and split geometries must not disappear by proximity.
         self.assertIsNone(duplicate_of(dict(id='osm-junction-999',origin=[11,48]), [('main',old)]))
 
+    def test_seed_inside_reviewed_area_is_the_same_junction(self):
+        # BA10 P6/P9/P10/P11: split-carriageway nodes inside confirmed legacy K38.
+        generated = prepare(crossing(), {})[0][0]
+        reviewed = deepcopy(generated)
+        reviewed.update(id='dachauer-georg-brauchle', number=38, provenance={'adapter': 'radlnavi-overview-v1'},
+                        name='Andere / Namen', decision=dict(status='confirmed'))
+        reviewed.pop('preparation')
+        seed = dict(id='osm-junction-777', name='Nordstraße / Wintrichring', origin=[11.0002, 48.0001],
+                    preparation=dict(candidateNodes=[777], candidatePoints=[[11.0002, 48.0001]]))
+        owner = duplicate_of(seed, [('munich', reviewed)])
+        self.assertEqual((owner['siteId'], owner['reason']), ('dachauer-georg-brauchle', 'inReviewedArea'))
+        self.assertIsNotNone(duplicate_of(seed, [('munich', dict(reviewed, decision=dict(status='excluded')))]))
+        # BA12 P4/P8 in BA11 P7: deferred or hand-edited areas count as reviewed.
+        self.assertIsNotNone(duplicate_of(seed, [('area', dict(reviewed, decision=dict(status='deferred')))]))
+        edited = dict(reviewed, decision=dict(status='open'), history=[dict(action='geometry')])
+        self.assertIsNotNone(duplicate_of(seed, [('area', edited)]))
+        # Untouched automatic circles may cover a neighbour; outside seeds stay.
+        for status in (None, 'open'):
+            self.assertIsNone(duplicate_of(seed, [('area', dict(reviewed, decision=dict(status=status)))]), status)
+        self.assertIsNone(duplicate_of(seed, [('area', dict(reviewed, decision=None, history=[dict(action='decision')]))]))
+        outside = dict(seed, origin=[11.002, 48.0], preparation=dict(candidateNodes=[777], candidatePoints=[[11.002, 48.0]]))
+        self.assertIsNone(duplicate_of(outside, [('munich', reviewed)]))
+
     def test_new_area_skips_existing_and_preserves_decisions(self):
         with tempfile.TemporaryDirectory() as directory:
             main=ProjectStore(Path(directory)/'main')

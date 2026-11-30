@@ -2,7 +2,7 @@
 import re
 import unicodedata
 
-from .geometry import distance
+from .geometry import distance, inside
 
 
 def _street_names(site):
@@ -42,12 +42,37 @@ def node_ids(site):
     return result
 
 
+REVIEWED = ('confirmed', 'excluded', 'deferred')
+EDITS = ('geometry', 'geometry-and-decision')
+
+
+def _seed_points(site):
+    points = list((site.get('preparation') or {}).get('candidatePoints') or [])
+    return points + [site['origin']] if site.get('origin') else points
+
+
+def _inside_reviewed_area(site, other):
+    # A reviewed polygon delimits one whole junction. Split dual carriageways
+    # create several OSM seed nodes in it; any of them belongs to that
+    # junction, even when the old site has no OSM node identity. Reviewed means
+    # decided (also deferred) or geometry saved by hand. Untouched automatic
+    # drafts are not used: their circles may cover a neighbour.
+    reviewed = ((other.get('decision') or {}).get('status') in REVIEWED
+                or any(event.get('action') in EDITS for event in other.get('history', [])))
+    if not reviewed or len(other.get('polygon') or []) < 4:
+        return False
+    return any(inside(p, other['polygon']) for p in _seed_points(site))
+
+
 def duplicate_of(site, existing):
     existing = list(existing)
     nodes = node_ids(site)
     for project_id, other in existing:
         if site['id'] == other['id'] or nodes & node_ids(other):
             return dict(projectId=project_id, siteId=other['id'], name=other['name'])
+    for project_id, other in existing:
+        if _inside_reviewed_area(site, other):
+            return dict(projectId=project_id, siteId=other['id'], name=other['name'], reason='inReviewedArea')
     matches = [(project_id, other) for project_id, other in existing
                if _same_legacy_junction(site, other)]
     # Ambiguous legacy identities need review rather than an arbitrary owner.

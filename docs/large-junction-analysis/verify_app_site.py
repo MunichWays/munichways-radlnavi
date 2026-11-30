@@ -219,6 +219,31 @@ def summarize(report, site_id, connectors, variants=None, bypasses=(), covered=(
                 connectors=connectors, issues=issues, **extra)
 
 
+def two_way(project, site_id, report, proposal_path, fixtures):
+    """K24 two-way texts for enabled movements to a left-side two-way path; replayed in both protocols."""
+    if not proposal_path.exists():
+        return []
+    from activate_app_checks import replay
+    from src.big_junctions import validate_catalog
+    import two_way_guidance
+    site = next(s for s in ProjectStore(project).snapshot()['sites'] if s['id'] == site_id)
+    record = next(r for r in report['junctions'] if r['id'] == site_id)
+    proposal = json.loads(proposal_path.read_text(encoding='utf-8'))
+    index = next((i for i, j in enumerate(proposal['junctions']) if j['id'] == site_id), None)
+    if index is None or record.get('status') == 'blocked-topology':
+        return []
+    items = two_way_guidance.proposals(site, record, proposal['junctions'][index])
+    if not items:
+        return []
+    print('PHASE Zweirichtungsradweg-Ansagen (wie K24): ' + ', '.join(
+        f"{i['entryLabel']} -> {i['exitLabel']} {i['kind']}" for i in items), flush=True)
+    proposal['junctions'][index] = two_way_guidance.apply(proposal['junctions'][index], items)
+    validate_catalog(proposal)
+    replay(proposal, [record], lambda r: fixtures)
+    proposal_path.write_text(json.dumps(proposal, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return items
+
+
 def run(project, site_id, out):
     out.mkdir(parents=True, exist_ok=False)
     prefix = str(out / 'check')
@@ -254,6 +279,7 @@ def run(project, site_id, out):
     if rights or covered:
         settings['REPORT'].write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     result = summarize(report, site_id, connectors, variants, rights, covered)
+    result['twoWayGuidance'] = two_way(project, site_id, report, Path(prefix + '-proposed-catalog.json'), fixtures)
     (out / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('RESULT ' + json.dumps(result, ensure_ascii=False), flush=True)
 

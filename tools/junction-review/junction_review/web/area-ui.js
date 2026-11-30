@@ -261,7 +261,7 @@ export function initializeAreas({$, api, createMap, line, el, html, project, acc
     const data = await api('/api/project',{projectId:job.projectId,signal:t.controller.signal});
     acceptProject(data); await projects();
     $('area-panel').open = false;
-    message(`${data.sites.length} Kreuzungen im Prüfprojekt. ${data.source.existingJunctions?.length || 0} bereits in anderen Projekten enthaltene Kreuzungen übersprungen. ${data.source.rejected?.length || 0} T-/Kreisverkehrsfälle aussortiert. Vorhandene Entscheidungen bleiben erhalten.`);
+    message(`${data.sites.length} Kreuzungen im Prüfprojekt. ${data.source.existingJunctions?.length || 0} bereits in anderen Projekten enthaltene Kreuzungen übersprungen. ${data.source.rejected?.length || 0} T-, Kreisverkehrs- und ampellose Fälle aussortiert. Vorhandene Entscheidungen bleiben erhalten.`);
   }
   $('open-project').addEventListener('click',()=>run('Prüfprojekt öffnen …',async t=>{
     const data = await api('/api/projects/select',{body:{id:$('project-select').value},signal:t.controller.signal});

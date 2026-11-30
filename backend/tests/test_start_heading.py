@@ -195,6 +195,13 @@ class HeadingSelectionTest(unittest.TestCase):
                 free = routing_response(depart=270)
                 self.assertIs(free, self.select([("bearings", "90,45;")], free, restricted)[0])
 
+    def test_heading_route_must_actually_leave_along_the_heading(self):
+        # Augustenstraße live: a short E-W edge matched 90° within 25 m, but the
+        # route still left southwards (204°) with two extra turns.
+        free = routing_response(depart=203)
+        snapped_aside = routing_response(duration=110, depart=204)
+        self.assertIs(free, self.select([("bearings", "90,45;")], free, snapped_aside)[0])
+
     def test_failed_free_route_may_still_use_the_heading(self):
         free = routing_response(code="NoRoute", status=400)
         along = routing_response(depart=90)

@@ -26,7 +26,10 @@ Parameter dieselben Routen.
 2. Sonst wird die Route **mit** Startrichtung berechnet. Ohne eigene
    `radiuses` sucht OSRM eine passende Kante nur bis 25 m um den Startpunkt
    (`radiuses=25;unlimited`), damit kein weiter entfernter Parallelweg gewählt wird.
-3. Die Route in Fahrtrichtung wird verwendet, wenn sie höchstens
+3. Die Route in Fahrtrichtung wird verwendet, wenn sie den Start tatsächlich
+   innerhalb der Toleranz verlässt (eine kurze passende Kante in der Nähe
+   genügt nicht; Augustenstraße mit 90° ergab sonst 204° und zwei
+   Zusatzmanöver) und wenn sie höchstens
    max(60 s, 20 %) länger dauert als die Route ohne Richtung. Umdrehen kostet
    auf dem Rad selbst Zeit, ein deutlich längerer Weg nach vorn ist aber
    schlechter als einmal zu wenden.

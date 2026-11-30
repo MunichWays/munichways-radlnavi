@@ -433,6 +433,11 @@ def _get_heading_routing_response(profile, coordinates, params):
     along = _first_route(candidate)
     if along is None:
         return response
+    # A nearby short edge can match the bearing while the route still leaves
+    # against it; that only adds manoeuvres compared to the free route.
+    departure = _initial_bearing(along)
+    if departure is not None and deviation(departure, heading[0]) > heading[1]:
+        return response
     if route is not None and along["duration"] > route["duration"] + max(
             HEADING_DETOUR_SECONDS, route["duration"] * HEADING_DETOUR_SHARE):
         return response

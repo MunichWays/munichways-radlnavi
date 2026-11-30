@@ -31,6 +31,9 @@ TEMPLATES = {'left': 'two-way-left-near', 'straight': 'two-way-straight-opposite
 DECLINED = {
     'lane-candidate-1679671520': 'K59: parallele Unterführung, Standardansage beibehalten',
     'arnulf-landshuter': 'K13: Donnersberger/Arnulfstraße einzeln testen, vorerst Standardansage',
+    'lane-candidate-1955042': 'K66: Sondersituation mit Isarradweg, Standardansage beibehalten',
+    'osm-junction-13353278127': 'K101: Sondersituation mit Isarradweg, Standardansage beibehalten',
+    'osm-junction-361803': 'K106: nur Entry-3 -> Exit-1 betroffen, Standardansage reicht',
 }
 
 

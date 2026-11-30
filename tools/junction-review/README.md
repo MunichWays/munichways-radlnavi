@@ -26,7 +26,7 @@ bzw. „gegenüber geradeaus“; rechtsseitige Zweirichtungswege bleiben Standar
 Hat ein Arm genau zwei Ausgänge, davon einer ein solcher Sonderausgang, sind die
 Ansagen unterscheidbar und werden nicht mehr als mehrdeutig ausgeschlossen. Die
 Vorlagen werden mit den echten Routen in Protokoll v3 und für ältere Apps (ohne
-Makro) nachgespielt. Von Thomas abgelehnte Fälle stehen in `DECLINED` (K59, K13).
+Makro) nachgespielt. Von Thomas abgelehnte Fälle stehen in `DECLINED` (K59, K13, K66, K101, K106).
 
 ## Öffentliche mobile Karte
 

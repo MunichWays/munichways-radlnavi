@@ -44,7 +44,8 @@ class TwoWayRuleTests(unittest.TestCase):
         self.assertEqual(tw.special_exits(site(dict(highway='secondary'), dict(highway='residential'))), {})
 
     def test_thomas_declined_sites_keep_standard_text(self):
-        for site_id in ('lane-candidate-1679671520', 'arnulf-landshuter'):  # K59, K13
+        for site_id in ('lane-candidate-1679671520', 'arnulf-landshuter', 'lane-candidate-1955042',
+                        'osm-junction-13353278127', 'osm-junction-361803'):  # K59, K13, K66, K101, K106
             self.assertEqual(tw.special_exits(dict(site(dict(highway='secondary')), id=site_id)), {})
 
     def test_far_road_gives_no_evidence(self):

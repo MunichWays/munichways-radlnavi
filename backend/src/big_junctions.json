@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "munich-big-junctions-v26",
+  "version": "munich-big-junctions-v27",
   "junctions": [
     {
       "id": "arnulf-steuben",
@@ -7934,81 +7934,6 @@
       "id": "wintrich-allacher",
       "name": "Wintrichring / Allacher Straße / Nederlinger Straße",
       "enabled": true,
-      "armTopology": {
-        "clockwise": [
-          "north",
-          "east",
-          "south",
-          "west"
-        ],
-        "gates": {
-          "north": {
-            "entries": [
-              [
-                11.5106327,
-                48.170382665
-              ]
-            ],
-            "exits": [
-              [
-                11.511106028,
-                48.170197765
-              ]
-            ]
-          },
-          "east": {
-            "entries": [
-              [
-                11.511216355,
-                48.17002319
-              ]
-            ],
-            "exits": [
-              [
-                11.511038506,
-                48.169594962
-              ]
-            ]
-          },
-          "south": {
-            "entries": [
-              [
-                11.510829387,
-                48.169551335
-              ]
-            ],
-            "exits": [
-              [
-                11.510409245,
-                48.169713119
-              ]
-            ]
-          },
-          "west": {
-            "entries": [
-              [
-                11.510309845,
-                48.169896643
-              ]
-            ],
-            "exits": [
-              [
-                11.510309845,
-                48.169896643
-              ],
-              [
-                11.510436045,
-                48.170319123
-              ]
-            ]
-          }
-        },
-        "review": {
-          "status": "approved",
-          "date": "2026-11-08",
-          "evidence": "Technical four-arm assignment in verify_ba09_movements.ARMS; human-approved gate geometry K11 v3. Arm order determines instruction; real directed local paths determine matching."
-        }
-      },
       "polygon": {
         "type": "Polygon",
         "coordinates": [
@@ -8080,250 +8005,7 @@
           ]
         ]
       },
-      "review": {
-        "status": "approved",
-        "date": "2026-11-08",
-        "evidence": "Human geometry approval K11 v3; real API evidence in review-batch-02-ba09-routes.json"
-      },
       "movements": [
-        {
-          "id": "east-south-left-entry-1-exit-3",
-          "enabled": true,
-          "movement": "left",
-          "entryArm": "east",
-          "exitArm": "south",
-          "entry": [
-            11.511216355433898,
-            48.170023237548236
-          ],
-          "exit": [
-            11.510409119784816,
-            48.16971317631286
-          ],
-          "corridor": [
-            [
-              11.511216355433898,
-              48.170023237548236
-            ],
-            [
-              11.511167,
-              48.170049
-            ],
-            [
-              11.511109,
-              48.17008
-            ],
-            [
-              11.510981,
-              48.170133
-            ],
-            [
-              11.510694,
-              48.170253
-            ],
-            [
-              11.510544,
-              48.170311
-            ],
-            [
-              11.510502,
-              48.170226
-            ],
-            [
-              11.510427,
-              48.169948
-            ],
-            [
-              11.510418,
-              48.16983
-            ],
-            [
-              11.510414,
-              48.169732
-            ],
-            [
-              11.510409119784816,
-              48.16971317631286
-            ]
-          ],
-          "approach": [
-            [
-              11.511322544567792,
-              48.16996780915417
-            ],
-            [
-              11.511216355433898,
-              48.170023237548236
-            ]
-          ],
-          "departure": [
-            [
-              11.510409119784816,
-              48.16971317631286
-            ],
-            [
-              11.510385317663665,
-              48.16962466056114
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-east-south-left-entry-1-exit-3.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "east-west-straight-entry-1-exit-4",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "east",
-          "exitArm": "west",
-          "entry": [
-            11.511216355433898,
-            48.170023237548236
-          ],
-          "exit": [
-            11.510309844566102,
-            48.16989690971758
-          ],
-          "corridor": [
-            [
-              11.511216355433898,
-              48.170023237548236
-            ],
-            [
-              11.511167,
-              48.170049
-            ],
-            [
-              11.511109,
-              48.17008
-            ],
-            [
-              11.510981,
-              48.170133
-            ],
-            [
-              11.510694,
-              48.170253
-            ],
-            [
-              11.510544,
-              48.170311
-            ],
-            [
-              11.510502,
-              48.170226
-            ],
-            [
-              11.510427,
-              48.169948
-            ],
-            [
-              11.510418,
-              48.16983
-            ],
-            [
-              11.510309844566102,
-              48.16989690971758
-            ]
-          ],
-          "approach": [
-            [
-              11.511322544567792,
-              48.16996780915417
-            ],
-            [
-              11.511216355433898,
-              48.170023237548236
-            ]
-          ],
-          "departure": [
-            [
-              11.510309844566102,
-              48.16989690971758
-            ],
-            [
-              11.510210982812472,
-              48.169958069954994
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-east-west-straight-entry-1-exit-4.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "east-west-straight-entry-1-exit-5",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "east",
-          "exitArm": "west",
-          "entry": [
-            11.511216355433898,
-            48.170023237548236
-          ],
-          "exit": [
-            11.510436044566102,
-            48.170318899178085
-          ],
-          "corridor": [
-            [
-              11.511216355433898,
-              48.170023237548236
-            ],
-            [
-              11.511167,
-              48.170049
-            ],
-            [
-              11.511109,
-              48.17008
-            ],
-            [
-              11.510981,
-              48.170133
-            ],
-            [
-              11.510694,
-              48.170253
-            ],
-            [
-              11.510544,
-              48.170311
-            ],
-            [
-              11.510436044566102,
-              48.170318899178085
-            ]
-          ],
-          "approach": [
-            [
-              11.511322544567792,
-              48.16996780915417
-            ],
-            [
-              11.511216355433898,
-              48.170023237548236
-            ]
-          ],
-          "departure": [
-            [
-              11.510436044566102,
-              48.170318899178085
-            ],
-            [
-              11.510309609754936,
-              48.17034924771798
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-east-west-straight-entry-1-exit-5.json; logical arm classification preserved."
-          }
-        },
         {
           "id": "north-east-left-entry-4-exit-2",
           "enabled": true,
@@ -8414,8 +8096,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-north-east-left-entry-4-exit-2.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -8488,9 +8170,250 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-north-south-straight-entry-4-exit-3.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-north-south-straight-entry-4-exit-3.json; unchanged Standard response passes production matching."
           }
+        },
+        {
+          "id": "east-south-left-entry-1-exit-3",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entry": [
+            11.511216355433898,
+            48.170023237548236
+          ],
+          "exit": [
+            11.510409119784816,
+            48.16971317631286
+          ],
+          "corridor": [
+            [
+              11.511216355433898,
+              48.170023237548236
+            ],
+            [
+              11.511167,
+              48.170049
+            ],
+            [
+              11.511109,
+              48.17008
+            ],
+            [
+              11.510981,
+              48.170133
+            ],
+            [
+              11.510694,
+              48.170253
+            ],
+            [
+              11.510544,
+              48.170311
+            ],
+            [
+              11.510502,
+              48.170226
+            ],
+            [
+              11.510427,
+              48.169948
+            ],
+            [
+              11.510418,
+              48.16983
+            ],
+            [
+              11.510414,
+              48.169732
+            ],
+            [
+              11.510409119784816,
+              48.16971317631286
+            ]
+          ],
+          "approach": [
+            [
+              11.511322544567792,
+              48.16996780915417
+            ],
+            [
+              11.511216355433898,
+              48.170023237548236
+            ]
+          ],
+          "departure": [
+            [
+              11.510409119784816,
+              48.16971317631286
+            ],
+            [
+              11.510385317663665,
+              48.16962466056114
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-east-south-left-entry-1-exit-3.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-west-straight-entry-1-exit-5",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.511216355433898,
+            48.170023237548236
+          ],
+          "exit": [
+            11.510436044566102,
+            48.170318899178085
+          ],
+          "corridor": [
+            [
+              11.511216355433898,
+              48.170023237548236
+            ],
+            [
+              11.511167,
+              48.170049
+            ],
+            [
+              11.511109,
+              48.17008
+            ],
+            [
+              11.510981,
+              48.170133
+            ],
+            [
+              11.510694,
+              48.170253
+            ],
+            [
+              11.510544,
+              48.170311
+            ],
+            [
+              11.510436044566102,
+              48.170318899178085
+            ]
+          ],
+          "approach": [
+            [
+              11.511322544567792,
+              48.16996780915417
+            ],
+            [
+              11.511216355433898,
+              48.170023237548236
+            ]
+          ],
+          "departure": [
+            [
+              11.510436044566102,
+              48.170318899178085
+            ],
+            [
+              11.510309609754936,
+              48.17034924771798
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-west-straight-entry-1-exit-4",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.511216355433898,
+            48.170023237548236
+          ],
+          "exit": [
+            11.510309844566102,
+            48.16989690971758
+          ],
+          "corridor": [
+            [
+              11.511216355433898,
+              48.170023237548236
+            ],
+            [
+              11.511167,
+              48.170049
+            ],
+            [
+              11.511109,
+              48.17008
+            ],
+            [
+              11.510981,
+              48.170133
+            ],
+            [
+              11.510694,
+              48.170253
+            ],
+            [
+              11.510544,
+              48.170311
+            ],
+            [
+              11.510502,
+              48.170226
+            ],
+            [
+              11.510427,
+              48.169948
+            ],
+            [
+              11.510418,
+              48.16983
+            ],
+            [
+              11.510309844566102,
+              48.16989690971758
+            ]
+          ],
+          "approach": [
+            [
+              11.511322544567792,
+              48.16996780915417
+            ],
+            [
+              11.511216355433898,
+              48.170023237548236
+            ]
+          ],
+          "departure": [
+            [
+              11.510309844566102,
+              48.16989690971758
+            ],
+            [
+              11.510210982812472,
+              48.169958069954994
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-east-west-straight-entry-1-exit-4.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "south-north-straight-entry-2-exit-1",
@@ -8574,82 +8497,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-south-north-straight-entry-2-exit-1.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "south-west-left-entry-2-exit-4",
-          "enabled": true,
-          "movement": "left",
-          "entryArm": "south",
-          "exitArm": "west",
-          "entry": [
-            11.510829954057348,
-            48.169551335106
-          ],
-          "exit": [
-            11.510309844566102,
-            48.16989690971758
-          ],
-          "corridor": [
-            [
-              11.510829954057348,
-              48.169551335106
-            ],
-            [
-              11.510846,
-              48.169574
-            ],
-            [
-              11.510881,
-              48.169612
-            ],
-            [
-              11.510902,
-              48.169623
-            ],
-            [
-              11.510784,
-              48.169665
-            ],
-            [
-              11.51054,
-              48.169775
-            ],
-            [
-              11.510418,
-              48.16983
-            ],
-            [
-              11.510309844566102,
-              48.16989690971758
-            ]
-          ],
-          "approach": [
-            [
-              11.510772380386866,
-              48.16947001229645
-            ],
-            [
-              11.510829954057348,
-              48.169551335106
-            ]
-          ],
-          "departure": [
-            [
-              11.510309844566102,
-              48.16989690971758
-            ],
-            [
-              11.510210982812472,
-              48.169958069954994
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-south-west-left-entry-2-exit-4.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -8742,87 +8591,86 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-south-west-left-entry-2-exit-5.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "west-east-straight-entry-3-exit-2",
+          "id": "south-west-left-entry-2-exit-4",
           "enabled": true,
-          "movement": "straight",
-          "entryArm": "west",
-          "exitArm": "east",
+          "movement": "left",
+          "entryArm": "south",
+          "exitArm": "west",
           "entry": [
+            11.510829954057348,
+            48.169551335106
+          ],
+          "exit": [
             11.510309844566102,
             48.16989690971758
           ],
-          "exit": [
-            11.511038621967723,
-            48.169595135020955
-          ],
           "corridor": [
             [
-              11.510309844566102,
-              48.16989690971758
+              11.510829954057348,
+              48.169551335106
             ],
             [
-              11.510418,
-              48.16983
+              11.510846,
+              48.169574
             ],
             [
-              11.51054,
-              48.169775
-            ],
-            [
-              11.510784,
-              48.169665
+              11.510881,
+              48.169612
             ],
             [
               11.510902,
               48.169623
             ],
             [
-              11.510931,
-              48.169623
+              11.510784,
+              48.169665
             ],
             [
-              11.510987,
-              48.16961
+              11.51054,
+              48.169775
             ],
             [
-              11.511036,
-              48.169596
-            ],
-            [
-              11.511038621967723,
-              48.169595135020955
-            ]
-          ],
-          "approach": [
-            [
-              11.510210982812472,
-              48.169958069954994
+              11.510418,
+              48.16983
             ],
             [
               11.510309844566102,
               48.16989690971758
             ]
           ],
-          "departure": [
+          "approach": [
             [
-              11.511038621967723,
-              48.169595135020955
+              11.510772380386866,
+              48.16947001229645
             ],
             [
-              11.51115828268639,
-              48.16955379554224
+              11.510829954057348,
+              48.169551335106
+            ]
+          ],
+          "departure": [
+            [
+              11.510309844566102,
+              48.16989690971758
+            ],
+            [
+              11.510210982812472,
+              48.169958069954994
             ]
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-west-east-straight-entry-3-exit-2.json; logical arm classification preserved."
-          }
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-south-west-left-entry-2-exit-4.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "west-north-left-entry-3-exit-1",
@@ -8910,11 +8758,169 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v3; legal directed OSM corridor and real standard route batch-02/wintrich-allacher-west-north-left-entry-3-exit-1.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "west-east-straight-entry-3-exit-2",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "west",
+          "exitArm": "east",
+          "entry": [
+            11.510309844566102,
+            48.16989690971758
+          ],
+          "exit": [
+            11.511038621967723,
+            48.169595135020955
+          ],
+          "corridor": [
+            [
+              11.510309844566102,
+              48.16989690971758
+            ],
+            [
+              11.510418,
+              48.16983
+            ],
+            [
+              11.51054,
+              48.169775
+            ],
+            [
+              11.510784,
+              48.169665
+            ],
+            [
+              11.510902,
+              48.169623
+            ],
+            [
+              11.510931,
+              48.169623
+            ],
+            [
+              11.510987,
+              48.16961
+            ],
+            [
+              11.511036,
+              48.169596
+            ],
+            [
+              11.511038621967723,
+              48.169595135020955
+            ]
+          ],
+          "approach": [
+            [
+              11.510210982812472,
+              48.169958069954994
+            ],
+            [
+              11.510309844566102,
+              48.16989690971758
+            ]
+          ],
+          "departure": [
+            [
+              11.511038621967723,
+              48.169595135020955
+            ],
+            [
+              11.51115828268639,
+              48.16955379554224
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K11 v3; legal directed frozen OSM corridor, routes/wintrich-allacher-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
           }
         }
-      ]
+      ],
+      "review": {
+        "status": "approved",
+        "date": "2026-11-30",
+        "evidence": "Thomas approved K11 v3; check-routes.json"
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.5106327,
+                48.170382665
+              ]
+            ],
+            "exits": [
+              [
+                11.511106028,
+                48.170197765
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.511216355,
+                48.17002319
+              ]
+            ],
+            "exits": [
+              [
+                11.511038506,
+                48.169594962
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.510829387,
+                48.169551335
+              ]
+            ],
+            "exits": [
+              [
+                11.510409245,
+                48.169713119
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.510309845,
+                48.169896643
+              ]
+            ],
+            "exits": [
+              [
+                11.510436045,
+                48.170319123
+              ],
+              [
+                11.510309845,
+                48.169896643
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-30",
+          "evidence": "Thomas approved K11 v3; clockwise gate membership in wintrich-allacher; verified Standard routes."
+        }
+      }
     },
     {
       "id": "menzinger-wintrich",
@@ -14120,81 +14126,6 @@
       "id": "dachauer-leonrod",
       "name": "Dachauer Straße / Leonrodstraße / Schwere-Reiter-Straße",
       "enabled": true,
-      "armTopology": {
-        "clockwise": [
-          "north",
-          "east",
-          "south",
-          "west"
-        ],
-        "gates": {
-          "north": {
-            "entries": [
-              [
-                11.547584893,
-                48.159769841
-              ]
-            ],
-            "exits": [
-              [
-                11.547584893,
-                48.159769841
-              ],
-              [
-                11.547854134,
-                48.159524867
-              ]
-            ]
-          },
-          "east": {
-            "entries": [
-              [
-                11.547811295,
-                48.159328162
-              ]
-            ],
-            "exits": [
-              [
-                11.547501877,
-                48.159158783
-              ]
-            ]
-          },
-          "south": {
-            "entries": [
-              [
-                11.547229146,
-                48.159156153
-              ]
-            ],
-            "exits": [
-              [
-                11.546930166,
-                48.15941011
-              ]
-            ]
-          },
-          "west": {
-            "entries": [
-              [
-                11.546943941,
-                48.159557889
-              ]
-            ],
-            "exits": [
-              [
-                11.547355412,
-                48.159786365
-              ]
-            ]
-          }
-        },
-        "review": {
-          "status": "approved",
-          "date": "2026-11-08",
-          "evidence": "Technical four-arm assignment in verify_ba09_movements.ARMS; human-approved gate geometry K16 v1. Arm order determines instruction; real directed local paths determine matching."
-        }
-      },
       "polygon": {
         "type": "Polygon",
         "coordinates": [
@@ -14258,18 +14189,964 @@
           ]
         ]
       },
-      "review": {
-        "status": "approved",
-        "date": "2026-11-08",
-        "evidence": "Human geometry approval K16 v1; real API evidence in review-batch-02-ba09-routes.json"
-      },
       "movements": [
         {
-          "id": "east-south-left-entry-1-exit-4",
+          "id": "north-east-left-entry-3-exit-2",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "north",
+          "exitArm": "east",
+          "entry": [
+            11.546944088472248,
+            48.15955797626879
+          ],
+          "exit": [
+            11.547854133787117,
+            48.15952478283126
+          ],
+          "corridor": [
+            [
+              11.546944088472248,
+              48.15955797626879
+            ],
+            [
+              11.547038,
+              48.159478
+            ],
+            [
+              11.54708,
+              48.159443
+            ],
+            [
+              11.547133,
+              48.159399
+            ],
+            [
+              11.547157,
+              48.159379
+            ],
+            [
+              11.547179,
+              48.159361
+            ],
+            [
+              11.547186,
+              48.159355
+            ],
+            [
+              11.547193,
+              48.159349
+            ],
+            [
+              11.547208,
+              48.159338
+            ],
+            [
+              11.547218,
+              48.159328
+            ],
+            [
+              11.547231,
+              48.159317
+            ],
+            [
+              11.547272,
+              48.15928
+            ],
+            [
+              11.547317,
+              48.159244
+            ],
+            [
+              11.547345,
+              48.159221
+            ],
+            [
+              11.547374,
+              48.159238
+            ],
+            [
+              11.547408,
+              48.159233
+            ],
+            [
+              11.547431,
+              48.159246
+            ],
+            [
+              11.54746,
+              48.159263
+            ],
+            [
+              11.547531,
+              48.159306
+            ],
+            [
+              11.547549,
+              48.159317
+            ],
+            [
+              11.547554,
+              48.159321
+            ],
+            [
+              11.547568,
+              48.159329
+            ],
+            [
+              11.547574,
+              48.159333
+            ],
+            [
+              11.547588,
+              48.159342
+            ],
+            [
+              11.547655,
+              48.159381
+            ],
+            [
+              11.547694,
+              48.159398
+            ],
+            [
+              11.547716,
+              48.159407
+            ],
+            [
+              11.547708,
+              48.159432
+            ],
+            [
+              11.547723,
+              48.159452
+            ],
+            [
+              11.547746,
+              48.159467
+            ],
+            [
+              11.547854133787117,
+              48.15952478283126
+            ]
+          ],
+          "approach": [
+            [
+              11.546860944974375,
+              48.159628770234576
+            ],
+            [
+              11.546944088472248,
+              48.15955797626879
+            ]
+          ],
+          "departure": [
+            [
+              11.547854133787117,
+              48.15952478283126
+            ],
+            [
+              11.547959354447555,
+              48.159581008991736
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-north-east-left-entry-3-exit-2.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "north-east-left-entry-3-exit-1",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "north",
+          "exitArm": "east",
+          "entry": [
+            11.546944088472248,
+            48.15955797626879
+          ],
+          "exit": [
+            11.547584857870522,
+            48.15976987106304
+          ],
+          "corridor": [
+            [
+              11.546944088472248,
+              48.15955797626879
+            ],
+            [
+              11.547038,
+              48.159478
+            ],
+            [
+              11.54708,
+              48.159443
+            ],
+            [
+              11.547133,
+              48.159399
+            ],
+            [
+              11.547157,
+              48.159379
+            ],
+            [
+              11.547179,
+              48.159361
+            ],
+            [
+              11.547186,
+              48.159355
+            ],
+            [
+              11.547193,
+              48.159349
+            ],
+            [
+              11.547208,
+              48.159338
+            ],
+            [
+              11.547218,
+              48.159328
+            ],
+            [
+              11.547231,
+              48.159317
+            ],
+            [
+              11.547272,
+              48.15928
+            ],
+            [
+              11.547317,
+              48.159244
+            ],
+            [
+              11.547345,
+              48.159221
+            ],
+            [
+              11.547374,
+              48.159238
+            ],
+            [
+              11.547408,
+              48.159233
+            ],
+            [
+              11.547431,
+              48.159246
+            ],
+            [
+              11.54746,
+              48.159263
+            ],
+            [
+              11.547531,
+              48.159306
+            ],
+            [
+              11.547549,
+              48.159317
+            ],
+            [
+              11.547554,
+              48.159321
+            ],
+            [
+              11.547568,
+              48.159329
+            ],
+            [
+              11.547574,
+              48.159333
+            ],
+            [
+              11.547588,
+              48.159342
+            ],
+            [
+              11.547655,
+              48.159381
+            ],
+            [
+              11.547694,
+              48.159398
+            ],
+            [
+              11.547716,
+              48.159407
+            ],
+            [
+              11.547708,
+              48.159432
+            ],
+            [
+              11.547723,
+              48.159452
+            ],
+            [
+              11.547746,
+              48.159467
+            ],
+            [
+              11.547722,
+              48.159489
+            ],
+            [
+              11.547697,
+              48.159511
+            ],
+            [
+              11.54766,
+              48.159542
+            ],
+            [
+              11.547654,
+              48.159548
+            ],
+            [
+              11.547645,
+              48.159555
+            ],
+            [
+              11.547638,
+              48.159561
+            ],
+            [
+              11.547631,
+              48.159567
+            ],
+            [
+              11.547628,
+              48.159569
+            ],
+            [
+              11.547616,
+              48.159579
+            ],
+            [
+              11.547605,
+              48.159588
+            ],
+            [
+              11.547602,
+              48.159591
+            ],
+            [
+              11.547596,
+              48.159596
+            ],
+            [
+              11.547586,
+              48.159605
+            ],
+            [
+              11.547578,
+              48.159611
+            ],
+            [
+              11.547573,
+              48.159616
+            ],
+            [
+              11.547565,
+              48.159623
+            ],
+            [
+              11.547545,
+              48.15964
+            ],
+            [
+              11.547489,
+              48.159688
+            ],
+            [
+              11.547458,
+              48.159715
+            ],
+            [
+              11.547584857870522,
+              48.15976987106304
+            ]
+          ],
+          "approach": [
+            [
+              11.546860944974375,
+              48.159628770234576
+            ],
+            [
+              11.546944088472248,
+              48.15955797626879
+            ]
+          ],
+          "departure": [
+            [
+              11.547584857870522,
+              48.15976987106304
+            ],
+            [
+              11.547697977338654,
+              48.159818799721876
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-north-east-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
+        },
+        {
+          "id": "north-south-straight-entry-3-exit-3",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entry": [
+            11.546944088472248,
+            48.15955797626879
+          ],
+          "exit": [
+            11.54750160890355,
+            48.159158731779
+          ],
+          "corridor": [
+            [
+              11.546944088472248,
+              48.15955797626879
+            ],
+            [
+              11.547038,
+              48.159478
+            ],
+            [
+              11.54708,
+              48.159443
+            ],
+            [
+              11.547133,
+              48.159399
+            ],
+            [
+              11.547157,
+              48.159379
+            ],
+            [
+              11.547179,
+              48.159361
+            ],
+            [
+              11.547186,
+              48.159355
+            ],
+            [
+              11.547193,
+              48.159349
+            ],
+            [
+              11.547208,
+              48.159338
+            ],
+            [
+              11.547218,
+              48.159328
+            ],
+            [
+              11.547231,
+              48.159317
+            ],
+            [
+              11.547272,
+              48.15928
+            ],
+            [
+              11.547317,
+              48.159244
+            ],
+            [
+              11.547345,
+              48.159221
+            ],
+            [
+              11.547374,
+              48.159238
+            ],
+            [
+              11.547408,
+              48.159233
+            ],
+            [
+              11.54750160890355,
+              48.159158731779
+            ]
+          ],
+          "approach": [
+            [
+              11.546860944974375,
+              48.159628770234576
+            ],
+            [
+              11.546944088472248,
+              48.15955797626879
+            ]
+          ],
+          "departure": [
+            [
+              11.54750160890355,
+              48.159158731779
+            ],
+            [
+              11.547588369614026,
+              48.159089896835155
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-north-south-straight-entry-3-exit-3.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-south-left-entry-4-exit-3",
           "enabled": true,
           "movement": "left",
           "entryArm": "east",
           "exitArm": "south",
+          "entry": [
+            11.547584857870522,
+            48.15976987106304
+          ],
+          "exit": [
+            11.54750160890355,
+            48.159158731779
+          ],
+          "corridor": [
+            [
+              11.547584857870522,
+              48.15976987106304
+            ],
+            [
+              11.547458,
+              48.159715
+            ],
+            [
+              11.547416,
+              48.159694
+            ],
+            [
+              11.547346,
+              48.15966
+            ],
+            [
+              11.547301,
+              48.159636
+            ],
+            [
+              11.547287,
+              48.159628
+            ],
+            [
+              11.547271,
+              48.159619
+            ],
+            [
+              11.547264,
+              48.159615
+            ],
+            [
+              11.54726,
+              48.159613
+            ],
+            [
+              11.547231,
+              48.159596
+            ],
+            [
+              11.547228,
+              48.159594
+            ],
+            [
+              11.547217,
+              48.159588
+            ],
+            [
+              11.547204,
+              48.159582
+            ],
+            [
+              11.547186,
+              48.159569
+            ],
+            [
+              11.547132,
+              48.159534
+            ],
+            [
+              11.547064,
+              48.159493
+            ],
+            [
+              11.547038,
+              48.159478
+            ],
+            [
+              11.54708,
+              48.159443
+            ],
+            [
+              11.547133,
+              48.159399
+            ],
+            [
+              11.547157,
+              48.159379
+            ],
+            [
+              11.547179,
+              48.159361
+            ],
+            [
+              11.547186,
+              48.159355
+            ],
+            [
+              11.547193,
+              48.159349
+            ],
+            [
+              11.547208,
+              48.159338
+            ],
+            [
+              11.547218,
+              48.159328
+            ],
+            [
+              11.547231,
+              48.159317
+            ],
+            [
+              11.547272,
+              48.15928
+            ],
+            [
+              11.547317,
+              48.159244
+            ],
+            [
+              11.547345,
+              48.159221
+            ],
+            [
+              11.547374,
+              48.159238
+            ],
+            [
+              11.547408,
+              48.159233
+            ],
+            [
+              11.54750160890355,
+              48.159158731779
+            ]
+          ],
+          "approach": [
+            [
+              11.547697977338654,
+              48.159818799721876
+            ],
+            [
+              11.547584857870522,
+              48.15976987106304
+            ]
+          ],
+          "departure": [
+            [
+              11.54750160890355,
+              48.159158731779
+            ],
+            [
+              11.547588369614026,
+              48.159089896835155
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-east-south-left-entry-4-exit-3.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-west-straight-entry-4-exit-4",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.547584857870522,
+            48.15976987106304
+          ],
+          "exit": [
+            11.546930166212881,
+            48.15941010465256
+          ],
+          "corridor": [
+            [
+              11.547584857870522,
+              48.15976987106304
+            ],
+            [
+              11.547458,
+              48.159715
+            ],
+            [
+              11.547416,
+              48.159694
+            ],
+            [
+              11.547346,
+              48.15966
+            ],
+            [
+              11.547301,
+              48.159636
+            ],
+            [
+              11.547287,
+              48.159628
+            ],
+            [
+              11.547271,
+              48.159619
+            ],
+            [
+              11.547264,
+              48.159615
+            ],
+            [
+              11.54726,
+              48.159613
+            ],
+            [
+              11.547231,
+              48.159596
+            ],
+            [
+              11.547228,
+              48.159594
+            ],
+            [
+              11.547217,
+              48.159588
+            ],
+            [
+              11.547204,
+              48.159582
+            ],
+            [
+              11.547186,
+              48.159569
+            ],
+            [
+              11.547132,
+              48.159534
+            ],
+            [
+              11.547064,
+              48.159493
+            ],
+            [
+              11.547038,
+              48.159478
+            ],
+            [
+              11.546930166212881,
+              48.15941010465256
+            ]
+          ],
+          "approach": [
+            [
+              11.547697977338654,
+              48.159818799721876
+            ],
+            [
+              11.547584857870522,
+              48.15976987106304
+            ]
+          ],
+          "departure": [
+            [
+              11.546930166212881,
+              48.15941010465256
+            ],
+            [
+              11.546831725400798,
+              48.1593486635595
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-east-west-straight-entry-4-exit-4.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "south-north-straight-entry-1-exit-5",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "south",
+          "exitArm": "north",
+          "entry": [
+            11.547811365875365,
+            48.159328201925014
+          ],
+          "exit": [
+            11.547356479688187,
+            48.159786364893996
+          ],
+          "corridor": [
+            [
+              11.547811365875365,
+              48.159328201925014
+            ],
+            [
+              11.547716,
+              48.159407
+            ],
+            [
+              11.547708,
+              48.159432
+            ],
+            [
+              11.547723,
+              48.159452
+            ],
+            [
+              11.547746,
+              48.159467
+            ],
+            [
+              11.547722,
+              48.159489
+            ],
+            [
+              11.547697,
+              48.159511
+            ],
+            [
+              11.54766,
+              48.159542
+            ],
+            [
+              11.547654,
+              48.159548
+            ],
+            [
+              11.547645,
+              48.159555
+            ],
+            [
+              11.547638,
+              48.159561
+            ],
+            [
+              11.547631,
+              48.159567
+            ],
+            [
+              11.547628,
+              48.159569
+            ],
+            [
+              11.547616,
+              48.159579
+            ],
+            [
+              11.547605,
+              48.159588
+            ],
+            [
+              11.547602,
+              48.159591
+            ],
+            [
+              11.547596,
+              48.159596
+            ],
+            [
+              11.547586,
+              48.159605
+            ],
+            [
+              11.547578,
+              48.159611
+            ],
+            [
+              11.547573,
+              48.159616
+            ],
+            [
+              11.547565,
+              48.159623
+            ],
+            [
+              11.547545,
+              48.15964
+            ],
+            [
+              11.547489,
+              48.159688
+            ],
+            [
+              11.547458,
+              48.159715
+            ],
+            [
+              11.547357,
+              48.159786
+            ],
+            [
+              11.547356479688187,
+              48.159786364893996
+            ]
+          ],
+          "approach": [
+            [
+              11.547896053220622,
+              48.15925822721177
+            ],
+            [
+              11.547811365875365,
+              48.159328201925014
+            ]
+          ],
+          "departure": [
+            [
+              11.547356479688187,
+              48.159786364893996
+            ],
+            [
+              11.54726356269322,
+              48.159851527461896
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-south-north-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "south-west-left-entry-1-exit-4",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "south",
+          "exitArm": "west",
           "entry": [
             11.547811365875365,
             48.159328201925014
@@ -14462,758 +15339,16 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-east-south-left-entry-1-exit-4.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-south-west-left-entry-1-exit-4.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "east-west-straight-entry-1-exit-5",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "east",
-          "exitArm": "west",
-          "entry": [
-            11.547811365875365,
-            48.159328201925014
-          ],
-          "exit": [
-            11.547356479688187,
-            48.159786364893996
-          ],
-          "corridor": [
-            [
-              11.547811365875365,
-              48.159328201925014
-            ],
-            [
-              11.547716,
-              48.159407
-            ],
-            [
-              11.547708,
-              48.159432
-            ],
-            [
-              11.547723,
-              48.159452
-            ],
-            [
-              11.547746,
-              48.159467
-            ],
-            [
-              11.547722,
-              48.159489
-            ],
-            [
-              11.547697,
-              48.159511
-            ],
-            [
-              11.54766,
-              48.159542
-            ],
-            [
-              11.547654,
-              48.159548
-            ],
-            [
-              11.547645,
-              48.159555
-            ],
-            [
-              11.547638,
-              48.159561
-            ],
-            [
-              11.547631,
-              48.159567
-            ],
-            [
-              11.547628,
-              48.159569
-            ],
-            [
-              11.547616,
-              48.159579
-            ],
-            [
-              11.547605,
-              48.159588
-            ],
-            [
-              11.547602,
-              48.159591
-            ],
-            [
-              11.547596,
-              48.159596
-            ],
-            [
-              11.547586,
-              48.159605
-            ],
-            [
-              11.547578,
-              48.159611
-            ],
-            [
-              11.547573,
-              48.159616
-            ],
-            [
-              11.547565,
-              48.159623
-            ],
-            [
-              11.547545,
-              48.15964
-            ],
-            [
-              11.547489,
-              48.159688
-            ],
-            [
-              11.547458,
-              48.159715
-            ],
-            [
-              11.547357,
-              48.159786
-            ],
-            [
-              11.547356479688187,
-              48.159786364893996
-            ]
-          ],
-          "approach": [
-            [
-              11.547896053220622,
-              48.15925822721177
-            ],
-            [
-              11.547811365875365,
-              48.159328201925014
-            ]
-          ],
-          "departure": [
-            [
-              11.547356479688187,
-              48.159786364893996
-            ],
-            [
-              11.54726356269322,
-              48.159851527461896
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-east-west-straight-entry-1-exit-5.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "north-east-left-entry-4-exit-3",
+          "id": "west-north-left-entry-2-exit-5",
           "enabled": true,
           "movement": "left",
-          "entryArm": "north",
-          "exitArm": "east",
-          "entry": [
-            11.547584857870522,
-            48.15976987106304
-          ],
-          "exit": [
-            11.54750160890355,
-            48.159158731779
-          ],
-          "corridor": [
-            [
-              11.547584857870522,
-              48.15976987106304
-            ],
-            [
-              11.547458,
-              48.159715
-            ],
-            [
-              11.547416,
-              48.159694
-            ],
-            [
-              11.547346,
-              48.15966
-            ],
-            [
-              11.547301,
-              48.159636
-            ],
-            [
-              11.547287,
-              48.159628
-            ],
-            [
-              11.547271,
-              48.159619
-            ],
-            [
-              11.547264,
-              48.159615
-            ],
-            [
-              11.54726,
-              48.159613
-            ],
-            [
-              11.547231,
-              48.159596
-            ],
-            [
-              11.547228,
-              48.159594
-            ],
-            [
-              11.547217,
-              48.159588
-            ],
-            [
-              11.547204,
-              48.159582
-            ],
-            [
-              11.547186,
-              48.159569
-            ],
-            [
-              11.547132,
-              48.159534
-            ],
-            [
-              11.547064,
-              48.159493
-            ],
-            [
-              11.547038,
-              48.159478
-            ],
-            [
-              11.54708,
-              48.159443
-            ],
-            [
-              11.547133,
-              48.159399
-            ],
-            [
-              11.547157,
-              48.159379
-            ],
-            [
-              11.547179,
-              48.159361
-            ],
-            [
-              11.547186,
-              48.159355
-            ],
-            [
-              11.547193,
-              48.159349
-            ],
-            [
-              11.547208,
-              48.159338
-            ],
-            [
-              11.547218,
-              48.159328
-            ],
-            [
-              11.547231,
-              48.159317
-            ],
-            [
-              11.547272,
-              48.15928
-            ],
-            [
-              11.547317,
-              48.159244
-            ],
-            [
-              11.547345,
-              48.159221
-            ],
-            [
-              11.547374,
-              48.159238
-            ],
-            [
-              11.547408,
-              48.159233
-            ],
-            [
-              11.54750160890355,
-              48.159158731779
-            ]
-          ],
-          "approach": [
-            [
-              11.547697977338654,
-              48.159818799721876
-            ],
-            [
-              11.547584857870522,
-              48.15976987106304
-            ]
-          ],
-          "departure": [
-            [
-              11.54750160890355,
-              48.159158731779
-            ],
-            [
-              11.547588369614026,
-              48.159089896835155
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-north-east-left-entry-4-exit-3.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "north-south-straight-entry-4-exit-4",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "north",
-          "exitArm": "south",
-          "entry": [
-            11.547584857870522,
-            48.15976987106304
-          ],
-          "exit": [
-            11.546930166212881,
-            48.15941010465256
-          ],
-          "corridor": [
-            [
-              11.547584857870522,
-              48.15976987106304
-            ],
-            [
-              11.547458,
-              48.159715
-            ],
-            [
-              11.547416,
-              48.159694
-            ],
-            [
-              11.547346,
-              48.15966
-            ],
-            [
-              11.547301,
-              48.159636
-            ],
-            [
-              11.547287,
-              48.159628
-            ],
-            [
-              11.547271,
-              48.159619
-            ],
-            [
-              11.547264,
-              48.159615
-            ],
-            [
-              11.54726,
-              48.159613
-            ],
-            [
-              11.547231,
-              48.159596
-            ],
-            [
-              11.547228,
-              48.159594
-            ],
-            [
-              11.547217,
-              48.159588
-            ],
-            [
-              11.547204,
-              48.159582
-            ],
-            [
-              11.547186,
-              48.159569
-            ],
-            [
-              11.547132,
-              48.159534
-            ],
-            [
-              11.547064,
-              48.159493
-            ],
-            [
-              11.547038,
-              48.159478
-            ],
-            [
-              11.546930166212881,
-              48.15941010465256
-            ]
-          ],
-          "approach": [
-            [
-              11.547697977338654,
-              48.159818799721876
-            ],
-            [
-              11.547584857870522,
-              48.15976987106304
-            ]
-          ],
-          "departure": [
-            [
-              11.546930166212881,
-              48.15941010465256
-            ],
-            [
-              11.546831725400798,
-              48.1593486635595
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-north-south-straight-entry-4-exit-4.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "south-north-straight-entry-2-exit-1",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "south",
+          "entryArm": "west",
           "exitArm": "north",
-          "entry": [
-            11.547229179010321,
-            48.15915612665974
-          ],
-          "exit": [
-            11.547584857870522,
-            48.15976987106304
-          ],
-          "corridor": [
-            [
-              11.547229179010321,
-              48.15915612665974
-            ],
-            [
-              11.547345,
-              48.159221
-            ],
-            [
-              11.547374,
-              48.159238
-            ],
-            [
-              11.547408,
-              48.159233
-            ],
-            [
-              11.547431,
-              48.159246
-            ],
-            [
-              11.54746,
-              48.159263
-            ],
-            [
-              11.547531,
-              48.159306
-            ],
-            [
-              11.547549,
-              48.159317
-            ],
-            [
-              11.547554,
-              48.159321
-            ],
-            [
-              11.547568,
-              48.159329
-            ],
-            [
-              11.547574,
-              48.159333
-            ],
-            [
-              11.547588,
-              48.159342
-            ],
-            [
-              11.547655,
-              48.159381
-            ],
-            [
-              11.547694,
-              48.159398
-            ],
-            [
-              11.547716,
-              48.159407
-            ],
-            [
-              11.547708,
-              48.159432
-            ],
-            [
-              11.547723,
-              48.159452
-            ],
-            [
-              11.547746,
-              48.159467
-            ],
-            [
-              11.547722,
-              48.159489
-            ],
-            [
-              11.547697,
-              48.159511
-            ],
-            [
-              11.54766,
-              48.159542
-            ],
-            [
-              11.547654,
-              48.159548
-            ],
-            [
-              11.547645,
-              48.159555
-            ],
-            [
-              11.547638,
-              48.159561
-            ],
-            [
-              11.547631,
-              48.159567
-            ],
-            [
-              11.547628,
-              48.159569
-            ],
-            [
-              11.547616,
-              48.159579
-            ],
-            [
-              11.547605,
-              48.159588
-            ],
-            [
-              11.547602,
-              48.159591
-            ],
-            [
-              11.547596,
-              48.159596
-            ],
-            [
-              11.547586,
-              48.159605
-            ],
-            [
-              11.547578,
-              48.159611
-            ],
-            [
-              11.547573,
-              48.159616
-            ],
-            [
-              11.547565,
-              48.159623
-            ],
-            [
-              11.547545,
-              48.15964
-            ],
-            [
-              11.547489,
-              48.159688
-            ],
-            [
-              11.547458,
-              48.159715
-            ],
-            [
-              11.547584857870522,
-              48.15976987106304
-            ]
-          ],
-          "approach": [
-            [
-              11.547125931951728,
-              48.159098296195836
-            ],
-            [
-              11.547229179010321,
-              48.15915612665974
-            ]
-          ],
-          "departure": [
-            [
-              11.547584857870522,
-              48.15976987106304
-            ],
-            [
-              11.547697977338654,
-              48.159818799721876
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-south-north-straight-entry-2-exit-1.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "south-north-straight-entry-2-exit-2",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "south",
-          "exitArm": "north",
-          "entry": [
-            11.547229179010321,
-            48.15915612665974
-          ],
-          "exit": [
-            11.547854133787117,
-            48.15952478283126
-          ],
-          "corridor": [
-            [
-              11.547229179010321,
-              48.15915612665974
-            ],
-            [
-              11.547345,
-              48.159221
-            ],
-            [
-              11.547374,
-              48.159238
-            ],
-            [
-              11.547408,
-              48.159233
-            ],
-            [
-              11.547431,
-              48.159246
-            ],
-            [
-              11.54746,
-              48.159263
-            ],
-            [
-              11.547531,
-              48.159306
-            ],
-            [
-              11.547549,
-              48.159317
-            ],
-            [
-              11.547554,
-              48.159321
-            ],
-            [
-              11.547568,
-              48.159329
-            ],
-            [
-              11.547574,
-              48.159333
-            ],
-            [
-              11.547588,
-              48.159342
-            ],
-            [
-              11.547655,
-              48.159381
-            ],
-            [
-              11.547694,
-              48.159398
-            ],
-            [
-              11.547716,
-              48.159407
-            ],
-            [
-              11.547708,
-              48.159432
-            ],
-            [
-              11.547723,
-              48.159452
-            ],
-            [
-              11.547746,
-              48.159467
-            ],
-            [
-              11.547854133787117,
-              48.15952478283126
-            ]
-          ],
-          "approach": [
-            [
-              11.547125931951728,
-              48.159098296195836
-            ],
-            [
-              11.547229179010321,
-              48.15915612665974
-            ]
-          ],
-          "departure": [
-            [
-              11.547854133787117,
-              48.15952478283126
-            ],
-            [
-              11.547959354447555,
-              48.159581008991736
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-south-north-straight-entry-2-exit-2.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "south-west-left-entry-2-exit-5",
-          "enabled": true,
-          "movement": "left",
-          "entryArm": "south",
-          "exitArm": "west",
           "entry": [
             11.547229179010321,
             48.15915612665974
@@ -15402,76 +15537,28 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-south-west-left-entry-2-exit-5.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-west-north-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "west-east-straight-entry-3-exit-3",
+          "id": "west-east-straight-entry-2-exit-2",
           "enabled": true,
           "movement": "straight",
           "entryArm": "west",
           "exitArm": "east",
           "entry": [
-            11.546944088472248,
-            48.15955797626879
+            11.547229179010321,
+            48.15915612665974
           ],
           "exit": [
-            11.54750160890355,
-            48.159158731779
+            11.547854133787117,
+            48.15952478283126
           ],
           "corridor": [
             [
-              11.546944088472248,
-              48.15955797626879
-            ],
-            [
-              11.547038,
-              48.159478
-            ],
-            [
-              11.54708,
-              48.159443
-            ],
-            [
-              11.547133,
-              48.159399
-            ],
-            [
-              11.547157,
-              48.159379
-            ],
-            [
-              11.547179,
-              48.159361
-            ],
-            [
-              11.547186,
-              48.159355
-            ],
-            [
-              11.547193,
-              48.159349
-            ],
-            [
-              11.547208,
-              48.159338
-            ],
-            [
-              11.547218,
-              48.159328
-            ],
-            [
-              11.547231,
-              48.159317
-            ],
-            [
-              11.547272,
-              48.15928
-            ],
-            [
-              11.547317,
-              48.159244
+              11.547229179010321,
+              48.15915612665974
             ],
             [
               11.547345,
@@ -15486,45 +15573,101 @@
               48.159233
             ],
             [
-              11.54750160890355,
-              48.159158731779
+              11.547431,
+              48.159246
+            ],
+            [
+              11.54746,
+              48.159263
+            ],
+            [
+              11.547531,
+              48.159306
+            ],
+            [
+              11.547549,
+              48.159317
+            ],
+            [
+              11.547554,
+              48.159321
+            ],
+            [
+              11.547568,
+              48.159329
+            ],
+            [
+              11.547574,
+              48.159333
+            ],
+            [
+              11.547588,
+              48.159342
+            ],
+            [
+              11.547655,
+              48.159381
+            ],
+            [
+              11.547694,
+              48.159398
+            ],
+            [
+              11.547716,
+              48.159407
+            ],
+            [
+              11.547708,
+              48.159432
+            ],
+            [
+              11.547723,
+              48.159452
+            ],
+            [
+              11.547746,
+              48.159467
+            ],
+            [
+              11.547854133787117,
+              48.15952478283126
             ]
           ],
           "approach": [
             [
-              11.546860944974375,
-              48.159628770234576
+              11.547125931951728,
+              48.159098296195836
             ],
             [
-              11.546944088472248,
-              48.15955797626879
+              11.547229179010321,
+              48.15915612665974
             ]
           ],
           "departure": [
             [
-              11.54750160890355,
-              48.159158731779
+              11.547854133787117,
+              48.15952478283126
             ],
             [
-              11.547588369614026,
-              48.159089896835155
+              11.547959354447555,
+              48.159581008991736
             ]
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-west-east-straight-entry-3-exit-3.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-west-east-straight-entry-2-exit-2.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "west-north-left-entry-3-exit-1",
+          "id": "west-east-straight-entry-2-exit-1",
           "enabled": true,
-          "movement": "left",
+          "movement": "straight",
           "entryArm": "west",
-          "exitArm": "north",
+          "exitArm": "east",
           "entry": [
-            11.546944088472248,
-            48.15955797626879
+            11.547229179010321,
+            48.15915612665974
           ],
           "exit": [
             11.547584857870522,
@@ -15532,56 +15675,8 @@
           ],
           "corridor": [
             [
-              11.546944088472248,
-              48.15955797626879
-            ],
-            [
-              11.547038,
-              48.159478
-            ],
-            [
-              11.54708,
-              48.159443
-            ],
-            [
-              11.547133,
-              48.159399
-            ],
-            [
-              11.547157,
-              48.159379
-            ],
-            [
-              11.547179,
-              48.159361
-            ],
-            [
-              11.547186,
-              48.159355
-            ],
-            [
-              11.547193,
-              48.159349
-            ],
-            [
-              11.547208,
-              48.159338
-            ],
-            [
-              11.547218,
-              48.159328
-            ],
-            [
-              11.547231,
-              48.159317
-            ],
-            [
-              11.547272,
-              48.15928
-            ],
-            [
-              11.547317,
-              48.159244
+              11.547229179010321,
+              48.15915612665974
             ],
             [
               11.547345,
@@ -15734,12 +15829,12 @@
           ],
           "approach": [
             [
-              11.546860944974375,
-              48.159628770234576
+              11.547125931951728,
+              48.159098296195836
             ],
             [
-              11.546944088472248,
-              48.15955797626879
+              11.547229179010321,
+              48.15915612665974
             ]
           ],
           "departure": [
@@ -15754,177 +15849,94 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-west-north-left-entry-3-exit-1.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "west-north-left-entry-3-exit-2",
-          "enabled": true,
-          "movement": "left",
-          "entryArm": "west",
-          "exitArm": "north",
-          "entry": [
-            11.546944088472248,
-            48.15955797626879
-          ],
-          "exit": [
-            11.547854133787117,
-            48.15952478283126
-          ],
-          "corridor": [
-            [
-              11.546944088472248,
-              48.15955797626879
-            ],
-            [
-              11.547038,
-              48.159478
-            ],
-            [
-              11.54708,
-              48.159443
-            ],
-            [
-              11.547133,
-              48.159399
-            ],
-            [
-              11.547157,
-              48.159379
-            ],
-            [
-              11.547179,
-              48.159361
-            ],
-            [
-              11.547186,
-              48.159355
-            ],
-            [
-              11.547193,
-              48.159349
-            ],
-            [
-              11.547208,
-              48.159338
-            ],
-            [
-              11.547218,
-              48.159328
-            ],
-            [
-              11.547231,
-              48.159317
-            ],
-            [
-              11.547272,
-              48.15928
-            ],
-            [
-              11.547317,
-              48.159244
-            ],
-            [
-              11.547345,
-              48.159221
-            ],
-            [
-              11.547374,
-              48.159238
-            ],
-            [
-              11.547408,
-              48.159233
-            ],
-            [
-              11.547431,
-              48.159246
-            ],
-            [
-              11.54746,
-              48.159263
-            ],
-            [
-              11.547531,
-              48.159306
-            ],
-            [
-              11.547549,
-              48.159317
-            ],
-            [
-              11.547554,
-              48.159321
-            ],
-            [
-              11.547568,
-              48.159329
-            ],
-            [
-              11.547574,
-              48.159333
-            ],
-            [
-              11.547588,
-              48.159342
-            ],
-            [
-              11.547655,
-              48.159381
-            ],
-            [
-              11.547694,
-              48.159398
-            ],
-            [
-              11.547716,
-              48.159407
-            ],
-            [
-              11.547708,
-              48.159432
-            ],
-            [
-              11.547723,
-              48.159452
-            ],
-            [
-              11.547746,
-              48.159467
-            ],
-            [
-              11.547854133787117,
-              48.15952478283126
-            ]
-          ],
-          "approach": [
-            [
-              11.546860944974375,
-              48.159628770234576
-            ],
-            [
-              11.546944088472248,
-              48.15955797626879
-            ]
-          ],
-          "departure": [
-            [
-              11.547854133787117,
-              48.15952478283126
-            ],
-            [
-              11.547959354447555,
-              48.159581008991736
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v1; legal directed OSM corridor and real standard route batch-02/dachauer-leonrod-west-north-left-entry-3-exit-2.json; logical arm classification preserved."
-          }
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K16 v1; legal directed frozen OSM corridor, routes/dachauer-leonrod-west-east-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         }
-      ]
+      ],
+      "review": {
+        "status": "approved",
+        "date": "2026-11-30",
+        "evidence": "Thomas approved K16 v1; check-routes.json"
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.546943941,
+                48.159557889
+              ]
+            ],
+            "exits": [
+              [
+                11.547355412,
+                48.159786365
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.547584893,
+                48.159769841
+              ]
+            ],
+            "exits": [
+              [
+                11.547854134,
+                48.159524867
+              ],
+              [
+                11.547584893,
+                48.159769841
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.547811295,
+                48.159328162
+              ]
+            ],
+            "exits": [
+              [
+                11.547501877,
+                48.159158783
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.547229146,
+                48.159156153
+              ]
+            ],
+            "exits": [
+              [
+                11.546930166,
+                48.15941011
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-30",
+          "evidence": "Thomas approved K16 v1; clockwise gate membership in dachauer-leonrod; verified Standard routes."
+        }
+      }
     },
     {
       "id": "dachauer-loth",
@@ -18711,278 +18723,10 @@
           ]
         ]
       },
-      "armTopology": {
-        "clockwise": [
-          "north",
-          "east",
-          "south",
-          "west"
-        ],
-        "gates": {
-          "north": {
-            "entries": [
-              [
-                11.55271995,
-                48.161731865
-              ]
-            ],
-            "exits": [
-              [
-                11.553161047,
-                48.16172981
-              ],
-              [
-                11.55271995,
-                48.161731865
-              ]
-            ]
-          },
-          "east": {
-            "entries": [
-              [
-                11.553345557,
-                48.16160765
-              ]
-            ],
-            "exits": [
-              [
-                11.553345557,
-                48.16160765
-              ],
-              [
-                11.553472238,
-                48.161278229
-              ]
-            ]
-          },
-          "south": {
-            "entries": [
-              [
-                11.553419167,
-                48.161193617
-              ]
-            ],
-            "exits": [
-              [
-                11.55300328,
-                48.161193535
-              ]
-            ]
-          },
-          "west": {
-            "entries": [
-              [
-                11.552777405,
-                48.161271247
-              ]
-            ],
-            "exits": [
-              [
-                11.552601862,
-                48.161625758
-              ]
-            ]
-          }
-        },
-        "review": {
-          "status": "approved",
-          "date": "2026-11-14",
-          "evidence": "Technical four-arm assignment in verify_ba09_movements.ARMS; human-approved gate geometry K21 v2. Arm order determines instruction; real directed local paths determine matching."
-        }
-      },
-      "review": {
-        "status": "approved",
-        "date": "2026-11-14",
-        "evidence": "Human geometry approval K21 v2; focused real route checks."
-      },
       "movements": [
         {
-          "id": "east-south-left-entry-1-exit-4",
-          "enabled": true,
-          "movement": "left",
-          "entryArm": "east",
-          "exitArm": "south",
-          "entry": [
-            11.553345392793283,
-            48.161608
-          ],
-          "exit": [
-            11.553003401673925,
-            48.161193535106
-          ],
-          "corridor": [
-            [
-              11.553345392793283,
-              48.161608
-            ],
-            [
-              11.553295,
-              48.161608
-            ],
-            [
-              11.5532,
-              48.161617
-            ],
-            [
-              11.553161,
-              48.161657
-            ],
-            [
-              11.553055,
-              48.161658
-            ],
-            [
-              11.552844,
-              48.161658
-            ],
-            [
-              11.55271,
-              48.16166
-            ],
-            [
-              11.5527,
-              48.161604
-            ],
-            [
-              11.552759,
-              48.161523
-            ],
-            [
-              11.552797,
-              48.161469
-            ],
-            [
-              11.552806,
-              48.161455
-            ],
-            [
-              11.55282,
-              48.161437
-            ],
-            [
-              11.552889,
-              48.161344
-            ],
-            [
-              11.552938,
-              48.161267
-            ],
-            [
-              11.553003401673925,
-              48.161193535106
-            ]
-          ],
-          "approach": [
-            [
-              11.553480216996677,
-              48.161608
-            ],
-            [
-              11.553345392793283,
-              48.161608
-            ]
-          ],
-          "departure": [
-            [
-              11.553003401673925,
-              48.161193535106
-            ],
-            [
-              11.553072240594432,
-              48.16111620919529
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-east-south-left-entry-1-exit-4.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "east-west-straight-entry-1-exit-5",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "east",
-          "exitArm": "west",
-          "entry": [
-            11.553345392793283,
-            48.161608
-          ],
-          "exit": [
-            11.552601861849846,
-            48.161625710527254
-          ],
-          "corridor": [
-            [
-              11.553345392793283,
-              48.161608
-            ],
-            [
-              11.553295,
-              48.161608
-            ],
-            [
-              11.5532,
-              48.161617
-            ],
-            [
-              11.553161,
-              48.161657
-            ],
-            [
-              11.553055,
-              48.161658
-            ],
-            [
-              11.552844,
-              48.161658
-            ],
-            [
-              11.55271,
-              48.16166
-            ],
-            [
-              11.552667,
-              48.161637
-            ],
-            [
-              11.552629,
-              48.161629
-            ],
-            [
-              11.552601861849846,
-              48.161625710527254
-            ]
-          ],
-          "approach": [
-            [
-              11.553480216996677,
-              48.161608
-            ],
-            [
-              11.553345392793283,
-              48.161608
-            ]
-          ],
-          "departure": [
-            [
-              11.552601861849846,
-              48.161625710527254
-            ],
-            [
-              11.552468093081357,
-              48.16162695569732
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-east-west-straight-entry-1-exit-5.json; logical arm classification preserved."
-          }
-        },
-        {
           "id": "north-east-left-entry-4-exit-2",
-          "enabled": false,
+          "enabled": true,
           "movement": "left",
           "entryArm": "north",
           "exitArm": "east",
@@ -19054,10 +18798,12 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-north-east-left-entry-4-exit-2.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
           },
-          "disabledReason": "Human exclusion: macro instruction cannot distinguish Exit-2 from Exit-3 on the same logical arm; keep ordinary turn-by-turn guidance."
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "north-east-left-entry-4-exit-3",
@@ -19157,8 +18903,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-north-east-left-entry-4-exit-3.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-north-east-left-entry-4-exit-3.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -19243,9 +18989,294 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-north-south-straight-entry-4-exit-4.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-north-south-straight-entry-4-exit-4.json; unchanged Standard response passes production matching."
           }
+        },
+        {
+          "id": "east-south-left-entry-1-exit-4",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entry": [
+            11.553345392793283,
+            48.161608
+          ],
+          "exit": [
+            11.553003401673925,
+            48.161193535106
+          ],
+          "corridor": [
+            [
+              11.553345392793283,
+              48.161608
+            ],
+            [
+              11.553295,
+              48.161608
+            ],
+            [
+              11.5532,
+              48.161617
+            ],
+            [
+              11.553161,
+              48.161657
+            ],
+            [
+              11.553055,
+              48.161658
+            ],
+            [
+              11.552844,
+              48.161658
+            ],
+            [
+              11.55271,
+              48.16166
+            ],
+            [
+              11.5527,
+              48.161604
+            ],
+            [
+              11.552759,
+              48.161523
+            ],
+            [
+              11.552797,
+              48.161469
+            ],
+            [
+              11.552806,
+              48.161455
+            ],
+            [
+              11.55282,
+              48.161437
+            ],
+            [
+              11.552889,
+              48.161344
+            ],
+            [
+              11.552938,
+              48.161267
+            ],
+            [
+              11.553003401673925,
+              48.161193535106
+            ]
+          ],
+          "approach": [
+            [
+              11.553480216996677,
+              48.161608
+            ],
+            [
+              11.553345392793283,
+              48.161608
+            ]
+          ],
+          "departure": [
+            [
+              11.553003401673925,
+              48.161193535106
+            ],
+            [
+              11.553072240594432,
+              48.16111620919529
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-east-south-left-entry-1-exit-4.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-west-straight-entry-1-exit-5",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.553345392793283,
+            48.161608
+          ],
+          "exit": [
+            11.552601861849846,
+            48.161625710527254
+          ],
+          "corridor": [
+            [
+              11.553345392793283,
+              48.161608
+            ],
+            [
+              11.553295,
+              48.161608
+            ],
+            [
+              11.5532,
+              48.161617
+            ],
+            [
+              11.553161,
+              48.161657
+            ],
+            [
+              11.553055,
+              48.161658
+            ],
+            [
+              11.552844,
+              48.161658
+            ],
+            [
+              11.55271,
+              48.16166
+            ],
+            [
+              11.552667,
+              48.161637
+            ],
+            [
+              11.552629,
+              48.161629
+            ],
+            [
+              11.552601861849846,
+              48.161625710527254
+            ]
+          ],
+          "approach": [
+            [
+              11.553480216996677,
+              48.161608
+            ],
+            [
+              11.553345392793283,
+              48.161608
+            ]
+          ],
+          "departure": [
+            [
+              11.552601861849846,
+              48.161625710527254
+            ],
+            [
+              11.552468093081357,
+              48.16162695569732
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "south-north-straight-entry-2-exit-6",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "south",
+          "exitArm": "north",
+          "entry": [
+            11.553419490407908,
+            48.16119361721935
+          ],
+          "exit": [
+            11.552719845718023,
+            48.161731864893994
+          ],
+          "corridor": [
+            [
+              11.553419490407908,
+              48.16119361721935
+            ],
+            [
+              11.553365,
+              48.161266
+            ],
+            [
+              11.55321,
+              48.161268
+            ],
+            [
+              11.55307,
+              48.161265
+            ],
+            [
+              11.552938,
+              48.161267
+            ],
+            [
+              11.552889,
+              48.161344
+            ],
+            [
+              11.55282,
+              48.161437
+            ],
+            [
+              11.552806,
+              48.161455
+            ],
+            [
+              11.552797,
+              48.161469
+            ],
+            [
+              11.552759,
+              48.161523
+            ],
+            [
+              11.5527,
+              48.161604
+            ],
+            [
+              11.55271,
+              48.16166
+            ],
+            [
+              11.55272,
+              48.161698
+            ],
+            [
+              11.552719845718023,
+              48.161731864893994
+            ]
+          ],
+          "approach": [
+            [
+              11.553497048258157,
+              48.16112037525729
+            ],
+            [
+              11.553419490407908,
+              48.16119361721935
+            ]
+          ],
+          "departure": [
+            [
+              11.552719845718023,
+              48.161731864893994
+            ],
+            [
+              11.552719436006765,
+              48.16182179651513
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-south-north-straight-entry-2-exit-6.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "south-north-straight-entry-2-exit-1",
@@ -19361,106 +19392,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-south-north-straight-entry-2-exit-1.json; logical arm classification preserved."
-          }
-        },
-        {
-          "id": "south-north-straight-entry-2-exit-6",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "south",
-          "exitArm": "north",
-          "entry": [
-            11.553419490407908,
-            48.16119361721935
-          ],
-          "exit": [
-            11.552719845718023,
-            48.161731864893994
-          ],
-          "corridor": [
-            [
-              11.553419490407908,
-              48.16119361721935
-            ],
-            [
-              11.553365,
-              48.161266
-            ],
-            [
-              11.55321,
-              48.161268
-            ],
-            [
-              11.55307,
-              48.161265
-            ],
-            [
-              11.552938,
-              48.161267
-            ],
-            [
-              11.552889,
-              48.161344
-            ],
-            [
-              11.55282,
-              48.161437
-            ],
-            [
-              11.552806,
-              48.161455
-            ],
-            [
-              11.552797,
-              48.161469
-            ],
-            [
-              11.552759,
-              48.161523
-            ],
-            [
-              11.5527,
-              48.161604
-            ],
-            [
-              11.55271,
-              48.16166
-            ],
-            [
-              11.55272,
-              48.161698
-            ],
-            [
-              11.552719845718023,
-              48.161731864893994
-            ]
-          ],
-          "approach": [
-            [
-              11.553497048258157,
-              48.16112037525729
-            ],
-            [
-              11.553419490407908,
-              48.16119361721935
-            ]
-          ],
-          "departure": [
-            [
-              11.552719845718023,
-              48.161731864893994
-            ],
-            [
-              11.552719436006765,
-              48.16182179651513
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-south-north-straight-entry-2-exit-6.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -19561,23 +19494,23 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-south-west-left-entry-2-exit-5.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "west-east-straight-entry-3-exit-2",
-          "enabled": false,
-          "movement": "straight",
+          "id": "west-north-left-entry-3-exit-6",
+          "enabled": true,
+          "movement": "left",
           "entryArm": "west",
-          "exitArm": "east",
+          "exitArm": "north",
           "entry": [
             11.55277744752897,
             48.16127118650511
           ],
           "exit": [
-            11.553345392793283,
-            48.161608
+            11.552719845718023,
+            48.161731864893994
           ],
           "corridor": [
             [
@@ -19617,28 +19550,12 @@
               48.16166
             ],
             [
-              11.552844,
-              48.161658
+              11.55272,
+              48.161698
             ],
             [
-              11.553055,
-              48.161658
-            ],
-            [
-              11.553161,
-              48.161657
-            ],
-            [
-              11.5532,
-              48.161617
-            ],
-            [
-              11.553295,
-              48.161608
-            ],
-            [
-              11.553345392793283,
-              48.161608
+              11.552719845718023,
+              48.161731864893994
             ]
           ],
           "approach": [
@@ -19653,90 +19570,22 @@
           ],
           "departure": [
             [
-              11.553345392793283,
-              48.161608
+              11.552719845718023,
+              48.161731864893994
             ],
             [
-              11.553480216996677,
-              48.161608
+              11.552719436006765,
+              48.16182179651513
             ]
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-west-east-straight-entry-3-exit-2.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-west-north-left-entry-3-exit-6.json; unchanged Standard response passes production matching."
           },
-          "disabledReason": "Human exclusion: macro instruction cannot distinguish Exit-2 from Exit-3 on the same logical arm; keep ordinary turn-by-turn guidance."
-        },
-        {
-          "id": "west-east-straight-entry-3-exit-3",
-          "enabled": true,
-          "movement": "straight",
-          "entryArm": "west",
-          "exitArm": "east",
-          "entry": [
-            11.55277744752897,
-            48.16127118650511
-          ],
-          "exit": [
-            11.553472238150155,
-            48.161278
-          ],
-          "corridor": [
-            [
-              11.55277744752897,
-              48.16127118650511
-            ],
-            [
-              11.552938,
-              48.161267
-            ],
-            [
-              11.55307,
-              48.161265
-            ],
-            [
-              11.55321,
-              48.161268
-            ],
-            [
-              11.553365,
-              48.161266
-            ],
-            [
-              11.553416,
-              48.161278
-            ],
-            [
-              11.553472238150155,
-              48.161278
-            ]
-          ],
-          "approach": [
-            [
-              11.552642727093826,
-              48.16127469942389
-            ],
-            [
-              11.55277744752897,
-              48.16127118650511
-            ]
-          ],
-          "departure": [
-            [
-              11.553472238150155,
-              48.161278
-            ],
-            [
-              11.55360706134022,
-              48.161277934532
-            ]
-          ],
-          "review": {
-            "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-west-east-straight-entry-3-exit-3.json; logical arm classification preserved."
-          }
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "west-north-left-entry-3-exit-1",
@@ -19832,23 +19681,23 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-west-north-left-entry-3-exit-1.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
-          "id": "west-north-left-entry-3-exit-6",
+          "id": "west-east-straight-entry-3-exit-2",
           "enabled": true,
-          "movement": "left",
+          "movement": "straight",
           "entryArm": "west",
-          "exitArm": "north",
+          "exitArm": "east",
           "entry": [
             11.55277744752897,
             48.16127118650511
           ],
           "exit": [
-            11.552719845718023,
-            48.161731864893994
+            11.553345392793283,
+            48.161608
           ],
           "corridor": [
             [
@@ -19888,12 +19737,28 @@
               48.16166
             ],
             [
-              11.55272,
-              48.161698
+              11.552844,
+              48.161658
             ],
             [
-              11.552719845718023,
-              48.161731864893994
+              11.553055,
+              48.161658
+            ],
+            [
+              11.553161,
+              48.161657
+            ],
+            [
+              11.5532,
+              48.161617
+            ],
+            [
+              11.553295,
+              48.161608
+            ],
+            [
+              11.553345392793283,
+              48.161608
             ]
           ],
           "approach": [
@@ -19908,21 +19773,178 @@
           ],
           "departure": [
             [
-              11.552719845718023,
-              48.161731864893994
+              11.553345392793283,
+              48.161608
             ],
             [
-              11.552719436006765,
-              48.16182179651513
+              11.553480216996677,
+              48.161608
             ]
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-08",
-            "evidence": "Human-reviewed geometry v2; legal directed OSM corridor and real standard route batch-02/schwere-reiter-ackermann-west-north-left-entry-3-exit-6.json; logical arm classification preserved."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
+        },
+        {
+          "id": "west-east-straight-entry-3-exit-3",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "west",
+          "exitArm": "east",
+          "entry": [
+            11.55277744752897,
+            48.16127118650511
+          ],
+          "exit": [
+            11.553472238150155,
+            48.161278
+          ],
+          "corridor": [
+            [
+              11.55277744752897,
+              48.16127118650511
+            ],
+            [
+              11.552938,
+              48.161267
+            ],
+            [
+              11.55307,
+              48.161265
+            ],
+            [
+              11.55321,
+              48.161268
+            ],
+            [
+              11.553365,
+              48.161266
+            ],
+            [
+              11.553416,
+              48.161278
+            ],
+            [
+              11.553472238150155,
+              48.161278
+            ]
+          ],
+          "approach": [
+            [
+              11.552642727093826,
+              48.16127469942389
+            ],
+            [
+              11.55277744752897,
+              48.16127118650511
+            ]
+          ],
+          "departure": [
+            [
+              11.553472238150155,
+              48.161278
+            ],
+            [
+              11.55360706134022,
+              48.161277934532
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K21 v2; legal directed frozen OSM corridor, routes/schwere-reiter-ackermann-west-east-straight-entry-3-exit-3.json; unchanged Standard response passes production matching."
           }
         }
-      ]
+      ],
+      "review": {
+        "status": "approved",
+        "date": "2026-11-30",
+        "evidence": "Thomas approved K21 v2; check-routes.json"
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.55271995,
+                48.161731865
+              ]
+            ],
+            "exits": [
+              [
+                11.55271995,
+                48.161731865
+              ],
+              [
+                11.553161047,
+                48.16172981
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.553345557,
+                48.16160765
+              ]
+            ],
+            "exits": [
+              [
+                11.553345557,
+                48.16160765
+              ],
+              [
+                11.553472238,
+                48.161278229
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.553419167,
+                48.161193617
+              ]
+            ],
+            "exits": [
+              [
+                11.55300328,
+                48.161193535
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.552777405,
+                48.161271247
+              ]
+            ],
+            "exits": [
+              [
+                11.552601862,
+                48.161625758
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-30",
+          "evidence": "Thomas approved K21 v2; clockwise gate membership in schwere-reiter-ackermann; verified Standard routes."
+        }
+      }
     },
     {
       "id": "ludwig-tann",
@@ -36861,81 +36883,6 @@
           ]
         ]
       },
-      "armTopology": {
-        "clockwise": [
-          "north",
-          "east",
-          "south",
-          "west"
-        ],
-        "gates": {
-          "north": {
-            "entries": [
-              [
-                11.551335313,
-                48.186270233
-              ]
-            ],
-            "exits": [
-              [
-                11.551696985,
-                48.186271315
-              ]
-            ]
-          },
-          "east": {
-            "entries": [
-              [
-                11.551984814,
-                48.186173377
-              ]
-            ],
-            "exits": [
-              [
-                11.55214099,
-                48.185899713
-              ]
-            ]
-          },
-          "south": {
-            "entries": [
-              [
-                11.552020023,
-                48.185783313
-              ]
-            ],
-            "exits": [
-              [
-                11.551621878,
-                48.185768735
-              ]
-            ]
-          },
-          "west": {
-            "entries": [
-              [
-                11.55124679,
-                48.185842087
-              ]
-            ],
-            "exits": [
-              [
-                11.55124679,
-                48.185842087
-              ],
-              [
-                11.55124679,
-                48.186180066
-              ]
-            ]
-          }
-        },
-        "review": {
-          "status": "approved",
-          "date": "2026-11-20",
-          "evidence": "Thomas approved K50 v2; clockwise gate membership in review-batch-09-nine-lanes-images; verified Standard routes."
-        }
-      },
       "movements": [
         {
           "id": "north-east-left-entry-4-exit-2",
@@ -37031,8 +36978,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -37113,8 +37060,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-north-south-straight-entry-4-exit-3.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-north-south-straight-entry-4-exit-3.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -37207,8 +37154,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-east-south-left-entry-1-exit-3.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-east-south-left-entry-1-exit-3.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -37285,9 +37232,102 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
           }
+        },
+        {
+          "id": "east-west-straight-entry-1-exit-4",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.55198453347116,
+            48.18617373151283
+          ],
+          "exit": [
+            11.55124679007536,
+            48.185842340790586
+          ],
+          "corridor": [
+            [
+              11.55198453347116,
+              48.18617373151283
+            ],
+            [
+              11.551824,
+              48.186169
+            ],
+            [
+              11.551887,
+              48.186087
+            ],
+            [
+              11.551974,
+              48.185979
+            ],
+            [
+              11.552014,
+              48.18592
+            ],
+            [
+              11.552033,
+              48.185891
+            ],
+            [
+              11.552004,
+              48.185861
+            ],
+            [
+              11.551858,
+              48.185852
+            ],
+            [
+              11.551706,
+              48.185846
+            ],
+            [
+              11.551569,
+              48.185841
+            ],
+            [
+              11.551466,
+              48.185838
+            ],
+            [
+              11.55124679007536,
+              48.185842340790586
+            ]
+          ],
+          "approach": [
+            [
+              11.5521192906756,
+              48.186177703304125
+            ],
+            [
+              11.55198453347116,
+              48.18617373151283
+            ]
+          ],
+          "departure": [
+            [
+              11.55124679007536,
+              48.185842340790586
+            ],
+            [
+              11.551111974527318,
+              48.18584526831959
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-east-west-straight-entry-1-exit-4.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "south-north-straight-entry-2-exit-1",
@@ -37367,8 +37407,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -37469,9 +37509,86 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
           }
+        },
+        {
+          "id": "south-west-left-entry-2-exit-4",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "south",
+          "exitArm": "west",
+          "entry": [
+            11.552019827263384,
+            48.185783300333455
+          ],
+          "exit": [
+            11.55124679007536,
+            48.185842340790586
+          ],
+          "corridor": [
+            [
+              11.552019827263384,
+              48.185783300333455
+            ],
+            [
+              11.552005,
+              48.185815
+            ],
+            [
+              11.552004,
+              48.185861
+            ],
+            [
+              11.551858,
+              48.185852
+            ],
+            [
+              11.551706,
+              48.185846
+            ],
+            [
+              11.551569,
+              48.185841
+            ],
+            [
+              11.551466,
+              48.185838
+            ],
+            [
+              11.55124679007536,
+              48.185842340790586
+            ]
+          ],
+          "approach": [
+            [
+              11.552074370795085,
+              48.185701406435626
+            ],
+            [
+              11.552019827263384,
+              48.185783300333455
+            ]
+          ],
+          "departure": [
+            [
+              11.55124679007536,
+              48.185842340790586
+            ],
+            [
+              11.551111974527318,
+              48.18584526831959
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-south-west-left-entry-2-exit-4.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "west-north-left-entry-3-exit-1",
@@ -37563,8 +37680,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -37637,35 +37754,90 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-20",
-            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, batch-09/lane-candidate-564108-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K50 v2; legal directed frozen OSM corridor, routes/lane-candidate-564108-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
           }
-        },
-        {
-          "id": "east-west-straight-entry-1-exit-4",
-          "enabled": false,
-          "movement": "straight",
-          "entryArm": "east",
-          "exitArm": "west",
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-4",
-          "disabledReason": "Exit-4 fuehrt westwaerts auf den Zweirichtungsweg der linken Strassenseite; Exit-5 auf die normale rechte Seite. Dieselbe Links-/Geradeausansage waere mehrdeutig. Konservativ normale Hinweise fuer Exit-4 beibehalten."
-        },
-        {
-          "id": "south-west-left-entry-2-exit-4",
-          "enabled": false,
-          "movement": "left",
-          "entryArm": "south",
-          "exitArm": "west",
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-4",
-          "disabledReason": "Exit-4 fuehrt westwaerts auf den Zweirichtungsweg der linken Strassenseite; Exit-5 auf die normale rechte Seite. Dieselbe Links-/Geradeausansage waere mehrdeutig. Konservativ normale Hinweise fuer Exit-4 beibehalten."
         }
       ],
       "review": {
         "status": "approved",
-        "date": "2026-11-20",
-        "evidence": "Thomas approved K50 v2; review-batch-09-nine-lanes-routes.json"
+        "date": "2026-11-30",
+        "evidence": "Thomas approved K50 v2; check-routes.json"
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.551335313,
+                48.186270233
+              ]
+            ],
+            "exits": [
+              [
+                11.551696985,
+                48.186271315
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.551984814,
+                48.186173377
+              ]
+            ],
+            "exits": [
+              [
+                11.55214099,
+                48.185899713
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.552020023,
+                48.185783313
+              ]
+            ],
+            "exits": [
+              [
+                11.551621878,
+                48.185768735
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.55124679,
+                48.185842087
+              ]
+            ],
+            "exits": [
+              [
+                11.55124679,
+                48.186180066
+              ],
+              [
+                11.55124679,
+                48.185842087
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-30",
+          "evidence": "Thomas approved K50 v2; clockwise gate membership in lane-candidate-564108; verified Standard routes."
+        }
       }
     },
     {
@@ -40617,81 +40789,6 @@
           ]
         ]
       },
-      "armTopology": {
-        "clockwise": [
-          "north",
-          "east",
-          "south",
-          "west"
-        ],
-        "gates": {
-          "north": {
-            "entries": [
-              [
-                11.523611930650334,
-                48.09973804492095
-              ]
-            ],
-            "exits": [
-              [
-                11.524044427157087,
-                48.09970885178562
-              ]
-            ]
-          },
-          "east": {
-            "entries": [
-              [
-                11.524215803512357,
-                48.099617696765314
-              ]
-            ],
-            "exits": [
-              [
-                11.52428827649395,
-                48.099186939572135
-              ]
-            ]
-          },
-          "south": {
-            "entries": [
-              [
-                11.523951514707544,
-                48.09899651904629
-              ]
-            ],
-            "exits": [
-              [
-                11.523569486452148,
-                48.09899979344242
-              ],
-              [
-                11.523951514707544,
-                48.09899651904629
-              ]
-            ]
-          },
-          "west": {
-            "entries": [
-              [
-                11.5233908139437,
-                48.09907261674476
-              ]
-            ],
-            "exits": [
-              [
-                11.523317982080135,
-                48.099605838356744
-              ]
-            ]
-          }
-        },
-        "review": {
-          "status": "approved",
-          "date": "2026-11-21",
-          "evidence": "Thomas approved K54 v1; clockwise gate membership in large-junction-analysis; verified Standard routes."
-        }
-      },
       "movements": [
         {
           "id": "north-east-left-entry-4-exit-2",
@@ -40803,9 +40900,447 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-north-east-left-entry-4-exit-2.json; unchanged Standard response passes production matching."
           }
+        },
+        {
+          "id": "north-south-straight-entry-4-exit-4",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entry": [
+            11.523612422039596,
+            48.09973811019798
+          ],
+          "exit": [
+            11.523569781257791,
+            48.09899975427991
+          ],
+          "corridor": [
+            [
+              11.523612422039596,
+              48.09973811019798
+            ],
+            [
+              11.523609,
+              48.099721
+            ],
+            [
+              11.523604,
+              48.099709
+            ],
+            [
+              11.523595,
+              48.099649
+            ],
+            [
+              11.523546,
+              48.099609
+            ],
+            [
+              11.523543,
+              48.09953
+            ],
+            [
+              11.523542,
+              48.099489
+            ],
+            [
+              11.523531,
+              48.099207
+            ],
+            [
+              11.523529,
+              48.099166
+            ],
+            [
+              11.523527,
+              48.099098
+            ],
+            [
+              11.523535,
+              48.099066
+            ],
+            [
+              11.523556,
+              48.099046
+            ],
+            [
+              11.523572,
+              48.099032
+            ],
+            [
+              11.523569781257791,
+              48.09899975427991
+            ]
+          ],
+          "approach": [
+            [
+              11.52362947394109,
+              48.09982731718091
+            ],
+            [
+              11.523612422039596,
+              48.09973811019798
+            ]
+          ],
+          "departure": [
+            [
+              11.523569781257791,
+              48.09899975427991
+            ],
+            [
+              11.523563599796779,
+              48.09890991704653
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-north-south-straight-entry-4-exit-4.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "north-south-straight-entry-4-exit-3",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entry": [
+            11.523612422039596,
+            48.09973811019798
+          ],
+          "exit": [
+            11.523951200403397,
+            48.09899647729356
+          ],
+          "corridor": [
+            [
+              11.523612422039596,
+              48.09973811019798
+            ],
+            [
+              11.523609,
+              48.099721
+            ],
+            [
+              11.523604,
+              48.099709
+            ],
+            [
+              11.523595,
+              48.099649
+            ],
+            [
+              11.523546,
+              48.099609
+            ],
+            [
+              11.523543,
+              48.09953
+            ],
+            [
+              11.523542,
+              48.099489
+            ],
+            [
+              11.523531,
+              48.099207
+            ],
+            [
+              11.523529,
+              48.099166
+            ],
+            [
+              11.523527,
+              48.099098
+            ],
+            [
+              11.523535,
+              48.099066
+            ],
+            [
+              11.523556,
+              48.099046
+            ],
+            [
+              11.523661,
+              48.099055
+            ],
+            [
+              11.523839,
+              48.09908
+            ],
+            [
+              11.523925,
+              48.099088
+            ],
+            [
+              11.523964,
+              48.099111
+            ],
+            [
+              11.523951200403397,
+              48.09899647729356
+            ]
+          ],
+          "approach": [
+            [
+              11.52362947394109,
+              48.09982731718091
+            ],
+            [
+              11.523612422039596,
+              48.09973811019798
+            ]
+          ],
+          "departure": [
+            [
+              11.523951200403397,
+              48.09899647729356
+            ],
+            [
+              11.52394190559419,
+              48.09890676189703
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-north-south-straight-entry-4-exit-3.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-straight-opposite",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
+        },
+        {
+          "id": "east-south-left-entry-1-exit-4",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entry": [
+            11.524215635569973,
+            48.09961786462278
+          ],
+          "exit": [
+            11.523569781257791,
+            48.09899975427991
+          ],
+          "corridor": [
+            [
+              11.524215635569973,
+              48.09961786462278
+            ],
+            [
+              11.524051,
+              48.099632
+            ],
+            [
+              11.523998,
+              48.099642
+            ],
+            [
+              11.523895,
+              48.099643
+            ],
+            [
+              11.523705,
+              48.099646
+            ],
+            [
+              11.523595,
+              48.099649
+            ],
+            [
+              11.523546,
+              48.099609
+            ],
+            [
+              11.523543,
+              48.09953
+            ],
+            [
+              11.523542,
+              48.099489
+            ],
+            [
+              11.523531,
+              48.099207
+            ],
+            [
+              11.523529,
+              48.099166
+            ],
+            [
+              11.523527,
+              48.099098
+            ],
+            [
+              11.523535,
+              48.099066
+            ],
+            [
+              11.523556,
+              48.099046
+            ],
+            [
+              11.523572,
+              48.099032
+            ],
+            [
+              11.523569781257791,
+              48.09899975427991
+            ]
+          ],
+          "approach": [
+            [
+              11.524348915541571,
+              48.09962496042782
+            ],
+            [
+              11.524215635569973,
+              48.09961786462278
+            ]
+          ],
+          "departure": [
+            [
+              11.523569781257791,
+              48.09899975427991
+            ],
+            [
+              11.523563599796779,
+              48.09890991704653
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-east-south-left-entry-1-exit-4.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-south-left-entry-1-exit-3",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entry": [
+            11.524215635569973,
+            48.09961786462278
+          ],
+          "exit": [
+            11.523951200403397,
+            48.09899647729356
+          ],
+          "corridor": [
+            [
+              11.524215635569973,
+              48.09961786462278
+            ],
+            [
+              11.524051,
+              48.099632
+            ],
+            [
+              11.523998,
+              48.099642
+            ],
+            [
+              11.523895,
+              48.099643
+            ],
+            [
+              11.523705,
+              48.099646
+            ],
+            [
+              11.523595,
+              48.099649
+            ],
+            [
+              11.523546,
+              48.099609
+            ],
+            [
+              11.523543,
+              48.09953
+            ],
+            [
+              11.523542,
+              48.099489
+            ],
+            [
+              11.523531,
+              48.099207
+            ],
+            [
+              11.523529,
+              48.099166
+            ],
+            [
+              11.523527,
+              48.099098
+            ],
+            [
+              11.523535,
+              48.099066
+            ],
+            [
+              11.523556,
+              48.099046
+            ],
+            [
+              11.523661,
+              48.099055
+            ],
+            [
+              11.523839,
+              48.09908
+            ],
+            [
+              11.523925,
+              48.099088
+            ],
+            [
+              11.523964,
+              48.099111
+            ],
+            [
+              11.523951200403397,
+              48.09899647729356
+            ]
+          ],
+          "approach": [
+            [
+              11.524348915541571,
+              48.09962496042782
+            ],
+            [
+              11.524215635569973,
+              48.09961786462278
+            ]
+          ],
+          "departure": [
+            [
+              11.523951200403397,
+              48.09899647729356
+            ],
+            [
+              11.52394190559419,
+              48.09890676189703
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-east-south-left-entry-1-exit-3.json; unchanged Standard response passes production matching."
+          },
+          "instructionTemplate": "two-way-left-near",
+          "targetCyclingSide": "left-against-traffic",
+          "targetWayType": "two-way-cycleway"
         },
         {
           "id": "east-west-straight-entry-1-exit-5",
@@ -40885,8 +41420,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -40955,8 +41490,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -41053,8 +41588,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -41147,8 +41682,8 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-west-north-left-entry-3-exit-1.json; unchanged Standard response passes production matching."
           }
         },
         {
@@ -41229,55 +41764,90 @@
           ],
           "review": {
             "status": "approved",
-            "date": "2026-11-21",
-            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, batch-11/lane-candidate-26421931-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
+            "date": "2026-11-30",
+            "evidence": "Thomas approved K54 v1; legal directed frozen OSM corridor, routes/lane-candidate-26421931-west-east-straight-entry-3-exit-2.json; unchanged Standard response passes production matching."
           }
-        },
-        {
-          "id": "north-south-straight-entry-4-exit-4",
-          "enabled": false,
-          "movement": "straight",
-          "entryArm": "north",
-          "exitArm": "south",
-          "entryLabel": "Entry-4",
-          "exitLabel": "Exit-4",
-          "disabledReason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten."
-        },
-        {
-          "id": "north-south-straight-entry-4-exit-3",
-          "enabled": false,
-          "movement": "straight",
-          "entryArm": "north",
-          "exitArm": "south",
-          "entryLabel": "Entry-4",
-          "exitLabel": "Exit-3",
-          "disabledReason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten."
-        },
-        {
-          "id": "east-south-left-entry-1-exit-4",
-          "enabled": false,
-          "movement": "left",
-          "entryArm": "east",
-          "exitArm": "south",
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-4",
-          "disabledReason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten."
-        },
-        {
-          "id": "east-south-left-entry-1-exit-3",
-          "enabled": false,
-          "movement": "left",
-          "entryArm": "east",
-          "exitArm": "south",
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-3",
-          "disabledReason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten."
         }
       ],
       "review": {
         "status": "approved",
-        "date": "2026-11-21",
-        "evidence": "Thomas approved K54 v1; review-batch-11-munich-project-routes.json"
+        "date": "2026-11-30",
+        "evidence": "Thomas approved K54 v1; check-routes.json"
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.523611930650334,
+                48.09973804492095
+              ]
+            ],
+            "exits": [
+              [
+                11.524044427157087,
+                48.09970885178562
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.524215803512357,
+                48.099617696765314
+              ]
+            ],
+            "exits": [
+              [
+                11.52428827649395,
+                48.099186939572135
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.523951514707544,
+                48.09899651904629
+              ]
+            ],
+            "exits": [
+              [
+                11.523569486452148,
+                48.09899979344242
+              ],
+              [
+                11.523951514707544,
+                48.09899651904629
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.5233908139437,
+                48.09907261674476
+              ]
+            ],
+            "exits": [
+              [
+                11.523317982080135,
+                48.099605838356744
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-30",
+          "evidence": "Thomas approved K54 v1; clockwise gate membership in lane-candidate-26421931; verified Standard routes."
+        }
       }
     },
     {

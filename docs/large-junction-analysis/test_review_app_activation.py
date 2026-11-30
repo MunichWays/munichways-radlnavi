@@ -15,7 +15,7 @@ from junction_review.model import geometry_fingerprint
 from src.big_junctions import catalog, validate_catalog
 
 ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
-               'review-batch-18-k105-app')
+               'review-batch-18-k105-app', 'review-batch-19-two-way-app')
 
 
 def read(path):
@@ -166,6 +166,27 @@ class Batch18Tests(AppActivation, unittest.TestCase):
         # Helmholtzstraße carriageway Entry-3 is never routed; Entry-2 covers it.
         self.assertFalse(any(entry == 'Entry-3' for entry, _ in moves))
         self.assertEqual(len(moves), 8)
+
+
+class Batch19Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-19-two-way-app', 'batch-19'
+    NUMBERS, VERSION = {11, 16, 21, 50, 54}, '2.4.27'
+    REPLAY = (52, 26)
+    TEMPLATES = {'wintrich-allacher': 2, 'dachauer-leonrod': 2, 'schwere-reiter-ackermann': 4,
+                 'lane-candidate-564108': 2, 'lane-candidate-26421931': 2}
+
+    def test_two_way_cycleway_exits_get_k24_templates_in_place(self):
+        self.assertEqual(sorted(self.manifest['replaced']), sorted(self.TEMPLATES))
+        self.assertEqual(self.manifest['assignedNumbers'], {})
+        runtime = {j['id']: j for j in catalog()['junctions']}
+        for site_id, count in self.TEMPLATES.items():
+            moves = [m for m in runtime[site_id]['movements'] if m.get('enabled')]
+            special = [m for m in moves if m.get('instructionTemplate')]
+            self.assertEqual(len(special), count, site_id)
+            for move in special:
+                self.assertIn(move['instructionTemplate'], ('two-way-left-near', 'two-way-straight-opposite'))
+                self.assertEqual(move['targetWayType'], 'two-way-cycleway')
+                self.assertEqual(move['targetCyclingSide'], 'left-against-traffic')
 
 
 if __name__ == '__main__':

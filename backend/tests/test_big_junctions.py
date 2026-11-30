@@ -90,7 +90,7 @@ class BigJunctionMatchingTest(unittest.TestCase):
 
     def test_catalog_requires_review_and_preserves_explicit_exclusions(self):
         value = deepcopy(catalog())
-        self.assertEqual(737, len(approved_movements(value)))
+        self.assertEqual(745, len(approved_movements(value)))
         for kind in ("unreviewed_junction", "unreviewed_movement", "duplicate", "excluded", "self_intersection"):
             invalid = deepcopy(value)
             junction = invalid["junctions"][0]
@@ -301,7 +301,7 @@ class FullMovementCatalogTest(unittest.TestCase):
 
     def test_all_four_approaches_have_left_and_straight(self):
         value = catalog()
-        self.assertEqual('munich-big-junctions-v26', value['version'])
+        self.assertEqual('munich-big-junctions-v27', value['version'])
         self.assertEqual(91, len(value["junctions"]))
         for junction in value['junctions']:
             if junction['id'] not in {'arnulf-steuben', 'balan-chiemgau'}:

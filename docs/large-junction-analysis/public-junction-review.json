@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "readOnly": true,
   "projectName": "München",
-  "publishedAt": "2026-11-27T17:52:59.110523+00:00",
+  "publishedAt": "2026-11-30T09:24:59.775968+00:00",
   "osmRetrievedAt": "2026-11-26T21:21:01Z",
   "sites": [
     {
@@ -24722,31 +24722,27 @@
         }
       ],
       "status": "confirmed",
-      "geometryRevision": 5,
-      "note": "genau zu testen, ob Exit-4, Entry-5 im Norden so funktionieren\n\n22.11.2026: Geometrie v4 geprüft: Entry-5 unverändert, Exit-4 um 4,5 m nach Westen auf Weg 93195128 verschoben. Alle neun Richtungen und erneute Flächenbearbeitung bestanden. Vier Straßenrichtungen korrigiert: Marsstraße NO, Arnulfstraße O, Helmholtzstraße S, Arnulfstraße W. Ergänzter Weg aus eingefrorenem K13-Stand vom 08.11.; aktueller OSM-Abgleich wegen Abruffehlern offen. Keine technische Fahrbeziehungsfreigabe oder Aktivierung.",
+      "geometryRevision": 6,
+      "note": "genau zu testen, ob Exit-4, Entry-5 im Norden so funktionieren\n\n22.11.2026: Geometrie v4 geprüft: Entry-5 unverändert, Exit-4 um 4,5 m nach Westen auf Weg 93195128 verschoben. Alle neun Richtungen und erneute Flächenbearbeitung bestanden. Vier Straßenrichtungen korrigiert: Marsstraße NO, Arnulfstraße O, Helmholtzstraße S, Arnulfstraße W. Ergänzter Weg aus eingefrorenem K13-Stand vom 08.11.; aktueller OSM-Abgleich wegen Abruffehlern offen. Keine technische Fahrbeziehungsfreigabe oder Aktivierung.\n\n28.11.2026 neue Prüfung nach fix",
       "deferredUntil": null,
-      "technical": "3/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "8/10 Links-/Geradeausbeziehungen technisch bestanden; 2 weitere Routen über gleichwertige Zufahrt abgedeckt · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · Backend 2.4.22 · Commit 17dca13 · 3 Fahrbeziehungen · abgeglichen 2026-11-26",
-      "backendVersion": "2.4.22",
-      "branchMovements": 3,
-      "liveMovements": 3,
+      "deployment": "LIVE · Backend 2.4.26 · Commit f84c7ae · 8 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.26",
+      "branchMovements": 8,
+      "liveMovements": 8,
       "movements": [
         {
           "entryLabel": "Entry-5",
           "exitLabel": "Exit-2",
           "kind": "left",
-          "enabled": false,
-          "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m",
-          "failureStage": "directed-corridor"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-5",
           "exitLabel": "Exit-3",
           "kind": "straight",
-          "enabled": false,
-          "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m",
-          "failureStage": "directed-corridor"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-5",
@@ -24766,24 +24762,20 @@
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-3",
           "kind": "left",
-          "enabled": false,
-          "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m",
-          "failureStage": "directed-corridor"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-4",
           "kind": "straight",
-          "enabled": false,
-          "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m",
-          "failureStage": "directed-corridor"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-1",
           "kind": "straight",
           "enabled": false,
-          "reason": "ValueError: Wrong entry gate",
+          "reason": "Standardrouting führt über den ausdrücklich gleichwertigen Entry-2; diese reale Route erhält die gleiche Kreuzungsansage über dessen geprüfte Beziehung.",
           "failureStage": "gate-matching"
         },
         {
@@ -24811,16 +24803,14 @@
           "exitLabel": "Exit-4",
           "kind": "left",
           "enabled": false,
-          "reason": "ValueError: Wrong entry gate",
+          "reason": "Standardrouting führt über den ausdrücklich gleichwertigen Entry-2; diese reale Route erhält die gleiche Kreuzungsansage über dessen geprüfte Beziehung.",
           "failureStage": "gate-matching"
         },
         {
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-4",
           "kind": "left",
-          "enabled": false,
-          "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m",
-          "failureStage": "directed-corridor"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",

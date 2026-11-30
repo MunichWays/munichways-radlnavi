@@ -285,6 +285,7 @@ export function initializeAreas({$, api, createMap, line, el, html, project, acc
       try { sessionStorage.removeItem('junction-review:job'); } catch { /* Optional. */ }
     }
   }).catch(error=>message(error.message,true)); controls();
+  return {projects};
 }
 
 export function osmSourceText(info) {

@@ -221,7 +221,7 @@ function roads(map, sites, detailed) {
 }
 
 let projectData, selected, draft, busy = false, dirty = false, formDirty = false, editMode = false;
-let gateEditor, technicalUi;
+let gateEditor, technicalUi, areaUi;
 const $ = id => document.getElementById(id);
 const apiRequest = createApi(() => projectData || {});
 
@@ -266,8 +266,51 @@ function navigation() {
     }
     return details;
   }));
+  const others = search ? otherProjectMatches(search) : [];
+  if (others.length) {
+    const details = html('details', {open: true}); details.dataset.status = 'other-projects';
+    details.append(html('summary', {}, `Andere Projekte · ${others.length}${others.length > OTHER_LIMIT ? ` (erste ${OTHER_LIMIT})` : ''}`));
+    for (const s of others.slice(0, OTHER_LIMIT)) {
+      const a = html('a', {href: `#${encodeURIComponent(s.id)}`, className: 'site-link other-project'});
+      a.append(html('small', {}, `${siteLabel(s)} · ${s.projectName} · ${STATUS_TEXT[viewStatus(s)] || s.status}`), document.createTextNode(s.name));
+      a.addEventListener('click', event => { event.preventDefault(); openElsewhere(s); });
+      details.append(a);
+    }
+    $('groups').append(details);
+  } else if (search && siteIndex === null) loadIndex();
   const pending = projectData.sites.flatMap(s => rechecks(s).map(item => ({site: s, item})));
   $('rechecks').replaceChildren(...pending.map(({site, item}) => html('a', {href: `#${encodeURIComponent(site.id)}`, className: 'recheck-link'}, `${siteLabel(site)} · ${recheckText(item)}`)));
+}
+
+const OTHER_LIMIT = 50;
+const STATUS_TEXT = {open: 'Offen', confirmed: 'Bestätigt', checked: 'Geprüft', live: 'Live', excluded: 'Ausgeschlossen', deferred: 'Zurückgestellt'};
+let siteIndex = null, indexRequest = null;
+
+function loadIndex() {
+  // One request for all projects; the server re-reads a project only after it changed.
+  indexRequest ||= apiRequest('/api/sites/index').then(list => { siteIndex = list; navigation(); })
+    .catch(error => message(error.message, true)).finally(() => { indexRequest = null; });
+  return indexRequest;
+}
+
+function otherProjectMatches(search) {
+  if (!siteIndex) return [];
+  return siteIndex.filter(s => s.projectId !== projectData.workspaceId && `${siteLabel(s)} ${s.name} ${s.projectName}`.toLocaleLowerCase().includes(search))
+    .sort((a, b) => (b.number || 0) - (a.number || 0) || a.projectName.localeCompare(b.projectName, 'de') || (a.priorityRank || 0) - (b.priorityRank || 0));
+}
+
+async function openElsewhere(site) {
+  if (busy) return;
+  if ((dirty || formDirty) && !window.confirm('Ungespeicherte Änderungen verwerfen?')) return;
+  setBusy(true);
+  try {
+    const data = await apiRequest('/api/projects/select', {body: {id: site.projectId}});
+    dirty = formDirty = false;
+    acceptProject(data);
+    await areaUi?.projects();
+    location.hash = encodeURIComponent(site.id);
+  } catch (error) { message(error.message, true); }
+  finally { setBusy(false); }
 }
 
 function overview() {
@@ -397,7 +440,7 @@ async function save(withDecision) {
     if (dirty) body.geometry = geometryOf(draft);
     if (withDecision) Object.assign(body, {status: $('decision').value, note: $('note').value, deferredUntil: $('deferred-until').value});
     const result = await post('save', body);
-    projectData.sites[projectData.sites.findIndex(s => s.id === result.id)] = result;
+    projectData.sites[projectData.sites.findIndex(s => s.id === result.id)] = result; siteIndex = null;
     selected = result; draft = structuredClone(result); dirty = false; formDirty = false;
     detail(); navigation(); message('Gespeichert. Die Entscheidung gilt für diesen Geometrie- und Datenstand.');
   } catch (error) { message(error.message, true); }
@@ -467,6 +510,7 @@ async function start() {
 }
 
 function replaceSite(site) {
+  siteIndex = null;
   const index = projectData.sites.findIndex(s => s.id === site.id);
   if (index >= 0) projectData.sites[index] = site;
   if (selected?.id === site.id) { selected = site; draft = structuredClone(site); dirty = false; formDirty = false; detail(); }
@@ -474,7 +518,7 @@ function replaceSite(site) {
 }
 
 function acceptProject(data) {
-  projectData = data; selected = null; draft = null; dirty = formDirty = false;
+  projectData = data; selected = null; draft = null; dirty = formDirty = false; siteIndex = null;
   history.replaceState(null, '', location.pathname);
   $('project-name').textContent = data.project.name || [data.project.city, data.project.district].filter(Boolean).join(' \u00b7 ');
   $('source').textContent = `${data.source.attribution} \u00b7 OSM bis ${data.source.osmRetrievedAt?.slice(0, 10) || 'Datum unbekannt'} \u00b7 Lokal gespeichert`;
@@ -501,7 +545,7 @@ function acceptPreview(result) {
 }
 
 function setupAreas() {
-  initializeAreas({$, api: apiRequest, createMap, line, el, html, loadDistricts,
+  areaUi = initializeAreas({$, api: apiRequest, createMap, line, el, html, loadDistricts,
     project: () => projectData, acceptProject, setBusy, isBusy: () => busy, message});
 }
 

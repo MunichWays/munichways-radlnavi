@@ -74,6 +74,8 @@ def create_server(store, port=8765):
                     self.send(200, self.snapshot(self.project_store()))
                 elif path == '/api/projects':
                     self.send(200, workspace.projects(self.project_store()))
+                elif path == '/api/sites/index':
+                    self.send(200, workspace.site_index())
                 elif path == '/api/export':
                     self.send(200, export_review(self.project_store().snapshot()), attachment=True)
                 elif path == '/api/osm-source':

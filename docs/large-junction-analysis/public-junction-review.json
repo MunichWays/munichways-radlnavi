@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "readOnly": true,
   "projectName": "München",
-  "publishedAt": "2026-11-30T09:24:59.775968+00:00",
+  "publishedAt": "2026-11-30T13:21:30.882403+00:00",
   "osmRetrievedAt": "2026-11-26T21:21:01Z",
   "sites": [
     {
@@ -2132,10 +2132,10 @@
       "geometryRevision": 3,
       "note": "Geometrie und technisch bestandene Beziehungen für Backend 2.4.6 freigegeben. Tatsächlicher Live-Stand siehe Prüfungsübersicht.",
       "deferredUntil": null,
-      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · v3 · 10 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
+      "deployment": "LIVE · Backend 2.4.27 · Commit f4e7d7a · 10 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.27",
       "branchMovements": 10,
       "liveMovements": 10,
       "movements": [
@@ -2153,21 +2153,24 @@
         },
         {
           "entryLabel": "Entry-4",
-          "exitLabel": "Exit-4",
+          "exitLabel": "Exit-5",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-4",
-          "exitLabel": "Exit-5",
+          "exitLabel": "Exit-4",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-1",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
@@ -2177,13 +2180,13 @@
         },
         {
           "entryLabel": "Entry-1",
-          "exitLabel": "Exit-4",
+          "exitLabel": "Exit-5",
           "kind": "straight",
           "enabled": true
         },
         {
           "entryLabel": "Entry-1",
-          "exitLabel": "Exit-5",
+          "exitLabel": "Exit-4",
           "kind": "straight",
           "enabled": true
         },
@@ -2197,17 +2200,18 @@
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-2",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-2",
-          "exitLabel": "Exit-4",
+          "exitLabel": "Exit-5",
           "kind": "left",
           "enabled": true
         },
         {
           "entryLabel": "Entry-2",
-          "exitLabel": "Exit-5",
+          "exitLabel": "Exit-4",
           "kind": "left",
           "enabled": true
         },
@@ -2227,7 +2231,8 @@
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-3",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         }
       ],
       "rechecks": []
@@ -3640,88 +3645,22 @@
       "geometryRevision": 1,
       "note": "Geometrie und technisch bestandene Beziehungen für Backend 2.4.6 freigegeben. Tatsächlicher Live-Stand siehe Prüfungsübersicht.",
       "deferredUntil": null,
-      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · v1 · 10 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
+      "deployment": "LIVE · Backend 2.4.27 · Commit f4e7d7a · 10 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.27",
       "branchMovements": 10,
       "liveMovements": 10,
       "movements": [
         {
-          "entryLabel": "Entry-4",
-          "exitLabel": "Exit-3",
-          "kind": "left",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-4",
-          "exitLabel": "Exit-4",
-          "kind": "straight",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-4",
-          "exitLabel": "Exit-5",
-          "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-1",
-          "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-1",
+          "entryLabel": "Entry-3",
           "exitLabel": "Exit-2",
-          "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-4",
-          "kind": "left",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-5",
-          "kind": "straight",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-1",
-          "kind": "straight",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-2",
-          "kind": "straight",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-3",
-          "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-5",
           "kind": "left",
           "enabled": true
         },
         {
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-1",
-          "kind": "left",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-3",
-          "exitLabel": "Exit-2",
           "kind": "left",
           "enabled": true
         },
@@ -3735,7 +3674,78 @@
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-4",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-5",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-5",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-5",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-3",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
         }
       ],
       "rechecks": []
@@ -4759,19 +4769,18 @@
       "geometryRevision": 2,
       "note": "Geometrie v2 freigegeben. Zehn Fahrbeziehungen im Branch aktiviert. Entry-4 / Entry-3 nach Exit-2 bewusst gesperrt: Makroansage nicht eindeutig gegenüber Exit-3; normale Abbiegehinweise beibehalten. Sechs Rechtskontrollen bestanden. Noch nicht deployed.",
       "deferredUntil": null,
-      "technical": "10/12 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "12/12 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · v2 · 10 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
-      "branchMovements": 10,
-      "liveMovements": 10,
+      "deployment": "LIVE · Backend 2.4.27 · Commit f4e7d7a · 12 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.27",
+      "branchMovements": 12,
+      "liveMovements": 12,
       "movements": [
         {
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-2",
           "kind": "left",
-          "enabled": false,
-          "reason": "Human exclusion: macro instruction cannot distinguish Exit-2 from Exit-3 on the same logical arm; keep ordinary turn-by-turn guidance."
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",
@@ -4789,19 +4798,22 @@
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-5",
           "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-1",
-          "exitLabel": "Exit-1",
-          "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-6",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
@@ -4817,13 +4829,13 @@
         },
         {
           "entryLabel": "Entry-2",
-          "exitLabel": "Exit-1",
+          "exitLabel": "Exit-6",
           "kind": "straight",
           "enabled": true
         },
         {
           "entryLabel": "Entry-2",
-          "exitLabel": "Exit-6",
+          "exitLabel": "Exit-1",
           "kind": "straight",
           "enabled": true
         },
@@ -4831,23 +4843,19 @@
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-2",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-3",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-5",
-          "kind": "left",
-          "enabled": true
-        },
-        {
-          "entryLabel": "Entry-3",
-          "exitLabel": "Exit-1",
           "kind": "left",
           "enabled": true
         },
@@ -4859,10 +4867,15 @@
         },
         {
           "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
           "exitLabel": "Exit-2",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Human exclusion: macro instruction cannot distinguish Exit-2 from Exit-3 on the same logical arm; keep ordinary turn-by-turn guidance."
+          "enabled": true
         },
         {
           "entryLabel": "Entry-3",
@@ -4874,7 +4887,8 @@
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-4",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         }
       ],
       "rechecks": []
@@ -11554,12 +11568,12 @@
       "geometryRevision": 2,
       "note": "passt alles",
       "deferredUntil": null,
-      "technical": "8/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · Backend 2.4.22 · Commit 17dca13 · 8 Fahrbeziehungen · abgeglichen 2026-11-26",
-      "backendVersion": "2.4.22",
-      "branchMovements": 8,
-      "liveMovements": 8,
+      "deployment": "LIVE · Backend 2.4.27 · Commit f4e7d7a · 10 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.27",
+      "branchMovements": 10,
+      "liveMovements": 10,
       "movements": [
         {
           "entryLabel": "Entry-4",
@@ -11575,21 +11589,24 @@
         },
         {
           "entryLabel": "Entry-4",
-          "exitLabel": "Exit-4",
+          "exitLabel": "Exit-5",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-4",
-          "exitLabel": "Exit-5",
+          "exitLabel": "Exit-4",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-1",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-1",
@@ -11599,14 +11616,13 @@
         },
         {
           "entryLabel": "Entry-1",
-          "exitLabel": "Exit-4",
+          "exitLabel": "Exit-5",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Exit-4 fuehrt westwaerts auf den Zweirichtungsweg der linken Strassenseite; Exit-5 auf die normale rechte Seite. Dieselbe Links-/Geradeausansage waere mehrdeutig. Konservativ normale Hinweise fuer Exit-4 beibehalten."
+          "enabled": true
         },
         {
           "entryLabel": "Entry-1",
-          "exitLabel": "Exit-5",
+          "exitLabel": "Exit-4",
           "kind": "straight",
           "enabled": true
         },
@@ -11620,18 +11636,18 @@
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-2",
           "kind": "right",
-          "enabled": false
-        },
-        {
-          "entryLabel": "Entry-2",
-          "exitLabel": "Exit-4",
-          "kind": "left",
           "enabled": false,
-          "reason": "Exit-4 fuehrt westwaerts auf den Zweirichtungsweg der linken Strassenseite; Exit-5 auf die normale rechte Seite. Dieselbe Links-/Geradeausansage waere mehrdeutig. Konservativ normale Hinweise fuer Exit-4 beibehalten."
+          "failureStage": "runtime-matching"
         },
         {
           "entryLabel": "Entry-2",
           "exitLabel": "Exit-5",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
           "kind": "left",
           "enabled": true
         },
@@ -11651,7 +11667,8 @@
           "entryLabel": "Entry-3",
           "exitLabel": "Exit-3",
           "kind": "right",
-          "enabled": false
+          "enabled": false,
+          "failureStage": "runtime-matching"
         }
       ],
       "rechecks": []
@@ -12729,12 +12746,12 @@
       "geometryRevision": 1,
       "note": "passt",
       "deferredUntil": null,
-      "technical": "6/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · Backend 2.4.22 · Commit 17dca13 · 6 Fahrbeziehungen · abgeglichen 2026-11-26",
-      "backendVersion": "2.4.22",
-      "branchMovements": 6,
-      "liveMovements": 6,
+      "deployment": "LIVE · Backend 2.4.27 · Commit f4e7d7a · 10 Fahrbeziehungen · abgeglichen 2026-11-30",
+      "backendVersion": "2.4.27",
+      "branchMovements": 10,
+      "liveMovements": 10,
       "movements": [
         {
           "entryLabel": "Entry-4",
@@ -12746,17 +12763,13 @@
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-4",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-3",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",
@@ -12776,17 +12789,13 @@
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-4",
           "kind": "left",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-3",
           "kind": "left",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-1",
@@ -15234,9 +15243,9 @@
       "geometryRevision": 2,
       "note": "zusätzlicher Abzweig im Nordosten Schlierseestraße aus der Kreuzung rausgenommen",
       "deferredUntil": null,
-      "technical": "6/10 Links-/Geradeausbeziehungen technisch bestanden",
+      "technical": "10/10 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
       "deploymentStatus": "live",
-      "deployment": "LIVE · Backend 2.4.22 · Commit 17dca13 · 6 Fahrbeziehungen · abgeglichen 2026-11-26",
+      "deployment": "LIVE · Backend 2.4.22 · Commit 17dca13 · 6 Fahrbeziehungen · abgeglichen 2026-11-26 · neue technische Prüfung aktiviert keine weiteren Beziehungen",
       "backendVersion": "2.4.22",
       "branchMovements": 6,
       "liveMovements": 6,
@@ -15245,17 +15254,13 @@
           "entryLabel": "Entry-5",
           "exitLabel": "Exit-4",
           "kind": "left",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-5",
           "exitLabel": "Exit-3",
           "kind": "left",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-5",
@@ -15325,17 +15330,13 @@
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-4",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-3",
           "kind": "straight",
-          "enabled": false,
-          "reason": "Mehrere Ausfahrten desselben Strassenarms: dieselbe Links-/Geradeausansage waere nicht eindeutig. Normale Hinweise beibehalten.",
-          "failureStage": "instruction-clarity"
+          "enabled": true
         },
         {
           "entryLabel": "Entry-4",

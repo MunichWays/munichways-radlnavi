@@ -99,6 +99,21 @@ class TechnicalCheckTests(unittest.TestCase):
         self.assertEqual(site['evidence']['liveMovements'], 8)
         self.assertFalse(site['evidence']['appCheck']['standard'])
 
+    def test_live_state_of_migrated_site_in_base_evidence_survives_recheck(self):
+        # K11/K16/K21: migrated sites carry their live state only in the imported base evidence.
+        directory = Path(self.temp.name) / 'migrated'
+        store = ProjectStore(directory)
+        base = deepcopy(prepare(crossing(), {})[0][0])
+        base['evidence'] = dict(geometryFingerprint=None, sourceFingerprint=base['sourceFingerprint'],
+                                deploymentStatus='live', deployment='LIVE · v3 · 10 Fahrbeziehungen', liveMovements=10)
+        store.import_dataset(dict(schemaVersion=1, project=dict(id='migrated', city='City'), source={}, sites=[base]))
+        current = store.snapshot()['sites'][0]
+        store.save(current['id'], dict(expectedVersion=current['editVersion'], status='confirmed', note='ok'))
+        site = technical.run_check(store, current['id'], runner=runner_for(store.snapshot()['sites'][0]))
+        self.assertEqual(site['deploymentStatus'], 'live')
+        self.assertEqual(site['evidence']['liveMovements'], 10)
+        self.assertTrue(site['evidence']['deployment'].startswith('LIVE · v3'))
+
     def test_geometry_change_during_check_rejects_import(self):
         def runner(project_dir, site_id, out, progress, cancelled):
             runner_for(self.site)(project_dir, site_id, out, progress, cancelled)

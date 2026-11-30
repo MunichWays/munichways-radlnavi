@@ -24,7 +24,8 @@ from requests import Response as RoutingResponse
 from requests.exceptions import RequestException, Timeout
 
 from src.direct_proxy import DirectRouteProxy
-from src.endpoint_routes import endpoint_route
+from src.endpoint_access import bearing, deviation
+from src.endpoint_routes import endpoint_route, start_heading
 from src.big_junctions import add_guidance as add_big_junction_guidance
 from src.shared_routes import router as shared_routes_router
 
@@ -347,7 +348,7 @@ def get_endpoint_routing_response(profile, coordinates, params, *, sequence_guid
     requested = str(options.get("junction_guidance", "")).lower() == "true"
     upstream = ({k: v for k, v in params.items() if k != "junction_guidance"}
         if isinstance(params, dict) else [(k, v) for k, v in params if k != "junction_guidance"])
-    response = _get_endpoint_routing_response(profile, coordinates, upstream)
+    response = _get_heading_routing_response(profile, coordinates, upstream)
     if (not requested or ROUTING_VARIANT not in ("standard", "direct", "discovery") or profile != "bike"
         or response.status_code != 200 or options.get("geometries") != "geojson"
         or options.get("overview") != "full" or options.get("steps") != "true"):
@@ -366,6 +367,76 @@ def get_endpoint_routing_response(profile, coordinates, params, *, sequence_guid
     except Exception:
         logger.exception("Could not add optional big-junction pilot metadata")
         return response
+
+
+# A route in the travel direction may be this much longer than turning around.
+HEADING_DETOUR_SECONDS = 60
+HEADING_DETOUR_SHARE = 0.2
+# Only snap a travel direction to ways this close to the reported position.
+HEADING_SNAP_METERS = 25
+
+
+def _first_route(response):
+    if response.status_code != 200:
+        return None
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+    routes = payload.get("routes") if payload.get("code") == "Ok" else None
+    return routes[0] if routes else None
+
+
+def _initial_bearing(route):
+    steps = (route.get("legs") or [{}])[0].get("steps")
+    if steps:
+        return steps[0].get("maneuver", {}).get("bearing_after")
+    geometry = route.get("geometry")
+    if isinstance(geometry, dict):
+        points = geometry.get("coordinates", [])
+        following = next((p for p in points[1:] if p != points[0]), None)
+        if following is not None:
+            return bearing(points[0], following)
+    return None
+
+
+def _get_heading_routing_response(profile, coordinates, params):
+    """Start a recalculation in the travel direction (OSRM `bearings`, issue #51).
+
+    The route without a start heading comes first; it is kept when it already
+    leaves in the travel direction. Otherwise the route restricted to the
+    heading is used, unless it fails, finds no way within HEADING_SNAP_METERS,
+    or is clearly longer than turning around. A heading never makes routing
+    fail: every such case answers as without `bearings`.
+    """
+    items = list(params.items()) if isinstance(params, dict) else list(params)
+    heading = start_heading(items)
+    if heading is None:
+        return _get_endpoint_routing_response(profile, coordinates, params)
+    entries = dict(items)["bearings"].split(";")
+    free = [(k, v) for k, v in items if k != "bearings"]
+    if any(entries[1:]):
+        free.append(("bearings", ";".join([""] + entries[1:])))
+    response = _get_endpoint_routing_response(profile, coordinates, free)
+    route = _first_route(response)
+    initial = None if route is None else _initial_bearing(route)
+    if initial is not None and deviation(initial, heading[0]) <= heading[1]:
+        return response
+    restricted = items
+    if "radiuses" not in dict(items):
+        others = len(coordinates.split(";")) - 1
+        restricted = items + [("radiuses", ";".join([str(HEADING_SNAP_METERS)] + ["unlimited"] * others))]
+    try:
+        candidate = _get_endpoint_routing_response(profile, coordinates, restricted)
+    except HTTPException:
+        return response
+    along = _first_route(candidate)
+    if along is None:
+        return response
+    if route is not None and along["duration"] > route["duration"] + max(
+            HEADING_DETOUR_SECONDS, route["duration"] * HEADING_DETOUR_SHARE):
+        return response
+    return candidate
 
 
 def _get_endpoint_routing_response(profile, coordinates, params):

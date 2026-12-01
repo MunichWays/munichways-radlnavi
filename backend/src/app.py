@@ -374,6 +374,8 @@ HEADING_DETOUR_SECONDS = 60
 HEADING_DETOUR_SHARE = 0.2
 # Only snap a travel direction to ways this close to the reported position.
 HEADING_SNAP_METERS = 25
+# A heading route that turns around this early only hides the turn (#53).
+HEADING_UTURN_METERS = 150
 
 
 def _first_route(response):
@@ -400,14 +402,32 @@ def _initial_bearing(route):
     return None
 
 
+def _early_uturn(route):
+    """Whether a step turns around within HEADING_UTURN_METERS of the start.
+
+    OSRM reverses at the next junction or around a turning loop for only its
+    small U-turn penalty, e.g. "right, then turn around" at Bernhard-Wicki-Straße.
+    """
+    at = 0
+    for leg in route.get("legs", []):
+        for step in leg.get("steps") or []:
+            if at > HEADING_UTURN_METERS:
+                return False
+            if step.get("maneuver", {}).get("modifier") == "uturn":
+                return True
+            at += step.get("distance", 0)
+    return False
+
+
 def _get_heading_routing_response(profile, coordinates, params):
     """Start a recalculation in the travel direction (OSRM `bearings`, issue #51).
 
     The route without a start heading comes first; it is kept when it already
     leaves in the travel direction. Otherwise the route restricted to the
     heading is used, unless it fails, finds no way within HEADING_SNAP_METERS,
-    or is clearly longer than turning around. A heading never makes routing
-    fail: every such case answers as without `bearings`.
+    does not leave along the heading, turns around within HEADING_UTURN_METERS
+    (#53) or is clearly longer than turning around. A heading never makes
+    routing fail: every such case answers as without `bearings`.
     """
     items = list(params.items()) if isinstance(params, dict) else list(params)
     heading = start_heading(items)
@@ -437,6 +457,10 @@ def _get_heading_routing_response(profile, coordinates, params):
     # against it; that only adds manoeuvres compared to the free route.
     departure = _initial_bearing(along)
     if departure is not None and deviation(departure, heading[0]) > heading[1]:
+        return response
+    # Turning around right after the start is no route along the heading;
+    # the free route then announces the turn openly at the start instead.
+    if route is not None and _early_uturn(along):
         return response
     if route is not None and along["duration"] > route["duration"] + max(
             HEADING_DETOUR_SECONDS, route["duration"] * HEADING_DETOUR_SHARE):

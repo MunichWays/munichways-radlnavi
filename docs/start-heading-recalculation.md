@@ -33,7 +33,13 @@ Parameter dieselben Routen.
    max(60 s, 20 %) länger dauert als die Route ohne Richtung. Umdrehen kostet
    auf dem Rad selbst Zeit, ein deutlich längerer Weg nach vorn ist aber
    schlechter als einmal zu wenden.
-4. Gibt es in Fahrtrichtung keine passende Kante (`NoSegment`), keine Route,
+4. Wendet die Route in Fahrtrichtung in den ersten 150 m (Step mit
+   `modifier: uturn`), gilt die Route ohne Fahrtrichtung (Issue #53). OSRM
+   kostet Wenden nur 20 s und wendet sonst an der nächsten Kreuzung oder in
+   einer Wendeschleife. Die App sagte dann „Hier rechts, danach sofort wenden.“
+   (01.12.2026, Bernhard-Wicki-Straße unter der Hackerbrücke). So wird das
+   Wenden offen am Start angesagt. Wendet die Route erst später, bleibt sie.
+5. Gibt es in Fahrtrichtung keine passende Kante (`NoSegment`), keine Route,
    eine Zeitüberschreitung oder ist der Weg deutlich länger, antwortet RadlNavi
    wie ohne `bearings`. Ungültige Angaben werden ignoriert. Eine Neuberechnung
    scheitert also nie an der Fahrtrichtung.

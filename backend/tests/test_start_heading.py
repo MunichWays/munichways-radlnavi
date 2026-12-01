@@ -133,14 +133,19 @@ class HeadingEndpointRouteTest(unittest.TestCase):
         self.assertEqual(("pushing bike", 90), self.depart("90,45;")[:2])
 
 
-def routing_response(*, code="Ok", duration=100, depart=90, status=200):
+def routing_response(*, code="Ok", duration=100, depart=90, status=200, later=()):
+    """`later`: further (distance before it, type, modifier) maneuvers after depart."""
     response = Response()
     response.status_code = status
     payload = {"code": code}
     if code == "Ok":
+        steps = [{"distance": 0, "maneuver": {"type": "depart", "bearing_after": depart}}]
+        for distance, kind, modifier in later:
+            steps[-1]["distance"] = distance
+            steps.append({"distance": 0, "maneuver": {"type": kind, "modifier": modifier}})
         payload["routes"] = [{"duration": duration, "geometry": {"type": "LineString",
             "coordinates": [[11, 48], [11.001, 48]]},
-            "legs": [{"steps": [{"maneuver": {"type": "depart", "bearing_after": depart}}]}]}]
+            "legs": [{"steps": steps}]}]
         payload["waypoints"] = [{"location": [11, 48]}, {"location": [11.001, 48]}]
     response._content = json.dumps(payload).encode()
     response.headers["content-type"] = "application/json"
@@ -201,6 +206,24 @@ class HeadingSelectionTest(unittest.TestCase):
         free = routing_response(depart=203)
         snapped_aside = routing_response(duration=110, depart=204)
         self.assertIs(free, self.select([("bearings", "90,45;")], free, snapped_aside)[0])
+
+    def test_heading_route_turning_around_right_after_the_start_is_not_used(self):
+        # #53, 01.12. 08:15 below Hackerbrücke: right into Bernhard-Wicki-Straße
+        # after 13 m, around its turning loop (continue/uturn) after 36 m.
+        free = routing_response(depart=6)
+        hidden_turn = routing_response(duration=95, depart=186, later=(
+            (13, "turn", "right"), (23, "continue", "uturn"), (39, "turn", "right")))
+        self.assertIs(free, self.select([("bearings", "180,45;")], free, hidden_turn)[0])
+
+    def test_turning_around_later_on_the_route_is_kept(self):
+        free = routing_response(depart=6)
+        along = routing_response(depart=186, later=((100, "turn", "right"), (60, "continue", "uturn")))
+        self.assertIs(along, self.select([("bearings", "180,45;")], free, along)[0])
+
+    def test_failed_free_route_keeps_even_an_early_turn(self):
+        free = routing_response(code="NoRoute", status=400)
+        along = routing_response(depart=186, later=((20, "continue", "uturn"),))
+        self.assertIs(along, self.select([("bearings", "180,45;")], free, along)[0])
 
     def test_failed_free_route_may_still_use_the_heading(self):
         free = routing_response(code="NoRoute", status=400)

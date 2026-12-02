@@ -3,6 +3,8 @@ import { IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from 
 import LayersOutlined from '@mui/icons-material/LayersOutlined';
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import { t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 export type MapBackground = 'standard' | 'reduced' | 'bavaria-aerial';
 
@@ -11,6 +13,7 @@ export default function MapBackgroundControl({ value, onChange, reducedLabel = '
   onChange: (background: MapBackground) => void;
   reducedLabel?: string;
 }) {
+  useLanguage();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
   const choose = (next: MapBackground) => {
@@ -18,8 +21,8 @@ export default function MapBackgroundControl({ value, onChange, reducedLabel = '
     setAnchor(null);
   };
   return <>
-    <Tooltip title="Kartenansicht auswählen">
-      <IconButton id="map-background-button" aria-label="Kartenansicht auswählen"
+    <Tooltip title={t('map.choose')}>
+      <IconButton id="map-background-button" aria-label={t('map.choose')}
         aria-haspopup="menu" aria-expanded={open}
         aria-controls={open ? 'map-background-menu' : undefined}
         onClick={event => setAnchor(event.currentTarget)}
@@ -39,7 +42,7 @@ export default function MapBackgroundControl({ value, onChange, reducedLabel = '
         selected={value === background} onClick={() => choose(background)}
         sx={{ minHeight: 48 }}>
         <ListItemIcon>{value === background ? <RadioButtonChecked /> : <RadioButtonUnchecked />}</ListItemIcon>
-        <ListItemText>{background === 'standard' ? 'Standard' : background === 'reduced' ? reducedLabel : 'Luftbild Bayern'}</ListItemText>
+        <ListItemText>{background === 'standard' ? t('map.standard') : background === 'reduced' ? reducedLabel : t('map.aerial')}</ListItemText>
       </MenuItem>)}
     </Menu>
   </>;

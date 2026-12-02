@@ -2,8 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material';
 import QRCode from 'qrcode';
 import { RouteTransfer } from './routeTransfer';
+import { locale, t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 export default function RouteShare({ transfer }: { transfer: RouteTransfer | null }) {
+  useLanguage();
   const [open, setOpen] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -25,12 +28,12 @@ export default function RouteShare({ transfer }: { transfer: RouteTransfer | nul
         if (!response.ok) {
           const detail = await response.json().catch(() => ({}));
           const message = response.status === 503 && detail.detail === 'Route sharing is not configured'
-            ? 'Das Teilen von Routen ist noch nicht eingerichtet. Bitte die Route als GPX herunterladen.'
+            ? t('share.notConfigured')
             : response.status === 429
-              ? 'Zu viele Links erstellt. Bitte später erneut versuchen oder die Route als GPX herunterladen.'
+              ? t('share.tooMany')
               : response.status === 413
-                ? 'Diese Route ist zum Teilen zu groß. Bitte die Route als GPX herunterladen.'
-                : 'Die Route konnte nicht geteilt werden. Bitte erneut versuchen oder als GPX herunterladen.';
+                ? t('share.tooLarge')
+                : t('share.failed');
           throw new Error(message);
         }
         const data = await response.json();
@@ -43,25 +46,25 @@ export default function RouteShare({ transfer }: { transfer: RouteTransfer | nul
     return () => controller.abort();
   }, [open, accepted, transfer]);
   return <>
-    <Button disabled={!transfer} onClick={() => { setOpen(true); setBusy(false); setError(''); setAccepted(false); setLink(''); setQr(''); }}>In App öffnen / teilen</Button>
+    <Button disabled={!transfer} onClick={() => { setOpen(true); setBusy(false); setError(''); setAccepted(false); setLink(''); setQr(''); }}>{t('share.open')}</Button>
     <Dialog open={open} onClose={close}>
-      <DialogTitle>Route auf dem Handy öffnen</DialogTitle>
+      <DialogTitle>{t('share.title')}</DialogTitle>
       <DialogContent>
-        <p>Beim Teilen werden Strecke und geplante Orte für 90 Tage gespeichert. Jeder mit dem Link kann die Route öffnen.</p>
+        <p>{t('share.notice')}</p>
         {error && <p role="alert">{error}</p>}
-        {busy && <p role="status">Link wird erstellt …</p>}
+        {busy && <p role="status">{t('share.busy')}</p>}
         {link && <>
-          <img src={qr} alt="QR-Code zum Öffnen dieser Route" width={280} height={280} />
-          <p>In der MunichWays App „Route“ → „Route importieren“ → „QR-Code scannen“ wählen. Anschließend die Route prüfen und speichern.</p>
-          <p>Alternativ den Teilen-Link in der App unter „Route importieren“ einfügen.</p>
-          <TextField label="Teilen-Link" value={link} fullWidth InputProps={{ readOnly: true }} />
-          <Button onClick={async () => { try { await navigator.clipboard.writeText(link); } catch (_) { setError('Bitte den Link im Textfeld markieren und kopieren.'); } }}>Link kopieren</Button>
-          <p>Gültig bis {new Date(expires).toLocaleDateString('de-DE')}. Die in der App gespeicherte Kopie bleibt erhalten.</p>
+          <img src={qr} alt={t('share.qrAlt')} width={280} height={280} />
+          <p>{t('share.scan')}</p>
+          <p>{t('share.paste')}</p>
+          <TextField label={t('share.link')} value={link} fullWidth InputProps={{ readOnly: true }} />
+          <Button onClick={async () => { try { await navigator.clipboard.writeText(link); } catch (_) { setError(t('share.copyFailed')); } }}>{t('share.copy')}</Button>
+          <p>{t('share.validUntil', { date: new Date(expires).toLocaleDateString(locale()) })}</p>
         </>}
       </DialogContent>
       <DialogActions>
-        <Button onClick={close}>Schließen</Button>
-        {!link && <Button disabled={busy} onClick={() => setAccepted(true)}>Link erstellen</Button>}
+        <Button onClick={close}>{t('common.close')}</Button>
+        {!link && <Button disabled={busy} onClick={() => setAccepted(true)}>{t('share.create')}</Button>}
       </DialogActions>
     </Dialog>
   </>;

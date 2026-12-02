@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Button, Paper, Portal } from '@mui/material';
+import { t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 export default function FloatingMapWindow({ open, title, onClose, children }: {
   open: boolean; title: string; onClose: () => void; children: React.ReactNode;
 }) {
+  useLanguage();
   const panel = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
@@ -48,7 +51,7 @@ export default function FloatingMapWindow({ open, title, onClose, children }: {
       overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
     <div className="street-window-header">
       <div ref={header} id="street-details-title" tabIndex={0}
-        aria-label={`${title} verschieben, auch mit Pfeiltasten`} className="street-window-title"
+        aria-label={t('window.move', { title })} className="street-window-title"
         onPointerDown={event => {
           if (event.button !== 0) return;
           drag.current = { x: event.clientX, y: event.clientY, left: position.x, top: position.y };
@@ -64,8 +67,8 @@ export default function FloatingMapWindow({ open, title, onClose, children }: {
           const delta: Record<string, number[]> = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] };
           if (delta[event.key]) { event.preventDefault(); moveTo(position.x + delta[event.key][0], position.y + delta[event.key][1]); }
         }}>{title}</div>
-      <Button size="small" onClick={() => setMinimized(v => !v)}>{minimized ? 'Öffnen' : 'Verkleinern'}</Button>
-      <Button size="small" onClick={onClose}>Schließen</Button>
+      <Button size="small" onClick={() => setMinimized(v => !v)}>{minimized ? t('common.open') : t('common.minimize')}</Button>
+      <Button size="small" onClick={onClose}>{t('common.close')}</Button>
     </div>
     <div hidden={minimized} className="street-window-content">{children}</div>
   </Paper></Portal>;

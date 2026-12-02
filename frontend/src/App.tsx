@@ -37,6 +37,8 @@ import DistrictLayer from './DistrictLayer';
 import MapBackgroundControl from './MapBackgroundControl';
 import { useMapBackground } from './mapBackground';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
+import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
@@ -51,11 +53,11 @@ const RATING_COLORS = {
 };
 
 const COMFORT_CATEGORIES = [
-  { key: "black", label: "Sehr stressig", color: RATING_COLORS.black, classes: ["-3", "-2"] },
-  { key: "red", label: "Stressig", color: RATING_COLORS.red, classes: ["-1"] },
-  { key: "yellow", label: "Durchschnittlich", color: RATING_COLORS.yellow, classes: ["1"] },
-  { key: "green", label: "Gemütlich", color: RATING_COLORS.green, classes: ["2", "3"] },
-  { key: "unrated", label: "Nicht bewertet", color: RATING_COLORS.brown, classes: ["0", "unknown"] },
+  { key: "black", labelKey: "comfort.veryStressful", color: RATING_COLORS.black, classes: ["-3", "-2"] },
+  { key: "red", labelKey: "comfort.stressful", color: RATING_COLORS.red, classes: ["-1"] },
+  { key: "yellow", labelKey: "comfort.average", color: RATING_COLORS.yellow, classes: ["1"] },
+  { key: "green", labelKey: "comfort.comfortable", color: RATING_COLORS.green, classes: ["2", "3"] },
+  { key: "unrated", labelKey: "comfort.unrated", color: RATING_COLORS.brown, classes: ["0", "unknown"] },
 ];
 
 function comfortCategoryForClass(bicycleClass: string): string {
@@ -151,7 +153,7 @@ async function geocode(value: string): Promise<Array<NominatimItem>> {
       `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
         value
       )}&format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&viewbox=${SOUTH_WEST.lng},${SOUTH_WEST.lat},${NORTH_EAST.lng
-      },${NORTH_EAST.lat}&bounded=1`
+      },${NORTH_EAST.lat}&bounded=1&accept-language=${language()}`
     );
     const places = await response.json();
     return preferEntrances(places, value);
@@ -162,9 +164,7 @@ async function geocode(value: string): Promise<Array<NominatimItem>> {
 
 function displayDistance(distance: number): string {
   if (distance > 1000) {
-    return `${Math.floor(distance / 1000)},${Math.round(
-      (distance % 1000) / 10
-    )} km`;
+    return `${(distance / 1000).toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} km`;
   } else {
     return `${Math.round(distance)} m`;
   }
@@ -189,24 +189,19 @@ function download(filename: string, xml: string): void {
 function translateBicycleClass(bicycleClass: string): string {
   switch (bicycleClass) {
     case "-3":
-      return "Unter allen Umständen vermeiden";
     case "-2":
-      return "Nur wenn unbedingt nötig";
     case "-1":
-      return "Wenn möglich vermeiden";
     case "1":
-      return "In Ordnung";
     case "2":
-      return "Sehr schöner Weg";
     case "3":
-      return "Einen Umweg wert"
+      return t(`class.${bicycleClass}`);
     default:
-      return "Nicht bewertet"
+      return t("comfort.unrated");
   }
 }
 
 function translateSurface(surface: string): string {
-  return streetOsmText('osm_surface', surface) || 'Unbekannt';
+  return streetOsmText('osm_surface', surface) || t('common.unknown');
 }
 
 const BICYCLE_CLASSES_COLORS = new Map([
@@ -222,10 +217,10 @@ const BICYCLE_CLASSES_COLORS = new Map([
 
 const DASHED_BICYCLE_CLASSES = new Set(["-3", "-2", "-1"]);
 const RATING_LEGEND = [
-  { color: RATING_COLORS.green, label: "Gemütlich", dashed: false },
-  { color: RATING_COLORS.yellow, label: "Durchschnittlich", dashed: false },
-  { color: RATING_COLORS.red, label: "Stressig", dashed: true },
-  { color: RATING_COLORS.black, label: "Sehr stressig", dashed: true },
+  { color: RATING_COLORS.green, labelKey: "comfort.comfortable", dashed: false },
+  { color: RATING_COLORS.yellow, labelKey: "comfort.average", dashed: false },
+  { color: RATING_COLORS.red, labelKey: "comfort.stressful", dashed: true },
+  { color: RATING_COLORS.black, labelKey: "comfort.veryStressful", dashed: true },
 ];
 
 function appRatingColor(color: string): string {
@@ -277,11 +272,11 @@ const SURFACE_COLORS = new Map([
 
 function translateLit(lit: string): string {
   if (lit === "no") {
-    return "Nicht beleuchtet";
+    return t("lit.no");
   } else if (lit === "yes") {
-    return "Beleuchtet";
+    return t("lit.yes");
   } else {
-    return "Unbekannt";
+    return t("common.unknown");
   }
 }
 
@@ -336,6 +331,7 @@ const routingVariant = requestedRoutingVariant === "direct" || requestedRoutingV
   ? requestedRoutingVariant : "standard";
 
 function App() {
+  const lang = useLanguage();
   const [startSuggestions, setStartSuggestions] = useState<
     Array<NominatimItem>
   >(new Array<NominatimItem>());
@@ -409,7 +405,7 @@ function App() {
 
   const setCurrentPositionAsStart = useCallback((position: GeolocationPosition) => {
     const item = {
-      display_name: "Aktuelle Position",
+      display_name: t('place.current'),
       place_id: 1,
       lat: position.coords.latitude.toString(),
       lon: position.coords.longitude.toString(),
@@ -626,7 +622,7 @@ function App() {
           remainingDistance: distanceToTravel,
           remainingDuration: durationRemaining,
           maneuver: upcomingStep?.maneuver,
-          description: textInstructions("v5").compile("de", upcomingStep),
+          description: textInstructions("v5").compile(language(), upcomingStep),
           geometry: lineSliceAlong(
             line,
             nextStepDistanceFromStart - 15,
@@ -682,7 +678,7 @@ function App() {
     } catch (error) {
       if (!signal.aborted) {
         console.warn("Route analysis unavailable", error);
-        setAnalysisError("Radl-Komfort und Wegdetails sind derzeit nicht verfügbar. Die Route bleibt nutzbar.");
+        setAnalysisError(t('error.analysis'));
       }
     } finally {
       if (!signal.aborted) setAnalysisLoading(false);
@@ -702,8 +698,8 @@ function App() {
       if (!signal.aborted) {
         console.warn("Route unavailable", error);
         setRoutingError(routingVariant === "direct"
-          ? "Direkte Route ist derzeit nicht verfügbar. Bitte prüfen, ob der Direkt-Dienst läuft, und erneut versuchen."
-          : "Die Route konnte nicht berechnet werden. Bitte erneut versuchen.");
+          ? t('error.direct')
+          : t('error.route'));
       }
     } finally {
       if (!signal.aborted) setRoutingLoading(false);
@@ -723,7 +719,7 @@ function App() {
   const applyImport = () => {
     const value = pendingImport;
     if (!value) return;
-    const plan = value.plan.map((p, i) => ({ display_name: p.name || `Ort ${i + 1}`, place_id: -i - 1, lon: String(p.coordinates[0]), lat: String(p.coordinates[1]) }));
+    const plan = value.plan.map((p, i) => ({ display_name: p.name || t('place.numbered', { n: i + 1 }), place_id: -i - 1, lon: String(p.coordinates[0]), lat: String(p.coordinates[1]) }));
     setIsNavigating(false); setImported(value); setRouteName(value.name);
     setStartPosition(plan[0]); setStops(plan.slice(1, -1)); setEndPosition(plan[plan.length - 1]);
     setPendingImport(null); setImportError('');
@@ -733,7 +729,7 @@ function App() {
     if (!id) return;
     const controller = new AbortController();
     fetch(`${process.env.REACT_APP_BACKEND_URL || ''}/shared_routes/${id}`, { signal: controller.signal })
-      .then(async r => { if (!r.ok) throw new Error(r.status === 404 || r.status === 410 ? 'Dieser Link ist abgelaufen oder nicht mehr verfügbar.' : 'Route konnte nicht geladen werden. Bitte die Seite erneut öffnen.'); return r.json(); })
+      .then(async r => { if (!r.ok) throw new Error(r.status === 404 || r.status === 410 ? t('error.sharedExpired') : t('error.sharedLoad')); return r.json(); })
       .then(value => { if (!controller.signal.aborted) setPendingImport(validateTransfer(value)); })
       .catch(err => { if (!controller.signal.aborted) setImportError(err.message); });
     return () => controller.abort();
@@ -915,19 +911,19 @@ function App() {
 
     comfortElement = <div className="comfort-index">
       <div className="comfort-index-heading">
-        <span>Radl-Komfort</span>
+        <span>{t('comfort.title')}</span>
         <strong>{comfortInfo.sufficientCoverage && comfortInfo.index != null
           ? `${comfortInfo.index}/100`
-          : "nicht ausreichend bewertet"}</strong>
+          : t('comfort.insufficient')}</strong>
       </div>
-      <div className="comfort-bar" aria-label={`Radl-Komfort: ${comfortInfo.index == null ? "nicht ausreichend bewertet" : `${comfortInfo.index} von 100`}`}>
+      <div className="comfort-bar" aria-label={t('comfort.aria', { value: comfortInfo.index == null ? t('comfort.insufficient') : t('comfort.outOf', { index: comfortInfo.index }) })}>
         {categoryPercentages
           .filter(category => category.percentage > 0)
           .map(category => <Tooltip
             key={category.key}
             arrow
             placement="top"
-            title={`${category.label}: ${category.percentage} %`}
+            title={`${t(category.labelKey)}: ${t('common.percent', { value: category.percentage })}`}
           >
             <div
               onTouchStart={() => setHighlightComfort(category.key)}
@@ -939,12 +935,12 @@ function App() {
           </Tooltip>)}
       </div>
       <small>
-        {comfortInfo.coverage} % der Route bewertet ·{" "}
+        {t('comfort.coverage', { coverage: comfortInfo.coverage })} ·{" "}
         <Link
           href="https://www.munichways.de/berwertungskriterien-radwege/"
           target="_blank"
           rel="noreferrer"
-        >Erläuterung</Link>
+        >{t('comfort.explanation')}</Link>
       </small>
     </div>;
   }
@@ -997,22 +993,22 @@ function App() {
   const routeMetaElement = routeMetadata ? (
     <div id="route-metadata">
       <div id="route-header" className="route-meta-heading">
-        Berechnete Route
+        {t('route.calculated')}
       </div>
       <div id="route-duration" className="route-meta">
-        <div id="route-duration-key">Geschätzte Dauer</div>
+        <div id="route-duration-key">{t('route.duration')}</div>
         <div id="route-duration-value">
           {routeMetadata && imported?.version !== 0
-            ? `${Math.round(routeMetadata.duration / 60)} Minuten`
-            : "unbekannt"}
+            ? t('route.minutes', { minutes: Math.round(routeMetadata.duration / 60) })
+            : t('common.unknownLower')}
         </div>
       </div>
       <div id="route-distance" className="route-meta">
-        <div id="route-distance-key">Gesamtdistanz</div>
+        <div id="route-distance-key">{t('route.distance')}</div>
         <div id="route-distance-value">
           {routeMetadata
             ? displayDistance(routeMetadata.distance)
-            : "unbekannt"}
+            : t('common.unknownLower')}
         </div>
       </div>
     </div>
@@ -1149,28 +1145,28 @@ function App() {
               sx={{ textTransform: "none" }}
               onClick={() => routeFromHere(contextMenuPosition)}
             >
-              Route von hier
+              {t('route.from')}
             </Button>
             <Button
               color="primary"
               sx={{ textTransform: "none" }}
               onClick={() => routeToHere(contextMenuPosition)}
             >
-              Route hierhin
+              {t('route.to')}
             </Button>
             <Button color="primary" sx={{ textTransform: "none" }}
               disabled={stops.length >= MAX_STOPS}
               onClick={() => stopHere(contextMenuPosition)}>
-              Zwischenziel setzen
+              {t('route.addStop')}
             </Button>
             <StreetDetailsControl mode={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} query={contextMenuPosition} onHighlight={setHighlightedStreet} />
           </div>
 
-        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel="Dezent" />
+        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')} />
 
-        <Tooltip title="Legende">
+        <Tooltip title={t('legend.title')}>
           <IconButton
-            aria-label="Legende öffnen"
+            aria-label={t('legend.open')}
             onClick={() => setShowLegend(true)}
             sx={{
               position: "absolute",
@@ -1194,14 +1190,14 @@ function App() {
               <MenuOpen sx={{ transform: "scaleX(-1);" }} />
             </Fab>
             {isNavigating ?
-              <Tooltip title="Gesamte Route anzeigen">
+              <Tooltip title={t('route.fullRoute')}>
                 <Fab color="primary" onClick={() => {
                   setIsNavigating(false);
                   showFullRoute();
                 }} style={{ position: "absolute", top: 15, left: 85, zIndex: 1 }}>
                   <FitScreen />
                 </Fab></Tooltip> :
-              <Tooltip title="Starte interaktive Navigation">
+              <Tooltip title={t('route.startInteractive')}>
                 <Fab color="primary" onClick={() => setIsNavigating(true)} style={{ position: "absolute", top: 15, left: 85, zIndex: 1 }}>
                   <Directions />
                 </Fab>
@@ -1241,22 +1237,27 @@ function App() {
               <img src="logo.svg" alt="RadlNavi Logo" />
               <img src="logo-munichways.svg" alt="MunichWays Logo" />
             </div>
-            <IconButton aria-label="Menü ausblenden" size="small" onClick={() => setMenuMinimized(true)}>
+            <ToggleButtonGroup size="small" exclusive value={lang} aria-label={t('language.label')}
+              onChange={(_, next) => { if (next) chooseLanguage(next); }}>
+              {LANGUAGES.map(code => <ToggleButton key={code} value={code} aria-label={t(`language.${code}`)}
+                lang={code} sx={{ py: 0.25, px: 1 }}>{code.toUpperCase()}</ToggleButton>)}
+            </ToggleButtonGroup>
+            <IconButton aria-label={t('menu.hide')} size="small" onClick={() => setMenuMinimized(true)}>
               <MenuOpen />
             </IconButton>
           </header>
-          <Typography className="planner-tagline">Fahrradnavigation für München und Umgebung</Typography>
+          <Typography className="planner-tagline">{t('menu.tagline')}</Typography>
           <div className="routing">
             {routingVariant === "direct" && (
               <Typography role="status" style={{padding: "8px 16px", fontWeight: "bold", background: "#e3f2fd"}}>
-                Direkte Route (Testmodus)
+                {t('menu.directTest')}
               </Typography>
             )}
-            <Button component="label" className="planner-import" size="small">GPX importieren
+            <Button component="label" className="planner-import" size="small">{t('gpx.import')}
               <input hidden type="file" accept=".gpx,application/gpx+xml" onChange={async e => {
                 const file = e.target.files?.[0]; e.target.value = '';
                 if (!file) return;
-                try { if (file.size > MAX_TRANSFER_BYTES) throw new Error('GPX-Datei ist zu groß (maximal 4 MB).'); setPendingImport(readTransferGpx(await file.text())); setImportError(''); }
+                try { if (file.size > MAX_TRANSFER_BYTES) throw new Error(t('transfer.gpxTooLarge')); setPendingImport(readTransferGpx(await file.text())); setImportError(''); }
                 catch (err) { setImportError(err.message); }
               }} />
             </Button>
@@ -1288,17 +1289,17 @@ function App() {
                   }
                   size="small"
                   sx={{ flex: 1, minWidth: 0 }}
-                  noOptionsText={"Für Vorschläge Adresse eingeben ..."}
+                  noOptionsText={t('place.searchHint')}
                   renderInput={(params) => (
                       <TextField
                           {...params}
-                          label="Startposition"
+                          label={t('place.start')}
                           variant="outlined"
                           fullWidth
                       />
                   )}
               />
-              <Tooltip title="Aktuelle Position ermitteln und als Start setzen" arrow>
+              <Tooltip title={t('place.useCurrent')} arrow>
                 <IconButton color="primary"
                             onClick={() => navigator.geolocation.getCurrentPosition(setCurrentPositionAsStart)}><LocationSearching/></IconButton>
               </Tooltip>
@@ -1331,17 +1332,17 @@ function App() {
                   }
                   size="small"
                   sx={{ flex: 1, minWidth: 0 }}
-                  noOptionsText={"Für Vorschläge Adresse eingeben ..."}
+                  noOptionsText={t('place.searchHint')}
                   renderInput={(params) => (
                       <TextField
                           {...params}
-                          label="Ziel"
+                          label={t('place.destination')}
                           variant="outlined"
                           fullWidth
                       />
                   )}
               />
-              <Tooltip title="Route umkehren" placement="top" arrow>
+              <Tooltip title={t('route.reverse')} placement="top" arrow>
                 <IconButton disabled={startPosition == null || endPosition == null} color="primary" onClick={() => {
                   const tmp = startPosition;
                   setStartPosition(endPosition);
@@ -1352,63 +1353,63 @@ function App() {
             </div>
             {routingError && <Typography role="alert" color="error" sx={{m: 2}}>{routingError}</Typography>}
             {analysisError && <Typography role="status" sx={{m: 2}}>{analysisError}</Typography>}
-            {routingError && <Button onClick={() => setEndPosition({...endPosition})}>Erneut versuchen</Button>}
-            <TextField label="Routenname" value={routeName} onChange={e => setRouteName(e.target.value)} inputProps={{ maxLength: 200 }} size="small" />
+            {routingError && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
+            <TextField label={t('route.name')} value={routeName} onChange={e => setRouteName(e.target.value)} inputProps={{ maxLength: 200 }} size="small" />
             {routeMetaElement}
             {route && map ? <Button variant="contained" startIcon={<CenterFocusWeak/>}
-                onClick={showFullRoute}>Route anzeigen</Button> : null}
+                onClick={showFullRoute}>{t('route.show')}</Button> : null}
             {(routingLoading || analysisLoading) ? <LinearProgress sx={{height: 4, borderRadius: 4}}/> : null}
             {comfortElement}
             <div className="planner-actions">
               {route != null ? <Button variant="outlined" onClick={exportGpx}
                   disabled={!transfer && imported?.version !== 0} startIcon={<Download/>}>
-                GPX herunterladen
+                {t('gpx.download')}
               </Button> : null}
               <RouteShare transfer={transfer} />
             </div>
             <details className="planner-more">
-              <summary>Mehr</summary>
+              <summary>{t('menu.more')}</summary>
               <div className="planner-more-content">
                 {route != null && imported?.version !== 0 ? <Button variant="outlined"
-                    onClick={startNavigation} startIcon={<PlayArrow/>}>Navigation starten</Button> : null}
-                {surfacesElement && <section aria-label="Untergrund">
-                  <Typography variant="subtitle2">Untergrund</Typography>
+                    onClick={startNavigation} startIcon={<PlayArrow/>}>{t('route.startNavigation')}</Button> : null}
+                {surfacesElement && <section aria-label={t('menu.surface')}>
+                  <Typography variant="subtitle2">{t('menu.surface')}</Typography>
                   {surfacesElement}
                 </section>}
-                {illuminatedElement && <section aria-label="Beleuchtung">
-                  <Typography variant="subtitle2">Beleuchtung</Typography>
+                {illuminatedElement && <section aria-label={t('menu.lighting')}>
+                  <Typography variant="subtitle2">{t('menu.lighting')}</Typography>
                   {illuminatedElement}
                 </section>}
-                <TextField select size="small" fullWidth label="Bewertungen" value={streetNetworkMode}
+                <TextField select size="small" fullWidth label={t('menu.ratings')} value={streetNetworkMode}
                     SelectProps={{ native: true }} InputLabelProps={{ shrink: true }}
                     onChange={event => setStreetNetworkMode(event.target.value as StreetNetworkMode | 'none')}>
-                    <option value="all">Alle Bewertungen</option>
-                    <option value="priority">RadlVorrang-Netz</option>
-                    <option value="none">Keine Bewertungen</option>
+                    <option value="all">{t('menu.ratingsAll')}</option>
+                    <option value="priority">{t('menu.ratingsPriority')}</option>
+                    <option value="none">{t('menu.ratingsNone')}</option>
                   </TextField>
                   <PriorityNetworkLayer map={map} visible={streetNetworkMode !== 'none'}
                     source={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} />
                 <FormControlLabel sx={{ m: 0, mt: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider' }} control={<Checkbox size="small" checked={showDistricts}
-                  onChange={(_, checked) => setShowDistricts(checked)} />} label="Stadtbezirke" />
+                  onChange={(_, checked) => setShowDistricts(checked)} />} label={t('menu.districts')} />
                 {showDistricts && <Typography variant="caption" color="text.secondary">
-                  BA-Nummern ab Zoom 12. Namen beim Darüberfahren, Bezirksinfos per Klick.
+                  {t('menu.districtsHint')}
                 </Typography>}
                 <DistrictLayer map={map} visible={showDistricts} streetSelection={contextMenuPosition || highlightedStreet} />
-                <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>Hinweise prüfen</Button>
+                <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>{t('menu.checkInstructions')}</Button>
                 <Link component="button" underline="hover" onClick={() => setShowAbout(true)}>
-                  Über RadlNavi
+                  {t('menu.about')}
                 </Link>
                 <Link href="mailto:mail@munichways.de?subject=Feedback%20zu%20RadlNavi" underline="hover">
-                  Feedback geben
+                  {t('menu.feedback')}
                 </Link>
                 <Link component="button" underline="hover" onClick={() => setShowImpressum(true)}>
-                  Impressum und Datenschutzerklärung
+                  {t('menu.imprint')}
                 </Link>
                 <div className="planner-versions">
-                  <strong>Versionen: </strong>
+                  <strong>{t('menu.versions')}</strong>
                   <VersionLink label="FE" version={process.env.REACT_APP_VERSION || "local"}
                                commit={process.env.REACT_APP_COMMIT}/>
-                  {versionInfo == null ? <span> · BE/Routing werden geladen</span> : <>
+                  {versionInfo == null ? <span>{t('menu.versionsLoading')}</span> : <>
                     <span> · </span><VersionLink label="BE" version={versionInfo.backend} commit={versionInfo.backendCommit}/>
                     <span> · </span><VersionLink label="Routing" version={versionInfo.routing} commit={versionInfo.routingCommit}/>
                     <span> · OSRM {versionInfo.osrm}</span>
@@ -1435,9 +1436,9 @@ function App() {
               setGpsMode(newGpsMode);
           }}
           >
-            <ToggleButton size="small" value="gps_off"><Tooltip title="Kein GPS auf Karte anzeigen"><GpsOff /></Tooltip></ToggleButton>
-            <ToggleButton size="small" value="gps_not_fixed"><Tooltip title="GPS auf Karte anzeigen"><GpsNotFixed /></Tooltip></ToggleButton>
-            <ToggleButton size="small" value="gps_fixed"><Tooltip title="GPS auf Karte anzeigen und verfolgen"><GpsFixed /></Tooltip></ToggleButton>
+            <ToggleButton size="small" value="gps_off"><Tooltip title={t('gps.off')}><GpsOff /></Tooltip></ToggleButton>
+            <ToggleButton size="small" value="gps_not_fixed"><Tooltip title={t('gps.show')}><GpsNotFixed /></Tooltip></ToggleButton>
+            <ToggleButton size="small" value="gps_fixed"><Tooltip title={t('gps.follow')}><GpsFixed /></Tooltip></ToggleButton>
           </ToggleButtonGroup>
         </div>
 
@@ -1469,7 +1470,7 @@ function App() {
             color: "white",
             textAlign: "center",
           }}>
-              Ankunft in <b>etwa {Math.ceil(nextNavigationStep.remainingDuration / 60)} min</b> ({Math.round(nextNavigationStep.remainingDistance / 100) / 10} km)
+              {t('route.arrivalIn')} <b>{t('route.aboutMinutes', { minutes: Math.ceil(nextNavigationStep.remainingDuration / 60) })}</b> ({(Math.round(nextNavigationStep.remainingDistance / 100) / 10).toLocaleString(locale())} km)
           </div> : null}
       
           {nextNavigationStep.maneuver.type != "arrive" && nextNavigationStep.maneuver?.modifier == null ? <div style={{ flexGrow: 1 }}></div> :
@@ -1515,8 +1516,8 @@ function App() {
           />
           {inspectedStep?.maneuver?.location && <Marker icon={endMarkerIcon}
             position={[inspectedStep.maneuver.location[1], inspectedStep.maneuver.location[0]]}>
-            <Popup>Prüfhinweis: {inspectedStep.maneuver.type} / {inspectedStep.maneuver.modifier || '—'}
-              <button onClick={() => { setInspectedStep(null); setShowRouteInspector(true); }}>Zur Prüfliste</button>
+            <Popup>{t('inspect.popup')}: {inspectedStep.maneuver.type} / {inspectedStep.maneuver.modifier || '—'}
+              <button onClick={() => { setInspectedStep(null); setShowRouteInspector(true); }}>{t('inspect.backToList')}</button>
             </Popup>
           </Marker>}
           {inspectedStep?.geometry?.type === 'LineString' && <Polyline color="#d65a00" weight={7}
@@ -1571,7 +1572,7 @@ function App() {
           rotationOrigin={"center center"}
         ></RotatedMarker> : null}
           {stops.map((p, i) => p && <Marker key={`stop-${i}`} draggable position={[Number(p.lat), Number(p.lon)]}
-            eventHandlers={{ dragend: e => { const pos = e.target.getLatLng(); setStops(stops.map((s, j) => j === i ? { ...s, lat: String(pos.lat), lon: String(pos.lng) } : s)); } }}><Popup>Zwischenziel {i + 1}: {p.display_name}</Popup></Marker>)}
+            eventHandlers={{ dragend: e => { const pos = e.target.getLatLng(); setStops(stops.map((s, j) => j === i ? { ...s, lat: String(pos.lat), lon: String(pos.lng) } : s)); } }}><Popup>{t('stops.label', { n: i + 1 })}: {p.display_name}</Popup></Marker>)}
           {pendingImport && <Polyline color="#0057D9" dashArray="8 6" positions={pendingImport.response.routes[0].geometry.coordinates.map(p => [p[1], p[0]])} />}
           {route != null && startPosition != null && endPosition != null
             ? drawRoute(route)
@@ -1598,20 +1599,20 @@ function App() {
             top: "20vh",
             left: "50%",
             transform: "translateX(-50%)"
-          }} onClick={() => routeFromHere(lineToRoute[0])}>Route neu berechnen</Button>
+          }} onClick={() => routeFromHere(lineToRoute[0])}>{t('route.recalculate')}</Button>
       }
 
       <Dialog open={Boolean(pendingImport)} onClose={() => setPendingImport(null)}>
-        <DialogTitle>Route übernehmen?</DialogTitle>
+        <DialogTitle>{t('import.title')}</DialogTitle>
         <DialogContent>{pendingImport && <>
-          <p>{pendingImport.name} · {(pendingImport.response.routes[0].distance / 1000).toFixed(1)} km · {pendingImport.plan.length - 2} {pendingImport.plan.length === 3 ? 'Zwischenziel' : 'Zwischenziele'}</p>
-          <p>Die gestrichelte Linie zeigt die Originalstrecke. {pendingImport.version === 1 ? 'Die Route enthält Abbiegehinweise.' : 'Track ohne Abbiegehinweise und Fahrzeit.'}</p>
-          <p>Importierte Originalstrecke: Änderungen an den Orten berechnen eine neue Route.</p>
-          <p>GPX herunterladen und in der MunichWays App importieren.</p>
-          <p>MunichWays installieren: <a href="https://play.google.com/store/apps/details?id=com.munichways.app">Android</a> · <a href="https://apps.apple.com/app/id1534934984">iPhone</a>.</p>
-          <Button onClick={() => download(gpxFilename(pendingImport.name), pendingImport.version === 1 ? transferGpx(pendingImport) : trackGpx(pendingImport.name, pendingImport.response.routes[0].geometry.coordinates, pendingImport.plan))}>GPX herunterladen</Button>
+          <p>{pendingImport.name} · {(pendingImport.response.routes[0].distance / 1000).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km · {pendingImport.plan.length - 2} {pendingImport.plan.length === 3 ? t('import.stop') : t('import.stops')}</p>
+          <p>{t('import.dashed')} {pendingImport.version === 1 ? t('import.withInstructions') : t('import.trackOnly')}</p>
+          <p>{t('import.original')}</p>
+          <p>{t('import.app')}</p>
+          <p>{t('import.install')} <a href="https://play.google.com/store/apps/details?id=com.munichways.app">Android</a> · <a href="https://apps.apple.com/app/id1534934984">iPhone</a>.</p>
+          <Button onClick={() => download(gpxFilename(pendingImport.name), pendingImport.version === 1 ? transferGpx(pendingImport) : trackGpx(pendingImport.name, pendingImport.response.routes[0].geometry.coordinates, pendingImport.plan))}>{t('gpx.download')}</Button>
         </>}</DialogContent>
-        <DialogActions><Button onClick={() => setPendingImport(null)}>Abbrechen</Button><Button onClick={applyImport}>Übernehmen</Button></DialogActions>
+        <DialogActions><Button onClick={() => setPendingImport(null)}>{t('common.cancel')}</Button><Button onClick={applyImport}>{t('import.apply')}</Button></DialogActions>
       </Dialog>
       <RouteInspector open={showRouteInspector} onClose={() => setShowRouteInspector(false)}
         route={route} variant={routingVariant} onMap={step => {
@@ -1622,10 +1623,10 @@ function App() {
       <AboutDialog open={showAbout} onClose={() => setShowAbout(false)} />
 
       <Dialog open={showLegend} onClose={() => setShowLegend(false)}>
-        <DialogTitle>Bewertungen</DialogTitle>
+        <DialogTitle>{t('menu.ratings')}</DialogTitle>
         <DialogContent>
-          {RATING_LEGEND.map(({color, label, dashed}) => (
-            <div key={label} style={{display: "flex", alignItems: "center", gap: 12, margin: "12px 0"}}>
+          {RATING_LEGEND.map(({color, labelKey, dashed}) => (
+            <div key={labelKey} style={{display: "flex", alignItems: "center", gap: 12, margin: "12px 0"}}>
               <span style={{
                 display: "inline-block",
                 width: 54,
@@ -1634,19 +1635,28 @@ function App() {
                   ? `repeating-linear-gradient(to right, ${color} 0 8px, transparent 8px 13px)`
                   : color,
               }} />
-              <Typography>{label}</Typography>
+              <Typography>{t(labelKey)}</Typography>
             </div>
           ))}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setShowLegend(false)}>Schließen</Button>
+          <Button onClick={() => setShowLegend(false)}>{t('common.close')}</Button>
         </DialogActions>
       </Dialog>
 
       <Dialog open={showImpressum}>
-        <DialogTitle>Impressum und Datenschutzerklärung</DialogTitle>
+        <DialogTitle>{t('menu.imprint')}</DialogTitle>
         <DialogContent>
-          <DialogContentText>
+          {lang === 'en' ? <DialogContentText>
+            RadlNavi is provided and developed by MunichWays.<br /><br />
+            Florian Schnell developed the original <a href="https://www.radlnavi.de"
+              target="_blank" rel="noreferrer">RadlNavi</a>.<br /><br />
+            All information on data protection and the responsible body is in the <a
+              href="https://www.munichways.de/datenschutzerklaerung-app/"
+              target="_blank" rel="noreferrer">privacy policy for the MunichWays app</a> (German).<br /><br />
+            The <a href="https://www.munichways.de/nutzungbedingungen-app/"
+              target="_blank" rel="noreferrer">terms of use for the MunichWays app</a> (German) also apply.
+          </DialogContentText> : <DialogContentText>
             RadlNavi wird von MunichWays angeboten und weiterentwickelt.<br /><br />
             Florian Schnell hat das ursprüngliche <a href="https://www.radlnavi.de"
               target="_blank" rel="noreferrer">RadlNavi</a> entwickelt.<br /><br />
@@ -1655,10 +1665,10 @@ function App() {
               target="_blank" rel="noreferrer">Datenschutzerklärung für die MunichWays App</a>.<br /><br />
             Ergänzend gelten die <a href="https://www.munichways.de/nutzungbedingungen-app/"
               target="_blank" rel="noreferrer">Nutzungsbedingungen für die MunichWays App</a>.
-          </DialogContentText>
+          </DialogContentText>}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setShowImpressum(false)}>Schließen</Button>
+          <Button onClick={() => setShowImpressum(false)}>{t('common.close')}</Button>
         </DialogActions>
       </Dialog>
     </ThemeProvider >

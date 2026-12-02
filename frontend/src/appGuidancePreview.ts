@@ -1,6 +1,8 @@
-/** Route-only German preview, following Flutter VoiceGuidance's text rules.
- * GPS recovery, offset filtering and actual speech timing are not simulated.
+/** Route-only preview, following Flutter VoiceGuidance's text rules, in the UI
+ * language (#37). GPS recovery, offset filtering and actual speech timing are not simulated.
  */
+import { language, MessageKey, t } from './i18n';
+
 export type PreviewRow = {
   step: any; at: number; instruction: string; legIndex: number; stepIndex: number;
   detectedWayType?: 'road' | 'cycleway' | null;
@@ -63,11 +65,18 @@ function junctions(route: any): any[] {
   return result;
 }
 
-const directions: Record<string, string> = {
-  uturn: 'wenden', 'sharp right': 'scharf rechts abbiegen', 'slight right': 'leicht rechts halten',
-  right: 'rechts abbiegen', 'sharp left': 'scharf links abbiegen',
-  'slight left': 'leicht links halten', left: 'links abbiegen',
+const directions: Record<string, MessageKey> = {
+  uturn: 'preview.uturn', 'sharp right': 'preview.sharpRight', 'slight right': 'preview.slightRight',
+  right: 'preview.right', 'sharp left': 'preview.sharpLeft',
+  'slight left': 'preview.slightLeft', left: 'preview.left',
 };
+// Short forms for "then …"; German drops the verb, as the app does.
+const compactEnglish: Record<string, string> = {
+  uturn: 'U-turn', 'sharp right': 'sharp right', 'slight right': 'slightly right', right: 'right',
+  'sharp left': 'sharp left', 'slight left': 'slightly left', left: 'left',
+};
+/** Catalog texts come in German and English. */
+const catalog = (text: any): string | undefined => text?.[language()] || text?.de;
 function wayType(step: any): 'road' | 'cycleway' | null {
   if (step.mode !== 'cycling') return null;
   const classes = step.intersections?.[0]?.classes || [];
@@ -77,18 +86,21 @@ function wayType(step: any): 'road' | 'cycleway' | null {
 function action(row: PreviewRow, compact = false): string {
   const m = row.step.maneuver || {};
   const roundabout = ['roundabout', 'rotary', 'roundabout turn'].includes(m.type);
-  let text = directions[m.modifier] || 'geradeaus weiterfahren';
+  const english = language() === 'en';
+  let text = t(directions[m.modifier] || 'preview.straight');
   if (roundabout) {
-    const ordinal = ['erste', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste'][m.exit - 1] || `${m.exit}.`;
-    text = m.exit ? `im Kreisverkehr die ${ordinal} Ausfahrt nehmen` : 'in den Kreisverkehr einfahren';
+    const ordinal = t('preview.ordinals').split(',')[m.exit - 1] || t('preview.ordinal', { n: m.exit });
+    text = m.exit ? t('preview.roundaboutExit', { ordinal }) : t('preview.roundaboutEnter');
   } else if (compact) {
-    text = text.replace(' abbiegen', '').replace(' halten', '').replace(' weiterfahren', '');
+    text = english ? compactEnglish[m.modifier] || 'straight on'
+      : text.replace(' abbiegen', '').replace(' halten', '').replace(' weiterfahren', '');
   }
   const name = (row.step.name || '').trim().replace(/\s+/g, ' ');
   if (!compact && wayType(row.step) === 'road' && name) {
+    if (english) return `${text} onto ${name}`;
     return `${text}, ${/(ring|platz|weg|brücke|damm)$/i.test(name) ? 'auf' : 'in'} ${name}`;
   }
-  return text + (row.detectedWayType ? `, auf ${row.detectedWayType === 'road' ? 'Straße' : 'Radweg'}` : '');
+  return text + (row.detectedWayType ? `, ${t(row.detectedWayType === 'road' ? 'preview.onRoad' : 'preview.onCycleway')}` : '');
 }
 
 /** Keep raw rows visible; add macro prompts and explicitly mark quiet steps. */
@@ -106,15 +118,15 @@ export function appGuidancePreview(route: any, raw: PreviewRow[]) {
     let speech: string | undefined;
     let text: string;
     if (suppressed.has(`${row.legIndex}-${row.stepIndex}`)) {
-      text = 'Keine Einzelansage – innerhalb der großen Kreuzung.';
+      text = t('preview.insideJunction');
     } else if (type === 'depart') {
-      text = 'Startvorschau abhängig von Startposition und nächstem Manöver.';
+      text = t('preview.depart');
     } else if (type === 'arrive') {
       speech = row.legIndex < (route.legs?.length || 1) - 1
-        ? `Du hast das Zwischenziel ${row.legIndex + 1} erreicht.` : 'Du hast das Ziel erreicht.';
+        ? t('preview.arriveStop', { n: row.legIndex + 1 }) : t('preview.arrive');
       text = speech;
     } else if (!relevant(row)) {
-      text = 'Keine reguläre Abbiegeansage (gefiltertes Manöver).';
+      text = t('preview.filtered');
     } else {
       const next = maneuvers[maneuvers.indexOf(row) + 1];
       const nextJunction = approved.filter(j => j.legIndex === row.legIndex &&
@@ -123,33 +135,35 @@ export function appGuidancePreview(route: any, raw: PreviewRow[]) {
       const gap = (nextJunction?.entry.distanceAlongRouteMeters ?? next?.at ?? Infinity) - row.at;
       const linked = gap > 0 && gap <= 75;
       const close = linked && !nextJunction && gap <= 35;
-      const following = nextJunction ? sentence(nextJunction.instruction?.advance.de || nextJunction.sequence?.advance.de ||
-        (nextJunction.movement === 'straight' ? 'an der großen Kreuzung geradeaus fahren' : 'an der großen Kreuzung links abbiegen'))
+      const following = nextJunction ? sentence(catalog(nextJunction.instruction?.advance) || catalog(nextJunction.sequence?.advance) ||
+        t(nextJunction.movement === 'straight' ? 'preview.junctionStraight' : 'preview.junctionLeft'))
         .replace(/[.!?]+$/, '') : next ? action(next,true) : '';
       const followingAction = following.charAt(0).toLowerCase() + following.slice(1);
-      speech = `Hier ${action(row, close)}${linked ? `, danach ${close ? 'sofort ' : ''}${followingAction}` : ''}.`;
-      text = `60 m / hier ${speech.slice('Hier '.length)}`;
+      const here = t('preview.here');
+      speech = `${here} ${action(row, close)}${linked ? `, ${t('preview.then')} ${close ? `${t('preview.immediately')} ` : ''}${followingAction}` : ''}.`;
+      text = `60 m / ${t('preview.hereLower')} ${speech.slice(here.length + 1)}`;
     }
     return { ...row, appInstruction: text, appSpeech: speech };
   });
   let previousExit = 0;
   approved.sort((a, b) => a.entry.distanceAlongRouteMeters - b.entry.distanceAlongRouteMeters).forEach(j => {
-    const advance = sentence(j.instruction?.advance.de || j.sequence?.advance.de || (j.movement === 'straight'
-      ? 'an der großen Kreuzung geradeaus fahren' : 'an der großen Kreuzung links abbiegen'));
+    const advance = sentence(catalog(j.instruction?.advance) || catalog(j.sequence?.advance) ||
+      t(j.movement === 'straight' ? 'preview.junctionStraight' : 'preview.junctionLeft'));
     const entry = j.entry.distanceAlongRouteMeters;
     const add = (key: string, at: number, location: number[], speech: string, context: string, alternative?: string, display?: string) => {
       rows.push({ at, step: { distance: 0, name: '', maneuver: { type: 'junction preview', location } },
         legIndex: j.legIndex, stepIndex: -1, previewKey: `${j.occurrenceId}-${key}`, instruction: '—',
-        appSpeech: speech, appInstruction: alternative ? `${speech} Alternative Anfahrt: ${alternative}` : speech,
+        appSpeech: speech, appInstruction: alternative ? `${speech} ${t('preview.alternative', { text: alternative })}` : speech,
         context, appDisplay: display });
     };
     const firstAt = Math.max(previousExit, entry - 120);
-    const display = j.instruction?.display.de || j.sequence?.display.de || `große Kreuzung ${j.movement === 'straight' ? 'geradeaus' : 'links'}`;
-    add('advance', firstAt, j.entry.location, advance, '120/40 m vor Beginn der Kreuzung',
+    const display = catalog(j.instruction?.display) || catalog(j.sequence?.display) ||
+      t(j.movement === 'straight' ? 'preview.displayStraight' : 'preview.displayLeft');
+    add('advance', firstAt, j.entry.location, advance, t('preview.advanceContext'),
       undefined, `120/40 m ${display}`);
     j.sequence?.checkpoints.forEach((cp: any) => add(cp.id, cp.anchor.distanceAlongRouteMeters,
-      cp.anchor.location, cp.instruction.de, 'Interner Sonderhinweis; geplant bis 12 m vor der Stelle, GPS-/richtungsabhängig',
-      cp.alignedInstruction?.de));
+      cp.anchor.location, catalog(cp.instruction)!, t('preview.checkpointContext'),
+      catalog(cp.alignedInstruction)));
     previousExit = j.exit.distanceAlongRouteMeters;
   });
   rows.sort((a, b) => a.at - b.at || Number(!!b.previewKey) - Number(!!a.previewKey));

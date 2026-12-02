@@ -1,5 +1,6 @@
 import { createStreetDetailsWorker } from './createStreetDetailsWorker';
 import { StreetManifest, StreetNetworkMode, StreetProperties, StreetSearchResult, streetDetailGroup } from './streetDetails';
+import { t } from './i18n';
 
 const aborted = () => new DOMException('Abgebrochen', 'AbortError');
 type Pending = { resolve: (result: StreetSearchResult) => void; reject: (error: Error) => void; cleanup: () => void };
@@ -50,10 +51,10 @@ export class StreetDetailsClient {
       try {
         const response = await fetch(`/street-details/${manifest.snapshot}/details/${group}.json`, { signal: controller.signal });
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-          throw new Error('Die Streckendetails sind nicht verfügbar. Bitte erneut versuchen; bei einem neuen Datenstand die Seite neu laden.');
+          throw new Error(t('street.unavailable'));
         }
         const body = await response.json();
-        if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Ungültige Streckendetails.');
+        if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error(t('street.invalid'));
         entries = body;
         if (signal.aborted) throw aborted();
         if (this.groups.size >= 8) this.groups.delete(this.groups.keys().next().value);
@@ -70,7 +71,7 @@ export class StreetDetailsClient {
         && ['', '-'].includes(String(properties.osm_id ?? '').trim()));
     if (!properties || !matchesId || Object.values(properties).some(v => v !== null && typeof v !== 'string' && typeof v !== 'number')) {
       this.groups.delete(key);
-      throw new Error('Für diese Strecke fehlen gültige Details.');
+      throw new Error(t('street.missing'));
     }
     return properties;
   }

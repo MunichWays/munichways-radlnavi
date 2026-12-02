@@ -4,11 +4,14 @@ import { StreetCandidate, StreetFeature, StreetNetworkMode, StreetProperties, St
 import { StreetDetailsClient } from './streetDetailsClient';
 import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
+import { language, MessageKey, t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 export type StreetQuery = { lat: number; lng: number; zoom: number };
 type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature | null) => void; mode?: StreetNetworkMode };
 
 function DetailFields({ properties: p }: { properties: StreetProperties }) {
+  useLanguage();
   const rating = streetRating(p);
   const row = (label: string, value: unknown) => {
     const text = streetText(value);
@@ -27,25 +30,25 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
   return <>
     <h3 className="street-detail-name">{streetName(p)}</h3>
     <p><span className="street-rating-dot" style={{ backgroundColor: rating.color }} />{rating.label}
-      {rating.bicycleClass !== undefined && ` · OSM-Fahrradbewertung: ${streetOsmText('osm_class_bicycle', rating.bicycleClass)}`}</p>
+      {rating.bicycleClass !== undefined && ` · ${t('street.osmRating', { value: streetOsmText('osm_class_bicycle', rating.bicycleClass) || '' })}`}</p>
     {streetText(p.osm_name) && streetText(p.munichways_name) && <dl>
       {row('OSM', p.osm_name)}{row('MunichWays', p.munichways_name)}
     </dl>}
-    {section('Ist-Zustand', [
-      row('Ist-Situation', p.munichways_current), row('Beschreibung', p.munichways_description),
-      ...links('Strecke', p.munichways_route_link, true), row('RadlVorrangNetz', p.munichways_mw_rv_route),
-      row('Neuralgischer Punkt', p.munichways_neuralgic_point), row('Straßenart', streetOsmText('osm_highway', p.osm_highway)),
-      row('Oberfläche', streetOsmText('osm_surface', p.osm_surface)), row('Ebenheit', streetOsmText('osm_smoothness', p.osm_smoothness)), row('Fahrradregelung', streetOsmText('osm_bicycle', p.osm_bicycle)),
-      row('Zugang', streetOsmText('osm_access', p.osm_access)), row('Breite', streetWidth(p.osm_width)),
-      row('Beleuchtung', streetOsmText('osm_lit', p.osm_lit)),
+    {section(t('street.current'), [
+      row(t('street.currentSituation'), p.munichways_current), row(t('street.description'), p.munichways_description),
+      ...links(t('street.route'), p.munichways_route_link, true), row(t('street.priorityNetwork'), p.munichways_mw_rv_route),
+      row(t('street.neuralgic'), p.munichways_neuralgic_point), row(t('street.highway'), streetOsmText('osm_highway', p.osm_highway)),
+      row(t('street.surface'), streetOsmText('osm_surface', p.osm_surface)), row(t('street.smoothness'), streetOsmText('osm_smoothness', p.osm_smoothness)), row(t('street.bicycle'), streetOsmText('osm_bicycle', p.osm_bicycle)),
+      row(t('street.access'), streetOsmText('osm_access', p.osm_access)), row(t('street.width'), streetWidth(p.osm_width)),
+      row(t('street.lit'), streetOsmText('osm_lit', p.osm_lit)),
     ], true)}
-    {section('Forderungen und Netzplanung', [
-      row('Soll-Maßnahmen', p.munichways_target), ...links('Maßnahmen-Kategorie', p.munichways_measure_category_link),
-      row('Status-Umsetzung', p.munichways_status_implementation), row('Netztyp Planung', p.munichways_net_type_plan),
-      row('Netztyp Ziel', p.munichways_net_type_target), ...links('Bezirk', p.munichways_district_link),
+    {section(t('street.planning'), [
+      row(t('street.target'), p.munichways_target), ...links(t('street.measureCategory'), p.munichways_measure_category_link),
+      row(t('street.status'), p.munichways_status_implementation), row(t('street.netPlan'), p.munichways_net_type_plan),
+      row(t('street.netTarget'), p.munichways_net_type_target), ...links(t('street.district'), p.munichways_district_link),
     ])}
-    {section('Weitere Links', [...links('Weiterer Link', p.munichways_links), ...links('Mapillary', p.munichways_mapillary_link)])}
-    {section('Technische Angaben', [row('MunichWays-ID', p.munichways_id), row('OSM-ID', p.osm_id),
+    {section(t('street.moreLinks'), [...links(t('street.link'), p.munichways_links), ...links('Mapillary', p.munichways_mapillary_link)])}
+    {section(t('street.technical'), [row(t('street.mwId'), p.munichways_id), row(t('street.osmId'), p.osm_id),
       ...links('OpenStreetMap', /^\d+$/.test(String(p.osm_id)) ? `https://www.openstreetmap.org/way/${p.osm_id}` : undefined),
     ])}
   </>;
@@ -53,6 +56,9 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
 
 /** One owner for menu search, dialog loads and cancellation; route state is never touched. */
 export default function StreetDetailsControl({ query, onHighlight, mode = 'all' }: Props) {
+  useLanguage();
+  // Worker and client errors are German; English shows a general message (#37).
+  const message = (error: Error, fallback: MessageKey) => language() === 'de' && error.message ? error.message : t(fallback);
   const clientRef = useRef<StreetDetailsClient>();
   const [search, setSearch] = useState<StreetSearchResult | null>(null);
   const [windowSearch, setWindowSearch] = useState<StreetSearchResult | null>(null);
@@ -79,7 +85,7 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
     setSearchBusy(true);
     clientRef.current!.search(query.lat, query.lng, query.zoom, controller.signal, mode)
       .then(result => { if (!controller.signal.aborted) setSearch(result); })
-      .catch(error => { if (!controller.signal.aborted) setSearchError(error.message || 'Die Streckensuche ist fehlgeschlagen.'); })
+      .catch(error => { if (!controller.signal.aborted) setSearchError(message(error, 'street.searchFailed')); })
       .finally(() => { if (!controller.signal.aborted) setSearchBusy(false); });
     return () => controller.abort();
   }, [query, searchRetry, onHighlight, mode]);
@@ -92,7 +98,7 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
       setDetailBusy(true);
       clientRef.current!.details(windowSearch.manifest, selected.id, controller.signal)
         .then(p => { if (!controller.signal.aborted) setProperties(p); })
-        .catch(error => { if (!controller.signal.aborted) setDetailError(error.message || 'Die Streckendetails konnten nicht geladen werden.'); })
+        .catch(error => { if (!controller.signal.aborted) setDetailError(message(error, 'street.loadFailed')); })
         .finally(() => { if (!controller.signal.aborted) setDetailBusy(false); });
     }
     return () => controller.abort();
@@ -106,23 +112,23 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
   };
   return <>
     {query && <div className="street-menu-status" aria-live="polite">
-      {query.zoom < 14 ? <p>Für Streckendetails bitte hineinzoomen.</p> : searchBusy ? <p role="status">Streckendetails werden gesucht …</p> :
-        searchError ? <><p role="alert">{searchError}</p><Button onClick={() => setSearchRetry(v => v + 1)}>Streckensuche wiederholen</Button></> :
-          search && search.candidates.length ? <Button onClick={showDetails}>Details anzeigen</Button> : null}
+      {query.zoom < 14 ? <p>{t('street.zoomIn')}</p> : searchBusy ? <p role="status">{t('street.searching')}</p> :
+        searchError ? <><p role="alert">{searchError}</p><Button onClick={() => setSearchRetry(v => v + 1)}>{t('street.searchRetry')}</Button></> :
+          search && search.candidates.length ? <Button onClick={showDetails}>{t('street.show')}</Button> : null}
     </div>}
-    <FloatingMapWindow open={open} onClose={close} title="Streckendetails">
+    <FloatingMapWindow open={open} onClose={close} title={t('street.title')}>
         {properties && <MapillaryPreview properties={properties} />}
         {windowSearch && windowSearch.candidates.length > 1 && <>
-          <p>Mehrere Strecken an dieser Stelle. Bitte einen Abschnitt auswählen:</p>
-          <div className="street-candidates" role="group" aria-label="Streckenabschnitt auswählen">
+          <p>{t('street.several')}</p>
+          <div className="street-candidates" role="group" aria-label={t('street.choose')}>
             {windowSearch.candidates.map(candidate => <Button key={candidate.id} variant={selected?.id === candidate.id ? 'contained' : 'outlined'}
               aria-pressed={selected?.id === candidate.id} onClick={() => setSelected(candidate)}>
               {streetName(candidate.properties)} · {streetRating(candidate.properties).label} · OSM {candidate.id.slice(4)}
             </Button>)}
           </div>
         </>}
-        {detailBusy && <div role="status"><p>Streckendetails werden geladen …</p><LinearProgress /></div>}
-        {detailError && <Alert severity="error" action={<Button color="inherit" onClick={() => setDetailRetry(v => v + 1)}>Erneut versuchen</Button>}>{detailError}</Alert>}
+        {detailBusy && <div role="status"><p>{t('street.loading')}</p><LinearProgress /></div>}
+        {detailError && <Alert severity="error" action={<Button color="inherit" onClick={() => setDetailRetry(v => v + 1)}>{t('common.retry')}</Button>}>{detailError}</Alert>}
         {properties && <DetailFields properties={properties} />}
         {windowSearch && <p className="street-snapshot">{streetSourceLabel(windowSearch.manifest)}</p>}
     </FloatingMapWindow>

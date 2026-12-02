@@ -245,10 +245,23 @@ def aligned(a, b, reference):
     return scale > 0 and (x * rx + y * ry) / scale >= cos(radians(30))
 
 
-def crossings(line, ring):
-    hits, distance = [], 0.0
-    for index, (a, b) in enumerate(zip(line, line[1:])):
-        length = meters(a, b)
+def crossings(line, ring, index=None):
+    """Ordered polygon-boundary crossings along a line.
+
+    With a LegIndex of that line only segments near the ring are examined;
+    distances come from the same sequential sums, so results are identical.
+    """
+    if index is None:
+        lengths = [meters(a, b) for a, b in zip(line, line[1:])]
+        starts = cumulative(lengths)
+        candidates = range(len(lengths))
+    else:
+        lengths, starts = index.lengths, index.starts
+        candidates = index.segments_near(ring)
+    hits = []
+    for segment in candidates:
+        a, b = line[segment], line[segment + 1]
+        length, distance, index_value = lengths[segment], starts[segment], segment
         for c, d in zip(ring, ring[1:]):
             rx, ry, sx, sy = b[0] - a[0], b[1] - a[1], d[0] - c[0], d[1] - c[1]
             denominator = rx * sy - ry * sx
@@ -257,14 +270,73 @@ def crossings(line, ring):
             dx, dy = c[0] - a[0], c[1] - a[1]
             t, u = (dx * sy - dy * sx) / denominator, (dx * ry - dy * rx) / denominator
             if -1e-9 <= t <= 1 + 1e-9 and -1e-9 <= u <= 1 + 1e-9:
-                hits.append({"location": interpolate(a, b, t), "geometrySegmentIndex": index,
+                hits.append({"location": interpolate(a, b, t), "geometrySegmentIndex": index_value,
                     "segmentFraction": t, "distanceAlongLegMeters": distance + length * t})
-        distance += length
     ordered = []
     for hit in sorted(hits, key=lambda h: h["distanceAlongLegMeters"]):
         if not ordered or hit["distanceAlongLegMeters"] - ordered[-1]["distanceAlongLegMeters"] > 0.05:
             ordered.append(hit)
     return ordered
+
+
+def cumulative(lengths):
+    """Distance at the start of each segment, summed in route order."""
+    starts, distance = [], 0.0
+    for length in lengths:
+        starts.append(distance)
+        distance += length
+    return starts
+
+
+class LegIndex:
+    """Per-leg precomputation shared by all catalog movements (issue #54).
+
+    Matching used to measure the whole route once per movement (~800) and
+    intersect every route segment with every polygon. A coarse grid of the
+    segment bounding boxes limits that to segments near a junction; crossings
+    per polygon are computed once and copied for each of its movements.
+    """
+    CELL = 0.002  # degrees, roughly 150 x 220 m in Munich
+    MARGIN = 1e-7  # degrees; covers the 1e-9 parameter tolerance in crossings
+
+    def __init__(self, line):
+        self.line = line
+        self.lengths = [meters(a, b) for a, b in zip(line, line[1:])]
+        self.starts = cumulative(self.lengths)
+        self.total = sum(self.lengths)
+        self.low = [min(p[i] for p in line) for i in (0, 1)]
+        self.high = [max(p[i] for p in line) for i in (0, 1)]
+        self.boxes, self.grid, self.hits = [], {}, {}
+        for segment, (a, b) in enumerate(zip(line, line[1:])):
+            low = [min(a[i], b[i]) for i in (0, 1)]
+            high = [max(a[i], b[i]) for i in (0, 1)]
+            self.boxes.append((low, high))
+            for cell in self.cells(low, high):
+                self.grid.setdefault(cell, []).append(segment)
+
+    def cells(self, low, high):
+        # Segments longer than the pilot limit are rejected later by dense().
+        x0, y0 = (int(low[i] // self.CELL) for i in (0, 1))
+        x1, y1 = (int(high[i] // self.CELL) for i in (0, 1))
+        if (x1 - x0 + 1) * (y1 - y0 + 1) > 10000:
+            raise ValueError("Unexpected pilot segment length")
+        return ((x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1))
+
+    def segments_near(self, ring):
+        low = [min(p[i] for p in ring) - self.MARGIN for i in (0, 1)]
+        high = [max(p[i] for p in ring) + self.MARGIN for i in (0, 1)]
+        found = set()
+        for cell in self.cells(low, high):
+            found.update(self.grid.get(cell, ()))
+        return sorted(s for s in found if all(
+            self.boxes[s][0][i] <= high[i] and self.boxes[s][1][i] >= low[i] for i in (0, 1)))
+
+    def crossings(self, ring):
+        key = tuple(map(tuple, ring))
+        if key not in self.hits:
+            self.hits[key] = crossings(self.line, ring, self)
+        # Callers add route offsets to their hits; never share the dicts.
+        return [dict(hit, location=list(hit["location"])) for hit in self.hits[key]]
 
 
 def dense(line):
@@ -336,7 +408,7 @@ def leg_geometry(leg):
     return line, step_locations, step_distances
 
 
-def match_leg(leg, config, geometry=None):
+def match_leg(leg, config, geometry=None, index=None):
     geometry = leg_geometry(leg) if geometry is None else geometry
     if geometry is None:
         return []
@@ -344,14 +416,15 @@ def match_leg(leg, config, geometry=None):
     ring = config["polygon"]["coordinates"][0]
     if len(line) < 2 or inside(line[0], ring) or inside(line[-1], ring):
         return []
+    index = LegIndex(line) if index is None else index
     # Broad phase only; geometric gate/corridor checks below remain authoritative.
-    if any(max(p[i] for p in line) < min(p[i] for p in ring)
-        or min(p[i] for p in line) > max(p[i] for p in ring) for i in (0, 1)):
+    if any(index.high[i] < min(p[i] for p in ring)
+        or index.low[i] > max(p[i] for p in ring) for i in (0, 1)):
         return []
-    hits = crossings(line, ring)
+    hits = index.crossings(ring)
     if len(hits) % 2:
         return []
-    total = sum(meters(a, b) for a, b in zip(line, line[1:]))
+    total = index.total
     matches = []
     for entry, exit in zip(hits[::2], hits[1::2]):
         # Require cycling throughout the crossing and its direction evidence.
@@ -416,12 +489,13 @@ def add_guidance(payload, *, sequence_guidance=False, instruction_guidance=False
                     raise ValueError("Discontinuous route")
                 geometry = leg_geometry(leg)
                 if geometry is not None:
+                    index = LegIndex(geometry[0]) if len(geometry[0]) >= 2 else None
                     for config in configs:
                         if config.get('sequence') and not (sequence_guidance or instruction_guidance):
                             continue
                         if config.get('instructionTemplate') and not instruction_guidance:
                             continue
-                        for visit, (entry, exit, contained) in enumerate(match_leg(leg, config, geometry)):
+                        for visit, (entry, exit, contained) in enumerate(match_leg(leg, config, geometry, index)):
                             for hit in (entry, exit):
                                 hit["geometrySegmentIndex"] += offset
                                 hit["distanceAlongRouteMeters"] = distance + hit["distanceAlongLegMeters"]

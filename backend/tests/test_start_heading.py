@@ -220,6 +220,18 @@ class HeadingSelectionTest(unittest.TestCase):
         along = routing_response(depart=186, later=((100, "turn", "right"), (60, "continue", "uturn")))
         self.assertIs(along, self.select([("bearings", "180,45;")], free, along)[0])
 
+    def test_slow_first_pass_skips_the_heading_pass(self):
+        free = routing_response(depart=6)
+        along = routing_response(depart=186)
+        with patch.object(app, "HEADING_SECOND_PASS_BUDGET_MS", -1):
+            result, calls = self.select([("bearings", "180,45;")], free, along)
+        self.assertIs(free, result)
+        self.assertEqual(1, len(calls))
+        # Without a usable free route the heading pass still runs.
+        failed = routing_response(code="NoRoute", status=400)
+        with patch.object(app, "HEADING_SECOND_PASS_BUDGET_MS", -1):
+            self.assertIs(along, self.select([("bearings", "180,45;")], failed, along)[0])
+
     def test_failed_free_route_keeps_even_an_early_turn(self):
         free = routing_response(code="NoRoute", status=400)
         along = routing_response(depart=186, later=((20, "continue", "uturn"),))

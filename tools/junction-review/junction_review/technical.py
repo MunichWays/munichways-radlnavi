@@ -83,7 +83,10 @@ def import_result(store, site_id, report, result, out):
     record = next(r for r in report['junctions'] if r['id'] == site_id)
     with store.lock:
         state, _ = store._read()
-        previous = deepcopy(state['sites'].get(site_id, {}).get('technicalEvidence', {}))
+        # Migrated sites keep their live state in the imported base evidence, not in the edit state.
+        _, dataset = store._read()
+        base = next((s for s in dataset['sites'] if s['id'] == site_id), {})
+        previous = deepcopy(state['sites'].get(site_id, {}).get('technicalEvidence') or base.get('evidence') or {})
         store.import_technical(dict(report, junctions=[record]))
         state, _ = store._read()
         edit = state['sites'][site_id]

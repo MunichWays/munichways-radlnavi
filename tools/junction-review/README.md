@@ -7,6 +7,27 @@ nennt die Anzahl; Verweise auf die ursprünglichen Projekte stehen im Datenstand
 unter `source.existingJunctions`. Bloße räumliche Nähe gilt nicht als Duplikat,
 damit benachbarte oder getrennte Kreuzungsflächen erhalten bleiben.
 
+Ausnahme: Liegt ein Kandidatenknoten innerhalb einer bereits **bestätigten, zurückgestellten,
+ausgeschlossenen oder von Hand bearbeiteten** Kreuzungsfläche, gehört er zu dieser Kreuzung und wird
+übersprungen (`reason: inReviewedArea`). Das fängt Teilknoten getrennter
+Richtungsfahrbahnen ab, auch bei älteren Importen ohne OSM-Knoten-ID (BA10:
+P6/P9/P10/P11 in K38, P14/P15 in K11). Automatische, ungeprüfte Entwurfskreise
+zählen dafür nicht.
+
+Kandidaten ohne Ampel (`highway=traffic_signals`, `crossing=traffic_signals`
+oder `crossing:signals=yes`) in der Entwurfsfläche werden mit Grund „Ohne Ampel“
+aussortiert (BA10 P12). Gegenprobe 28.11.2026: Alle bestätigten Kreuzungen haben
+mindestens eine Ampel in ihrer Fläche.
+
+Die „Technische Prüfung“ wendet die K24-Regel für Zweirichtungsradwege an
+(`docs/large-junction-analysis/two_way_guidance.py`): Ein Ausgang auf einem
+Zweirichtungsradweg links der Fahrbahn gegen deren Verkehr erhält „vorne links“
+bzw. „gegenüber geradeaus“; rechtsseitige Zweirichtungswege bleiben Standard.
+Hat ein Arm genau zwei Ausgänge, davon einer ein solcher Sonderausgang, sind die
+Ansagen unterscheidbar und werden nicht mehr als mehrdeutig ausgeschlossen. Die
+Vorlagen werden mit den echten Routen in Protokoll v3 und für ältere Apps (ohne
+Makro) nachgespielt. Von Thomas abgelehnte Fälle stehen in `DECLINED` (K59, K13, K66, K101, K106).
+
 ## Öffentliche mobile Karte
 
 Die Nur-Lese-Karte wird mit dem RadlNavi-Frontend unter `/kreuzungspruefung/`

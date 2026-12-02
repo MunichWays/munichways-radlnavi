@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import * as L from 'leaflet';
 import { Alert, Button, LinearProgress, Typography } from '@mui/material';
 import { StreetFeature, streetRating } from './streetDetails';
+import { t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 // The bundled leaflet-rotate-map declarations re-export themselves instead of
 // Leaflet's types. Keep the small runtime contract explicit here.
@@ -16,7 +18,8 @@ const leaflet = L as unknown as {
 export default function PriorityNetworkLayer({ map, visible, source = 'priority' }: {
   map: NetworkMap | null; visible: boolean; source?: 'all' | 'priority' | 'munichways-only';
 }) {
-  const label = source === 'priority' ? 'RadlVorrang-Netz' : source === 'all' ? 'V20-Bewertungen' : 'MunichWays-Bewertungen ohne OSM-ID';
+  useLanguage();
+  const label = t(source === 'priority' ? 'network.priority' : source === 'all' ? 'network.all' : 'network.munichwaysOnly');
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [empty, setEmpty] = useState(false);
@@ -65,9 +68,9 @@ export default function PriorityNetworkLayer({ map, visible, source = 'priority'
     };
   }, [map, visible, attempt, source]);
   if (!visible) return null;
-  if (error) return <Alert severity="error" action={<Button color="inherit" onClick={() => setAttempt(value => value + 1)}>Erneut laden</Button>}>{label} konnte nicht geladen werden.</Alert>;
+  if (error) return <Alert severity="error" action={<Button color="inherit" onClick={() => setAttempt(value => value + 1)}>{t('common.reload')}</Button>}>{t('network.failed', { label })}</Alert>;
   if (!loading && empty && source === 'munichways-only') return <Typography role="status" variant="caption">
-    Keine Strecken ohne OSM-ID im aktuellen V20-Datenstand.
+    {t('network.emptyMunichways')}
   </Typography>;
-  return loading ? <LinearProgress aria-label={`${label} wird geladen`} /> : null;
+  return loading ? <LinearProgress aria-label={t('network.loading', { label })} /> : null;
 }

@@ -16,10 +16,17 @@ class RemainingBA09Tests(unittest.TestCase):
         report = json.loads((ROOT / 'review-batch-03-ba09-routes.json').read_text(encoding='utf-8'))
         record = next(j for j in report['junctions'] if j['number'] == 21)
         self.assertEqual(record['geometryRevision'], 2)
-        self.assertEqual(next(j for j in catalog()['junctions'] if j['id'] == record['id']), next(j for j in proposed['junctions'] if j['id'] == record['id']))
+        replaced = {i for path in ROOT.glob('review-batch-*-app-activation.json')
+                    for i in json.loads(path.read_text(encoding='utf-8')).get('replaced', [])}
+        if record['id'] in replaced:
+            # Batch 19 replaced K21 in place (two-way guidance); replay the frozen v2 evidence against its own release.
+            runtime = proposed
+        else:
+            runtime = catalog()
+            self.assertEqual(next(j for j in runtime['junctions'] if j['id'] == record['id']), next(j for j in proposed['junctions'] if j['id'] == record['id']))
         self.assertEqual(len(record['movements']), 18)
         positives = controls = 0
-        with patch('src.big_junctions.catalog', return_value=catalog()):
+        with patch('src.big_junctions.catalog', return_value=runtime):
             for item in record['movements']:
                 with self.subTest(movement=item['id']):
                     payload = json.loads((ROOT.parents[1] / 'backend/tests/fixtures/big-junctions/batch-03' / item['fixture']).read_text(encoding='utf-8'))

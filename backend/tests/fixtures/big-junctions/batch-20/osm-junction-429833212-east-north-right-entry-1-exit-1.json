@@ -1,0 +1,258 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              11981243335,
+              1038235781,
+              652680215,
+              1038235796,
+              12852686127,
+              1038235802,
+              2520215747
+            ],
+            "distance": [
+              34.12909146,
+              21.65808461,
+              2.163809303,
+              2.140374942,
+              32.81780809,
+              21.99701154
+            ]
+          },
+          "duration": 26.3,
+          "summary": "Petuelring, Schleißheimer Straße",
+          "weight": 47.2,
+          "distance": 114.9,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    247
+                  ],
+                  "location": [
+                    11.568496,
+                    48.177075
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.568496,
+                    48.177075
+                  ],
+                  [
+                    11.568073,
+                    48.176956
+                  ],
+                  [
+                    11.567795,
+                    48.176898
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 247,
+                "bearing_before": 0,
+                "location": [
+                  11.568496,
+                  48.177075
+                ],
+                "type": "depart"
+              },
+              "name": "Petuelring",
+              "mode": "cycling",
+              "weight": 20.9,
+              "duration": 14.6,
+              "distance": 55.8
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.567795,
+                    48.176898
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.567795,
+                    48.176898
+                  ],
+                  [
+                    11.567771,
+                    48.176909
+                  ],
+                  [
+                    11.567755,
+                    48.176925
+                  ],
+                  [
+                    11.567673,
+                    48.177215
+                  ],
+                  [
+                    11.567646,
+                    48.177412
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 333,
+                "bearing_before": 251,
+                "location": [
+                  11.567795,
+                  48.176898
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Schleißheimer Straße",
+              "mode": "cycling",
+              "weight": 26.3,
+              "duration": 11.7,
+              "distance": 59.1
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    175
+                  ],
+                  "location": [
+                    11.567646,
+                    48.177412
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.567646,
+                    48.177412
+                  ],
+                  [
+                    11.567646,
+                    48.177412
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 355,
+                "location": [
+                  11.567646,
+                  48.177412
+                ],
+                "type": "arrive"
+              },
+              "name": "Schleißheimer Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.568496,
+            48.177075
+          ],
+          [
+            11.568073,
+            48.176956
+          ],
+          [
+            11.567795,
+            48.176898
+          ],
+          [
+            11.567771,
+            48.176909
+          ],
+          [
+            11.567755,
+            48.176925
+          ],
+          [
+            11.567673,
+            48.177215
+          ],
+          [
+            11.567646,
+            48.177412
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 47.2,
+      "duration": 26.3,
+      "distance": 114.9
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "wPEFgMTyBYBVAAAAggAAADYAAAAAAAAAMYQIQoBvT0LCQ61BAAAAAEQAAABoAAAAKwAAAAAAAAC1AgAAcIWwALMf3wJwhbAAsx_fAgIAPwQAAAAA",
+      "location": [
+        11.568496,
+        48.177075
+      ],
+      "name": "Petuelring",
+      "distance": 0
+    },
+    {
+      "hint": "wfEFgP___39hAAAAZAAAAKYAAAAAAAAA4fmvQYWYDz_rfBRCAAAAACsAAAAtAAAASgAAAAAAAAC1AgAAHoKwAAQh3wIdgrAABCHfAgYALxYAAAAA",
+      "location": [
+        11.567646,
+        48.177412
+      ],
+      "name": "Schleißheimer Straße",
+      "distance": 0.07437262245
+    }
+  ]
+}

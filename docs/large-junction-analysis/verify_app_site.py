@@ -159,7 +159,10 @@ def connector_candidates(site, report, fixtures, support):
         if len(hits) != 2:
             return None
         corridor = [hits[0]['location'], *line[hits[0]['geometrySegmentIndex']+1:hits[1]['geometrySegmentIndex']+1], hits[1]['location']]
-        for point in corridor:
+        # Vertices are often junction nodes shared by several ways; the midpoint of
+        # each route segment names the one way the segment actually runs on.
+        midpoints = [[(a[0]+b[0])/2, (a[1]+b[1])/2] for a, b in zip(corridor, corridor[1:])]
+        for point in corridor + midpoints:
             if min((_segment_distance(point, a, b) for a, b, _ in edges), default=math.inf) <= TOLERANCE:
                 continue
             gaps = {wid: min(_segment_distance(point, [a['lon'], a['lat']], [b['lon'], b['lat']])
@@ -219,6 +222,31 @@ def summarize(report, site_id, connectors, variants=None, bypasses=(), covered=(
                 connectors=connectors, issues=issues, **extra)
 
 
+def two_way(project, site_id, report, proposal_path, fixtures):
+    """K24 two-way texts for enabled movements to a left-side two-way path; replayed in both protocols."""
+    if not proposal_path.exists():
+        return []
+    from activate_app_checks import replay
+    from src.big_junctions import validate_catalog
+    import two_way_guidance
+    site = next(s for s in ProjectStore(project).snapshot()['sites'] if s['id'] == site_id)
+    record = next(r for r in report['junctions'] if r['id'] == site_id)
+    proposal = json.loads(proposal_path.read_text(encoding='utf-8'))
+    index = next((i for i, j in enumerate(proposal['junctions']) if j['id'] == site_id), None)
+    if index is None or record.get('status') == 'blocked-topology':
+        return []
+    items = two_way_guidance.proposals(site, record, proposal['junctions'][index])
+    if not items:
+        return []
+    print('PHASE Zweirichtungsradweg-Ansagen (wie K24): ' + ', '.join(
+        f"{i['entryLabel']} -> {i['exitLabel']} {i['kind']}" for i in items), flush=True)
+    proposal['junctions'][index] = two_way_guidance.apply(proposal['junctions'][index], items)
+    validate_catalog(proposal)
+    replay(proposal, [record], lambda r: fixtures)
+    proposal_path.write_text(json.dumps(proposal, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return items
+
+
 def run(project, site_id, out):
     out.mkdir(parents=True, exist_ok=False)
     prefix = str(out / 'check')
@@ -254,6 +282,7 @@ def run(project, site_id, out):
     if rights or covered:
         settings['REPORT'].write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     result = summarize(report, site_id, connectors, variants, rights, covered)
+    result['twoWayGuidance'] = two_way(project, site_id, report, Path(prefix + '-proposed-catalog.json'), fixtures)
     (out / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('RESULT ' + json.dumps(result, ensure_ascii=False), flush=True)
 

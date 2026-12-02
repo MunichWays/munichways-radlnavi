@@ -42,6 +42,22 @@ def coordinates(text):
         return None
 
 
+def start_heading(params):
+    """The first waypoint's OSRM `bearings` entry as (bearing, range), else None.
+
+    Invalid values count as no heading: a travel direction is only a hint and
+    must never make a recalculation fail.
+    """
+    value = dict(params).get("bearings", "").split(";")[0]
+    try:
+        heading, tolerance = (int(part) for part in value.split(","))
+    except ValueError:
+        return None
+    if not (0 <= heading <= 360 and 0 <= tolerance <= 180):
+        return None
+    return heading % 360, tolerance
+
+
 def waypoint(connection, requested, *, last=False):
     point = connection.coordinates[-1 if last else 0]
     return {"location": list(point), "distance": meters(requested, point),
@@ -174,6 +190,9 @@ chosen walking exits. Intermediate waypoints stay in that same bicycle route.
         return None
     if original.get("code") not in {"Ok", "NoRoute", "NoSegment"}:
         return None
+    # The travel direction selects how a walked start leaves its footway. The
+    # bicycle core then starts where that walk ends, without a bearing.
+    heading = start_heading(params)
     graphs, options, changed = [], [], []
     for side, point in enumerate((points[0], points[-1])):
         graph = AccessGraph(db, point, 21)
@@ -192,7 +211,8 @@ chosen walking exits. Intermediate waypoints stay in that same bicycle route.
                 return None
         if affected:
             graph = AccessGraph(db, point, MAX_ACCESS_METERS + 1)
-            candidates = graph.connections(point, incoming=bool(side))
+            candidates = graph.connections(point, incoming=bool(side),
+                                           heading=None if side else heading)
         else:
             candidates = [None]
         graphs.append(graph)
@@ -205,7 +225,7 @@ chosen walking exits. Intermediate waypoints stay in that same bicycle route.
     # belong to the same bounded pedestrian network; never extend this through
     # the bicycle graph or across intermediate stops.
     if all(changed) and len(points) == 2:
-        connection = graphs[0].walking_route(points[0], points[-1])
+        connection = graphs[0].walking_route(points[0], points[-1], heading)
         if connection:
             leg = walking_leg(connection, variant)
             payload = {"code": "Ok", "waypoints": [waypoint(connection, points[0]),

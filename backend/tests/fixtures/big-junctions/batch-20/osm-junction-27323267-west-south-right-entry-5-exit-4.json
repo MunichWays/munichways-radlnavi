@@ -1,0 +1,329 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1603097035,
+              1414398926,
+              6750667164,
+              1690568126,
+              1690568120,
+              558571641,
+              1690568114,
+              27323267,
+              1690568112,
+              1120430166,
+              13762606848,
+              1634801241
+            ],
+            "distance": [
+              2.296855425,
+              1.983770894,
+              1.545910992,
+              15.8366298,
+              39.5915745,
+              6.490820575,
+              4.432257285,
+              1.758947881,
+              10.36874553,
+              15.33275798,
+              47.04485495
+            ]
+          },
+          "duration": 36.2,
+          "summary": "Tivolistraße, Widenmayerstraße",
+          "weight": 101.1,
+          "distance": 146.7,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    129
+                  ],
+                  "location": [
+                    11.596582,
+                    48.150035
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    120,
+                    255,
+                    300
+                  ],
+                  "location": [
+                    11.596606,
+                    48.150022
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.596582,
+                    48.150035
+                  ],
+                  [
+                    11.596606,
+                    48.150022
+                  ],
+                  [
+                    11.596627,
+                    48.150011
+                  ],
+                  [
+                    11.596644,
+                    48.150003
+                  ],
+                  [
+                    11.59682,
+                    48.149923
+                  ],
+                  [
+                    11.59726,
+                    48.149723
+                  ],
+                  [
+                    11.597345,
+                    48.14971
+                  ],
+                  [
+                    11.597403,
+                    48.149701
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 129,
+                "bearing_before": 0,
+                "location": [
+                  11.596582,
+                  48.150035
+                ],
+                "type": "depart"
+              },
+              "name": "Tivolistraße",
+              "mode": "cycling",
+              "weight": 47.5,
+              "duration": 22.8,
+              "distance": 72.2
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    210,
+                    315
+                  ],
+                  "location": [
+                    11.597403,
+                    48.149701
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.597403,
+                    48.149701
+                  ],
+                  [
+                    11.597392,
+                    48.149687
+                  ],
+                  [
+                    11.597318,
+                    48.149608
+                  ],
+                  [
+                    11.597209,
+                    48.149491
+                  ],
+                  [
+                    11.596877,
+                    48.149131
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 210,
+                "bearing_before": 127,
+                "location": [
+                  11.597403,
+                  48.149701
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Widenmayerstraße",
+              "mode": "cycling",
+              "weight": 53.6,
+              "duration": 13.4,
+              "distance": 74.5
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    32
+                  ],
+                  "location": [
+                    11.596877,
+                    48.149131
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.596877,
+                    48.149131
+                  ],
+                  [
+                    11.596877,
+                    48.149131
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 212,
+                "location": [
+                  11.596877,
+                  48.149131
+                ],
+                "type": "arrive"
+              },
+              "name": "Widenmayerstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.596582,
+            48.150035
+          ],
+          [
+            11.596606,
+            48.150022
+          ],
+          [
+            11.596627,
+            48.150011
+          ],
+          [
+            11.596644,
+            48.150003
+          ],
+          [
+            11.59682,
+            48.149923
+          ],
+          [
+            11.59726,
+            48.149723
+          ],
+          [
+            11.597345,
+            48.14971
+          ],
+          [
+            11.597403,
+            48.149701
+          ],
+          [
+            11.597392,
+            48.149687
+          ],
+          [
+            11.597318,
+            48.149608
+          ],
+          [
+            11.597209,
+            48.149491
+          ],
+          [
+            11.596877,
+            48.149131
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 101.1,
+      "duration": 36.2,
+      "distance": 146.7
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "g-QggP___38CAAAADAAAADYAAAAAAAAAmKAOP67_EkAQr1RBAAAAAAAAAAAFAAAAGAAAAAAAAAC1AgAAJvOwABO23gIm87AAE7beAgIADwgAAAAA",
+      "location": [
+        11.596582,
+        48.150035
+      ],
+      "name": "Tivolistraße",
+      "distance": 0
+    },
+    {
+      "hint": "Bt8ggP___39SAQAA9AEAAG4AAAABAwAA7i08QkjdskH6UnVBqsXVQlQAAAB9AAAAHAAAAMEAAAC1AgAATfSwAIuy3gJN9LAAi7LeAgIAPw0AAAAA",
+      "location": [
+        11.596877,
+        48.149131
+      ],
+      "name": "Widenmayerstraße",
+      "distance": 0
+    }
+  ]
+}

@@ -21,6 +21,7 @@ class Workspace:
         self.jobs = {}
         self.working = set()
         self.stores = {default_store.directory.name: default_store}
+        self.index_cache = {}
 
     def store(self, project_id=None):
         if not project_id:
@@ -43,6 +44,31 @@ class Workspace:
                 data = store.snapshot()
                 result.append(dict(id=path.parent.name, name=data['project']['name'],
                                    count=len(data['sites']), active=store.directory == current.directory))
+            except (ValueError, KeyError, OSError):
+                continue
+        return result
+
+    def site_index(self):
+        """Light search index of every site in every project; re-read only after a project change."""
+        result = []
+        for path in sorted(self.root.glob('*/project.json')):
+            project_id = path.parent.name
+            try:
+                stamp = path.stat().st_mtime_ns
+                with self.lock:
+                    cached = self.index_cache.get(project_id)
+                if not cached or cached[0] != stamp:
+                    snapshot = self.store(project_id).snapshot()
+                    name = snapshot['project'].get('name') or snapshot['project'].get('city')
+                    items = [dict(projectId=project_id, projectName=name, id=s['id'], name=s['name'],
+                                  number=s.get('number'), priorityRank=s.get('priorityRank'), status=s['status'],
+                                  evidenceCurrent=s.get('evidenceCurrent'), deploymentStatus=s.get('deploymentStatus'),
+                                  technicalStatus=s.get('technicalStatus'), geometryMode=s.get('geometryMode'))
+                             for s in snapshot['sites']]
+                    cached = (stamp, items)
+                    with self.lock:
+                        self.index_cache[project_id] = cached
+                result.extend(cached[1])
             except (ValueError, KeyError, OSError):
                 continue
         return result

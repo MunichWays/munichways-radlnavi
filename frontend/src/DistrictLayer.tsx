@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as L from 'leaflet';
 import { Alert, Button, LinearProgress } from '@mui/material';
 import { streetLinks } from './streetDetails';
+import { t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 // leaflet-rotate-map's declarations re-export themselves. Describe the small
 // Leaflet API used here, as in PriorityNetworkLayer, without changing that package.
@@ -44,7 +46,7 @@ function districtPopup(feature: District) {
   const content = document.createElement('div');
   content.className = 'district-popup';
   content.append(textElement('h3', `${p.bezirk_nummer} · ${p.name.replace(/^\d+\s+/, '')}`));
-  if (p.bezirk_region) content.append(textElement('p', `Region: ${p.bezirk_region.replace(/^LHM-/, '')}`));
+  if (p.bezirk_region) content.append(textElement('p', t('districts.region', { region: p.bezirk_region.replace(/^LHM-/, '') })));
   if (p.description) content.append(textElement('p', p.description));
   for (const link of streetLinks(p.links)) {
     const anchor = textElement('a', link.title) as HTMLAnchorElement;
@@ -57,6 +59,7 @@ function districtPopup(feature: District) {
 export default function DistrictLayer({ map, visible, streetSelection }: {
   map: DistrictMap | null; visible: boolean; streetSelection?: object | null;
 }) {
+  useLanguage();
   const markers = useRef<Marker[]>([]);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -98,7 +101,7 @@ export default function DistrictLayer({ map, visible, streetSelection }: {
           title, keyboard: true, autoPanOnFocus: false, bubblingMouseEvents: true })
           .bindTooltip(textElement('span', title), { direction: 'top', offset: [0, -12] })
           .bindPopup(districtPopup(feature), { autoPan: false, maxWidth: 280 });
-        marker.on('add', () => marker.getElement()?.setAttribute('aria-label', `Stadtbezirk ${title}`));
+        marker.on('add', () => marker.getElement()?.setAttribute('aria-label', t('districts.marker', { title })));
         marker.addTo(labels);
         return marker;
       });
@@ -119,6 +122,6 @@ export default function DistrictLayer({ map, visible, streetSelection }: {
     };
   }, [map, visible, attempt]);
   if (!visible) return null;
-  if (error) return <Alert severity="error" action={<Button color="inherit" onClick={() => setAttempt(v => v + 1)}>Erneut laden</Button>}>Stadtbezirke konnten nicht geladen werden.</Alert>;
-  return loading ? <LinearProgress aria-label="Stadtbezirke werden geladen" /> : null;
+  if (error) return <Alert severity="error" action={<Button color="inherit" onClick={() => setAttempt(v => v + 1)}>{t('common.reload')}</Button>}>{t('districts.failed')}</Alert>;
+  return loading ? <LinearProgress aria-label={t('districts.loading')} /> : null;
 }

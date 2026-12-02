@@ -4,6 +4,8 @@ import { Button, Paper, Portal } from '@mui/material';
 // @ts-ignore
 import textInstructions from 'osrm-text-instructions';
 import { appGuidancePreview } from './appGuidancePreview';
+import { language, locale, t } from './i18n';
+import { useLanguage } from './useLanguage';
 
 type WayType = 'cycleway' | 'road';
 
@@ -25,8 +27,8 @@ export function listSteps(route: any) {
     const at = distance;
     distance += Number(step.distance) || 0;
     let baseInstruction: string;
-    try { baseInstruction = textInstructions('v5').compile('de', step); }
-    catch { baseInstruction = 'Für dieses Manöver ist keine deutsche Übersetzung verfügbar.'; }
+    try { baseInstruction = textInstructions('v5').compile(language(), step); }
+    catch { baseInstruction = t('inspector.noTranslation'); }
     const intersections = step.intersections;
     const outgoing = Array.isArray(intersections) && intersections.length
       ? intersectionWayType(intersections[0]) : null;
@@ -50,9 +52,10 @@ type Props = {
 };
 
 export default function RouteInspector({ open, onClose, route, variant, onMap }: Props) {
+  const lang = useLanguage();
   const [error, setError] = useState('');
   const snapshot = useMemo(() => route ? {
-    source: 'Aktuelle Kartenroute', variant, captured_at_utc: new Date().toISOString(),
+    source: t('inspector.snapshotSource'), variant, captured_at_utc: new Date().toISOString(),
     response: route.response || { route },
   } : null, [route, variant]);
   const panel = useRef<HTMLDivElement | null>(null);
@@ -100,7 +103,7 @@ export default function RouteInspector({ open, onClose, route, variant, onMap }:
     setSpeaking(null);
     setError('');
     return stopSpeech;
-  }, [open, route, stopSpeech]);
+  }, [open, route, stopSpeech, lang]);
   useEffect(() => {
     if (open) setMinimized(false);
   }, [open]);
@@ -118,13 +121,13 @@ export default function RouteInspector({ open, onClose, route, variant, onMap }:
       if (run !== speechRun.current || i >= rows.length) { setSpeaking(null); return; }
       setSpeaking(i);
       const utterance = new SpeechSynthesisUtterance(app ? rows[i].appSpeech! : rows[i].instruction);
-      utterance.lang = 'de-DE';
+      utterance.lang = locale(lang);
       utterance.onend = () => {
         if (run !== speechRun.current) return;
         if (all) next(i + 1); else setSpeaking(null);
       };
       utterance.onerror = () => {
-        if (run === speechRun.current) { setSpeaking(null); setError('Vorlesen wurde unterbrochen oder ist nicht verfügbar.'); }
+        if (run === speechRun.current) { setSpeaking(null); setError(t('inspector.speechError')); }
       };
       window.speechSynthesis.speak(utterance);
     };
@@ -148,7 +151,7 @@ export default function RouteInspector({ open, onClose, route, variant, onMap }:
       maxHeight: `calc(100dvh - ${position.y + 8}px)`, resize: 'none',
       overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
     <div style={{ display: 'flex', alignItems: 'center', background: '#e3f5ff', padding: 8, flexShrink: 0 }}>
-      <div id="route-inspector-title" tabIndex={0} aria-label="Prüffenster verschieben, auch mit Pfeiltasten"
+      <div id="route-inspector-title" tabIndex={0} aria-label={t('inspector.move')}
         style={{ cursor: 'move', touchAction: 'none', userSelect: 'none', flex: 1, fontWeight: 'bold' }}
         onPointerDown={event => {
           if (event.button !== 0) return;
@@ -168,61 +171,59 @@ export default function RouteInspector({ open, onClose, route, variant, onMap }:
             event.preventDefault();
             moveTo(position.x + delta[event.key][0], position.y + delta[event.key][1]);
           }
-        }}>Hinweise einer Route prüfen</div>
-      <Button onClick={() => setMinimized(value => !value)}>{minimized ? 'Öffnen' : 'Verkleinern'}</Button>
-      <Button onClick={onClose}>Schließen</Button>
+        }}>{t('inspector.title')}</div>
+      <Button onClick={() => setMinimized(value => !value)}>{minimized ? t('common.open') : t('common.minimize')}</Button>
+      <Button onClick={onClose}>{t('common.close')}</Button>
     </div>
     <div hidden={minimized} style={{ overflow: 'auto', flex: 1, padding: minimized ? 0 : 16 }}>
-      <p>Am Titel verschieben, am Griff unten rechts die Größe ändern (auch mit Pfeiltasten). Die Karte bleibt bedienbar.</p>
-      <p>RadlNavi: bisherige deutsche Manövertexte. App: Textvorschau für die geplante Fahrt,
-        mit geprüften Kreuzungsansagen bei 120/40 m und unterdrückten Einzelhinweisen.
-        Normale Manöver sind angenähert; GPS, Startansagen, Versatzfilter, Fahrtverlauf und tatsächlicher
-        Sprechzeitpunkt werden nicht vollständig simuliert. Sonderhinweise zeigen mögliche Anfahrtsvarianten.</p>
-      <p>Variante: {variant === 'direct' ? 'Direkt' : variant === 'discovery' ? 'Entdeckertour' : 'Standard'}</p>
+      <p>{t('inspector.help')}</p>
+      <p>{t('inspector.explain')}</p>
+      <p>{t('inspector.variant', { variant: variant === 'direct' ? t('inspector.variantDirect')
+        : variant === 'discovery' ? t('inspector.variantDiscovery') : t('inspector.variantStandard') })}</p>
       {error && <p role="alert">{error}</p>}
-      <details><summary>Abfrage und Zeitpunkt</summary>
-        <p>Quelle: aktuelle Kartenroute; automatische Aktualisierung nach jeder Neuberechnung.</p>
-        {snapshot && <p>In die Prüfansicht übernommen: {snapshot.captured_at_utc}</p>}
+      <details><summary>{t('inspector.request')}</summary>
+        <p>{t('inspector.source')}</p>
+        {snapshot && <p>{t('inspector.captured', { time: snapshot.captured_at_utc })}</p>}
       </details>
       <p><a href="/kreuzungspruefung/"
-        target="_blank" rel="noopener noreferrer">Kreuzungsprüfung</a></p>
-      {!snapshot && <p>Bitte zuerst eine Route auf der Karte berechnen.</p>}
+        target="_blank" rel="noopener noreferrer">{t('inspector.junctionReview')}</a></p>
+      {!snapshot && <p>{t('inspector.noRoute')}</p>}
       {snapshot && <>
-        <p>{Math.round(selectedRoute.distance)} m · {rows.length} Manöver · {snapshot.source}</p>
-        <p>{preview.junctionCount} große Kreuzungen in den geprüften Routendaten.
-          {!preview.junctionCount && ' Keine passende aktive Kreuzungsbeziehung geliefert; normale Hinweise bleiben.'}</p>
-        {preview.invalidMetadata && <p role="alert">Kreuzungsmetadaten unvollständig oder ungültig: keine Makro-Vorschau.</p>}
-        <Button onClick={download}>Rohantwort herunterladen</Button>
-        <Button disabled={!canSpeak || !rows.length} onClick={() => speak(0, true)}>RadlNavi: Alle Hinweise vorlesen</Button>
-        <Button disabled={!canSpeak || !rows.some(row => row.appSpeech)} onClick={() => speak(0, true, true)}>App: Alle Hinweise vorlesen</Button>
-        <Button disabled={speaking === null} onClick={stop}>Vorlesen stoppen</Button>
-        {!canSpeak && <p>Dieser Browser unterstützt das Vorlesen nicht.</p>}
-        {!rows.length && <p>Diese Antwort enthält keine Manöver.</p>}
+        <p>{t('inspector.summary', { distance: Math.round(selectedRoute.distance), count: rows.length, source: snapshot.source })}</p>
+        <p>{t('inspector.junctions', { count: preview.junctionCount })}
+          {!preview.junctionCount && t('inspector.noJunction')}</p>
+        {preview.invalidMetadata && <p role="alert">{t('inspector.invalid')}</p>}
+        <Button onClick={download}>{t('inspector.download')}</Button>
+        <Button disabled={!canSpeak || !rows.length} onClick={() => speak(0, true)}>{t('inspector.readAll')}</Button>
+        <Button disabled={!canSpeak || !rows.some(row => row.appSpeech)} onClick={() => speak(0, true, true)}>{t('inspector.readAllApp')}</Button>
+        <Button disabled={speaking === null} onClick={stop}>{t('inspector.stopReading')}</Button>
+        {!canSpeak && <p>{t('inspector.noSpeech')}</p>}
+        {!rows.length && <p>{t('inspector.noSteps')}</p>}
         <ol style={{ paddingLeft: 28 }}>
           {rows.map((row: any, index: number) => <li key={row.previewKey || `${row.legIndex}-${row.stepIndex}`}
             style={{ padding: 12, marginBottom: 8, border: '1px solid #ccc', borderRadius: 6,
               background: speaking === index ? '#e3f5ff' : undefined }}>
-            <p style={{ marginTop: 0 }}><strong>App-Ansage: {row.appSpeech || 'Keine Ansage.'}</strong></p>
-            <p>App-Hinweis:{' '}
+            <p style={{ marginTop: 0 }}><strong>{t('inspector.appSpeech', { text: row.appSpeech || t('inspector.noAnnouncement') })}</strong></p>
+            <p>{t('inspector.appHint')}{' '}
               {row.appDisplay || row.appInstruction}
               {row.context && <> · {row.context}</>}
             </p>
-            <p>RadlNavi: {row.instruction}</p>
-            <p>Bei {Math.round(row.at)} m ab Start · Abschnitt {row.legIndex + 1} · danach {Math.round(row.step.distance)} m</p>
-            <p>Straße: {row.step.name || 'ohne Namen'} · Manöver: <code>{row.step.maneuver?.type} / {row.step.maneuver?.modifier || '—'}</code></p>
-            <Button disabled={!canSpeak || !!row.previewKey} onClick={() => speak(index, false)}>Hinweis {index + 1} vorlesen</Button>
-            <Button disabled={!canSpeak || !row.appSpeech} onClick={() => speak(index, false, true)}>App vorlesen</Button>
+            <p>{t('inspector.radlnavi', { text: row.instruction })}</p>
+            <p>{t('inspector.position', { at: Math.round(row.at), leg: row.legIndex + 1, distance: Math.round(row.step.distance) })}</p>
+            <p>{t('inspector.street', { name: row.step.name || t('inspector.unnamed') })} <code>{row.step.maneuver?.type} / {row.step.maneuver?.modifier || '—'}</code></p>
+            <Button disabled={!canSpeak || !!row.previewKey} onClick={() => speak(index, false)}>{t('inspector.read', { n: index + 1 })}</Button>
+            <Button disabled={!canSpeak || !row.appSpeech} onClick={() => speak(index, false, true)}>{t('inspector.readApp')}</Button>
             <Button disabled={!row.step.maneuver?.location} onClick={() => {
               stop(); onMap(row.step);
-            }}>Hinweis {index + 1} auf Karte</Button>
-            <details><summary>Unveränderte Manöverdaten</summary>
+            }}>{t('inspector.onMap', { n: index + 1 })}</Button>
+            <details><summary>{t('inspector.raw')}</summary>
               <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{JSON.stringify(row.step, null, 2)}</pre>
             </details>
           </li>)}
         </ol>
       </>}
     </div>
-    {!minimized && <button type="button" aria-label="Fenstergröße ändern" title="Größe ändern: ziehen oder Pfeiltasten"
+    {!minimized && <button type="button" aria-label={t('inspector.resize')} title={t('inspector.resizeTitle')}
       style={{ position: 'absolute', right: 0, bottom: 0, width: 24, height: 24, padding: 0,
         border: '1px solid #bbb', borderRadius: '4px 0 0 0', background: '#e3f5ff',
         cursor: 'se-resize', touchAction: 'none', fontSize: 20 }}

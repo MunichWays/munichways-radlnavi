@@ -72,6 +72,16 @@ def technical_arms(site):
     return dict(zip(review.check.ORDER, [[label for _, label in g] for g in groups]))
 
 
+def two_way_distinct(site, exits):
+    """Two exits of one arm are distinguishable by text when exactly one is a left-side
+    two-way cycle path against traffic (K24: standard text vs. 'gegenüber'/'vorne links')."""
+    if len(exits) != 2 or 'gates' not in site or 'ways' not in site:
+        return False
+    import two_way_guidance
+    special = two_way_guidance.special_exits(site)
+    return sum(label in special for label in exits) == 1
+
+
 def ambiguous_exits(site):
     excluded = []
     kinds = {g['label']: g['kind'] for g in site['gates']}
@@ -87,7 +97,8 @@ def ambiguous_exits(site):
             if before == after or review.check.kind_for(before, after) == 'right':
                 continue
             exits = [label for label in targets if kinds[label] == 'exit']
-            if len(exits) > 1 and not any(set(exits) <= group for group in equivalent):
+            if len(exits) > 1 and not any(set(exits) <= group for group in equivalent) \
+                    and not two_way_distinct(site, exits):
                 for entry in labels:
                     if kinds[entry] != 'entry':
                         continue

@@ -14,7 +14,9 @@ import activate_app_checks as app
 from junction_review.model import geometry_fingerprint
 from src.big_junctions import catalog, validate_catalog
 
-ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app')
+ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
+               'review-batch-18-k105-app', 'review-batch-19-two-way-app',
+               'review-batch-20-ba10-ba12-app')
 
 
 def read(path):
@@ -145,6 +147,71 @@ class Batch17Tests(AppActivation, unittest.TestCase):
         self.assertFalse(app._matches_enabled(junction, dict(hit, movement='left')))
         shifted = [partner['exit'][0] + 0.00013, partner['exit'][1]]  # about 10 m east
         self.assertFalse(app._matches_enabled(junction, dict(hit, exit=dict(location=shifted))))
+
+class Batch18Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-18-k105-app', 'batch-18'
+    NUMBERS, VERSION = {105}, '2.4.26'
+    REPLAY = (8, 7)
+
+    def test_k105_replaced_in_place_with_supplemented_osm_ways(self):
+        self.assertEqual(self.manifest['replaced'], ['osm-junction-21632176'])
+        self.assertEqual(self.manifest['assignedNumbers'], {})
+        ids = [j['id'] for j in catalog()['junctions']]
+        self.assertEqual(ids.count('osm-junction-21632176'), 1)
+        result = read(app.ROOT / self.PREFIX / self.manifest['activated'][0]['appCheckFolder'] / 'result.json')
+        self.assertEqual((result['standard'], result['passed'], result['attempted']), (True, 8, 10))
+        moves = {(m['entryLabel'], m['exitLabel']) for m in self.records[0]['movements'] if m.get('enabled')}
+        # Previously blocked only by the three ways missing from the 22.11. snapshot.
+        for pair in (('Entry-5', 'Exit-2'), ('Entry-5', 'Exit-3'), ('Entry-1', 'Exit-3'), ('Entry-1', 'Exit-4'), ('Entry-2', 'Exit-4')):
+            self.assertIn(pair, moves)
+        # Helmholtzstraße carriageway Entry-3 is never routed; Entry-2 covers it.
+        self.assertFalse(any(entry == 'Entry-3' for entry, _ in moves))
+        self.assertEqual(len(moves), 8)
+
+
+class Batch19Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-19-two-way-app', 'batch-19'
+    NUMBERS, VERSION = {11, 16, 21, 50, 54}, '2.4.27'
+    REPLAY = (52, 26)
+    TEMPLATES = {'wintrich-allacher': 2, 'dachauer-leonrod': 2, 'schwere-reiter-ackermann': 4,
+                 'lane-candidate-564108': 2, 'lane-candidate-26421931': 2}
+
+    def test_two_way_cycleway_exits_get_k24_templates_in_place(self):
+        self.assertEqual(sorted(self.manifest['replaced']), sorted(self.TEMPLATES))
+        self.assertEqual(self.manifest['assignedNumbers'], {})
+        runtime = {j['id']: j for j in catalog()['junctions']}
+        for site_id, count in self.TEMPLATES.items():
+            moves = [m for m in runtime[site_id]['movements'] if m.get('enabled')]
+            special = [m for m in moves if m.get('instructionTemplate')]
+            self.assertEqual(len(special), count, site_id)
+            for move in special:
+                self.assertIn(move['instructionTemplate'], ('two-way-left-near', 'two-way-straight-opposite'))
+                self.assertEqual(move['targetWayType'], 'two-way-cycleway')
+                self.assertEqual(move['targetCyclingSide'], 'left-against-traffic')
+
+
+class Batch20Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-20-ba10-ba12-app', 'batch-20'
+    NUMBERS, VERSION = {62, 121, 122, 123, 124, 125}, '2.4.28'
+    REPLAY = (68, 36)
+    TEMPLATES = {'lane-candidate-1955132': 2, 'osm-junction-440608': 2, 'osm-junction-295521': 2,
+                 'osm-junction-13665131': 0, 'osm-junction-429833212': 2, 'osm-junction-27323267': 2}
+
+    def test_k62_replaced_and_new_numbers_with_two_way_templates(self):
+        self.assertEqual(self.manifest['replaced'], ['lane-candidate-1955132'])
+        self.assertEqual(set(self.manifest['assignedNumbers'].values()), {121, 122, 123, 124, 125})
+        runtime = {j['id']: j for j in catalog()['junctions']}
+        for site_id, count in self.TEMPLATES.items():
+            special = [m for m in runtime[site_id]['movements'] if m.get('enabled') and m.get('instructionTemplate')]
+            self.assertEqual(len(special), count, site_id)
+            self.assertTrue(all(m['targetWayType'] == 'two-way-cycleway' for m in special))
+
+    def test_p10_inner_connectors_found_via_segment_midpoints(self):
+        item = next(a for a in self.manifest['activated'] if a['id'] == 'osm-junction-27323267')
+        result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+        self.assertEqual(result['connectors'], [19446386, 150582542, 156822492, 177207777, 1455393265])
+        self.assertEqual((result['passed'], result['attempted'], result['rightVerified']), (14, 14, 8))
+
 
 if __name__ == '__main__':
     unittest.main()

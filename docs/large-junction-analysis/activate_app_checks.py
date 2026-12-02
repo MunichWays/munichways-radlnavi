@@ -119,8 +119,15 @@ def replay(catalog, records, fixtures):
     verified movement of the same kind (equivalent entry/exit in the same arm).
     """
     positive = others = 0
+
+    def macros(payload, v3=False):
+        result = add_guidance(payload, instruction_guidance=v3)
+        return (result or {}).get('routes', [{}])[0].get('guidance', {}).get('junctions', [])
+
     with patch('src.big_junctions.catalog', return_value=catalog):
         for record in records:
+            junction = next(j for j in catalog['junctions'] if j['id'] == record['id'])
+            templates = {m['id']: m['instructionTemplate'] for m in junction['movements'] if m.get('instructionTemplate')}
             for move in record['movements']:
                 path = Path(fixtures(record)) / move['fixture']
                 if not path.exists():
@@ -129,24 +136,29 @@ def replay(catalog, records, fixtures):
                     raise ValueError('Missing route: ' + move['fixture'])
                 payload = read(path)
                 before = deepcopy(payload)
-                result = add_guidance(payload)
+                template = templates.get(move['id']) if move.get('enabled') else None
+                raw = macros(payload, v3=template is not None)
                 if payload != before:
                     raise ValueError('Route payload mutated: ' + move['fixture'])
-                raw = (result or {}).get('routes', [{}])[0].get('guidance', {}).get('junctions', [])
                 hits = [(h['id'], h['movement']) for h in raw]
                 if move.get('enabled'):
                     if hits != [(record['id'], move['kind'])]:
                         raise ValueError(f"Wrong macro {hits} for {move['fixture']}")
+                    if template is not None:
+                        # Two-way text only for protocol v3; older apps keep normal turn guidance.
+                        if (raw[0].get('instruction') or {}).get('templateId') != template:
+                            raise ValueError('Missing two-way instruction: ' + move['fixture'])
+                        if any(h['id'] == record['id'] for h in macros(payload)):
+                            raise ValueError('Old client gets a two-way macro: ' + move['fixture'])
                     walking = deepcopy(payload)
                     for leg in walking['routes'][0]['legs']:
                         for step in leg['steps']:
                             step['mode'] = 'walking'
-                    if add_guidance(walking) is not None:
+                    if add_guidance(walking) is not None or add_guidance(walking, instruction_guidance=True) is not None:
                         raise ValueError('Walking route gets a macro: ' + move['fixture'])
                     positive += 1
                 else:
-                    junction = next(j for j in catalog['junctions'] if j['id'] == record['id'])
-                    for hit in (h for h in raw if h['id'] == record['id']):
+                    for hit in (h for h in raw + macros(payload, v3=True) if h['id'] == record['id']):
                         if not _matches_enabled(junction, hit):
                             raise ValueError('Disabled movement gets a macro: ' + move['fixture'])
                     others += 1

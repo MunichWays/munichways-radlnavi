@@ -19,12 +19,15 @@ from junction_review.render import review_svg
 from junction_review.server import create_server
 
 
-def crossing(three=False, roundabout=False):
+def crossing(three=False, roundabout=False, signals=True):
     elements = [dict(type='relation', id=123, tags=dict(type='boundary'), members=[dict(type='way', role='outer', ref=999,
                      geometry=[dict(lon=x, lat=y) for x, y in [[10.9, 47.9], [11.1, 47.9], [11.1, 48.1], [10.9, 48.1], [10.9, 47.9]]])])]
     coords = {1: [11, 48], 2: [11, 48.002], 3: [11, 47.998], 4: [10.997, 48], 5: [11.003, 48]}
     for nid, p in coords.items():
-        elements.append(dict(type='node', id=nid, lon=p[0], lat=p[1]))
+        node = dict(type='node', id=nid, lon=p[0], lat=p[1])
+        if nid == 1 and signals:
+            node['tags'] = dict(highway='traffic_signals')
+        elements.append(node)
     for wid, ids, name in [(10, [3, 1, 2], 'Nordstraße'), (20, [4, 1] if three else [4, 1, 5], 'Querstraße')]:
         tags = dict(highway='primary', name=name, lanes='4', cycleway='lane')
         if roundabout:
@@ -32,6 +35,19 @@ def crossing(three=False, roundabout=False):
         elements.append(dict(type='way', id=wid, nodes=ids, tags=tags,
                              geometry=[dict(lon=coords[n][0], lat=coords[n][1]) for n in ids]))
     return dict(elements=elements, osm3s=dict(timestamp_osm_base='2026-11-21T00:00:00Z'))
+
+
+def shift_site(site, dlon):
+    """Move a complete site eastwards, keeping gates on its boundary and ways."""
+    move = lambda p: [p[0] + dlon, p[1]]
+    site['origin'] = move(site['origin'])
+    site['polygon'] = [move(p) for p in site['polygon']]
+    for gate in site['gates']:
+        gate['location'] = move(gate['location'])
+    for way in site['ways']:
+        way['coordinates'] = [move(p) for p in way['coordinates']]
+    site['preparation']['candidatePoints'] = [move(p) for p in site['preparation'].get('candidatePoints', [])]
+    return site
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -56,6 +72,20 @@ class DiscoveryTests(unittest.TestCase):
         self.assertFalse(sites)
         self.assertIn('T-Kreuzung', rejected[0]['reason'])
         self.assertFalse(prepare(crossing(roundabout=True), {})[0])
+
+    def test_four_arms_without_any_signal_are_not_prepared(self):
+        # BA10 P12 Dachauer/Feldmochinger: no signal within 105 m.
+        sites, rejected = prepare(crossing(signals=False), {})
+        self.assertFalse(sites)
+        self.assertEqual(rejected[0]['reason'], 'Ohne Ampel')
+        for tags in (dict(crossing='traffic_signals'), {'crossing:signals': 'yes'}):
+            raw = crossing(signals=False)
+            node = next(e for e in raw['elements'] if e['type'] == 'node' and e['id'] == 1)
+            node['tags'] = dict(highway='crossing', **tags)  # Signalled crossing, no junction signal tag.
+            self.assertEqual(len(prepare(raw, {})[0]), 1, tags)
+        far = crossing(signals=False)  # A signal 220 m away is outside the junction area.
+        next(e for e in far['elements'] if e['type'] == 'node' and e['id'] == 2)['tags'] = dict(highway='traffic_signals')
+        self.assertFalse(prepare(far, {})[0])
 
     def test_standalone_image_contains_gates_directions_and_escaped_name(self):
         site = prepare(crossing(), {})[0][0]
@@ -172,6 +202,8 @@ class DiscoveryTests(unittest.TestCase):
             old_id = 'osm-junction-999999'
             old_data['sites'][0]['id'] = old_id
             old_data['sites'][0]['preparation']['candidateNodes'] = [999999]
+            # A reviewed area containing the new seed would be the same junction.
+            shift_site(old_data['sites'][0], .01)
             original.import_dataset(old_data)
             site_id = data['sites'][0]['id']
             original.save(old_id, dict(expectedVersion=0, status='excluded', note='Alter Fall bleibt geschlossen'))

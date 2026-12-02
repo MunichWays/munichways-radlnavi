@@ -1,0 +1,84 @@
+{
+  "backendVersion": "2.4.27",
+  "catalogVersion": "munich-big-junctions-v27",
+  "status": "branch-ready",
+  "authorization": "Thomas 2026-11-30: Zweirichtungsradweg-Ansagen wie K24 (Technische Prüfung, Standardfall) für K11, K16, K21, K50, K54 'aktivieren und deployen'",
+  "batch": "batch-19",
+  "activated": [
+    {
+      "id": "wintrich-allacher",
+      "projectId": "munich",
+      "number": 11,
+      "movements": 10,
+      "appCheckFolder": "wintrich-allacher-v3-20261130T102237Z",
+      "reviewBinding": {
+        "geometryFingerprint": "24746980785105b1929e853f3f9d4ae7bc7e95a60831353e49888aa4c1116e64",
+        "sourceFingerprint": "8ff0dd926e39cc618cd91a9b3d6641cfbca308034bdcc892977d87e7285ef778"
+      },
+      "geometryRevision": 3
+    },
+    {
+      "id": "dachauer-leonrod",
+      "projectId": "munich",
+      "number": 16,
+      "movements": 10,
+      "appCheckFolder": "dachauer-leonrod-v1-20261130T102244Z",
+      "reviewBinding": {
+        "geometryFingerprint": "44e45439e25c86ed5b88847016ff2bd5adf92d9035db6ad48e5bd887b85f2f46",
+        "sourceFingerprint": "d2394646719c6aba079d6a16067fc67395cc41dc94701e9b2b7d6e93459fa2c6"
+      },
+      "geometryRevision": 1
+    },
+    {
+      "id": "schwere-reiter-ackermann",
+      "projectId": "munich",
+      "number": 21,
+      "movements": 12,
+      "appCheckFolder": "schwere-reiter-ackermann-v2-20261130T102251Z",
+      "reviewBinding": {
+        "geometryFingerprint": "4f3240bee63b037eb0d261f14b425dbe53c05fd5a3065f1781463a22c5c708b0",
+        "sourceFingerprint": "f3021c2e3fc14efe76de81f8d61923f79f51a69088f74b367f8612d8c9e5392c"
+      },
+      "geometryRevision": 2
+    },
+    {
+      "id": "lane-candidate-564108",
+      "projectId": "munich",
+      "number": 50,
+      "movements": 10,
+      "appCheckFolder": "lane-candidate-564108-v2-20261130T102258Z",
+      "reviewBinding": {
+        "geometryFingerprint": "7ca58a263cfeef278d04a20cab8b4e07bdbc0794bc20631d1fd14fb3ac662424",
+        "sourceFingerprint": "438697fb6b2e45ac4a927ce11cef119f7542bd214a7a2d8e02ccf0d03ded6355"
+      },
+      "geometryRevision": 2
+    },
+    {
+      "id": "lane-candidate-26421931",
+      "projectId": "munich",
+      "number": 54,
+      "movements": 10,
+      "appCheckFolder": "lane-candidate-26421931-v1-20261130T102304Z",
+      "reviewBinding": {
+        "geometryFingerprint": "2f8e1818f8536916c5f3e4ddb77bc662dc48c0c56119b6895b7be6916c8393ad",
+        "sourceFingerprint": "c46cacf9247decadcb82409ef1dc17b91a6029b68ad42e706303733ee97ba2b1"
+      },
+      "geometryRevision": 1
+    }
+  ],
+  "assignedNumbers": {},
+  "replaced": [
+    "dachauer-leonrod",
+    "lane-candidate-26421931",
+    "lane-candidate-564108",
+    "schwere-reiter-ackermann",
+    "wintrich-allacher"
+  ],
+  "acceptedSpecialCases": [],
+  "replay": {
+    "positive": 52,
+    "others": 26
+  },
+  "activeJunctions": 91,
+  "activeMovements": 745
+}

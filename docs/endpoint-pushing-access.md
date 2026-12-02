@@ -71,6 +71,8 @@ werden unverändert an OSRM weitergegeben; dafür wird keine Anbindung ergänzt.
 An ersetzten Endpunkten werden interne Snap-Radien auf 0,75 m begrenzt und
 Fahrrad-Bearings/Anfahrtsseiten zurückgesetzt; Vorgaben für Zwischenziele bleiben
 erhalten. Der ursprüngliche Snap-Radius begrenzt weiterhin die Fußwegprojektion.
+Ein Start-Bearing wählt stattdessen die Richtung, in der der Start-Fußweg
+verlassen wird ([Neuberechnung in Fahrtrichtung, Issue #51](start-heading-recalculation.md)).
 
 Die React-Webkarte zeichnet anhand der geordneten Step-Geometrie getrennte
 Fahr- und Schiebeabschnitte. Schieben wird blau gestrichelt dargestellt.

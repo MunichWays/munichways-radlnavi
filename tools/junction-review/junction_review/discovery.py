@@ -216,6 +216,7 @@ def prepare(raw, selection):
     # ordinary OSM ways (with nodes/version metadata) are not scope markers.
     selected_way_ids = {e['id'] for e in elements if e['type'] == 'way' and set(e) == {'type', 'id'}}
     nodes = {e['id']: e for e in elements if e['type'] == 'node'}
+    signal_nodes = [n for n in nodes.values() if signalized(n)]
     ways = []
     for e in elements:
         if e['type'] != 'way' or 'highway' not in e.get('tags', {}):
@@ -288,6 +289,12 @@ def prepare(raw, selection):
         name = ' / '.join(sorted(set().union(*(s['names'] for s in group))))
         if len(arms) < 4:
             rejected.append(dict(name=name, origin=origin, reason='T-Kreuzung / weniger als vier Straßenarme'))
+            continue
+        # Large cycling junctions are signal-controlled. A seed without any
+        # signal in its draft area is a minor/T-like crossing, often only
+        # reaching four arms through neighbouring dual-carriageway nodes.
+        if not any(signalized(n) and inside([n['lon'], n['lat']], polygon) for n in signal_nodes):
+            rejected.append(dict(name=name, origin=origin, reason='Ohne Ampel'))
             continue
         warnings = []
         if len(arms) != 4:
@@ -371,7 +378,8 @@ def prepare(raw, selection):
                     ways=[{k: w[k] for k in ('id', 'tags', 'coordinates')} for w in local],
                     outgoingLanes=outgoing, note=' · '.join(warnings),
                     preparation=dict(algorithm=ALGORITHM, warnings=warnings, complexity=len(warnings),
-                                     laneEvidence=lane_evidence, candidateNodes=sorted(s['id'] for s in group)),
+                                     laneEvidence=lane_evidence, candidateNodes=sorted(s['id'] for s in group),
+                                     candidatePoints=[s['origin'] for s in sorted(group, key=lambda s: s['id'])]),
                     provenance=dict(adapter=ALGORITHM), sourceFingerprint=digest(dict(group=group_signature(group), ways=local,
                         nodes=[nodes[n] for n in sorted(local_nodes) if n in nodes], restrictions=restrictions)))
         if gates:
@@ -387,6 +395,12 @@ def prepare(raw, selection):
     for rank, site in enumerate(sites, 1):
         site['priorityRank'] = rank
     return sites, rejected
+
+
+def signalized(node):
+    tags = node.get('tags') or {}
+    return (tags.get('highway') == 'traffic_signals' or tags.get('crossing') == 'traffic_signals'
+            or tags.get('crossing:signals') == 'yes')
 
 
 def group_signature(group):
@@ -419,7 +433,7 @@ def discover(selection, fetch=None, source='auto'):
         raw = fetch(query)
     sites, rejected = prepare(raw, selection)
     if not sites:
-        raise ValueError(f'Keine geeigneten Vierarm-Kandidaten gefunden ({len(rejected)} T-/Kreisverkehrsfälle aussortiert). Bestehendes Projekt bleibt unverändert.')
+        raise ValueError(f'Keine geeigneten Vierarm-Kandidaten gefunden ({len(rejected)} T-, Kreisverkehrs- und ampellose Fälle aussortiert). Bestehendes Projekt bleibt unverändert.')
     identity = 'area-' + digest(selection)[:16]
     data = dict(schemaVersion=1, project=dict(id=identity, city=selection.get('name') or 'Gezeichnetes Gebiet', area=selection.get('area')),
                 source=dict(adapter=ALGORITHM, sha256=digest(raw), osmRetrievedAt=raw.get('osm3s', {}).get('timestamp_osm_base'),

@@ -41,6 +41,11 @@ def bearing(a, b):
         sin(radians(a[1])) * cos(radians(b[1])) * cos(lon)))) % 360
 
 
+def deviation(a, b):
+    """Smallest angle between two compass bearings in degrees (0..180)."""
+    return abs((a - b + 180) % 360 - 180)
+
+
 def conditional(tags):
     return any(tags.get(key) for key in (
         "access:conditional", "foot:conditional", "bicycle:conditional",
@@ -224,7 +229,21 @@ class AccessGraph:
                     best = gap, projected, edge
         return best
 
-    def connections(self, point, *, incoming=False):
+    def directions(self, segment, adjacency, heading=None):
+        """Mapped directions on the snapped segment as (from node, edge).
+
+        A start heading (bearing, range) keeps only directions along it. When
+        none is along it, all mapped directions remain, as without a heading.
+        """
+        found = [(a, edge) for a, b in ((segment.a, segment.b), (segment.b, segment.a))
+                 for edge in adjacency.get(a, ()) if edge.b == b]
+        if heading is None:
+            return found
+        along = [(a, edge) for a, edge in found if deviation(
+            bearing(self.nodes[a].coord, self.nodes[edge.b].coord), heading[0]) <= heading[1]]
+        return along or found
+
+    def connections(self, point, *, incoming=False, heading=None):
         nearest = self.nearest(point)
         if nearest is None:
             return []
@@ -238,20 +257,19 @@ class AccessGraph:
                         Edge(edge.b, edge.a, edge.distance, edge.speed, edge.name))
         queue, previous, best, lengths = [], {}, {}, {}
         # Seed only directions that exist on this mapped pedestrian segment.
-        for a, b in ((segment.a, segment.b), (segment.b, segment.a)):
-            for edge in adjacency.get(a, ()):
-                if edge.b != b:
-                    continue
-                length = meters(projected, self.nodes[b].coord)
-                if length > MAX_ACCESS_METERS:
-                    continue
-                partial = Edge(a, b, length, edge.speed, edge.name)
-                cost = length / (edge.speed / 3.6)
-                if cost < best.get(b, float('inf')):
-                    best[b] = cost
-                    lengths[b] = length
-                    previous[b] = (None, partial)
-                    heappush(queue, (cost, b))
+        # A travel heading applies to leaving the start, never to arriving.
+        for a, edge in self.directions(segment, adjacency, None if incoming else heading):
+            b = edge.b
+            length = meters(projected, self.nodes[b].coord)
+            if length > MAX_ACCESS_METERS:
+                continue
+            partial = Edge(a, b, length, edge.speed, edge.name)
+            cost = length / (edge.speed / 3.6)
+            if cost < best.get(b, float('inf')):
+                best[b] = cost
+                lengths[b] = length
+                previous[b] = (None, partial)
+                heappush(queue, (cost, b))
         result = []
         while queue:
             cost, node_id = heappop(queue)
@@ -272,6 +290,10 @@ class AccessGraph:
                 if len(result) >= MAX_CONNECTIONS:
                     break
             for edge in adjacency.get(node_id, ()):
+                # Both ends of the snapped segment are seeded directly. Going
+                # back over it would only turn around against a heading.
+                if {edge.a, edge.b} == {segment.a, segment.b}:
+                    continue
                 next_cost = cost + edge.distance / (edge.speed / 3.6)
                 next_length = lengths[node_id] + edge.distance
                 if next_length <= MAX_ACCESS_METERS and next_cost < best.get(edge.b, float('inf')):
@@ -281,7 +303,7 @@ class AccessGraph:
                     heappush(queue, (next_cost, edge.b))
         return result
 
-    def walking_route(self, start, end):
+    def walking_route(self, start, end, heading=None):
         """Only walking edges, for two endpoints in the same pedestrian network."""
         destination = self.nearest(end)
         if destination is None:
@@ -290,7 +312,7 @@ class AccessGraph:
         previous = self.exits
         self.exits = {segment.a, segment.b}
         try:
-            candidates = self.connections(start)
+            candidates = self.connections(start, heading=heading)
         finally:
             self.exits = previous
         gap, projected, segment = destination
@@ -311,7 +333,8 @@ class AccessGraph:
             a, b = self.nodes[segment.a].coord, self.nodes[segment.b].coord
             forward = meters(a, origin[1]) <= meters(a, projected)
             node_a, node_b = (segment.a, segment.b) if forward else (segment.b, segment.a)
-            edge = next((e for e in self.edges.get(node_a, ()) if e.b == node_b), None)
+            edge = next((e for a, e in self.directions(origin[2], self.edges, heading)
+                         if (a, e.b) == (node_a, node_b)), None)
             if edge:
                 result.append(Connection((origin[1], projected), (node_a, node_b),
                     (Edge(node_a, node_b, meters(origin[1], projected), edge.speed, edge.name),), origin[0]))

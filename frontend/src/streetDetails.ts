@@ -1,3 +1,5 @@
+import { Language, language, t } from './i18n';
+
 export type StreetProperties = Record<string, string | number | null | undefined>;
 export type StreetNetworkMode = 'all' | 'priority' | 'munichways-only';
 export type StreetCoordinate = [number, number];
@@ -19,17 +21,23 @@ export function streetText(value: unknown): string | undefined {
 }
 
 export function streetName(p: StreetProperties): string {
-  return streetText(p.osm_name) || streetText(p.munichways_name) || 'Streckenabschnitt';
+  return streetText(p.osm_name) || streetText(p.munichways_name) || t('street.section');
 }
+
+export const SMOOTHNESS_LABELS: Record<Language, Record<string, string>> = {
+  de: { excellent: 'sehr gut', good: 'gut', intermediate: 'mittelmäßig', medium: 'mittelmäßig',
+    bad: 'schlecht', very_bad: 'sehr schlecht', horrible: 'sehr holprig', very_horrible: 'extrem holprig', impassable: 'unpassierbar' },
+  en: { excellent: 'very good', good: 'good', intermediate: 'intermediate', medium: 'intermediate',
+    bad: 'bad', very_bad: 'very bad', horrible: 'very bumpy', very_horrible: 'extremely bumpy', impassable: 'impassable' },
+};
 
 export function streetSmoothness(value: unknown): string | undefined {
   const text = streetText(value);
-  const labels: Record<string, string> = { excellent: 'sehr gut', good: 'gut', intermediate: 'mittelmäßig', medium: 'mittelmäßig',
-    bad: 'schlecht', very_bad: 'sehr schlecht', horrible: 'sehr holprig', very_horrible: 'extrem holprig', impassable: 'unpassierbar' };
+  const labels = SMOOTHNESS_LABELS[language()];
   return text ? labels[text] || text : undefined;
 }
 
-const osmLabels: Record<string, Record<string, string>> = {
+const germanOsmLabels: Record<string, Record<string, string>> = {
   osm_highway: {
     residential: 'Wohnstraße', path: 'Weg', footway: 'Fußweg', cycleway: 'Radweg',
     primary: 'Hauptverkehrsstraße', secondary: 'Übergeordnete Straße', tertiary: 'Verbindungsstraße',
@@ -67,18 +75,60 @@ const osmLabels: Record<string, Record<string, string>> = {
     limited: 'Zeitweise', sunset_sunrise: 'Von Sonnenuntergang bis Sonnenaufgang' },
 };
 
+const englishOsmLabels: Record<string, Record<string, string>> = {
+  osm_highway: {
+    residential: 'Residential street', path: 'Path', footway: 'Footpath', cycleway: 'Cycle path',
+    primary: 'Main road', secondary: 'Secondary road', tertiary: 'Connecting road',
+    unclassified: 'Minor road', track: 'Farm or forest track', service: 'Service road',
+    living_street: 'Living street', pedestrian: 'Pedestrian zone', construction: 'Under construction',
+    steps: 'Steps', bus_stop: 'Bus stop', proposed: 'Planned', elevator: 'Lift',
+    road: 'Road (not classified)', platform: 'Platform',
+    motorway: 'Motorway', trunk: 'Expressway', motorway_link: 'Motorway slip road',
+    trunk_link: 'Expressway slip road', primary_link: 'Link to a main road',
+    secondary_link: 'Link to a secondary road', tertiary_link: 'Link to a connecting road',
+  },
+  osm_surface: {
+    asphalt: 'Asphalt', paving_stones: 'Paving stones', compacted: 'Compacted', sett: 'Sett',
+    fine_gravel: 'Fine gravel', gravel: 'Gravel', pebblestone: 'Pebbles', concrete: 'Concrete',
+    dirt: 'Dirt', paved: 'Paved', ground: 'Ground', wood: 'Wood', grass: 'Grass', unpaved: 'Unpaved',
+    chipseal: 'Chip seal', grass_paver: 'Grass pavers', 'concrete:plates': 'Concrete plates',
+    metal: 'Metal', sand: 'Sand', cobblestone: 'Cobblestones', unhewn_cobblestone: 'Unhewn cobblestones',
+    metal_grid: 'Metal grid', earth: 'Earth', 'concrete:lanes': 'Concrete lanes', rock: 'Rock',
+    'cobblestone:flattened': 'Flattened cobblestones', mud: 'Mud', woodchips: 'Wood chips',
+  },
+  osm_bicycle: {
+    yes: 'Allowed', no: 'Not allowed', designated: 'Designated for cycling',
+    official: 'Officially signed for cycling', use_sidepath: 'Use the adjacent cycle path',
+    permissive: 'Tolerated by the owner', dismount: 'Dismount and push', destination: 'Access only',
+    private: 'Private', discouraged: 'Not recommended', unknown: 'Unknown',
+  },
+  osm_access: {
+    yes: 'Allowed', no: 'Not allowed', permissive: 'Tolerated by the owner', private: 'Private',
+    destination: 'Access only', agricultural: 'Agricultural traffic', forestry: 'Forestry traffic',
+    designated: 'Designated traffic only', restricted: 'Restricted', unknown: 'Unknown',
+    residents: 'Residents only', customers: 'Customers only', delivery: 'Deliveries only',
+  },
+  osm_lit: { yes: 'Yes', no: 'No', '24/7': 'Always', automatic: 'Automatic', '1': 'Yes',
+    limited: 'Part of the time', sunset_sunrise: 'From sunset to sunrise' },
+};
+
+/** Exported for the completeness test. */
+export const OSM_LABELS: Record<Language, Record<string, Record<string, string>>> = { de: germanOsmLabels, en: englishOsmLabels };
+
+const sideLabel = (side: string) => t(side === 'links' ? 'street.left' : 'street.right');
+
 /** Translate OSM values, including multi-values, without translating names or losing unknown tags. */
 export function streetOsmText(field: string, value: unknown): string | undefined {
   const text = streetText(value);
   if (!text) return undefined;
   if (field === 'osm_smoothness') return streetSmoothness(text);
-  const labels = osmLabels[field];
-  if (!labels) return text === 'unknown' ? 'Unbekannt' : text;
+  const labels = OSM_LABELS[language()][field];
+  if (!labels) return text === 'unknown' ? t('common.unknown') : text;
   return text.split(/([;,])/).map(part => {
     if (/^[;,]$/.test(part)) return `${part} `;
     const trimmed = part.trim();
     const side = /^(links|rechts):\s*(.+)$/.exec(trimmed);
-    return side ? `${side[1]}: ${labels[side[2]] || side[2]}` : labels[trimmed] || trimmed;
+    return side ? `${sideLabel(side[1])}: ${labels[side[2]] || side[2]}` : labels[trimmed] || trimmed;
   }).join('');
 }
 
@@ -86,22 +136,23 @@ export function streetWidth(value: unknown): string | undefined {
   const text = streetText(value);
   if (!text) return undefined;
   return text.replace(/^(?:(links|rechts):\s*)?(\d+(?:[.,]\d+)?)(?:\s*m)?$/, (_, side, width: string) =>
-    `${side ? `${side}: ` : ''}${width.replace('.', ',')} Meter`);
+    `${side ? `${sideLabel(side)}: ` : ''}${t('street.meters', { width: language() === 'en' ? width.replace(',', '.') : width.replace('.', ',') })}`);
 }
 
-const classes: Record<string, { label: string; color: string }> = {
-  '3': { label: 'Hervorragend', color: '#27F5A5' },
-  '2': { label: 'Gemütlich', color: '#27F5A5' },
-  '1': { label: 'Durchschnittlich', color: '#FFD000' },
-  '0': { label: 'Keine Aussage', color: '#9C9D9F' },
-  '-1': { label: 'Stressig', color: '#F44336' },
-  '-2': { label: 'Sehr stressig', color: '#000000' },
-  '-3': { label: 'Unter allen Umständen vermeiden', color: '#000000' },
+type Rating = { label: Record<Language, string>; color: string };
+const classes: Record<string, Rating> = {
+  '3': { label: { de: 'Hervorragend', en: 'Excellent' }, color: '#27F5A5' },
+  '2': { label: { de: 'Gemütlich', en: 'Comfortable' }, color: '#27F5A5' },
+  '1': { label: { de: 'Durchschnittlich', en: 'Average' }, color: '#FFD000' },
+  '0': { label: { de: 'Keine Aussage', en: 'No rating' }, color: '#9C9D9F' },
+  '-1': { label: { de: 'Stressig', en: 'Stressful' }, color: '#F44336' },
+  '-2': { label: { de: 'Sehr stressig', en: 'Very stressful' }, color: '#000000' },
+  '-3': { label: { de: 'Unter allen Umständen vermeiden', en: 'Avoid at all costs' }, color: '#000000' },
 };
-const colors: Record<string, { label: string; color: string }> = {
-  green: { label: 'Grün', color: '#27F5A5' }, yellow: { label: 'Gelb', color: '#FFD000' },
-  red: { label: 'Rot', color: '#F44336' }, black: { label: 'Schwarz', color: '#000000' },
-  blue: { label: 'Blau', color: '#00BCF2' }, grey: { label: 'Grau', color: '#9C9D9F' },
+const colors: Record<string, Rating> = {
+  green: { label: { de: 'Grün', en: 'Green' }, color: '#27F5A5' }, yellow: { label: { de: 'Gelb', en: 'Yellow' }, color: '#FFD000' },
+  red: { label: { de: 'Rot', en: 'Red' }, color: '#F44336' }, black: { label: { de: 'Schwarz', en: 'Black' }, color: '#000000' },
+  blue: { label: { de: 'Blau', en: 'Blue' }, color: '#00BCF2' }, grey: { label: { de: 'Grau', en: 'Grey' }, color: '#9C9D9F' },
 };
 export function streetRating(p: StreetProperties) {
   const bicycleClass = streetText(p.osm_class_bicycle);
@@ -109,7 +160,8 @@ export function streetRating(p: StreetProperties) {
   const mwColor = streetText(p.munichways_color)?.toLowerCase() || '';
   const translated: Record<string, string> = { grün: 'green', gelb: 'yellow', rot: 'red', schwarz: 'black', blau: 'blue', grau: 'grey' };
   const fallback = colors[streetText(p.color)?.toLowerCase() || ''] || colors[translated[mwColor] || mwColor];
-  return { label: known?.label || fallback?.label || 'Nicht bewertet',
+  const lang = language();
+  return { label: known?.label[lang] || fallback?.label[lang] || t('comfort.unrated'),
     color: known?.color || fallback?.color || '#9C9D9F', bicycleClass };
 }
 
@@ -161,9 +213,9 @@ export function mapillaryPreview(p: StreetProperties): { id: string; url: string
 
 export function streetSourceLabel(manifest: StreetManifest): string {
   const date = manifest.sourceCreatedAt;
-  const dateLabel = date ? date.split('-').reverse().join('.') : 'unbekannt';
+  const dateLabel = date ? date.split('-').reverse().join('.') : t('common.unknownLower');
   const filename = new URL(manifest.sourceUrl).pathname.split('/').pop();
-  return `Datenstand ${dateLabel}, Quelle ${filename}.`;
+  return t('street.source', { date: dateLabel, file: filename || '' });
 }
 
 export function streetSearchRadius(lat: number, zoom: number): number {

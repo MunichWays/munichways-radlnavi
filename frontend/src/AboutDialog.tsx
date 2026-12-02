@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
+import { useLanguage } from './useLanguage';
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <Link href={href} target="_blank" rel="noopener noreferrer">{children}</Link>;
 }
 
 export default function AboutDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const en = useLanguage() === 'en';
   const readViewport = () => ({
     width: window.visualViewport?.width || document.documentElement.clientWidth || window.innerWidth,
     height: window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight,
@@ -32,9 +34,9 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
     <DialogTitle component="div" sx={{ pt: 2.5, pb: 1, pr: 6 }}>
       <Box component="img" src="/logo-munichways.svg" alt="MunichWays" sx={{ width: 112, height: 32, objectFit: 'contain', objectPosition: 'left', mb: 1 }} />
       <Typography id="radlnavi-info-title" component="h1" variant="h5" sx={{ fontWeight: 700, fontSize: { xs: '1.3rem', sm: '1.5rem' }, lineHeight: 1.2 }}>
-        Wie radfreundlich sind Münchens Straßen?
+        {en ? 'How bike-friendly are Munich’s streets?' : 'Wie radfreundlich sind Münchens Straßen?'}
       </Typography>
-      <IconButton aria-label="Infofenster schließen" onClick={onClose} sx={{ position: 'absolute', top: 8, right: 8 }}>
+      <IconButton aria-label={en ? 'Close info window' : 'Infofenster schließen'} onClick={onClose} sx={{ position: 'absolute', top: 8, right: 8 }}>
         <span aria-hidden="true">×</span>
       </IconButton>
     </DialogTitle>
@@ -42,6 +44,37 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       '& p': { my: 1.5 }, '& details': { borderTop: '1px solid', borderColor: 'divider', py: 1.25 },
       '& summary': { cursor: 'pointer', fontWeight: 600, borderRadius: 0.5 },
       '& summary:focus-visible': { outline: '2px solid #00769B', outlineOffset: 3 } }}>
+      {en ? <>
+      <p><strong>Discover the pleasant routes with RadlNavi.</strong></p>
+      <p>Where do Munich’s cyclists like to ride – and where does it get stressful? RadlNavi shows you the ratings of streets and paths and the existing <strong>MunichWays RadlVorrang network</strong> (priority cycling network).</p>
+      <p>Well-known routes such as the Isar cycle path or the Radl-Stammstrecke are already part of it. Together they form a network for everyday cycling: easy to ride on many sections, but still with gaps.</p>
+      <Box component="p" sx={{ bgcolor: '#EAF8FD', p: 1.5, borderRadius: 1 }}>
+        👉 <strong>Right-click on a PC or long-press on a phone on a street section to see its rating and more information.</strong>
+      </Box>
+      <details>
+        <summary>What do the colours mean?</summary>
+        <p>The <strong>Happy Bike Level</strong> describes how pleasant or stressful a street section is to ride by bike.</p>
+        <Box component="img" loading="lazy" src="https://www.munichways.de/img/legende/Legende_RadlVorrang-Netz.png"
+          alt="Colour legend of the Happy Bike Level (German)" sx={{ display: 'block', width: '100%', height: 'auto', my: 1.5 }} />
+        <p><ExternalLink href="https://www.munichways.de/berwertungskriterien-radwege/">Detailed rating criteria (German)</ExternalLink></p>
+      </details>
+      <details>
+        <summary>About the RadlVorrang network</summary>
+        <p>MunichWays shows which routes are suitable for everyday cycling today and where improvements are missing. The map shows the recorded current state – a continuous, pleasant network is our goal.</p>
+        <p><ExternalLink href="https://www.munichways.de/radlvorrangnetz/">More about the RadlVorrang network (German)</ExternalLink></p>
+      </details>
+      <details>
+        <summary>Data &amp; updates</summary>
+        <p>The information comes from OpenStreetMap and the MunichWays master list. We regularly add reports and changes to these data sets. Ratings and descriptions from the master list are in German.</p>
+        <p><ExternalLink href="https://docs.google.com/document/d/1qp7hu_GjmsNlzEa-FbmM8N1cUy9PFemExsIySHt3-zg/edit?usp=sharing">Change log (German)</ExternalLink> · <ExternalLink href="https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing">Download data</ExternalLink></p>
+      </details>
+      <Typography component="p" variant="body2" color="text.secondary" sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.5 }}>
+        You can open this window again at any time via <strong>main menu → About RadlNavi</strong>.
+      </Typography>
+      <Typography component="p" variant="body2">
+        Questions, reports or ideas? <Link href="mailto:mail@munichways.de?subject=Feedback%20zu%20RadlNavi">Feedback to mail@munichways.de</Link>
+      </Typography>
+      </> : <>
       <p><strong>Mit RadlNavi die angenehmen Wege entdecken.</strong></p>
       <p>Wo fahren Münchner Radler*innen gerne – und wo wird es stressig? RadlNavi zeigt Euch die Bewertung der Straßen und Wege sowie das bestehende <strong>MunichWays RadlVorrang-Netz</strong>.</p>
       <p>Bekannte Strecken wie der Isarradweg oder die Radl-Stammstrecke gehören bereits dazu. Zusammen bilden sie ein Netz für den Alltag: auf vielen Abschnitten gut befahrbar, aber noch mit Lücken.</p>
@@ -71,9 +104,10 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <Typography component="p" variant="body2">
         Fragen, Hinweise oder Ideen? <Link href="mailto:mail@munichways.de?subject=Feedback%20zu%20RadlNavi">Feedback an mail@munichways.de</Link>
       </Typography>
+      </>}
     </DialogContent>
     <DialogActions sx={{ px: 3, py: 2 }}>
-      <Button variant="contained" onClick={onClose}>Karte entdecken</Button>
+      <Button variant="contained" onClick={onClose}>{en ? 'Explore the map' : 'Karte entdecken'}</Button>
     </DialogActions>
   </Dialog>;
 }

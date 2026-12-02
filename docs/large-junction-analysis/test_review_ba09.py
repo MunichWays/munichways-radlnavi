@@ -29,7 +29,13 @@ class BA09MovementTests(unittest.TestCase):
 
     def test_runtime_catalog_matches_release_and_keeps_k13_exclusions(self):
         actual = {j["id"]: j for j in review.catalog()["junctions"]}
+        # Later app activations replace a junction in place after re-approval and recheck.
+        replaced = {i for path in review.ROOT.glob('review-batch-*-app-activation.json')
+                    for i in json.loads(path.read_text(encoding='utf-8')).get('replaced', [])}
         for junction in self.proposed["junctions"]:
+            if junction['id'] in replaced:
+                self.assertIn(junction['id'], actual)
+                continue
             if junction['id'] in {'nymphenburger-waisenhaus', 'lane-candidate-361786', 'lane-candidate-428767'}:
                 # Batch 12/13 adds the separately verified Lachnerstrasse and
                 # post-OSM rechecks, without changing these approved polygons.
@@ -51,8 +57,8 @@ class BA09MovementTests(unittest.TestCase):
                 self.assertTrue(all(m.get('enabled') for m in sequences))
                 continue
             self.assertEqual(actual[junction["id"]], junction)
-        self.assertEqual(len(review.catalog()['junctions']), 91)
-        self.assertEqual(sum(m.get('enabled', False) for j in review.catalog()['junctions'] for m in j['movements']), 732)
+        self.assertEqual(len(review.catalog()['junctions']), 96)
+        self.assertEqual(sum(m.get('enabled', False) for j in review.catalog()['junctions'] for m in j['movements']), 807)
         junction = next(j for j in review.catalog()['junctions'] if j['id'] == 'arnulf-landshuter')
         disabled = [m for m in junction['movements'] if not m.get('enabled')]
         self.assertEqual({(m['entryLabel'], m['exitLabel']) for m in disabled},

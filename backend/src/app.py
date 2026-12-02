@@ -24,7 +24,8 @@ from requests import Response as RoutingResponse
 from requests.exceptions import RequestException, Timeout
 
 from src.direct_proxy import DirectRouteProxy
-from src.endpoint_routes import endpoint_route
+from src.endpoint_access import bearing, deviation
+from src.endpoint_routes import endpoint_route, start_heading
 from src.big_junctions import add_guidance as add_big_junction_guidance
 from src.shared_routes import router as shared_routes_router
 
@@ -142,7 +143,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["x-routing-variant", "x-direct-api-url", "x-discovery-api-url"],
+    expose_headers=["x-routing-variant", "x-direct-api-url", "x-discovery-api-url", "server-timing"],
 )
 
 
@@ -182,10 +183,17 @@ async def osrm_route_proxy(
         requested_annotations.update(("nodes", "distance"))
         upstream_params.append(("annotations", ",".join(sorted(requested_annotations))))
 
+    timings = {}
     response = get_endpoint_routing_response(profile, coordinates, upstream_params,
         **({'sequence_guidance': True} if sequence_guidance else {}),
-        **({'instruction_guidance': True} if instruction_guidance else {}))
-    headers = {"x-routing-variant": variant}
+        **({'instruction_guidance': True} if instruction_guidance else {}), timings=timings)
+    headers = {"x-routing-variant": variant,
+               "server-timing": ", ".join(f"{name};dur={value:.0f}" for name, value in timings.items())}
+    if sum(timings.values()) > SLOW_ROUTE_MS:
+        # Coordinate-free: durations and request shape only.
+        logger.warning("Slow route: %s, bearings=%s, junction_guidance=%s",
+                       headers["server-timing"], "bearings" in request.query_params,
+                       request.query_params.get("junction_guidance") == "true")
     if variant == "standard" and response.status_code == 200:
         # Let clients start direct routing without queuing discovery behind
         # their subsequent comfort analysis. Never expose the internal proxy.
@@ -341,21 +349,33 @@ def get_routing_response(url, *, params, auth_context=None, timeout=30):
         raise HTTPException(503, "Routing is unavailable") from error
 
 
-def get_endpoint_routing_response(profile, coordinates, params, *, sequence_guidance=False, instruction_guidance=False):
-    """Optional pilot metadata is added after final endpoint-access geometry."""
+def get_endpoint_routing_response(profile, coordinates, params, *, sequence_guidance=False,
+                                  instruction_guidance=False, timings=None):
+    """Optional pilot metadata is added after final endpoint-access geometry.
+
+    `timings`, if given, receives coordinate-free durations in milliseconds
+    ("routing", "junctions") for the Server-Timing header (issue #54).
+    """
+    timings = {} if timings is None else timings
     options = dict(params)
     requested = str(options.get("junction_guidance", "")).lower() == "true"
     upstream = ({k: v for k, v in params.items() if k != "junction_guidance"}
         if isinstance(params, dict) else [(k, v) for k, v in params if k != "junction_guidance"])
-    response = _get_endpoint_routing_response(profile, coordinates, upstream)
+    started = perf_counter()
+    response = _get_heading_routing_response(profile, coordinates, upstream)
+    timings["routing"] = (perf_counter() - started) * 1000
     if (not requested or ROUTING_VARIANT not in ("standard", "direct", "discovery") or profile != "bike"
         or response.status_code != 200 or options.get("geometries") != "geojson"
         or options.get("overview") != "full" or options.get("steps") != "true"):
         return response
     try:
-        payload = add_big_junction_guidance(response.json(),
-            **({'sequence_guidance': True} if sequence_guidance else {}),
-            **({'instruction_guidance': True} if instruction_guidance else {}))
+        started = perf_counter()
+        try:
+            payload = add_big_junction_guidance(response.json(),
+                **({'sequence_guidance': True} if sequence_guidance else {}),
+                **({'instruction_guidance': True} if instruction_guidance else {}))
+        finally:
+            timings["junctions"] = (perf_counter() - started) * 1000
         if payload is None:
             return response
         enriched = RoutingResponse()
@@ -366,6 +386,113 @@ def get_endpoint_routing_response(profile, coordinates, params, *, sequence_guid
     except Exception:
         logger.exception("Could not add optional big-junction pilot metadata")
         return response
+
+
+# Routes slower than this are logged with their (coordinate-free) timings.
+SLOW_ROUTE_MS = 2000
+# A route in the travel direction may be this much longer than turning around.
+HEADING_DETOUR_SECONDS = 60
+HEADING_DETOUR_SHARE = 0.2
+# Only snap a travel direction to ways this close to the reported position.
+HEADING_SNAP_METERS = 25
+# A heading route that turns around this early only hides the turn (#53).
+HEADING_UTURN_METERS = 150
+# No second (heading) pass when the first one already took this long (#54):
+# each pass may spend up to 8 s on endpoint access.
+HEADING_SECOND_PASS_BUDGET_MS = 3000
+
+
+def _first_route(response):
+    if response.status_code != 200:
+        return None
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+    routes = payload.get("routes") if payload.get("code") == "Ok" else None
+    return routes[0] if routes else None
+
+
+def _initial_bearing(route):
+    steps = (route.get("legs") or [{}])[0].get("steps")
+    if steps:
+        return steps[0].get("maneuver", {}).get("bearing_after")
+    geometry = route.get("geometry")
+    if isinstance(geometry, dict):
+        points = geometry.get("coordinates", [])
+        following = next((p for p in points[1:] if p != points[0]), None)
+        if following is not None:
+            return bearing(points[0], following)
+    return None
+
+
+def _early_uturn(route):
+    """Whether a step turns around within HEADING_UTURN_METERS of the start.
+
+    OSRM reverses at the next junction or around a turning loop for only its
+    small U-turn penalty, e.g. "right, then turn around" at Bernhard-Wicki-Straße.
+    """
+    at = 0
+    for leg in route.get("legs", []):
+        for step in leg.get("steps") or []:
+            if at > HEADING_UTURN_METERS:
+                return False
+            if step.get("maneuver", {}).get("modifier") == "uturn":
+                return True
+            at += step.get("distance", 0)
+    return False
+
+
+def _get_heading_routing_response(profile, coordinates, params):
+    """Start a recalculation in the travel direction (OSRM `bearings`, issue #51).
+
+    The route without a start heading comes first; it is kept when it already
+    leaves in the travel direction. Otherwise the route restricted to the
+    heading is used, unless it fails, finds no way within HEADING_SNAP_METERS,
+    does not leave along the heading, turns around within HEADING_UTURN_METERS
+    (#53) or is clearly longer than turning around. A heading never makes
+    routing fail: every such case answers as without `bearings`.
+    """
+    items = list(params.items()) if isinstance(params, dict) else list(params)
+    heading = start_heading(items)
+    if heading is None:
+        return _get_endpoint_routing_response(profile, coordinates, params)
+    entries = dict(items)["bearings"].split(";")
+    free = [(k, v) for k, v in items if k != "bearings"]
+    if any(entries[1:]):
+        free.append(("bearings", ";".join([""] + entries[1:])))
+    started = perf_counter()
+    response = _get_endpoint_routing_response(profile, coordinates, free)
+    route = _first_route(response)
+    initial = None if route is None else _initial_bearing(route)
+    if initial is not None and deviation(initial, heading[0]) <= heading[1]:
+        return response
+    if route is not None and (perf_counter() - started) * 1000 > HEADING_SECOND_PASS_BUDGET_MS:
+        return response
+    restricted = items
+    if "radiuses" not in dict(items):
+        others = len(coordinates.split(";")) - 1
+        restricted = items + [("radiuses", ";".join([str(HEADING_SNAP_METERS)] + ["unlimited"] * others))]
+    try:
+        candidate = _get_endpoint_routing_response(profile, coordinates, restricted)
+    except HTTPException:
+        return response
+    along = _first_route(candidate)
+    if along is None:
+        return response
+    # A nearby short edge can match the bearing while the route still leaves
+    # against it; that only adds manoeuvres compared to the free route.
+    departure = _initial_bearing(along)
+    if departure is not None and deviation(departure, heading[0]) > heading[1]:
+        return response
+    # Turning around right after the start is no route along the heading;
+    # the free route then announces the turn openly at the start instead.
+    if route is not None and _early_uturn(along):
+        return response
+    if route is not None and along["duration"] > route["duration"] + max(
+            HEADING_DETOUR_SECONDS, route["duration"] * HEADING_DETOUR_SHARE):
+        return response
+    return candidate
 
 
 def _get_endpoint_routing_response(profile, coordinates, params):

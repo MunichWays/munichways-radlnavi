@@ -338,3 +338,36 @@ test('background choice preserves the map and camera, persists, and restores Sta
     warn.mockRestore();
   }
 });
+
+test('language switch translates the planner, keeps the route plan and is remembered', async () => {
+  const originalFetch = global.fetch;
+  const requests: string[] = [];
+  global.fetch = jest.fn(async (url: any) => {
+    requests.push(String(url));
+    return { ok: true, status: 200,
+      json: async () => url === '/region.json' ? { features: [{ geometry: { coordinates: [[]] } }] } : [] };
+  }) as any;
+  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const { setLanguageForTest } = require('./i18n');
+  try {
+    await renderApp();
+    await waitFor(() => expect(mockHandlers.contextmenu).toBeDefined());
+    act(() => mockHandlers.contextmenu({ originalEvent: { preventDefault() {}, clientX: 100, clientY: 100 }, latlng: { lat: 48.15, lng: 11.54 } }));
+    fireEvent.click(screen.getByText('Zwischenziel setzen'));
+    fireEvent.click(screen.getByRole('button', { name: 'Englisch' }));
+    expect(document.documentElement.lang).toBe('en');
+    expect(window.localStorage.getItem('radlnavi.language')).toBe('en');
+    expect(screen.getByText('Bike navigation for Munich and the surrounding area')).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Stop 1' })).toHaveValue('[48.150000, 11.540000]');
+    expect(screen.getByRole('combobox', { name: 'Destination' })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Destination' }), { target: { value: 'Marienplatz' } });
+    await waitFor(() => expect(requests.some(url => url.includes('nominatim') && url.includes('accept-language=en'))).toBe(true), { timeout: 3000 });
+    fireEvent.click(screen.getByRole('button', { name: 'German' }));
+    expect(screen.getByText('Fahrradnavigation für München und Umgebung')).toBeInTheDocument();
+    expect(window.localStorage.getItem('radlnavi.language')).toBe('de');
+  } finally {
+    act(() => setLanguageForTest('de'));
+    global.fetch = originalFetch; log.mockRestore(); warn.mockRestore();
+  }
+});

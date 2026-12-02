@@ -1,4 +1,5 @@
 import { compactPlaceName } from './placeName';
+import { t } from './i18n';
 export const GPX_NAMESPACE = 'https://www.munichways.de/gpx/1';
 export const MAX_STOPS = 50;
 export const MAX_TRANSFER_BYTES = 4 * 1024 * 1024;
@@ -33,15 +34,15 @@ export function validateTransfer(value: any): RouteTransfer {
           Number.isFinite(step.duration) && step.duration >= 0 &&
           step.geometry?.type === 'LineString' && Array.isArray(step.geometry.coordinates) &&
           step.geometry.coordinates.length > 0 && step.geometry.coordinates.every(point)))) {
-    throw new Error('Die Datei enthält keine gültige MunichWays-Route mit Navigationsdaten.');
+    throw new Error(t('transfer.invalid'));
   }
   if (new TextEncoder().encode(JSON.stringify(value)).length > MAX_TRANSFER_BYTES) {
-    throw new Error('Die Route ist zu groß (maximal 4 MB).');
+    throw new Error(t('transfer.tooLarge'));
   }
   const joined = route.legs.flatMap((leg: any) => leg.steps.filter((step: any) => step.maneuver.type !== 'arrive').flatMap((step: any) => step.geometry.coordinates));
   const distinct = (coords: number[][]) => coords.filter((p, i) => !i || p[0] !== coords[i - 1][0] || p[1] !== coords[i - 1][1]);
   if (JSON.stringify(distinct(joined)) !== JSON.stringify(distinct(route.geometry.coordinates))) {
-    throw new Error('Strecke und Navigationsschritte passen nicht zusammen.');
+    throw new Error(t('transfer.mismatch'));
   }
   return value;
 }
@@ -67,38 +68,38 @@ export function transferGpx(transfer: RouteTransfer): string {
     `<trk><name>${xml(transfer.name)}</name><trkseg>` +
     coords.map((p: number[]) => `<trkpt lat="${p[1]}" lon="${p[0]}"/>`).join('') +
     `</trkseg></trk><extensions><mw:route>${xml(JSON.stringify(transfer))}</mw:route></extensions></gpx>`;
-  if (new TextEncoder().encode(result).length > MAX_TRANSFER_BYTES) throw new Error('GPX-Datei ist zu groß (maximal 4 MB).');
+  if (new TextEncoder().encode(result).length > MAX_TRANSFER_BYTES) throw new Error(t('transfer.gpxTooLarge'));
   return result;
 }
 
 export function readTransferGpx(source: string): any {
-  if (new TextEncoder().encode(source).length > MAX_TRANSFER_BYTES) throw new Error('Die GPX-Datei ist zu groß (maximal 4 MB).');
-  if (/<!DOCTYPE|<!ENTITY/i.test(source)) throw new Error('Die GPX-Datei enthält nicht unterstützte XML-Deklarationen.');
+  if (new TextEncoder().encode(source).length > MAX_TRANSFER_BYTES) throw new Error(t('transfer.fileTooLarge'));
+  if (/<!DOCTYPE|<!ENTITY/i.test(source)) throw new Error(t('transfer.doctype'));
   const doc = new DOMParser().parseFromString(source, 'application/xml');
-  if (doc.querySelector('parsererror')) throw new Error('Die GPX-Datei ist beschädigt.');
-  if (doc.documentElement.localName !== 'gpx' || doc.documentElement.namespaceURI !== 'http://www.topografix.com/GPX/1/1' || doc.documentElement.getAttribute('version') !== '1.1') throw new Error('Bitte eine GPX-1.1-Datei auswählen.');
+  if (doc.querySelector('parsererror')) throw new Error(t('transfer.broken'));
+  if (doc.documentElement.localName !== 'gpx' || doc.documentElement.namespaceURI !== 'http://www.topografix.com/GPX/1/1' || doc.documentElement.getAttribute('version') !== '1.1') throw new Error(t('transfer.version'));
   const tracks = doc.getElementsByTagNameNS('http://www.topografix.com/GPX/1/1', 'trk').length;
-  if (tracks !== 1) throw new Error(`Die GPX-Datei enthält ${tracks} Tracks. Unterstützt wird genau ein Track.`);
+  if (tracks !== 1) throw new Error(t('transfer.tracks', { count: tracks }));
   const segments = doc.getElementsByTagNameNS('http://www.topografix.com/GPX/1/1', 'trkseg').length;
-  if (segments !== 1) throw new Error(`Der Track enthält ${segments} Teilstrecken. Unterstützt wird eine zusammenhängende Strecke.`);
+  if (segments !== 1) throw new Error(t('transfer.segments', { count: segments }));
   const extension = doc.getElementsByTagNameNS(GPX_NAMESPACE, 'route');
   const track = Array.from(doc.getElementsByTagNameNS('http://www.topografix.com/GPX/1/1', 'trkpt'))
     .map(p => [p.hasAttribute('lon') ? Number(p.getAttribute('lon')) : NaN, p.hasAttribute('lat') ? Number(p.getAttribute('lat')) : NaN]);
-  if (track.length < 2 || track.length > 100000 || !track.every(point)) throw new Error('Die GPX-Datei enthält keine gültige Strecke.');
+  if (track.length < 2 || track.length > 100000 || !track.every(point)) throw new Error(t('transfer.noTrack'));
   if (!extension.length) {
     // Standard GPX waypoints (including Komoot highlights), in file order.
     const stops = Array.from(doc.documentElement.children)
       .filter(p => p.localName === 'wpt' && p.namespaceURI === 'http://www.topografix.com/GPX/1/1')
       .map((p, i) => ({
-        name: Array.from(p.children).find(c => c.localName === 'name' && c.namespaceURI === p.namespaceURI)?.textContent?.trim() || `Zwischenziel ${i + 1}`,
+        name: Array.from(p.children).find(c => c.localName === 'name' && c.namespaceURI === p.namespaceURI)?.textContent?.trim() || t('stops.label', { n: i + 1 }),
         coordinates: [p.hasAttribute('lon') ? Number(p.getAttribute('lon')) : NaN, p.hasAttribute('lat') ? Number(p.getAttribute('lat')) : NaN],
       }));
-    if (stops.length > MAX_STOPS) throw new Error(`Die GPX-Datei enthält ${stops.length} Zwischenziele. Unterstützt werden bis zu ${MAX_STOPS}.`);
-    if (!stops.every(p => point(p.coordinates) && p.name.length <= 500)) throw new Error('Ein GPX-Zwischenziel enthält ungültige Koordinaten oder einen zu langen Namen.');
+    if (stops.length > MAX_STOPS) throw new Error(t('transfer.tooManyStops', { count: stops.length, max: MAX_STOPS }));
+    if (!stops.every(p => point(p.coordinates) && p.name.length <= 500)) throw new Error(t('transfer.badStop'));
     const gpxChild = (parent: Element | undefined, name: string) => parent && Array.from(parent.children)
       .find(e => e.localName === name && e.namespaceURI === doc.documentElement.namespaceURI);
     const title = gpxChild(gpxChild(doc.documentElement, 'metadata'), 'name')?.textContent?.trim() ||
-      gpxChild(gpxChild(doc.documentElement, 'trk'), 'name')?.textContent?.trim() || 'GPX-Track';
+      gpxChild(gpxChild(doc.documentElement, 'trk'), 'name')?.textContent?.trim() || t('transfer.track');
     let distance = 0;
     const radians = (d: number) => d * Math.PI / 180;
     for (let i = 1; i < track.length; i++) {
@@ -106,13 +107,13 @@ export function readTransferGpx(source: string): any {
       const h = Math.sin(radians(b[1] - a[1]) / 2) ** 2 + Math.cos(radians(a[1])) * Math.cos(radians(b[1])) * Math.sin(radians(b[0] - a[0]) / 2) ** 2;
       distance += 6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, h)));
     }
-    return { version: 0, name: title, plan: [{ name: 'Start', coordinates: track[0] }, ...stops, { name: 'Ziel', coordinates: track[track.length - 1] }],
+    return { version: 0, name: title, plan: [{ name: t('transfer.start'), coordinates: track[0] }, ...stops, { name: t('transfer.destination'), coordinates: track[track.length - 1] }],
       response: { code: 'Ok', routes: [{ geometry: { type: 'LineString', coordinates: track }, distance, duration: 0, legs: [], steps: [] }] } };
   }
-  if (extension.length !== 1) throw new Error('Mehrdeutige MunichWays-Routendaten.');
+  if (extension.length !== 1) throw new Error(t('transfer.ambiguous'));
   const transfer = validateTransfer(JSON.parse(extension[0].textContent || ''));
   if (JSON.stringify(track) !== JSON.stringify(transfer.response.routes[0].geometry.coordinates)) {
-    throw new Error('GPX-Strecke und Navigationsdaten passen nicht zusammen.');
+    throw new Error(t('transfer.gpxMismatch'));
   }
   return transfer;
 }
@@ -120,7 +121,7 @@ export function readTransferGpx(source: string): any {
 export function trackGpx(name: string, coordinates: number[][], plan: PlanPoint[] = []) {
   const stops = plan.slice(1, -1).map(p => `<wpt lat="${p.coordinates[1]}" lon="${p.coordinates[0]}"><name>${xml(p.name)}</name></wpt>`).join('');
   const result = `<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="MunichWays" xmlns="http://www.topografix.com/GPX/1/1">${stops}<trk><name>${xml(name)}</name><trkseg>${coordinates.map(p => `<trkpt lat="${p[1]}" lon="${p[0]}"/>`).join('')}</trkseg></trk></gpx>`;
-  if (new TextEncoder().encode(result).length > MAX_TRANSFER_BYTES) throw new Error('GPX-Datei ist zu groß (maximal 4 MB).');
+  if (new TextEncoder().encode(result).length > MAX_TRANSFER_BYTES) throw new Error(t('transfer.gpxTooLarge'));
   return result;
 }
 

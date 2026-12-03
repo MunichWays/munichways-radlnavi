@@ -196,6 +196,26 @@ The backend also exposes the same information as JSON at
 `http://localhost:8000/version`. Without the `VERSION` environment variable,
 local images are identified as `local`.
 
+## Backend geo database (#55)
+
+The backend's `geo.db` is built from a Geofabrik extract in its own Docker
+stage and published as the data-only image `geo` (about 1 GB compressed for
+Oberbayern) by [cloudbuild-geo.yaml](./cloudbuild-geo.yaml). A backend release
+([cloudbuild-api.yaml](./cloudbuild-api.yaml)) builds the app on top of
+`geo:latest` and skips the download, so a release no longer rebuilds the
+database. If no `geo` image exists, the release builds the database itself as
+before.
+
+- The weekly routing workflow rebuilds `geo:latest` in parallel. It is not
+  deployed until the next backend release.
+- The manual backend deploy has the option *Karte neu laden* (`refresh_geo`),
+  which rebuilds `geo:latest` before the release (+ ~30 min).
+- `/opt/app/geo/geo-source.txt` in the API image records the extract region,
+  Cloud Build ID and build time of the database.
+- Local `docker compose build backend` keeps building the database itself.
+  `--build-arg GEO_REGION=europe/monaco` gives a tiny database for quick
+  packaging tests; `--build-arg GEO_SOURCE=<image>` reuses an existing one.
+
 # Release
 
 Each service (frontend and backend) have their own `build.sh` script that builds the respective docker container. The full system can be build via the [root build.sh](./build.sh) script. Since currently the webpage is hosted via Google's Cloud Run service, whenever new images are built, these need to be pushed to the Cloud Run registry and deployed via the Google Cloud Console.

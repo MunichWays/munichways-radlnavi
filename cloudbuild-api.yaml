@@ -19,16 +19,36 @@ steps:
         cd /workspace/source
         git checkout "$COMMIT_SHA"
 
+  # Reuse the published geo database (cloudbuild-geo.yaml) instead of
+  # downloading Geofabrik on every release. Without one, build it here.
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: resolve-geo
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        digest="$$(gcloud artifacts docker images describe '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo:latest' --format='value(image_summary.digest)' 2>/dev/null || true)"
+        if [ -n "$${digest}" ]; then
+          printf '%s' '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo@'"$${digest}" > /workspace/geo-source
+        else
+          echo 'No geo:latest image: building the geo database with a Geofabrik download.'
+          printf 'geo-data' > /workspace/geo-source
+        fi
+        cat /workspace/geo-source
+
   - name: gcr.io/cloud-builders/docker
     id: build-api
-    waitFor: [checkout-source]
+    waitFor: [checkout-source, resolve-geo]
     dir: source
     entrypoint: bash
     args:
       - -ceu
       - |
         backend_version="$$(tr -d '\r\n' < backend/VERSION)"
+        geo_source="$$(cat /workspace/geo-source)"
+        if [ "$${geo_source}" != geo-data ]; then docker pull "$${geo_source}"; fi
         docker build \
+          --build-arg="GEO_SOURCE=$${geo_source}" \
           --build-arg="VERSION=$${backend_version}" \
           --build-arg="COMMIT=$COMMIT_SHA" \
           -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA' \

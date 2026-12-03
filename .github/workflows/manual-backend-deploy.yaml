@@ -2,6 +2,11 @@ name: Deploy backend
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh_geo:
+        description: "Karte neu laden: geo.db mit Geofabrik-Download neu bauen (+ ~30 min). Sonst wird das letzte geo-Image verwendet."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +32,15 @@ jobs:
 
       - name: Set up Google Cloud CLI
         uses: google-github-actions/setup-gcloud@v3
+
+      - name: Rebuild geo database
+        if: ${{ inputs.refresh_geo }}
+        run: >-
+          gcloud builds submit --no-source
+          --project=munichways-radlnavi-prod
+          --region=europe-west3
+          --config=cloudbuild-geo.yaml
+          --substitutions=COMMIT_SHA=${GITHUB_SHA}
 
       - name: Build and deploy backend
         run: >-

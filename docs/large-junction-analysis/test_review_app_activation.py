@@ -16,7 +16,8 @@ from src.big_junctions import catalog, validate_catalog
 
 ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
                'review-batch-18-k105-app', 'review-batch-19-two-way-app',
-               'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app')
+               'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
+               'review-batch-22-ba14-p3-app')
 
 
 def read(path):
@@ -245,6 +246,17 @@ class Batch21Tests(AppActivation, unittest.TestCase):
         self.assertEqual((result('osm-junction-1954788')['passed'], result('osm-junction-1954788')['attempted']), (8, 8))  # bent BA15 P13
         self.assertEqual(result('osm-junction-363058')['variants']['entry'], [['Entry-3', 'Entry-4']])  # BA14 P7
         self.assertEqual(result('osm-junction-428724')['connectors'], [1576972896])  # BA14 P2 free right-turn lane
+
+
+class Batch22Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-22-ba14-p3-app', 'batch-22'
+    NUMBERS, VERSION = {142}, '2.6.2'
+    REPLAY = (13, 9)
+
+    def test_north_road_gate_and_parallel_path_are_one_entry(self):
+        result = read(app.ROOT / self.PREFIX / self.manifest['activated'][0]['appCheckFolder'] / 'result.json')
+        self.assertIn(['Entry-2', 'Entry-7'], result['variants']['entry'])
+        self.assertEqual((result['passed'], result['attempted']), (13, 15))
 
 
 if __name__ == '__main__':

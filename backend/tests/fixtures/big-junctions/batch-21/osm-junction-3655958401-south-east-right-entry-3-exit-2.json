@@ -1,0 +1,376 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              7792283443,
+              414155944,
+              3895707745,
+              3895707746,
+              8645120517,
+              13820145587,
+              3895707749,
+              13925995048,
+              414158706,
+              7792283455,
+              7439423023,
+              21093101
+            ],
+            "distance": [
+              8.885628765,
+              25.61852968,
+              10.05207286,
+              14.18021251,
+              9.36709469,
+              3.313731555,
+              2.041598366,
+              3.960553028,
+              7.180340284,
+              9.418372384,
+              51.74813349
+            ]
+          },
+          "duration": 47.2,
+          "summary": "Sankt-Augustinus-Straße",
+          "weight": 88.8,
+          "distance": 147.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    62
+                  ],
+                  "location": [
+                    11.655922,
+                    48.116651
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    135,
+                    225,
+                    315
+                  ],
+                  "location": [
+                    11.656551,
+                    48.116967
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    225,
+                    300
+                  ],
+                  "location": [
+                    11.656645,
+                    48.117023
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    60,
+                    120,
+                    225
+                  ],
+                  "location": [
+                    11.656701,
+                    48.117053
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.655922,
+                    48.116651
+                  ],
+                  [
+                    11.656027,
+                    48.116689
+                  ],
+                  [
+                    11.656308,
+                    48.116822
+                  ],
+                  [
+                    11.656409,
+                    48.116882
+                  ],
+                  [
+                    11.656551,
+                    48.116967
+                  ],
+                  [
+                    11.656645,
+                    48.117023
+                  ],
+                  [
+                    11.656678,
+                    48.117043
+                  ],
+                  [
+                    11.656701,
+                    48.117053
+                  ],
+                  [
+                    11.656746,
+                    48.117072
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 62,
+                "bearing_before": 0,
+                "location": [
+                  11.655922,
+                  48.116651
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 38.7,
+              "duration": 17.8,
+              "distance": 77.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    60,
+                    120,
+                    240,
+                    300
+                  ],
+                  "location": [
+                    11.656746,
+                    48.117072
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.656746,
+                    48.117072
+                  ],
+                  [
+                    11.656828,
+                    48.117038
+                  ],
+                  [
+                    11.656937,
+                    48.116995
+                  ],
+                  [
+                    11.657528,
+                    48.11675
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 120,
+                "bearing_before": 57,
+                "location": [
+                  11.656746,
+                  48.117072
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Sankt-Augustinus-Straße",
+              "mode": "cycling",
+              "weight": 49.5,
+              "duration": 29.4,
+              "distance": 68.3
+            },
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    300
+                  ],
+                  "location": [
+                    11.657528,
+                    48.11675
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.657528,
+                    48.11675
+                  ],
+                  [
+                    11.657528,
+                    48.11675
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 120,
+                "location": [
+                  11.657528,
+                  48.11675
+                ],
+                "type": "arrive"
+              },
+              "name": "Sankt-Augustinus-Straße",
+              "mode": "cycling",
+              "weight": 0.1,
+              "duration": 0,
+              "distance": 0.5
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.655922,
+            48.116651
+          ],
+          [
+            11.656027,
+            48.116689
+          ],
+          [
+            11.656308,
+            48.116822
+          ],
+          [
+            11.656409,
+            48.116882
+          ],
+          [
+            11.656551,
+            48.116967
+          ],
+          [
+            11.656645,
+            48.117023
+          ],
+          [
+            11.656678,
+            48.117043
+          ],
+          [
+            11.656701,
+            48.117053
+          ],
+          [
+            11.656746,
+            48.117072
+          ],
+          [
+            11.656828,
+            48.117038
+          ],
+          [
+            11.656937,
+            48.116995
+          ],
+          [
+            11.657528,
+            48.11675
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 88.8,
+      "duration": 47.2,
+      "distance": 147.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "7eYCgP___3_qAAAA7wAAAHgAAAAAAAAAxa5SQrZ4fz_7nthBAAAAAGkAAABrAAAANgAAAAAAAAC1AgAA5tqxAKcz3gLm2rEApzPeAgIA7wMAAAAA",
+      "location": [
+        11.65591,
+        48.116647
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "QecCgG_nAoABAAAAzAAAAAAAAAAAAAAAtnj_PqaktUIAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAC1AgAAPuGxAAw03gI-4bEADDTeAgAAnwcAAAAA",
+      "location": [
+        11.657534,
+        48.116748
+      ],
+      "name": "Sankt-Augustinus-Straße",
+      "distance": 0
+    }
+  ]
+}

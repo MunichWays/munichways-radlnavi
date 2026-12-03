@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "status": "complete",
+  "completedAt": "2026-12-03T22:56:50.521940+00:00",
+  "runtimeModified": false,
+  "junctions": [
+    {
+      "id": "osm-junction-363058",
+      "number": 900,
+      "geometryRevision": 1,
+      "status": "complete",
+      "fixtureDirectory": "routes",
+      "classificationBasis": "validated-outward-directions-four-arm-order",
+      "logicalArms": {
+        "north": [
+          "Exit-1",
+          "Entry-1"
+        ],
+        "east": [
+          "Exit-2",
+          "Entry-2"
+        ],
+        "south": [
+          "Entry-4",
+          "Exit-4",
+          "Entry-3",
+          "Exit-3"
+        ],
+        "west": [
+          "Exit-5",
+          "Entry-5"
+        ]
+      },
+      "gateEvidence": {
+        "Entry-1": {
+          "sample": [
+            11.64024954426474,
+            48.11766778846543
+          ],
+          "distanceMeters": 45
+        },
+        "Exit-1": {
+          "sample": [
+            11.640393730343803,
+            48.11763063307989
+          ],
+          "distanceMeters": 45
+        },
+        "Entry-2": {
+          "sample": [
+            11.640898153403207,
+            48.116747946766125
+          ],
+          "distanceMeters": 45
+        },
+        "Exit-2": {
+          "sample": [
+            11.640593752690116,
+            48.116541082899694
+          ],
+          "distanceMeters": 45
+        },
+        "Exit-3": {
+          "sample": [
+            11.639550364374749,
+            48.11638727041431
+          ],
+          "distanceMeters": 45
+        },
+        "Entry-3": {
+          "sample": [
+            11.639550364374749,
+            48.11638727041431
+          ],
+          "distanceMeters": 45
+        },
+        "Exit-4": {
+          "sample": [
+            11.63948093642032,
+            48.11640186318726
+          ],
+          "distanceMeters": 45
+        },
+        "Entry-4": {
+          "sample": [
+            11.63948093642032,
+            48.11640186318726
+          ],
+          "distanceMeters": 45
+        },
+        "Entry-5": {
+          "sample": [
+            11.639031998692355,
+            48.11705029543649
+          ],
+          "distanceMeters": 45
+        },
+        "Exit-5": {
+          "sample": [
+            11.63908219763547,
+            48.117359395865556
+          ],
+          "distanceMeters": 45
+        }
+      },
+      "movements": [
+        {
+          "id": "north-east-left-entry-1-exit-2",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "north",
+          "exitArm": "east",
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-2",
+          "kind": "left",
+          "enabled": true,
+          "fixture": "osm-junction-363058-north-east-left-entry-1-exit-2.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640249544,48.117667788;11.640593753,48.116541083?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494451,
+            82494454,
+            145787850,
+            182993840,
+            512877738,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "north-south-straight-entry-1-exit-4",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true,
+          "fixture": "osm-junction-363058-north-south-straight-entry-1-exit-4.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640249544,48.117667788;11.639480936,48.116401863?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            182993840,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "north-south-straight-entry-1-exit-3",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-3",
+          "kind": "straight",
+          "enabled": true,
+          "fixture": "osm-junction-363058-north-south-straight-entry-1-exit-3.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640249544,48.117667788;11.639550364,48.116387270?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            182993840,
+            512877738,
+            808110445,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "north-west-right-entry-1-exit-5",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "north",
+          "exitArm": "west",
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-5",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-north-west-right-entry-1-exit-5.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640249544,48.117667788;11.639082198,48.117359396?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            182993840,
+            512877743,
+            512877748
+          ],
+          "failureStage": "runtime-matching"
+        },
+        {
+          "id": "east-north-right-entry-2-exit-1",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "east",
+          "exitArm": "north",
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-east-north-right-entry-2-exit-1.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640898153,48.116747947;11.640393730,48.117630633?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            182832583,
+            302425434,
+            512877748
+          ],
+          "failureStage": "runtime-matching"
+        },
+        {
+          "id": "east-south-left-entry-2-exit-4",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true,
+          "fixture": "osm-junction-363058-east-south-left-entry-2-exit-4.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640898153,48.116747947;11.639480936,48.116401863?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            302425434,
+            512877748,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "east-south-left-entry-2-exit-3",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true,
+          "fixture": "osm-junction-363058-east-south-left-entry-2-exit-3.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640898153,48.116747947;11.639550364,48.116387270?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            302425434,
+            512877738,
+            512877748,
+            808110445,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "east-west-straight-entry-2-exit-5",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-5",
+          "kind": "straight",
+          "enabled": true,
+          "fixture": "osm-junction-363058-east-west-straight-entry-2-exit-5.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.640898153,48.116747947;11.639082198,48.117359396?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            302425434,
+            512877743,
+            512877748
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "south-north-straight-entry-4-exit-1",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "north",
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true,
+          "fixture": "osm-junction-363058-south-north-straight-entry-4-exit-1.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639480936,48.116401863;11.640393730,48.117630633?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            182832583,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "south-north-straight-entry-3-exit-1",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "north",
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": false,
+          "fixture": "osm-junction-363058-south-north-straight-entry-3-exit-1.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639550364,48.116387270;11.640393730,48.117630633?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "reason": "Standardrouting führt über den ausdrücklich gleichwertigen Entry-4; diese reale Route erhält die gleiche Kreuzungsansage über dessen geprüfte Beziehung.",
+          "failureStage": "gate-matching",
+          "coverageStatus": "covered-equivalent-entry",
+          "coveredByEquivalentMovement": "south-north-straight-entry-4-exit-1"
+        },
+        {
+          "id": "south-east-right-entry-4-exit-2",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "east",
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-south-east-right-entry-4-exit-2.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639480936,48.116401863;11.640593753,48.116541083?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "reason": "Standardrouting führt über den ausdrücklich gleichwertigen Entry-3; diese reale Route erhält die gleiche Kreuzungsansage über dessen geprüfte Beziehung.",
+          "failureStage": "gate-matching",
+          "coverageStatus": "covered-equivalent-entry",
+          "coveredByEquivalentMovement": "south-east-right-entry-3-exit-2"
+        },
+        {
+          "id": "south-east-right-entry-3-exit-2",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "east",
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-south-east-right-entry-3-exit-2.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639550364,48.116387270;11.640593753,48.116541083?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494451,
+            512877738,
+            808110445
+          ],
+          "failureStage": "runtime-matching"
+        },
+        {
+          "id": "south-west-left-entry-4-exit-5",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "west",
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-5",
+          "kind": "left",
+          "enabled": true,
+          "fixture": "osm-junction-363058-south-west-left-entry-4-exit-5.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639480936,48.116401863;11.639082198,48.117359396?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            512877743,
+            512877748,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "south-west-left-entry-3-exit-5",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "south",
+          "exitArm": "west",
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-5",
+          "kind": "left",
+          "enabled": false,
+          "fixture": "osm-junction-363058-south-west-left-entry-3-exit-5.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639550364,48.116387270;11.639082198,48.117359396?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "reason": "Standardrouting führt über den ausdrücklich gleichwertigen Entry-4; diese reale Route erhält die gleiche Kreuzungsansage über dessen geprüfte Beziehung.",
+          "failureStage": "gate-matching",
+          "coverageStatus": "covered-equivalent-entry",
+          "coveredByEquivalentMovement": "south-west-left-entry-4-exit-5"
+        },
+        {
+          "id": "west-north-left-entry-5-exit-1",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "west",
+          "exitArm": "north",
+          "entryLabel": "Entry-5",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true,
+          "fixture": "osm-junction-363058-west-north-left-entry-5-exit-1.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639031999,48.117050295;11.640393730,48.117630633?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            145787850,
+            182832583,
+            512877738,
+            586590166,
+            1354380829
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "west-east-straight-entry-5-exit-2",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "west",
+          "exitArm": "east",
+          "entryLabel": "Entry-5",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": true,
+          "fixture": "osm-junction-363058-west-east-straight-entry-5-exit-2.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639031999,48.117050295;11.640593753,48.116541083?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494451,
+            512877738,
+            586590166
+          ],
+          "headingEvidenceMeters": 10
+        },
+        {
+          "id": "west-south-right-entry-5-exit-4",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "west",
+          "exitArm": "south",
+          "entryLabel": "Entry-5",
+          "exitLabel": "Exit-4",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-west-south-right-entry-5-exit-4.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639031999,48.117050295;11.639480936,48.116401863?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            82494454,
+            512877738,
+            586590166
+          ],
+          "failureStage": "runtime-matching"
+        },
+        {
+          "id": "west-south-right-entry-5-exit-3",
+          "junctionId": "osm-junction-363058",
+          "entryArm": "west",
+          "exitArm": "south",
+          "entryLabel": "Entry-5",
+          "exitLabel": "Exit-3",
+          "kind": "right",
+          "enabled": false,
+          "fixture": "osm-junction-363058-west-south-right-entry-5-exit-3.json",
+          "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.639031999,48.117050295;11.639550364,48.116387270?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+          "verified": true,
+          "verifiedCyclingWayIds": [
+            512877738,
+            586590166,
+            808110445
+          ],
+          "failureStage": "runtime-matching"
+        }
+      ],
+      "reviewBinding": {
+        "geometryFingerprint": "99d8794de1d2f09f00b2d840d4d242fa2fd6be2b0c4c5919836a30d45273aec3",
+        "sourceFingerprint": "ed024a5e23fceea1b8306c1c12365d6a7a6c58052e68a90eaf9b4a86ba1f5efd"
+      },
+      "name": "Heinrich-Wieland-Straße / Sankt-Veit-Straße",
+      "graphSupport": {
+        "onRoadWayIds": [
+          82494454
+        ],
+        "internalRoads": [
+          145787850
+        ],
+        "sampleRoadWayIds": [
+          82494454
+        ]
+      },
+      "reviewProjectId": "area-0ebceeb2be2f1494",
+      "reportNumberOnly": true,
+      "guidanceReview": {
+        "equivalentExitGroups": [
+          [
+            "Exit-3",
+            "Exit-4"
+          ]
+        ],
+        "equivalentEntryGroups": [
+          [
+            "Entry-3",
+            "Entry-4"
+          ]
+        ],
+        "reviewer": "Kreuzungsapp",
+        "reason": "Nicht benutzungspflichtiger Radweg neben der Fahrbahn: Radfahrende wählen frei zwischen Radweg und Straße, daher gleiche Ansage für beide Anschlüsse (Regel der Kreuzungsapp, wie Arcisstraße). Nicht benutzungspflichtiger Radweg neben der Fahrbahn: Radfahrende wählen frei zwischen Radweg und Straße, daher gleiche Ansage für beide Anschlüsse (Regel der Kreuzungsapp, wie Arcisstraße). Nicht benutzungspflichtiger Radweg neben der Fahrbahn: Radfahrende wählen frei zwischen Radweg und Straße, daher gleiche Ansage für beide Anschlüsse (Regel der Kreuzungsapp, wie Arcisstraße)."
+      }
+    }
+  ],
+  "fullCatalogChecks": {
+    "positive": 10,
+    "rightTurnControls": 6,
+    "walkingControls": 10,
+    "equivalentEntryRoutesCovered": 3
+  }
+}

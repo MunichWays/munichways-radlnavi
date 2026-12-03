@@ -1,0 +1,346 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              7791837648,
+              2473957306,
+              7787754430,
+              411671456,
+              2041451,
+              659918599,
+              16559447,
+              411670376,
+              7787754429,
+              1825281420,
+              4058425361,
+              8016668230,
+              16477652
+            ],
+            "distance": [
+              18.40113069,
+              32.59908754,
+              10.82875337,
+              12.8755871,
+              5.838667847,
+              5.913204047,
+              13.03680495,
+              9.107579444,
+              19.1356114,
+              11.13238735,
+              5.881437687,
+              12.43022124
+            ]
+          },
+          "duration": 74.5,
+          "summary": "Kreillerstraße, Bajuwarenstraße",
+          "weight": 156.6,
+          "distance": 157.2,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    118
+                  ],
+                  "location": [
+                    11.663768,
+                    48.12165
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "maneuver": {
+                "bearing_after": 118,
+                "bearing_before": 0,
+                "location": [
+                  11.663768,
+                  48.12165
+                ],
+                "type": "depart"
+              },
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.663768,
+                    48.12165
+                  ],
+                  [
+                    11.663986,
+                    48.121572
+                  ],
+                  [
+                    11.664377,
+                    48.12144
+                  ],
+                  [
+                    11.664506,
+                    48.121395
+                  ],
+                  [
+                    11.664662,
+                    48.121345
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "ref": "B 304",
+              "name": "Kreillerstraße",
+              "mode": "cycling",
+              "weight": 87.7,
+              "duration": 42.4,
+              "distance": 74.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 5,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    45,
+                    120,
+                    180,
+                    225,
+                    240,
+                    300
+                  ],
+                  "location": [
+                    11.664662,
+                    48.121345
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    120,
+                    225,
+                    300
+                  ],
+                  "location": [
+                    11.664765,
+                    48.121425
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.664662,
+                    48.121345
+                  ],
+                  [
+                    11.664711,
+                    48.121386
+                  ],
+                  [
+                    11.664765,
+                    48.121425
+                  ],
+                  [
+                    11.664879,
+                    48.121514
+                  ],
+                  [
+                    11.66494,
+                    48.121585
+                  ],
+                  [
+                    11.665066,
+                    48.121735
+                  ],
+                  [
+                    11.66514,
+                    48.121822
+                  ],
+                  [
+                    11.665179,
+                    48.121868
+                  ],
+                  [
+                    11.665262,
+                    48.121965
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 39,
+                "bearing_before": 115,
+                "location": [
+                  11.664662,
+                  48.121345
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Bajuwarenstraße",
+              "mode": "cycling",
+              "weight": 68.9,
+              "duration": 32.1,
+              "distance": 82.5
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    210
+                  ],
+                  "location": [
+                    11.665262,
+                    48.121965
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.665262,
+                    48.121965
+                  ],
+                  [
+                    11.665262,
+                    48.121965
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 30,
+                "location": [
+                  11.665262,
+                  48.121965
+                ],
+                "type": "arrive"
+              },
+              "name": "Bajuwarenstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.663768,
+            48.12165
+          ],
+          [
+            11.663986,
+            48.121572
+          ],
+          [
+            11.664377,
+            48.12144
+          ],
+          [
+            11.664506,
+            48.121395
+          ],
+          [
+            11.664662,
+            48.121345
+          ],
+          [
+            11.664711,
+            48.121386
+          ],
+          [
+            11.664765,
+            48.121425
+          ],
+          [
+            11.664879,
+            48.121514
+          ],
+          [
+            11.66494,
+            48.121585
+          ],
+          [
+            11.665066,
+            48.121735
+          ],
+          [
+            11.66514,
+            48.121822
+          ],
+          [
+            11.665179,
+            48.121868
+          ],
+          [
+            11.665262,
+            48.121965
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 156.6,
+      "duration": 74.5,
+      "distance": 157.2
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "hNwXgP___38pAAAAcwAAADQAAAAAAAAAGzkkQYQ1k0GVH1BBAAAAABIAAAA0AAAAFwAAAAAAAAC1AgAAmPmxADJH3gKY-bEAMkfeAgIAXwcAAAAA",
+      "location": [
+        11.663768,
+        48.12165
+      ],
+      "name": "Kreillerstraße",
+      "distance": 0
+    },
+    {
+      "hint": "V-kCgLnuF4B9AAAAMgAAAAAAAAAYAAAADc36QTDiRkEAAAAAvTS8QDgAAAAXAAAAAAAAAAsAAAC1AgAAbv-xAG1I3gJu_7EAbUjeAgAAHw0AAAAA",
+      "location": [
+        11.665262,
+        48.121965
+      ],
+      "name": "Bajuwarenstraße",
+      "distance": 0
+    }
+  ]
+}

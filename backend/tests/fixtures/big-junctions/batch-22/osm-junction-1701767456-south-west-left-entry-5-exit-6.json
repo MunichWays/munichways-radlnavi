@@ -1,0 +1,682 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              12531942322,
+              15687480,
+              2261899838,
+              13806132625,
+              10781387943,
+              3776549977,
+              898182167,
+              2214333589,
+              2214753886,
+              660701510,
+              411670425,
+              660701386,
+              5393332513,
+              13815057526
+            ],
+            "distance": [
+              6.27621325,
+              3.813506187,
+              6.536549926,
+              9.89662986,
+              43.33507572,
+              6.034136485,
+              7.544533722,
+              11.34134576,
+              8.775941797,
+              14.08041396,
+              9.664031303,
+              43.26688602,
+              22.84506105
+            ]
+          },
+          "duration": 83.5,
+          "summary": "Sankt-Veit-Straße, Staudacher Straße",
+          "weight": 175.3,
+          "distance": 193.4,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    20
+                  ],
+                  "location": [
+                    11.644548,
+                    48.125373
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.644548,
+                    48.125373
+                  ],
+                  [
+                    11.644577,
+                    48.125426
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 20,
+                "bearing_before": 0,
+                "location": [
+                  11.644548,
+                  48.125373
+                ],
+                "type": "depart"
+              },
+              "name": "Sankt-Veit-Straße",
+              "mode": "cycling",
+              "weight": 10.5,
+              "duration": 5.1,
+              "distance": 6.3
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195
+                  ],
+                  "location": [
+                    11.644577,
+                    48.125426
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.644577,
+                    48.125426
+                  ],
+                  [
+                    11.644626,
+                    48.125416
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 106,
+                "bearing_before": 19,
+                "location": [
+                  11.644577,
+                  48.125426
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Staudacher Straße",
+              "mode": "cycling",
+              "weight": 16.6,
+              "duration": 8.4,
+              "distance": 3.8
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.644626,
+                    48.125416
+                  ]
+                },
+                {
+                  "out": 0,
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    120,
+                    195
+                  ],
+                  "location": [
+                    11.644657,
+                    48.125471
+                  ]
+                },
+                {
+                  "out": 0,
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195
+                  ],
+                  "location": [
+                    11.644705,
+                    48.125554
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.644626,
+                    48.125416
+                  ],
+                  [
+                    11.644657,
+                    48.125471
+                  ],
+                  [
+                    11.644705,
+                    48.125554
+                  ],
+                  [
+                    11.644913,
+                    48.125918
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 19,
+                "bearing_before": 106,
+                "location": [
+                  11.644626,
+                  48.125416
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 29.9,
+              "duration": 13.6,
+              "distance": 59.8
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    90,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.644913,
+                    48.125918
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.644913,
+                    48.125918
+                  ],
+                  [
+                    11.644994,
+                    48.12592
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 87,
+                "bearing_before": 19,
+                "location": [
+                  11.644913,
+                  48.125918
+                ],
+                "modifier": "right",
+                "type": "end of road"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 15.5,
+              "duration": 7.6,
+              "distance": 6
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    120,
+                    270
+                  ],
+                  "location": [
+                    11.644994,
+                    48.12592
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.64501,
+                    48.125987
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.64504,
+                    48.126087
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.644994,
+                    48.12592
+                  ],
+                  [
+                    11.64501,
+                    48.125987
+                  ],
+                  [
+                    11.64504,
+                    48.126087
+                  ],
+                  [
+                    11.645058,
+                    48.126165
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 8,
+                "bearing_before": 87,
+                "location": [
+                  11.644994,
+                  48.12592
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 50.9,
+              "duration": 24.9,
+              "distance": 27.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    120,
+                    195,
+                    285,
+                    330
+                  ],
+                  "location": [
+                    11.645058,
+                    48.126165
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.644875,
+                    48.126197
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.644748,
+                    48.126215
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.644178,
+                    48.126291
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.645058,
+                    48.126165
+                  ],
+                  [
+                    11.644875,
+                    48.126197
+                  ],
+                  [
+                    11.644748,
+                    48.126215
+                  ],
+                  [
+                    11.644178,
+                    48.126291
+                  ],
+                  [
+                    11.643877,
+                    48.126331
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 284,
+                "bearing_before": 8,
+                "location": [
+                  11.645058,
+                  48.126165
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 51.9,
+              "duration": 23.9,
+              "distance": 89.9
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    101
+                  ],
+                  "location": [
+                    11.643877,
+                    48.126331
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.643877,
+                    48.126331
+                  ],
+                  [
+                    11.643877,
+                    48.126331
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 281,
+                "location": [
+                  11.643877,
+                  48.126331
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.644548,
+            48.125373
+          ],
+          [
+            11.644577,
+            48.125426
+          ],
+          [
+            11.644626,
+            48.125416
+          ],
+          [
+            11.644657,
+            48.125471
+          ],
+          [
+            11.644705,
+            48.125554
+          ],
+          [
+            11.644913,
+            48.125918
+          ],
+          [
+            11.644994,
+            48.12592
+          ],
+          [
+            11.64501,
+            48.125987
+          ],
+          [
+            11.64504,
+            48.126087
+          ],
+          [
+            11.645058,
+            48.126165
+          ],
+          [
+            11.644875,
+            48.126197
+          ],
+          [
+            11.644748,
+            48.126215
+          ],
+          [
+            11.644178,
+            48.126291
+          ],
+          [
+            11.643877,
+            48.126331
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 175.3,
+      "duration": 83.5,
+      "distance": 193.4
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "4OgXgP___389AgAAVwIAAAAAAAAAAAAAtygMQ73WyEAAAAAAAAAAAPwAAAAIAQAAAAAAAAAAAAC1AgAAhK6xAL1V3gKErrEAvVXeAgAATwEAAAAA",
+      "location": [
+        11.644548,
+        48.125373
+      ],
+      "name": "Sankt-Veit-Straße",
+      "distance": 0
+    },
+    {
+      "hint": "W4QAgP___39lAAAAGgEAAAAAAAAAAAAAr8K2QTqeIkIAAAAAAAAAAC0AAAB_AAAAAAAAAAAAAAC1AgAA5auxAHtZ3gLlq7EAelneAgAAnxEAAAAA",
+      "location": [
+        11.643877,
+        48.126331
+      ],
+      "name": "",
+      "distance": 0.1111927533
+    }
+  ]
+}

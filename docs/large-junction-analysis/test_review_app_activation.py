@@ -16,7 +16,8 @@ from src.big_junctions import catalog, validate_catalog
 
 ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
                'review-batch-18-k105-app', 'review-batch-19-two-way-app',
-               'review-batch-20-ba10-ba12-app')
+               'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
+               'review-batch-22-ba14-p3-app')
 
 
 def read(path):
@@ -211,6 +212,51 @@ class Batch20Tests(AppActivation, unittest.TestCase):
         result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
         self.assertEqual(result['connectors'], [19446386, 150582542, 156822492, 177207777, 1455393265])
         self.assertEqual((result['passed'], result['attempted'], result['rightVerified']), (14, 14, 8))
+
+
+class Batch21Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-21-ba13-ba15-app', 'batch-21'
+    NUMBERS, VERSION = set(range(126, 142)), '2.6.1'
+    REPLAY = (138, 81)
+    SPECIAL = {'osm-junction-335664152', 'osm-junction-17419572', 'osm-junction-428724'}  # BA13 P1, P4, BA14 P2
+
+    def test_numbers_and_exact_approval_binding(self):
+        self.assertEqual(self.manifest['acceptedSpecialCases'], sorted(self.SPECIAL))
+        self.assertEqual({a['number'] for a in self.manifest['activated']}, self.NUMBERS)
+        self.assertEqual(self.manifest['backendVersion'], self.VERSION)
+        for item in self.manifest['activated']:
+            self.assertEqual(geometry_fingerprint(self.sources[item['id']]), item['reviewBinding']['geometryFingerprint'])
+            result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+            self.assertEqual(result['standard'], item['id'] not in self.SPECIAL)
+
+    def test_special_cases_keep_failed_movements_on_normal_guidance(self):
+        runtime = {j['id']: j for j in catalog()['junctions']}
+        for record in self.records:
+            if record['id'] not in self.SPECIAL:
+                continue
+            enabled = {m['id'] for m in runtime[record['id']]['movements'] if m.get('enabled')}
+            failed = {m['id'] for m in record['movements'] if not m.get('verified') and not m.get('coverageStatus')}
+            self.assertTrue(failed)
+            self.assertFalse(enabled & failed)
+
+    def test_rule_extensions_from_this_round(self):
+        def result(site_id):
+            item = next(a for a in self.manifest['activated'] if a['id'] == site_id)
+            return read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+        self.assertEqual((result('osm-junction-1954788')['passed'], result('osm-junction-1954788')['attempted']), (8, 8))  # bent BA15 P13
+        self.assertEqual(result('osm-junction-363058')['variants']['entry'], [['Entry-3', 'Entry-4']])  # BA14 P7
+        self.assertEqual(result('osm-junction-428724')['connectors'], [1576972896])  # BA14 P2 free right-turn lane
+
+
+class Batch22Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-22-ba14-p3-app', 'batch-22'
+    NUMBERS, VERSION = {142}, '2.6.2'
+    REPLAY = (13, 9)
+
+    def test_north_road_gate_and_parallel_path_are_one_entry(self):
+        result = read(app.ROOT / self.PREFIX / self.manifest['activated'][0]['appCheckFolder'] / 'result.json')
+        self.assertIn(['Entry-2', 'Entry-7'], result['variants']['entry'])
+        self.assertEqual((result['passed'], result['attempted']), (13, 15))
 
 
 if __name__ == '__main__':

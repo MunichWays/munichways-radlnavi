@@ -1,0 +1,363 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1702653527,
+              13470556781,
+              13815862797,
+              13815862794,
+              13815862798,
+              13815862793,
+              13815862796,
+              13815862792,
+              2012206907
+            ],
+            "distance": [
+              3.616346786,
+              14.45195111,
+              23.80971533,
+              21.23617617,
+              19.11255856,
+              6.054346813,
+              4.856847323,
+              1.172575769
+            ]
+          },
+          "duration": 30.7,
+          "summary": "Feldbergstraße",
+          "weight": 59.9,
+          "distance": 94.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    279
+                  ],
+                  "location": [
+                    11.672282,
+                    48.119638
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.672282,
+                    48.119638
+                  ],
+                  [
+                    11.672234,
+                    48.119643
+                  ],
+                  [
+                    11.672041,
+                    48.119657
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 279,
+                "bearing_before": 0,
+                "location": [
+                  11.672282,
+                  48.119638
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 16.9,
+              "duration": 8.1,
+              "distance": 18.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.672041,
+                    48.119657
+                  ]
+                },
+                {
+                  "out": 2,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    60,
+                    150,
+                    330
+                  ],
+                  "location": [
+                    11.671956,
+                    48.120039
+                  ]
+                },
+                {
+                  "out": 3,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    135,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.671766,
+                    48.120216
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.672041,
+                    48.119657
+                  ],
+                  [
+                    11.672086,
+                    48.119869
+                  ],
+                  [
+                    11.671956,
+                    48.120039
+                  ],
+                  [
+                    11.671839,
+                    48.120192
+                  ],
+                  [
+                    11.671766,
+                    48.120216
+                  ],
+                  [
+                    11.671708,
+                    48.120236
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 7,
+                "bearing_before": 275,
+                "location": [
+                  11.672041,
+                  48.119657
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 42.5,
+              "duration": 22.3,
+              "distance": 75.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    120,
+                    210
+                  ],
+                  "location": [
+                    11.671708,
+                    48.120236
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.671708,
+                    48.120236
+                  ],
+                  [
+                    11.671703,
+                    48.120226
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 203,
+                "bearing_before": 296,
+                "location": [
+                  11.671708,
+                  48.120236
+                ],
+                "modifier": "left",
+                "type": "end of road"
+              },
+              "name": "Feldbergstraße",
+              "mode": "cycling",
+              "weight": 0.5,
+              "duration": 0.3,
+              "distance": 1.2
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    19
+                  ],
+                  "location": [
+                    11.671703,
+                    48.120226
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.671703,
+                    48.120226
+                  ],
+                  [
+                    11.671703,
+                    48.120226
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 199,
+                "location": [
+                  11.671703,
+                  48.120226
+                ],
+                "type": "arrive"
+              },
+              "name": "Feldbergstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.672282,
+            48.119638
+          ],
+          [
+            11.672234,
+            48.119643
+          ],
+          [
+            11.672041,
+            48.119657
+          ],
+          [
+            11.672086,
+            48.119869
+          ],
+          [
+            11.671956,
+            48.120039
+          ],
+          [
+            11.671839,
+            48.120192
+          ],
+          [
+            11.671766,
+            48.120216
+          ],
+          [
+            11.671708,
+            48.120236
+          ],
+          [
+            11.671703,
+            48.120226
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 59.9,
+      "duration": 30.7,
+      "distance": 94.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "R9IagP___386AAAASwAAAAIBAABAAAAAffxUQTpyZ0BGGmhCMTtnQRoAAAAiAAAAdAAAAB0AAAC1AgAA2hqyAFY_3gLaGrIAVj_eAgQAbxEAAAAA",
+      "location": [
+        11.672282,
+        48.119638
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "PdIagM3SGoAEAAAABQAAAD8CAAAAAAAA-qqIP_YWlj8rXGlCAAAAAAEAAAADAAAAFAEAAAAAAAC1AgAAlxiyAKJB3gKXGLIAokHeAgQAPwEAAAAA",
+      "location": [
+        11.671703,
+        48.120226
+      ],
+      "name": "Feldbergstraße",
+      "distance": 0
+    }
+  ]
+}

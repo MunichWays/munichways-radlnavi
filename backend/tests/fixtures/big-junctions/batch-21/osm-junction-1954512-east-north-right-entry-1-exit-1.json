@@ -1,0 +1,386 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1389166058,
+              1045945956,
+              3043562222,
+              1045945979,
+              3926833196,
+              3926833195,
+              1045946304,
+              1045945999,
+              3880674283,
+              4510631708,
+              3880674284
+            ],
+            "distance": [
+              3.875652577,
+              4.575045333,
+              19.58350434,
+              5.253675978,
+              22.31303098,
+              3.144429885,
+              7.867166916,
+              22.29246296,
+              38.31483482,
+              3.279126487
+            ]
+          },
+          "duration": 30.9,
+          "summary": "Daglfinger Straße, Ostpreußenstraße",
+          "weight": 54.5,
+          "distance": 130.5,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    258
+                  ],
+                  "location": [
+                    11.641026,
+                    48.146548
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    75,
+                    180,
+                    255
+                  ],
+                  "location": [
+                    11.640914,
+                    48.146536
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    255,
+                    300
+                  ],
+                  "location": [
+                    11.640583,
+                    48.146508
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    75,
+                    270
+                  ],
+                  "location": [
+                    11.640286,
+                    48.146481
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.641026,
+                    48.146548
+                  ],
+                  [
+                    11.640975,
+                    48.146541
+                  ],
+                  [
+                    11.640914,
+                    48.146536
+                  ],
+                  [
+                    11.640653,
+                    48.146514
+                  ],
+                  [
+                    11.640583,
+                    48.146508
+                  ],
+                  [
+                    11.640286,
+                    48.146481
+                  ],
+                  [
+                    11.640244,
+                    48.146478
+                  ],
+                  [
+                    11.640139,
+                    48.146486
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 258,
+                "bearing_before": 0,
+                "location": [
+                  11.641026,
+                  48.146548
+                ],
+                "type": "depart"
+              },
+              "name": "Daglfinger Straße",
+              "mode": "cycling",
+              "weight": 26.2,
+              "duration": 18.1,
+              "distance": 66.6
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.640139,
+                    48.146486
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.64026,
+                    48.147025
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.640139,
+                    48.146486
+                  ],
+                  [
+                    11.640186,
+                    48.146684
+                  ],
+                  [
+                    11.64026,
+                    48.147025
+                  ],
+                  [
+                    11.640268,
+                    48.147054
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 8,
+                "bearing_before": 272,
+                "location": [
+                  11.640139,
+                  48.146486
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Ostpreußenstraße",
+              "mode": "cycling",
+              "weight": 28.3,
+              "duration": 12.8,
+              "distance": 63.9
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    190
+                  ],
+                  "location": [
+                    11.640268,
+                    48.147054
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.640268,
+                    48.147054
+                  ],
+                  [
+                    11.640268,
+                    48.147054
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 10,
+                "location": [
+                  11.640268,
+                  48.147054
+                ],
+                "type": "arrive"
+              },
+              "name": "Ostpreußenstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.641026,
+            48.146548
+          ],
+          [
+            11.640975,
+            48.146541
+          ],
+          [
+            11.640914,
+            48.146536
+          ],
+          [
+            11.640653,
+            48.146514
+          ],
+          [
+            11.640583,
+            48.146508
+          ],
+          [
+            11.640286,
+            48.146481
+          ],
+          [
+            11.640244,
+            48.146478
+          ],
+          [
+            11.640139,
+            48.146486
+          ],
+          [
+            11.640186,
+            48.146684
+          ],
+          [
+            11.64026,
+            48.147025
+          ],
+          [
+            11.640268,
+            48.147054
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 54.5,
+      "duration": 30.9,
+      "distance": 130.5
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "oLcCgP___38jAAAALQAAAHcAAAALAAAAaDRfQbEKeEDEHj5CxWaSQBwAAAAkAAAAXwAAAAkAAAC1AgAAwqCxAHSo3gLCoLEAdKjeAgQAHxAAAAAA",
+      "location": [
+        11.641026,
+        48.146548
+      ],
+      "name": "Daglfinger Straße",
+      "distance": 0
+    },
+    {
+      "hint": "j24WgP___38OAAAAaQAAAAAAAAAAAAAANd1RQLuLokEAAAAAAAAAAAYAAAAvAAAAAAAAAAAAAAC1AgAAzJ2xAG6q3gLLnbEAbqreAgAAnwAAAAAA",
+      "location": [
+        11.640268,
+        48.147054
+      ],
+      "name": "Ostpreußenstraße",
+      "distance": 0.07444490293
+    }
+  ]
+}

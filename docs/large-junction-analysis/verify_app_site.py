@@ -55,20 +55,25 @@ def road_path_variants(site):
     normal = set((site.get('constraints') or {}).get('normalGuidanceGates', [])) | set(
         ((site.get('evidence') or {}).get('guidanceReview') or {}).get('normalGuidanceGates', []))
     groups = {'exit': [], 'entry': []}
+    def variant(pair):
+        if any(g['label'] in normal for g in pair):
+            return False
+        tags = [ways.get(g['osmWayId'], {}).get('tags', {}) for g in pair]
+        if sorted((is_road(t), is_path(t)) for t in tags) != [(False, True), (True, False)]:
+            return False
+        if _m(pair[0]['location'], pair[1]['location']) > VARIANT_GAP:
+            return False
+        a, b = (math.atan2(g['forward'][1], g['forward'][0]) for g in pair)
+        return abs((math.degrees(a - b) + 180) % 360 - 180) <= VARIANT_ANGLE
+
     for labels in site['logicalArms'].values():
         for kind, found in groups.items():
-            pair = [gates[label] for label in labels if label in gates and gates[label]['kind'] == kind]
-            if len(pair) != 2 or any(g['label'] in normal for g in pair):
-                continue
-            tags = [ways.get(g['osmWayId'], {}).get('tags', {}) for g in pair]
-            if sorted((is_road(t), is_path(t)) for t in tags) != [(False, True), (True, False)]:
-                continue
-            if _m(pair[0]['location'], pair[1]['location']) > VARIANT_GAP:
-                continue
-            a, b = (math.atan2(g['forward'][1], g['forward'][0]) for g in pair)
-            if abs((math.degrees(a - b) + 180) % 360 - 180) > VARIANT_ANGLE:
-                continue
-            found.append(sorted(g['label'] for g in pair))
+            same = [gates[label] for label in labels if label in gates and gates[label]['kind'] == kind]
+            # An arm may hold a further gate of the same kind (BA14 P7: Entry-5 on another
+            # path). Only a single unambiguous road/cycleway pair is treated as one gate.
+            pairs = [[a, b] for i, a in enumerate(same) for b in same[i+1:] if variant([a, b])]
+            if len(pairs) == 1:
+                found.append(sorted(g['label'] for g in pairs[0]))
     return groups
 
 
@@ -148,9 +153,9 @@ def connector_candidates(site, report, fixtures, support):
         check.inside([a['lon'], a['lat']], site['polygon']) and check.inside([b['lon'], b['lat']], site['polygon'])
         for a, b in zip(way['geometry'], way['geometry'][1:]))}
     record = next(r for r in report['junctions'] if r['id'] == site['id'])
-    for move in record['movements']:
-        if 'directed OSM support' not in move.get('reason', ''):
-            continue
+
+    def evidence(move):
+        """(ways, shared) carrying the move's unsupported points, or None if this route is unclear."""
         path = fixtures / move['fixture']
         if not path.exists():
             return None
@@ -162,6 +167,7 @@ def connector_candidates(site, report, fixtures, support):
         # Vertices are often junction nodes shared by several ways; the midpoint of
         # each route segment names the one way the segment actually runs on.
         midpoints = [[(a[0]+b[0])/2, (a[1]+b[1])/2] for a, b in zip(corridor, corridor[1:])]
+        own, own_shared = set(), []
         for point in corridor + midpoints:
             if min((_segment_distance(point, a, b) for a, b, _ in edges), default=math.inf) <= TOLERANCE:
                 continue
@@ -178,9 +184,20 @@ def connector_candidates(site, report, fixtures, support):
                    if ways[w]['tags'].get('highway') not in ('footway', 'path', 'steps')):
                 return None
             if len(usable) == 1:
-                found |= usable
+                own |= usable
             else:
-                shared.append(usable)  # OSM node shared by several ways.
+                own_shared.append(usable)  # OSM node shared by several ways.
+        return own, own_shared
+
+    for move in record['movements']:
+        if 'directed OSM support' not in move.get('reason', ''):
+            continue
+        # An unclear route (e.g. BA14 P2 over a pure footway) only stays failed itself;
+        # it no longer withholds connectors that other routes prove unambiguously.
+        result = evidence(move)
+        if result:
+            found |= result[0]
+            shared += result[1]
     for usable in shared:
         if not usable & found:
             return None  # Never guess between parallel legal ways.

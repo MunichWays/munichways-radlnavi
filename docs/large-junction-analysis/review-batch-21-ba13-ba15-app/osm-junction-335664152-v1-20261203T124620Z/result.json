@@ -1,0 +1,52 @@
+{
+  "standard": false,
+  "passed": 4,
+  "attempted": 8,
+  "rightVerified": 4,
+  "rightAttempted": 4,
+  "excluded": [],
+  "connectors": [
+    1457826602
+  ],
+  "issues": [
+    {
+      "stage": "response-continuity",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-3",
+      "kind": "straight",
+      "text": "Routenantwort mit versetztem Ankunftspunkt",
+      "reason": "OSRM-Ankunftsmarker 0.938 m von der Geometrie entfernt; oberhalb der bestehenden 0.75-m-Grenze. Rohroute und Laufzeitgrenze unveraendert."
+    },
+    {
+      "stage": "response-continuity",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-3",
+      "kind": "left",
+      "text": "Routenantwort mit versetztem Ankunftspunkt",
+      "reason": "OSRM-Ankunftsmarker 0.938 m von der Geometrie entfernt; oberhalb der bestehenden 0.75-m-Grenze. Rohroute und Laufzeitgrenze unveraendert."
+    },
+    {
+      "stage": "runtime-matching",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-1",
+      "kind": "straight",
+      "text": "Produktionsprüfung erkennt die Route nicht",
+      "reason": "ValueError: Production geometry/mode/heading/continuity checks reject route"
+    },
+    {
+      "stage": "runtime-matching",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-4",
+      "kind": "left",
+      "text": "Produktionsprüfung erkennt die Route nicht",
+      "reason": "ValueError: Production geometry/mode/heading/continuity checks reject route"
+    }
+  ],
+  "variants": {
+    "exit": [],
+    "entry": []
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [],
+  "twoWayGuidance": []
+}

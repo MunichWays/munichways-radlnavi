@@ -1,0 +1,353 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              3130963298,
+              4581964695,
+              3043693732,
+              1954685,
+              551838724,
+              1875854272,
+              4028052939,
+              4510630453,
+              1016222414,
+              18239823,
+              1221659891,
+              4510630447,
+              1611237755,
+              1657316393
+            ],
+            "distance": [
+              10.78021839,
+              12.69261668,
+              7.497447608,
+              10.60853672,
+              5.73225752,
+              22.64872585,
+              19.74414887,
+              3.885480697,
+              15.82365994,
+              15.60634229,
+              5.084283937,
+              14.56683931,
+              31.39891191
+            ]
+          },
+          "duration": 93,
+          "summary": "Eggenfeldener Straße, Hultschiner Straße",
+          "weight": 246.2,
+          "distance": 176.1,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    281
+                  ],
+                  "location": [
+                    11.637772,
+                    48.140307
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    270,
+                    285
+                  ],
+                  "location": [
+                    11.637221,
+                    48.140365
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.637772,
+                    48.140307
+                  ],
+                  [
+                    11.63763,
+                    48.140326
+                  ],
+                  [
+                    11.637463,
+                    48.140349
+                  ],
+                  [
+                    11.637363,
+                    48.140357
+                  ],
+                  [
+                    11.637221,
+                    48.140365
+                  ],
+                  [
+                    11.637144,
+                    48.140365
+                  ],
+                  [
+                    11.63684,
+                    48.140357
+                  ],
+                  [
+                    11.636576,
+                    48.14034
+                  ],
+                  [
+                    11.636524,
+                    48.140337
+                  ],
+                  [
+                    11.636314,
+                    48.140315
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 281,
+                "bearing_before": 0,
+                "location": [
+                  11.637772,
+                  48.140307
+                ],
+                "type": "depart"
+              },
+              "name": "Eggenfeldener Straße",
+              "mode": "cycling",
+              "weight": 127.2,
+              "duration": 46.2,
+              "distance": 109.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    30,
+                    45,
+                    75,
+                    210,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.636314,
+                    48.140315
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.636314,
+                    48.140315
+                  ],
+                  [
+                    11.636228,
+                    48.140187
+                  ],
+                  [
+                    11.636201,
+                    48.140145
+                  ],
+                  [
+                    11.636126,
+                    48.140024
+                  ],
+                  [
+                    11.635965,
+                    48.139763
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 202,
+                "bearing_before": 260,
+                "location": [
+                  11.636314,
+                  48.140315
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Hultschiner Straße",
+              "mode": "cycling",
+              "weight": 119,
+              "duration": 46.8,
+              "distance": 66.7
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    22
+                  ],
+                  "location": [
+                    11.635965,
+                    48.139763
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.635965,
+                    48.139763
+                  ],
+                  [
+                    11.635965,
+                    48.139763
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 202,
+                "location": [
+                  11.635965,
+                  48.139763
+                ],
+                "type": "arrive"
+              },
+              "name": "Hultschiner Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.637772,
+            48.140307
+          ],
+          [
+            11.63763,
+            48.140326
+          ],
+          [
+            11.637463,
+            48.140349
+          ],
+          [
+            11.637363,
+            48.140357
+          ],
+          [
+            11.637221,
+            48.140365
+          ],
+          [
+            11.637144,
+            48.140365
+          ],
+          [
+            11.63684,
+            48.140357
+          ],
+          [
+            11.636576,
+            48.14034
+          ],
+          [
+            11.636524,
+            48.140337
+          ],
+          [
+            11.636314,
+            48.140315
+          ],
+          [
+            11.636228,
+            48.140187
+          ],
+          [
+            11.636201,
+            48.140145
+          ],
+          [
+            11.636126,
+            48.140024
+          ],
+          [
+            11.635965,
+            48.139763
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 246.2,
+      "duration": 93,
+      "distance": 176.1
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "AKcCgGynAoAeAAAALAAAAIMAAAAzAAAAYrX1QMZ7LEFvngJC9RRLQQ0AAAAUAAAAOwAAABcAAAC1AgAADJSxABOQ3gIMlLEAE5DeAgIAnxEAAAAA",
+      "location": [
+        11.637772,
+        48.140307
+      ],
+      "name": "Eggenfeldener Straße",
+      "distance": 0
+    },
+    {
+      "hint": "JnoAgLJ5AIBCAwAA_AAAAAYBAAAAAAAAdsPQQvkw-0FUxxFCAAAAANEAAAA_AAAAQgAAAAAAAAC1AgAA_YyxAPON3gL9jLEA843eAgIAbwEAAAAA",
+      "location": [
+        11.635965,
+        48.139763
+      ],
+      "name": "Hultschiner Straße",
+      "distance": 0
+    }
+  ]
+}

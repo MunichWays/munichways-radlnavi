@@ -46,8 +46,8 @@ steps:
       - |
         backend_version="$$(tr -d '\r\n' < backend/VERSION)"
         geo_source="$$(cat /workspace/geo-source)"
-        if [ "$${geo_source}" != geo-data ]; then docker pull "$${geo_source}"; fi
-        docker build \
+        # BuildKit skips the unused download stage; the legacy builder would not.
+        DOCKER_BUILDKIT=1 docker build \
           --build-arg="GEO_SOURCE=$${geo_source}" \
           --build-arg="VERSION=$${backend_version}" \
           --build-arg="COMMIT=$COMMIT_SHA" \

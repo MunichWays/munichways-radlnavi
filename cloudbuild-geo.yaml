@@ -26,7 +26,7 @@ steps:
       - -ceu
       - |
         image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo'
-        docker build --target=geo-data \
+        DOCKER_BUILDKIT=1 docker build --target=geo-data \
           --build-arg='GEO_REGION=${_GEO_REGION}' \
           --build-arg="GEO_SNAPSHOT=$BUILD_ID" \
           -t "$${image}:$BUILD_ID" -t "$${image}:latest" \

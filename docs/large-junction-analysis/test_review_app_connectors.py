@@ -1,16 +1,17 @@
-"""Inner connector ways for the app's technical check (verify_app_site.connector_candidates)."""
+"""App technical check rules: inner connectors, road/cycleway variants, bent four-arm junctions."""
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 import verify_app_site as app
+import verify_munich_project as munich
 
 X, Y = 11.59, 48.15
 
 
 def way(identifier, *points, **tags):
-    return dict(id=identifier, tags=dict(highway='secondary', **tags),
+    return dict(id=identifier, tags={'highway': 'secondary', **tags},
                 geometry=[dict(lon=X + dx, lat=Y + dy) for dx, dy in points])
 
 
@@ -33,6 +34,71 @@ class ConnectorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, 'route.json').write_text(json.dumps(dict(routes=[dict(geometry=dict(coordinates=line))])))
             self.assertEqual(app.connector_candidates(site, report, Path(folder), {}), [2, 3])
+
+    def test_an_unclear_route_does_not_withhold_connectors_proven_by_other_routes(self):
+        # BA14 P2: the left turn crosses on a pure footway (no legal way), the right
+        # turn uses the free right-turn lane. Only the footway route stays failed.
+        ring = [[X - .0003, Y - .0002], [X + .0003, Y - .0002], [X + .0003, Y + .0002], [X - .0003, Y + .0002], [X - .0003, Y - .0002]]
+        site = dict(id='site', number=None, polygon=ring, onRoadWayIds=[1, 4], ways=[
+            way(1, (-.0006, 0), (-.0001, 0)),
+            way(2, (-.0001, 0), (.0001, 0), highway='tertiary_link'),
+            way(4, (.0001, 0), (.0006, 0)),
+            dict(id=9, tags=dict(highway='path', foot='designated'),
+                 geometry=[dict(lon=X - .0006, lat=Y + .0001), dict(lon=X + .0006, lat=Y + .0001)]),
+        ])
+        routes = {'right.json': [[X + dx, Y] for dx in (-.0006, -.0001, .0001, .0006)],
+                  'left.json': [[X + dx, Y + .0001] for dx in (-.0006, 0, .0006)]}
+        reason = 'ValueError: Inner route lacks legal directed OSM support within 1.25m'
+        report = dict(junctions=[dict(id='site', movements=[dict(fixture=f, reason=reason) for f in routes])])
+        with tempfile.TemporaryDirectory() as folder:
+            for name, line in routes.items():
+                Path(folder, name).write_text(json.dumps(dict(routes=[dict(geometry=dict(coordinates=line))])))
+            self.assertEqual(app.connector_candidates(site, report, Path(folder), {}), [2])
+
+
+def gate(label, kind, way_id, dx, dy, heading):
+    import math
+    return dict(label=label, kind=kind, osmWayId=way_id, location=[X + dx, Y + dy],
+                forward=[math.cos(math.radians(heading)), math.sin(math.radians(heading))])
+
+
+class VariantTests(unittest.TestCase):
+    def test_single_road_cycleway_pair_in_an_arm_with_a_further_gate(self):
+        # BA14 P7: Entry-3 footway (bicycle=yes) and Entry-4 Feichtstrasse, 6 m apart, plus
+        # Entry-5 on another path 20 m away in the same reviewed arm.
+        site = dict(logicalArms={'Arm-3': ['Entry-3', 'Entry-4', 'Entry-5']}, ways=[
+            dict(id=1, tags=dict(highway='footway', bicycle='yes')),
+            dict(id=2, tags=dict(highway='residential')),
+            dict(id=3, tags=dict(highway='path', bicycle='designated'))],
+            gates=[gate('Entry-3', 'entry', 1, 0, 0, 60), gate('Entry-4', 'entry', 2, -.00008, .00002, 63),
+                   gate('Entry-5', 'entry', 3, -.00026, .00014, -25)])
+        self.assertEqual(app.road_path_variants(site), {'exit': [], 'entry': [['Entry-3', 'Entry-4']]})
+
+    def test_two_possible_pairs_stay_unpaired(self):
+        site = dict(logicalArms={'Arm-1': ['Entry-1', 'Entry-2', 'Entry-3']}, ways=[
+            dict(id=1, tags=dict(highway='cycleway')), dict(id=2, tags=dict(highway='residential')),
+            dict(id=3, tags=dict(highway='cycleway'))],
+            gates=[gate('Entry-1', 'entry', 1, -.00005, 0, 90), gate('Entry-2', 'entry', 2, 0, 0, 90),
+                   gate('Entry-3', 'entry', 3, .00005, 0, 90)])
+        self.assertEqual(app.road_path_variants(site)['entry'], [])
+
+
+class BentFourArmTests(unittest.TestCase):
+    ARMS = {'Arm-1': ['Exit-1', 'Entry-4'], 'Arm-2': ['Exit-2', 'Entry-1'], 'Arm-3': ['Exit-3', 'Entry-2'],
+            'Arm-4': ['Exit-4', 'Entry-3']}
+
+    def groups(self, *angles):
+        return [[(a, l) for l in labels] for a, labels in zip(angles, self.ARMS.values())]
+
+    def test_bent_junction_matching_the_reviewed_arms_is_accepted(self):
+        # BA15 P13 Truderinger Strasse: N 15, E 89, SE 134, W 304 -> one 170 degree gap.
+        self.assertTrue(munich._bent_four_arms(dict(logicalArms=self.ARMS), self.groups(15, 89, 134, 304), [74, 45, 170, 71]))
+
+    def test_other_arm_grouping_or_near_straight_gap_is_rejected(self):
+        other = {'Arm-1': ['Exit-1', 'Entry-4', 'Exit-2'], 'Arm-2': ['Entry-1'], 'Arm-3': ['Exit-3', 'Entry-2'],
+                 'Arm-4': ['Exit-4', 'Entry-3']}
+        self.assertFalse(munich._bent_four_arms(dict(logicalArms=other), self.groups(15, 89, 134, 304), [74, 45, 170, 71]))
+        self.assertFalse(munich._bent_four_arms(dict(logicalArms=self.ARMS), self.groups(0, 60, 100, 280), [60, 40, 180, 80]))
 
 
 if __name__ == '__main__':

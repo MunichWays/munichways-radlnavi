@@ -1,0 +1,316 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1016245930,
+              10961674114,
+              1239887212,
+              1016245986,
+              294224883,
+              3908036441,
+              1022516698,
+              1844336808
+            ],
+            "distance": [
+              16.17220292,
+              16.41606077,
+              13.60187892,
+              7.248159239,
+              8.985575161,
+              6.490820575,
+              50.77764924
+            ]
+          },
+          "duration": 49.6,
+          "summary": "Weihenstephaner Straße, Berg-am-Laim-Straße",
+          "weight": 95.1,
+          "distance": 119.7,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    201
+                  ],
+                  "location": [
+                    11.623116,
+                    48.13032
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.623116,
+                    48.13032
+                  ],
+                  [
+                    11.623039,
+                    48.130184
+                  ],
+                  [
+                    11.622969,
+                    48.130044
+                  ],
+                  [
+                    11.622911,
+                    48.129928
+                  ],
+                  [
+                    11.622886,
+                    48.129865
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 201,
+                "bearing_before": 0,
+                "location": [
+                  11.623116,
+                  48.13032
+                ],
+                "type": "depart"
+              },
+              "name": "Weihenstephaner Straße",
+              "mode": "cycling",
+              "weight": 65.7,
+              "duration": 36.4,
+              "distance": 53.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 5,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    false,
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    150,
+                    195,
+                    240,
+                    285
+                  ],
+                  "location": [
+                    11.622886,
+                    48.129865
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    105,
+                    285
+                  ],
+                  "location": [
+                    11.622768,
+                    48.129882
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.622683,
+                    48.129895
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.622886,
+                    48.129865
+                  ],
+                  [
+                    11.622768,
+                    48.129882
+                  ],
+                  [
+                    11.622683,
+                    48.129895
+                  ],
+                  [
+                    11.622021,
+                    48.130005
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 281,
+                "bearing_before": 196,
+                "location": [
+                  11.622886,
+                  48.129865
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Berg-am-Laim-Straße",
+              "mode": "cycling",
+              "weight": 29.4,
+              "duration": 13.2,
+              "distance": 66.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    104
+                  ],
+                  "location": [
+                    11.622021,
+                    48.130005
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.622021,
+                    48.130005
+                  ],
+                  [
+                    11.622021,
+                    48.130005
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 284,
+                "location": [
+                  11.622021,
+                  48.130005
+                ],
+                "type": "arrive"
+              },
+              "name": "Berg-am-Laim-Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.623116,
+            48.13032
+          ],
+          [
+            11.623039,
+            48.130184
+          ],
+          [
+            11.622969,
+            48.130044
+          ],
+          [
+            11.622911,
+            48.129928
+          ],
+          [
+            11.622886,
+            48.129865
+          ],
+          [
+            11.622768,
+            48.129882
+          ],
+          [
+            11.622683,
+            48.129895
+          ],
+          [
+            11.622021,
+            48.130005
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 95.1,
+      "duration": 49.6,
+      "distance": 119.7
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "2sMXgOrDF4AkAAAABAAAAAAAAAAUAAAArGCBQYdX1T8AAAAAkwwMQR0AAAADAAAAAAAAABAAAAC1AgAAzFqxABBp3gLMWrEAEGneAgAATwEAAAAA",
+      "location": [
+        11.623116,
+        48.13032
+      ],
+      "name": "Weihenstephaner Straße",
+      "distance": 0
+    },
+    {
+      "hint": "jMMXgP___3_hAAAAVgEAAAAAAAAAAAAAUBxLQue90EEAAAAAAAAAAGUAAACaAAAAAAAAAAAAAAC1AgAAhVaxANVn3gKFVrEA1WfeAgAAvxEAAAAA",
+      "location": [
+        11.622021,
+        48.130005
+      ],
+      "name": "Berg-am-Laim-Straße",
+      "distance": 0
+    }
+  ]
+}

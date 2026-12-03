@@ -1,0 +1,331 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              6767443368,
+              1014777469,
+              6767443369,
+              6767443370,
+              433917059,
+              294224741,
+              3186264962,
+              665151624
+            ],
+            "distance": [
+              11.4223103,
+              5.547564716,
+              18.08143658,
+              10.15725551,
+              25.53861742,
+              7.150169842,
+              59.70036533
+            ]
+          },
+          "duration": 30.3,
+          "summary": "Schlüsselbergstraße, Berg-am-Laim-Straße",
+          "weight": 53,
+          "distance": 137.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    17
+                  ],
+                  "location": [
+                    11.622634,
+                    48.128993
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195
+                  ],
+                  "location": [
+                    11.622705,
+                    48.129138
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    120,
+                    195
+                  ],
+                  "location": [
+                    11.622783,
+                    48.129292
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.622634,
+                    48.128993
+                  ],
+                  [
+                    11.62268,
+                    48.129091
+                  ],
+                  [
+                    11.622705,
+                    48.129138
+                  ],
+                  [
+                    11.622783,
+                    48.129292
+                  ],
+                  [
+                    11.622829,
+                    48.129378
+                  ],
+                  [
+                    11.622937,
+                    48.129596
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 17,
+                "bearing_before": 0,
+                "location": [
+                  11.622634,
+                  48.128993
+                ],
+                "type": "depart"
+              },
+              "name": "Schlüsselbergstraße",
+              "mode": "cycling",
+              "weight": 23.3,
+              "duration": 17,
+              "distance": 70.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.622937,
+                    48.129596
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    270
+                  ],
+                  "location": [
+                    11.623033,
+                    48.129594
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.622937,
+                    48.129596
+                  ],
+                  [
+                    11.623033,
+                    48.129594
+                  ],
+                  [
+                    11.623816,
+                    48.129478
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 91,
+                "bearing_before": 18,
+                "location": [
+                  11.622937,
+                  48.129596
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Berg-am-Laim-Straße",
+              "mode": "cycling",
+              "weight": 29.7,
+              "duration": 13.3,
+              "distance": 66.9
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    282
+                  ],
+                  "location": [
+                    11.623816,
+                    48.129478
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.623816,
+                    48.129478
+                  ],
+                  [
+                    11.623816,
+                    48.129478
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 102,
+                "location": [
+                  11.623816,
+                  48.129478
+                ],
+                "type": "arrive"
+              },
+              "name": "Berg-am-Laim-Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.622634,
+            48.128993
+          ],
+          [
+            11.62268,
+            48.129091
+          ],
+          [
+            11.622705,
+            48.129138
+          ],
+          [
+            11.622783,
+            48.129292
+          ],
+          [
+            11.622829,
+            48.129378
+          ],
+          [
+            11.622937,
+            48.129596
+          ],
+          [
+            11.623033,
+            48.129594
+          ],
+          [
+            11.623816,
+            48.129478
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 53,
+      "duration": 30.3,
+      "distance": 137.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "YM0XgP___38BAAAAHgAAAAAAAAAOAAAAviTwPsjBNkEAAAAApoWxQAAAAAAYAAAAAAAAAAsAAAC1AgAA6lixAOFj3gLqWLEA4WPeAgAAHwEAAAAA",
+      "location": [
+        11.622634,
+        48.128993
+      ],
+      "name": "Schlüsselbergstraße",
+      "distance": 0
+    },
+    {
+      "hint": "W80XgP___38IAQAAUAEAAAAAAAAAAAAALc1uQkkSgEEAAAAAAAAAAHcAAACXAAAAAAAAAAAAAAC1AgAAiF2xAMZl3gKIXbEAxmXeAgAAbwYAAAAA",
+      "location": [
+        11.623816,
+        48.129478
+      ],
+      "name": "Berg-am-Laim-Straße",
+      "distance": 0
+    }
+  ]
+}

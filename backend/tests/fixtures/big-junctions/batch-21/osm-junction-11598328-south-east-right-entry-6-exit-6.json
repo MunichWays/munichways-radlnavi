@@ -1,0 +1,353 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              2344991231,
+              27212499,
+              1077015281,
+              1077015427,
+              1077015271,
+              1077015362,
+              1077015332,
+              1189889991,
+              269942503
+            ],
+            "distance": [
+              14.0174054,
+              36.82918722,
+              10.4055318,
+              5.791092951,
+              11.88534818,
+              10.83357293,
+              19.80385753,
+              28.07367986
+            ]
+          },
+          "duration": 27.8,
+          "summary": "Hofangerstraße",
+          "weight": 50.5,
+          "distance": 137.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    2
+                  ],
+                  "location": [
+                    11.630506,
+                    48.117867
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.630506,
+                    48.117867
+                  ],
+                  [
+                    11.630512,
+                    48.117993
+                  ],
+                  [
+                    11.63053,
+                    48.118324
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 2,
+                "bearing_before": 0,
+                "location": [
+                  11.630506,
+                  48.117867
+                ],
+                "type": "depart"
+              },
+              "name": "Hofangerstraße",
+              "mode": "cycling",
+              "weight": 21.2,
+              "duration": 9.5,
+              "distance": 50.8
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    30,
+                    75,
+                    180
+                  ],
+                  "location": [
+                    11.63053,
+                    48.118324
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.63053,
+                    48.118324
+                  ],
+                  [
+                    11.6306,
+                    48.118405
+                  ],
+                  [
+                    11.630646,
+                    48.118447
+                  ],
+                  [
+                    11.630764,
+                    48.118519
+                  ],
+                  [
+                    11.630898,
+                    48.118557
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 30,
+                "bearing_before": 1,
+                "location": [
+                  11.63053,
+                  48.118324
+                ],
+                "modifier": "slight right",
+                "type": "continue"
+              },
+              "name": "Hofangerstraße",
+              "mode": "cycling",
+              "weight": 17.3,
+              "duration": 8.7,
+              "distance": 38.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    105,
+                    240,
+                    285
+                  ],
+                  "location": [
+                    11.630898,
+                    48.118557
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    225,
+                    285
+                  ],
+                  "location": [
+                    11.631149,
+                    48.118498
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.630898,
+                    48.118557
+                  ],
+                  [
+                    11.631149,
+                    48.118498
+                  ],
+                  [
+                    11.63151,
+                    48.118425
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 108,
+                "bearing_before": 57,
+                "location": [
+                  11.630898,
+                  48.118557
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 12,
+              "duration": 9.6,
+              "distance": 47.9
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    287
+                  ],
+                  "location": [
+                    11.63151,
+                    48.118425
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.63151,
+                    48.118425
+                  ],
+                  [
+                    11.63151,
+                    48.118425
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 107,
+                "location": [
+                  11.63151,
+                  48.118425
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.630506,
+            48.117867
+          ],
+          [
+            11.630512,
+            48.117993
+          ],
+          [
+            11.63053,
+            48.118324
+          ],
+          [
+            11.6306,
+            48.118405
+          ],
+          [
+            11.630646,
+            48.118447
+          ],
+          [
+            11.630764,
+            48.118519
+          ],
+          [
+            11.630898,
+            48.118557
+          ],
+          [
+            11.631149,
+            48.118498
+          ],
+          [
+            11.63151,
+            48.118425
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 50.5,
+      "duration": 27.8,
+      "distance": 137.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "R5oXgPnZAoA4AAAArQAAAAAAAAAAAAAAS0dgQQgXLUIAAAAAAAAAABkAAABOAAAAAAAAAAAAAAC1AgAAqnexAGs43gKqd7EAazjeAgAAXwsAAAAA",
+      "location": [
+        11.630506,
+        48.117867
+      ],
+      "name": "Hofangerstraße",
+      "distance": 0
+    },
+    {
+      "hint": "cZoXgP___39GAAAA9AAAAAAAAAAAAAAA5ZbgQXoPi0IAAAAAAAAAADgAAADDAAAAAAAAAAAAAAC1AgAAlnuxAJk63gKWe7EAmTreAgAArwYAAAAA",
+      "location": [
+        11.63151,
+        48.118425
+      ],
+      "name": "",
+      "distance": 0
+    }
+  ]
+}

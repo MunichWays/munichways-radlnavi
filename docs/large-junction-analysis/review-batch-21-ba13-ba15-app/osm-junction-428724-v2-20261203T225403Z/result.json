@@ -1,0 +1,28 @@
+{
+  "standard": false,
+  "passed": 7,
+  "attempted": 8,
+  "rightVerified": 4,
+  "rightAttempted": 4,
+  "excluded": [],
+  "connectors": [
+    1576972896
+  ],
+  "issues": [
+    {
+      "stage": "directed-corridor",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-2",
+      "kind": "left",
+      "text": "Innerer Weg ohne legale gerichtete OSM-Unterstützung",
+      "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m"
+    }
+  ],
+  "variants": {
+    "exit": [],
+    "entry": []
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [],
+  "twoWayGuidance": []
+}

@@ -1,0 +1,360 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1252306995,
+              13814355800,
+              13344102,
+              1252306954,
+              11903593226,
+              9931417721,
+              1873194853,
+              1954788,
+              11903593237,
+              9931417733,
+              6795015119,
+              9931417727,
+              10000110212,
+              3174913255,
+              861734967,
+              1252306948,
+              457100945
+            ],
+            "distance": [
+              9.61472398,
+              42.50894278,
+              6.105372561,
+              3.683949893,
+              4.711937901,
+              3.003127201,
+              9.813240642,
+              7.78076261,
+              6.98885244,
+              2.188620565,
+              5.651842355,
+              7.219168913,
+              9.155396344,
+              7.939838239,
+              22.53673993,
+              7.778549441
+            ]
+          },
+          "duration": 73.4,
+          "summary": "Max-Rothschild-Straße, Truderinger Straße",
+          "weight": 153.5,
+          "distance": 156.7,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    314
+                  ],
+                  "location": [
+                    11.6717,
+                    48.120912
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.6717,
+                    48.120912
+                  ],
+                  [
+                    11.671607,
+                    48.120972
+                  ],
+                  [
+                    11.671194,
+                    48.121236
+                  ],
+                  [
+                    11.671143,
+                    48.121279
+                  ],
+                  [
+                    11.671122,
+                    48.121309
+                  ],
+                  [
+                    11.671106,
+                    48.12135
+                  ],
+                  [
+                    11.671105,
+                    48.121377
+                  ],
+                  [
+                    11.671095,
+                    48.121465
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 314,
+                "bearing_before": 0,
+                "location": [
+                  11.6717,
+                  48.120912
+                ],
+                "type": "depart"
+              },
+              "name": "Max-Rothschild-Straße",
+              "mode": "cycling",
+              "weight": 88.3,
+              "duration": 42.5,
+              "distance": 79.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 4,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    45,
+                    90,
+                    180,
+                    285
+                  ],
+                  "location": [
+                    11.671095,
+                    48.121465
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.671095,
+                    48.121465
+                  ],
+                  [
+                    11.670994,
+                    48.121483
+                  ],
+                  [
+                    11.670905,
+                    48.121503
+                  ],
+                  [
+                    11.670877,
+                    48.121509
+                  ],
+                  [
+                    11.670806,
+                    48.121527
+                  ],
+                  [
+                    11.67072,
+                    48.121557
+                  ],
+                  [
+                    11.670618,
+                    48.121603
+                  ],
+                  [
+                    11.670534,
+                    48.121647
+                  ],
+                  [
+                    11.670303,
+                    48.121778
+                  ],
+                  [
+                    11.670223,
+                    48.121823
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 285,
+                "bearing_before": 355,
+                "location": [
+                  11.671095,
+                  48.121465
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Truderinger Straße",
+              "mode": "cycling",
+              "weight": 65.2,
+              "duration": 30.9,
+              "distance": 77.2
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    130
+                  ],
+                  "location": [
+                    11.670223,
+                    48.121823
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.670223,
+                    48.121823
+                  ],
+                  [
+                    11.670223,
+                    48.121823
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 310,
+                "location": [
+                  11.670223,
+                  48.121823
+                ],
+                "type": "arrive"
+              },
+              "name": "Truderinger Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.6717,
+            48.120912
+          ],
+          [
+            11.671607,
+            48.120972
+          ],
+          [
+            11.671194,
+            48.121236
+          ],
+          [
+            11.671143,
+            48.121279
+          ],
+          [
+            11.671122,
+            48.121309
+          ],
+          [
+            11.671106,
+            48.12135
+          ],
+          [
+            11.671105,
+            48.121377
+          ],
+          [
+            11.671095,
+            48.121465
+          ],
+          [
+            11.670994,
+            48.121483
+          ],
+          [
+            11.670905,
+            48.121503
+          ],
+          [
+            11.670877,
+            48.121509
+          ],
+          [
+            11.670806,
+            48.121527
+          ],
+          [
+            11.67072,
+            48.121557
+          ],
+          [
+            11.670618,
+            48.121603
+          ],
+          [
+            11.670534,
+            48.121647
+          ],
+          [
+            11.670303,
+            48.121778
+          ],
+          [
+            11.670223,
+            48.121823
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 153.5,
+      "duration": 73.4,
+      "distance": 156.7
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "AFIDgP_WGoAGAAAAJwAAAD8AAAAAAAAAXkjhP-nVGUG72HxBAAAAAAMAAAARAAAAHQAAAAAAAAC1AgAAlBiyAFBE3gKUGLIAUETeAgQAnxMAAAAA",
+      "location": [
+        11.6717,
+        48.120912
+      ],
+      "name": "Max-Rothschild-Straße",
+      "distance": 0
+    },
+    {
+      "hint": "WtYagKfWGoAfAAAAMQAAACkCAAACAAAA4en4QJ4pREEPA1JCgGUePw0AAAAXAAAACQEAAAEAAAC1AgAAzxKyAN9H3gLPErIA30feAgoAbxMAAAAA",
+      "location": [
+        11.670223,
+        48.121823
+      ],
+      "name": "Truderinger Straße",
+      "distance": 0
+    }
+  ]
+}

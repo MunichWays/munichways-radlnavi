@@ -1,0 +1,383 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              656157629,
+              1190730780,
+              7556743065,
+              7556746997,
+              3450607523,
+              1077037341,
+              3450607515,
+              384329679
+            ],
+            "distance": [
+              8.900909727,
+              5.473170863,
+              43.40208002,
+              8.611157913,
+              8.92856581,
+              40.01483388,
+              1.485758454
+            ]
+          },
+          "duration": 38.3,
+          "summary": "Feichtstraße",
+          "weight": 70.6,
+          "distance": 116.8,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    29
+                  ],
+                  "location": [
+                    11.639481,
+                    48.116402
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.639481,
+                    48.116402
+                  ],
+                  [
+                    11.639539,
+                    48.116472
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 29,
+                "bearing_before": 0,
+                "location": [
+                  11.639481,
+                  48.116402
+                ],
+                "type": "depart"
+              },
+              "name": "Feichtstraße",
+              "mode": "cycling",
+              "weight": 10.4,
+              "duration": 5.7,
+              "distance": 8.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    210
+                  ],
+                  "location": [
+                    11.639539,
+                    48.116472
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.639539,
+                    48.116472
+                  ],
+                  [
+                    11.639604,
+                    48.116449
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 116,
+                "bearing_before": 28,
+                "location": [
+                  11.639539,
+                  48.116472
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 17.9,
+              "duration": 9,
+              "distance": 5.5
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.639604,
+                    48.116449
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.639604,
+                    48.116449
+                  ],
+                  [
+                    11.639893,
+                    48.116788
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 29,
+                "bearing_before": 116,
+                "location": [
+                  11.639604,
+                  48.116449
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 17.7,
+              "duration": 11.9,
+              "distance": 43.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    120,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.639893,
+                    48.116788
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    300
+                  ],
+                  "location": [
+                    11.639999,
+                    48.116757
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.639893,
+                    48.116788
+                  ],
+                  [
+                    11.639999,
+                    48.116757
+                  ],
+                  [
+                    11.640109,
+                    48.116725
+                  ],
+                  [
+                    11.640577,
+                    48.116548
+                  ],
+                  [
+                    11.640594,
+                    48.116541
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 112,
+                "bearing_before": 29,
+                "location": [
+                  11.639893,
+                  48.116788
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 24.6,
+              "duration": 11.7,
+              "distance": 59
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    302
+                  ],
+                  "location": [
+                    11.640594,
+                    48.116541
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.640594,
+                    48.116541
+                  ],
+                  [
+                    11.640594,
+                    48.116541
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 122,
+                "location": [
+                  11.640594,
+                  48.116541
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.639481,
+            48.116402
+          ],
+          [
+            11.639539,
+            48.116472
+          ],
+          [
+            11.639604,
+            48.116449
+          ],
+          [
+            11.639893,
+            48.116788
+          ],
+          [
+            11.639999,
+            48.116757
+          ],
+          [
+            11.640109,
+            48.116725
+          ],
+          [
+            11.640577,
+            48.116548
+          ],
+          [
+            11.640594,
+            48.116541
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 70.6,
+      "duration": 38.3,
+      "distance": 116.8
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "6bQXgDC1F4CJAAAAFQAAAAAAAAAAAAAA8X11QiBqDkEAAAAAAAAAAG4AAAAQAAAAAAAAAAAAAAC1AgAAuZqxALIy3gK5mrEAsjLeAgAAzwEAAAAA",
+      "location": [
+        11.639481,
+        48.116402
+      ],
+      "name": "Feichtstraße",
+      "distance": 0
+    },
+    {
+      "hint": "SbUXgP___38GAAAAugAAANoAAAAAAAAAVS2-P661IUILxkNCAAAAAAIAAABUAAAAYgAAAAAAAAC1AgAAEp-xAD0z3gISn7EAPTPeAgQAnwcAAAAA",
+      "location": [
+        11.640594,
+        48.116541
+      ],
+      "name": "",
+      "distance": 0
+    }
+  ]
+}

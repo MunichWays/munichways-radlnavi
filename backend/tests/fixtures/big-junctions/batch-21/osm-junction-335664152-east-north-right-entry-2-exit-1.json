@@ -1,0 +1,333 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1020933092,
+              4774529003,
+              3758839899,
+              3712021224,
+              1688589115,
+              592569672,
+              13055847833,
+              21117573
+            ],
+            "distance": [
+              19.57618265,
+              11.51174912,
+              34.96299232,
+              7.278418601,
+              1.55391077,
+              31.45468638,
+              38.28951119
+            ]
+          },
+          "duration": 34.3,
+          "summary": "Prinzregentenstraße, Ismaninger Straße",
+          "weight": 100.3,
+          "distance": 144.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    286
+                  ],
+                  "location": [
+                    11.601103,
+                    48.140578
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    285
+                  ],
+                  "location": [
+                    11.60085,
+                    48.140626
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    285
+                  ],
+                  "location": [
+                    11.600702,
+                    48.140656
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.600252,
+                    48.140746
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.601103,
+                    48.140578
+                  ],
+                  [
+                    11.60085,
+                    48.140626
+                  ],
+                  [
+                    11.600702,
+                    48.140656
+                  ],
+                  [
+                    11.600252,
+                    48.140746
+                  ],
+                  [
+                    11.600158,
+                    48.140764
+                  ],
+                  [
+                    11.600138,
+                    48.140768
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 286,
+                "bearing_before": 0,
+                "location": [
+                  11.601103,
+                  48.140578
+                ],
+                "type": "depart"
+              },
+              "name": "Prinzregentenstraße",
+              "mode": "cycling",
+              "weight": 50.2,
+              "duration": 21.8,
+              "distance": 74.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    105,
+                    210,
+                    285
+                  ],
+                  "location": [
+                    11.600138,
+                    48.140768
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.600138,
+                    48.140768
+                  ],
+                  [
+                    11.600324,
+                    48.141022
+                  ],
+                  [
+                    11.600551,
+                    48.141331
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 25,
+                "bearing_before": 285,
+                "location": [
+                  11.600138,
+                  48.140768
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Ismaninger Straße",
+              "mode": "cycling",
+              "weight": 50.1,
+              "duration": 12.5,
+              "distance": 69.7
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    206
+                  ],
+                  "location": [
+                    11.600551,
+                    48.141331
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.600551,
+                    48.141331
+                  ],
+                  [
+                    11.600551,
+                    48.141331
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 26,
+                "location": [
+                  11.600551,
+                  48.141331
+                ],
+                "type": "arrive"
+              },
+              "name": "Ismaninger Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.601103,
+            48.140578
+          ],
+          [
+            11.60085,
+            48.140626
+          ],
+          [
+            11.600702,
+            48.140656
+          ],
+          [
+            11.600252,
+            48.140746
+          ],
+          [
+            11.600158,
+            48.140764
+          ],
+          [
+            11.600138,
+            48.140768
+          ],
+          [
+            11.600324,
+            48.141022
+          ],
+          [
+            11.600551,
+            48.141331
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 100.3,
+      "duration": 34.3,
+      "distance": 144.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "2LgCgP___38oAAAAiQAAABoAAAAAAAAAzAcCQQacnEGW2qVAAAAAABIAAAA-AAAADAAAAAAAAAC1AgAAzwSxACKR3gLPBLEAIpHeAgIA3xEAAAAA",
+      "location": [
+        11.601103,
+        48.140578
+      ],
+      "name": "Prinzregentenstraße",
+      "distance": 0
+    },
+    {
+      "hint": "23MWgOe4AoATAQAAggEAAOIAAADnAAAAdigZQqETVkIzo_tBMJsAQkQAAABhAAAAOQAAADoAAAC1AgAApwKxABOU3gKnArEAE5TeAgIArwEAAAAA",
+      "location": [
+        11.600551,
+        48.141331
+      ],
+      "name": "Ismaninger Straße",
+      "distance": 0
+    }
+  ]
+}

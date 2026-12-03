@@ -127,8 +127,10 @@ def run(collect=False, import_results=False):
             if len(hits) != 2:
                 continue
             actual = min(group, key=lambda label: checks.review.check.meters(hits[0]['location'], gates[label]['location']))
-            covered = next((m for m in record['movements'] if m.get('enabled') and
-                (m['entryLabel'], m['exitLabel'], m['kind']) == (actual, move['exitLabel'], move['kind'])), None)
+            # A right-turn control is never enabled; its verified partner from the equivalent
+            # entry proves the same real route gets no macro (BA14 P7 Entry-4 -> Exit-2).
+            covered = next((m for m in record['movements'] if (m.get('enabled') or move['kind'] == 'right' and m.get('verified'))
+                and (m['entryLabel'], m['exitLabel'], m['kind']) == (actual, move['exitLabel'], move['kind'])), None)
             if covered and checks.review.check.meters(hits[0]['location'], gates[actual]['location']) <= 2.5:
                 move.update(coverageStatus='covered-equivalent-entry', coveredByEquivalentMovement=covered['id'],
                     reason=f'Standardrouting führt über den ausdrücklich gleichwertigen {actual}; '

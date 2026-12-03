@@ -35,6 +35,20 @@ INNER_ROADS = {
 }
 
 
+BENT_GAP = 175
+
+
+def _bent_four_arms(site, groups, gaps):
+    """A bent four-arm junction (BA15 P13 Truderinger Straße): one wide gap is accepted
+    only when the four direction groups are exactly the four arms the reviewer confirmed
+    in the app and no gap comes near a straight line (T-junction or missing arm)."""
+    if any(not 40 <= gap <= BENT_GAP for gap in gaps):
+        return False
+    confirmed = [set(labels) for labels in (site.get('logicalArms') or {}).values() if labels]
+    found = [{label for _, label in group} for group in groups]
+    return len(confirmed) == 4 and sorted(map(sorted, confirmed)) == sorted(map(sorted, found))
+
+
 def technical_arms(site):
     """Unambiguous outward gate headings, never positional quadrant guesses.
 
@@ -67,7 +81,7 @@ def technical_arms(site):
     groups = groups[first:] + groups[:first]
     angles = [center(g) for g in groups]
     gaps = [(angles[(i+1)%4]-angles[i]) % 360 for i in range(4)]
-    if any(not 45 <= gap <= 135 for gap in gaps):
+    if any(not 45 <= gap <= 135 for gap in gaps) and not _bent_four_arms(site, groups, gaps):
         raise ValueError('Strassenrichtungen nicht eindeutig als vierarmige Kreuzung zuordenbar')
     return dict(zip(review.check.ORDER, [[label for _, label in g] for g in groups]))
 

@@ -2,15 +2,16 @@ from json import dumps
 import sqlite3
 import osmium
 import os
+import sys
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
 
-def build_geo_store():
+def build_geo_store(pbf_path: str | None = None):
     print("initializing geo store ...")
     geo_folder = os.path.join(script_dir, "../geo")
     geo_store_path = os.path.join(geo_folder, "geo.db")
-    pbf_path = os.path.join(geo_folder, "oberbayern-latest.osm.pbf")
+    pbf_path = pbf_path or os.path.join(geo_folder, "map.osm.pbf")
     db_con = sqlite3.connect(geo_store_path)
     __initialize_geo_store(db_con, pbf_path)
     db_con.close()
@@ -136,4 +137,4 @@ class GeoStoreInitHandler(osmium.SimpleHandler):
 
 if __name__ == "__main__":
     print("building geostore ...")
-    build_geo_store()
+    build_geo_store(sys.argv[1] if len(sys.argv) > 1 else None)

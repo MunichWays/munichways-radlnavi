@@ -1,0 +1,42 @@
+# Builds the backend geo database from a fresh Geofabrik extract and publishes
+# it as the data-only "geo" image. Nothing is deployed: the next backend
+# release (cloudbuild-api.yaml) picks up geo:latest without a download.
+substitutions:
+  _REGION: europe-west3
+  _REPOSITORY: radlnavi
+  _GEO_REGION: europe/germany/bayern/oberbayern/oberbayern
+
+steps:
+  - name: gcr.io/cloud-builders/git
+    id: checkout-source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        git clone https://github.com/MunichWays/munichways-radlnavi.git /workspace/source
+        cd /workspace/source
+        git checkout "$COMMIT_SHA"
+
+  - name: gcr.io/cloud-builders/docker
+    id: build-geo
+    waitFor: [checkout-source]
+    dir: source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo'
+        DOCKER_BUILDKIT=1 docker build --target=geo-data \
+          --build-arg='GEO_REGION=${_GEO_REGION}' \
+          --build-arg="GEO_SNAPSHOT=$BUILD_ID" \
+          -t "$${image}:$BUILD_ID" -t "$${image}:latest" \
+          -f backend/Dockerfile backend
+        docker push "$${image}:$BUILD_ID"
+        docker push "$${image}:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+serviceAccount: projects/$PROJECT_ID/serviceAccounts/radlnavi-build@$PROJECT_ID.iam.gserviceaccount.com
+
+timeout: 3600s

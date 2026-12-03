@@ -20,12 +20,15 @@ case "$MAP_REGION" in
   oberbayern)
     prefix=munichways-radlnavi; suffix=''
     routing_memory=2Gi; routing_cpu=1; api_memory=1Gi
-    routing_machine=(); geo_machine=(); timeout=3600s ;;
+    routing_machine=(); geo_machine=(); routing_region=$LOCATION; timeout=3600s ;;
   bayern)
     # Estimates from the Oberbayern build x3.3; see issue #55.
     prefix=munichways-radlnavi-bayern; suffix=-bayern
     routing_memory=8Gi; routing_cpu=2; api_memory=2Gi
     routing_machine=(--machine-type=e2-highcpu-32 --disk-size=200)
+    # Cloud Build allows e2-highcpu-32 only in the global region for this
+    # project (quota); images and services stay in europe-west3.
+    routing_region=global
     geo_machine=(--machine-type=e2-highcpu-8 --disk-size=200)
     timeout=7200s ;;
   *) echo "Unknown MAP_REGION '$MAP_REGION'" >&2; exit 1 ;;
@@ -37,13 +40,14 @@ images="_IMAGE_SUFFIX=$suffix"
 [ -n "$suffix" ] || images="_REPOSITORY=radlnavi"
 sizes="_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_API_MEMORY=$api_memory"
 
-# submit <name> <config> <substitutions> [gcloud flags...]: one Cloud Build,
-# output kept in $LOGS/<name>.log and shown on failure.
+# submit <name> <config> <substitutions> [gcloud flags...]: one Cloud Build in
+# $BUILD_REGION (default europe-west3), output kept in $LOGS/<name>.log and
+# shown on failure.
 submit() {
   local name=$1 config=$2 substitutions=$3; shift 3
   local start=$SECONDS
   echo "::group::$MAP_REGION $name started"; echo "::endgroup::"
-  if gcloud builds submit --no-source --project="$PROJECT" --region="$LOCATION" \
+  if gcloud builds submit --no-source --project="$PROJECT" --region="${BUILD_REGION:-$LOCATION}" \
       --config="$config" --timeout="$timeout" "$@" \
       --substitutions="COMMIT_SHA=$COMMIT_SHA,$substitutions" > "$LOGS/$name.log" 2>&1; then
     echo "$MAP_REGION $name: ok in $(( (SECONDS - start) / 60 )) min"
@@ -65,7 +69,7 @@ parallel() {
 map() { submit map cloudbuild-map.yaml "_MAP_REGION=$MAP_REGION"; }
 geo() { submit geo cloudbuild-geo.yaml "_MAP_REGION=$MAP_REGION" "${geo_machine[@]}"; }
 standard() {
-  submit standard-routing routing/cloudbuild.yaml \
+  BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \
     "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu" \
     "${routing_machine[@]}"
 }
@@ -74,12 +78,12 @@ api() {
     "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,_DIRECT_API_SERVICE=$prefix-direct-api,_DISCOVERY_API_SERVICE=$prefix-discovery-api,$images,_API_MEMORY=$api_memory"
 }
 direct() {
-  submit direct cloudbuild-direct.yaml \
+  BUILD_REGION=$routing_region submit direct cloudbuild-direct.yaml \
     "_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,_DIRECT_ROUTING_SERVICE=$prefix-direct-routing,_DIRECT_API_SERVICE=$prefix-direct-api,$images,$sizes" \
     "${routing_machine[@]}"
 }
 discovery() {
-  submit discovery cloudbuild-discovery.yaml \
+  BUILD_REGION=$routing_region submit discovery cloudbuild-discovery.yaml \
     "_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,_DISCOVERY_ROUTING_SERVICE=$prefix-discovery-routing,_DISCOVERY_API_SERVICE=$prefix-discovery-api,$images,$sizes" \
     "${routing_machine[@]}"
 }

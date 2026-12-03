@@ -1,8 +1,15 @@
+# Standard routing graph from the shared map image map-<region>
+# (cloudbuild-map.yaml). #55: the Bayern test services pass _MAP_REGION=bayern,
+# _IMAGE_SUFFIX=-bayern, their own service names and more memory/CPU.
 substitutions:
   _REGION: europe-west3
   _REPOSITORY: radlnavi
   _ROUTING_SERVICE: munichways-radlnavi-routing
   _API_SERVICE: munichways-radlnavi-api
+  _MAP_REGION: oberbayern
+  _IMAGE_SUFFIX: ''
+  _ROUTING_MEMORY: 2Gi
+  _ROUTING_CPU: '1'
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -15,20 +22,33 @@ steps:
         cd /workspace/source
         git checkout "$COMMIT_SHA"
 
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: resolve-map
+    waitFor: [checkout-source]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        sh /workspace/source/ops/resolve_latest.sh '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/map-${_MAP_REGION}' > /workspace/map-source
+        test -s /workspace/map-source || { echo 'No map-${_MAP_REGION}:latest: run cloudbuild-map.yaml first.'; exit 1; }
+        cat /workspace/map-source
+
   - name: gcr.io/cloud-builders/docker
     id: build-routing
-    waitFor: [checkout-source]
+    waitFor: [resolve-map]
     dir: source
     entrypoint: bash
     args:
       - -ceu
       - |
         routing_version="$$(tr -d '\r\n' < routing/VERSION)"
-        docker build \
-          --build-arg="MAP_SNAPSHOT=$BUILD_ID" \
+        # BuildKit skips the unused download stage; the legacy builder would not.
+        DOCKER_BUILDKIT=1 docker build \
+          --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
+          --build-arg="BUILD_THREADS=$$(nproc)" \
           --build-arg="RADLNAVI_ROUTING_DATE=$BUILD_ID" \
           --build-arg="VERSION=$${routing_version}" \
-          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing:$COMMIT_SHA' \
+          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           -f routing/Dockerfile routing
 
   - name: gcr.io/cloud-builders/docker
@@ -36,28 +56,31 @@ steps:
     waitFor: [build-routing]
     args:
       - push
-      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing:$COMMIT_SHA
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing${_IMAGE_SUFFIX}:$COMMIT_SHA
 
-  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: deploy-routing
     waitFor: [push-routing]
-    entrypoint: gcloud
+    entrypoint: bash
     args:
-      - run
-      - deploy
-      - ${_ROUTING_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing:$COMMIT_SHA
-      - --region=${_REGION}
-      - --service-account=radlnavi-routing@$PROJECT_ID.iam.gserviceaccount.com
-      - --no-allow-unauthenticated
-      - --min-instances=0
-      - --max-instances=1
-      - --memory=2Gi
-      - --cpu=1
-      - --concurrency=20
-      - --timeout=60
+      - -ceu
+      - |
+        gcloud run deploy '${_ROUTING_SERVICE}' \
+          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
+          --region='${_REGION}' \
+          --service-account='radlnavi-routing@$PROJECT_ID.iam.gserviceaccount.com' \
+          --no-allow-unauthenticated \
+          --min-instances=0 \
+          --max-instances=1 \
+          --memory='${_ROUTING_MEMORY}' \
+          --cpu='${_ROUTING_CPU}' \
+          --concurrency=20 \
+          --timeout=60
+        gcloud run services add-iam-policy-binding '${_ROUTING_SERVICE}' --region='${_REGION}' \
+          --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker
 
-  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  # A new test region has no API yet: cloudbuild-api.yaml deploys it next.
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: publish-routing-version
     waitFor: [deploy-routing]
     dir: source
@@ -66,12 +89,16 @@ steps:
       - -ceu
       - |
         routing_version="$$(tr -d '\r\n' < routing/VERSION)"
-        gcloud run services update '${_API_SERVICE}' \
-          --region='${_REGION}' \
-          --update-env-vars="ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
+        if gcloud run services describe '${_API_SERVICE}' --region='${_REGION}' --format='value(metadata.name)' >/dev/null 2>&1; then
+          gcloud run services update '${_API_SERVICE}' \
+            --region='${_REGION}' \
+            --update-env-vars="ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
+        else
+          echo 'No ${_API_SERVICE} yet; routing version is set when it is deployed.'
+        fi
 
 images:
-  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing:$COMMIT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing${_IMAGE_SUFFIX}:$COMMIT_SHA
 
 options:
   logging: CLOUD_LOGGING_ONLY

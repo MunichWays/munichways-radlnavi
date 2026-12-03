@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh_geo:
-        description: "Karte neu laden: geo.db mit Geofabrik-Download neu bauen (+ ~30 min). Sonst wird das letzte geo-Image verwendet."
+        description: "Karte neu laden: Oberbayern-Karte laden und geo.db neu bauen (+ ~35 min). Sonst wird die letzte geo.db verwendet."
         type: boolean
         default: false
 
@@ -33,14 +33,14 @@ jobs:
       - name: Set up Google Cloud CLI
         uses: google-github-actions/setup-gcloud@v3
 
-      - name: Rebuild geo database
+      - name: Refresh map and geo database
         if: ${{ inputs.refresh_geo }}
-        run: >-
-          gcloud builds submit --no-source
-          --project=munichways-radlnavi-prod
-          --region=europe-west3
-          --config=cloudbuild-geo.yaml
-          --substitutions=COMMIT_SHA=${GITHUB_SHA}
+        env:
+          MAP_REGION: oberbayern
+          COMMIT_SHA: ${{ github.sha }}
+          DO_MAP: "true"
+          DO_GEO: "true"
+        run: bash ops/map_build.sh
 
       - name: Build and deploy backend
         run: >-

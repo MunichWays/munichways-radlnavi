@@ -6,7 +6,7 @@ FROM alpine:latest AS download
 ARG REGION="europe/germany/bayern/oberbayern/oberbayern"
 ARG MAP_SNAPSHOT=local
 
-RUN mkdir /data && printf '%s' "$MAP_SNAPSHOT" > /data/snapshot && \
+RUN mkdir /data && printf '%s' "$MAP_SNAPSHOT" > /data/snapshot && printf '%s' "$REGION" > /data/region && \
     wget "https://download.geofabrik.de/${REGION}-latest.osm.pbf" -O /data/map.osm.pbf
 
 # Build this stage once and supply its image as MAP_SOURCE to both profiles.

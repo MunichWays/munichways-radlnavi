@@ -196,25 +196,48 @@ The backend also exposes the same information as JSON at
 `http://localhost:8000/version`. Without the `VERSION` environment variable,
 local images are identified as `local`.
 
-## Backend geo database (#55)
+## Map, geo database and routing builds (#55)
 
-The backend's `geo.db` is built from a Geofabrik extract in its own Docker
-stage and published as the data-only image `geo` (about 1 GB compressed for
-Oberbayern) by [cloudbuild-geo.yaml](./cloudbuild-geo.yaml). A backend release
-([cloudbuild-api.yaml](./cloudbuild-api.yaml)) builds the app on top of
-`geo:latest` and skips the download, so a release no longer rebuilds the
-database. If no `geo` image exists, the release builds the database itself as
-before.
+Each map region (`oberbayern`, `bayern`; Geofabrik paths in
+[ops/map_region.sh](./ops/map_region.sh)) has its own images:
 
-- The weekly routing workflow rebuilds `geo:latest` in parallel. It is not
-  deployed until the next backend release.
-- The manual backend deploy has the option *Karte neu laden* (`refresh_geo`),
-  which rebuilds `geo:latest` before the release (+ ~30 min).
-- `/opt/app/geo/geo-source.txt` in the API image records the extract region,
-  Cloud Build ID and build time of the database.
-- Local `docker compose build backend` keeps building the database itself.
-  `--build-arg GEO_REGION=europe/monaco` gives a tiny database for quick
-  packaging tests; `--build-arg GEO_SOURCE=<image>` reuses an existing one.
+| Image | Built by | Content |
+|---|---|---|
+| `map-<region>` | [cloudbuild-map.yaml](./cloudbuild-map.yaml) | the Geofabrik extract (`/data/map.osm.pbf`), downloaded once |
+| `geo-base-<region>` | [cloudbuild-geo.yaml](./cloudbuild-geo.yaml) | Python environment + backend `geo.db`, from `map-<region>` |
+| `routing[-bayern]` | [routing/cloudbuild.yaml](./routing/cloudbuild.yaml) | Standard graph, from `map-<region>` |
+| `direct-routing[-bayern]`, `discovery-routing[-bayern]` | [cloudbuild-direct.yaml](./cloudbuild-direct.yaml), [cloudbuild-discovery.yaml](./cloudbuild-discovery.yaml) | graphs from the PBF of the *deployed* Standard graph |
+| `api[-bayern]` | [cloudbuild-api.yaml](./cloudbuild-api.yaml) | app code on top of `geo-base-<region>` |
+
+A backend release builds on `geo-base-<region>:latest`: no download, no
+database rebuild, and the base layers are reused byte for byte, so only the
+app layers are uploaded. Without a `geo-base` image the release builds the
+base itself. Changed Python dependencies (`poetry.lock`, `poetry.toml`,
+`pyproject.toml`) are detected by checksum and installed on top of the base.
+`/opt/app/geo/geo-source.txt` in the API image records region, map snapshot
+and build of the database.
+
+[ops/map_build.sh](./ops/map_build.sh) runs the builds for one region in order
+(map → geo ‖ Standard → API → Direct ‖ Discovery). The workflow
+*Karten- und Routing-Build* (`weekly-routing-build.yaml`) calls it:
+
+- **weekly** (Sunday): Oberbayern map, geo database and Standard routing,
+  deployed to production. The production API is not deployed; the next
+  backend release picks up the new geo database.
+- **monthly** (1st): Oberbayern Direct and Discovery (production, if enabled)
+  and Bayern complete into the test services `munichways-radlnavi-bayern-*`
+  (routing 8 GiB / 2 CPU, API 2 GiB, larger build machines).
+- **manual**: switches for region (`oberbayern`/`bayern`/`beide`), profiles
+  (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden* and
+  *geo.db neu bauen*.
+
+The manual backend deploy has the option *Karte neu laden* (`refresh_geo`):
+new Oberbayern map and geo database before the release (+ ~35 min).
+
+Cloud Build needs `DOCKER_BUILDKIT=1`; the legacy builder would also build the
+unused download stages. Local `docker compose build` keeps downloading the
+extract itself; `--build-arg GEO_REGION=europe/monaco` (backend) or
+`REGION=europe/monaco` (routing) gives tiny data for quick packaging tests.
 
 # Release
 

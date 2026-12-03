@@ -1,0 +1,44 @@
+# Downloads one Geofabrik extract and publishes it as the shared map image
+# map-<region> (/data/map.osm.pbf, /data/snapshot, /data/region). Routing
+# (routing/cloudbuild.yaml) and the geo database (cloudbuild-geo.yaml) build
+# from map-<region>:latest, so they use the same OSM snapshot (#55).
+substitutions:
+  _REGION: europe-west3
+  _REPOSITORY: radlnavi
+  _MAP_REGION: oberbayern
+
+steps:
+  - name: gcr.io/cloud-builders/git
+    id: checkout-source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        git clone https://github.com/MunichWays/munichways-radlnavi.git /workspace/source
+        cd /workspace/source
+        git checkout "$COMMIT_SHA"
+
+  - name: gcr.io/cloud-builders/docker
+    id: build-map
+    waitFor: [checkout-source]
+    dir: source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        path="$$(sh ops/map_region.sh '${_MAP_REGION}')"
+        image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/map-${_MAP_REGION}'
+        DOCKER_BUILDKIT=1 docker build --target=download \
+          --build-arg="REGION=$${path}" \
+          --build-arg="MAP_SNAPSHOT=$BUILD_ID" \
+          -t "$${image}:$BUILD_ID" -t "$${image}:latest" \
+          -f routing/Dockerfile routing
+        docker push "$${image}:$BUILD_ID"
+        docker push "$${image}:latest"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+serviceAccount: projects/$PROJECT_ID/serviceAccounts/radlnavi-build@$PROJECT_ID.iam.gserviceaccount.com
+
+timeout: 3600s

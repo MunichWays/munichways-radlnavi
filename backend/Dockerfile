@@ -1,7 +1,18 @@
-# The geo database is built in its own stage and published as the small "geo"
-# image (cloudbuild-geo.yaml). Releases pass that image as GEO_SOURCE and skip
-# the Geofabrik download; without GEO_SOURCE the database is built here.
-ARG GEO_SOURCE=geo-data
+# Releases build on the "geo-base" image (cloudbuild-geo.yaml): the Python
+# environment plus geo.db. Its layers are reused byte for byte, so a release
+# neither downloads Geofabrik nor uploads the ~1 GB database again. Without
+# GEO_BASE the base, including the database, is built here (local builds).
+ARG GEO_BASE=geo-base
+# The shared map image (cloudbuild-map.yaml, /data/map.osm.pbf); without it the
+# extract is downloaded here.
+ARG MAP_SOURCE=map-download
+
+FROM alpine:latest AS map-download
+ARG GEO_REGION="europe/germany/bayern/oberbayern/oberbayern"
+RUN mkdir /data && printf 'local' > /data/snapshot && printf '%s' "$GEO_REGION" > /data/region && \
+    wget "https://download.geofabrik.de/${GEO_REGION}-latest.osm.pbf" -O /data/map.osm.pbf
+
+FROM ${MAP_SOURCE} AS map
 
 FROM python:3.12.2-bookworm AS python-env
 
@@ -14,30 +25,27 @@ COPY poetry.lock poetry.lock
 COPY poetry.toml poetry.toml
 COPY pyproject.toml pyproject.toml
 RUN pip install poetry
-RUN poetry install
+RUN poetry install && \
+    sha256sum poetry.lock poetry.toml pyproject.toml > /opt/app/deps.sha256
 
 FROM python-env AS geo-build
 
-ARG GEO_REGION="europe/germany/bayern/oberbayern/oberbayern"
 ARG GEO_SNAPSHOT=local
 
 RUN mkdir geo
 COPY src/geo_store.py src/geo_store.py
+COPY --from=map /data/ /tmp/map/
 
 WORKDIR /opt/app/src
-RUN wget "https://download.geofabrik.de/${GEO_REGION}-latest.osm.pbf" -O ../geo/map.osm.pbf && \
-    poetry run python geo_store.py ../geo/map.osm.pbf && \
+RUN poetry run python geo_store.py /tmp/map/map.osm.pbf && \
     chmod 0444 ../geo/geo.db && \
-    rm ../geo/map.osm.pbf && \
-    printf 'region=%s\nsnapshot=%s\nbuilt=%s\n' "$GEO_REGION" "$GEO_SNAPSHOT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > ../geo/geo-source.txt
+    printf 'region=%s\nmap_snapshot=%s\nsnapshot=%s\nbuilt=%s\n' "$(cat /tmp/map/region 2>/dev/null)" "$(cat /tmp/map/snapshot)" "$GEO_SNAPSHOT" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > ../geo/geo-source.txt && \
+    rm -rf /tmp/map
 
-# Data-only image: only the files the API reads.
-FROM scratch AS geo-data
+FROM python-env AS geo-base
 COPY --from=geo-build /opt/app/geo/geo.db /opt/app/geo/geo-source.txt /opt/app/geo/
 
-FROM ${GEO_SOURCE} AS geo
-
-FROM python-env
+FROM ${GEO_BASE}
 
 ARG OSRM_BACKEND_URL="https://routing.radlnavi.de"
 ARG VERSION="local"
@@ -48,12 +56,15 @@ ENV APP_COMMIT=${COMMIT}
 ENV OSRM_VERSION=26.6.5
 LABEL org.opencontainers.image.revision=$VERSION
 
-COPY --from=geo /opt/app/geo/ /opt/app/geo/
+WORKDIR /opt/app
+
+# Dependencies changed since the base image was built: install them on top.
+COPY poetry.lock poetry.toml pyproject.toml /opt/app/
+RUN sha256sum --check --status /opt/app/deps.sha256 || poetry install
+
 RUN test -s /opt/app/geo/geo.db && cat /opt/app/geo/geo-source.txt
 
 COPY src/app.py src/route_analysis.py src/cycling_attributes.py src/direct_proxy.py src/endpoint_access.py src/endpoint_routes.py src/shared_routes.py src/big_junctions.py src/junction_sequences.py src/big_junctions.json src/__init__.py /opt/app/src/
-
-WORKDIR /opt/app
 
 # Validate the actual packaged catalog, including optional sequence imports.
 RUN /opt/app/.venv/bin/python -c "from src.big_junctions import catalog; catalog()"

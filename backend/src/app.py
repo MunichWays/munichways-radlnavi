@@ -5,22 +5,23 @@ import os
 import sqlite3
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from threading import Lock, Thread
 from dataclasses import dataclass, field
 from json import dumps, loads
 from math import floor, isfinite
-from time import perf_counter
+from time import monotonic, perf_counter
 from typing import List, Optional, Literal
 
 from pydantic import BaseModel, model_validator
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from geopy import distance
 from google.auth.transport.requests import Request as GoogleAuthRequest
 from google.auth.exceptions import GoogleAuthError
 from google.oauth2 import id_token
-from requests import get
 from requests import Response as RoutingResponse
+from requests import Session
 from requests.exceptions import RequestException, Timeout
 
 from src.direct_proxy import DirectRouteProxy
@@ -98,6 +99,18 @@ OSRM_VERSION = os.environ.get("OSRM_VERSION", "unknown")
 # Seconds to wait for the routing service. A cold Bayern graph needs ~45 s to
 # start (issue #55), so the Bayern services raise it; Oberbayern keeps 30 s.
 ROUTING_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_TIMEOUT_SECONDS", "30"))
+# The route must not wait for the optional walking access at its ends: after
+# this budget the plain bicycle route is answered. A large geo.db (Bayern) is
+# read lazily from the image, so the first query in a new area can be slow.
+ENDPOINT_BUDGET_SECONDS = float(os.environ.get("ENDPOINT_BUDGET_SECONDS", "2"))
+# A short route that starts the routing service before the first real one.
+WARMUP_COORDINATES = os.environ.get("WARMUP_COORDINATES", "11.5755,48.1374;11.5650,48.1393")
+WARMUP_INTERVAL_SECONDS = 60
+ID_TOKEN_LIFETIME_SECONDS = 30 * 60
+
+# One keep-alive session instead of a new TLS connection per routing request.
+_routing_session = Session()
+get = _routing_session.get
 
 default_origins = [
     "http://localhost",
@@ -126,6 +139,9 @@ async def lifespan(_: FastAPI):
     if ROUTING_VARIANT == "standard" and DISCOVERY_API_URL:
         discovery_proxy = DirectRouteProxy(DISCOVERY_API_URL, discovery_auth_headers, variant="discovery",
                                            timeout=ROUTING_TIMEOUT_SECONDS + 15)
+    if os.environ.get("WARMUP_ON_START", "1") == "1":
+        # The app's first request (e.g. /version) starts the routing service too.
+        Thread(target=warm_routing, daemon=True).start()
     try:
         yield
     finally:
@@ -263,6 +279,20 @@ async def health():
     return {"ok": True}
 
 
+@app.get("/warmup", status_code=202)
+async def warmup(background_tasks: BackgroundTasks, variant: str | None = None):
+    """Called when the app opens: start routing before the first route (#55)."""
+    selected = resolve_variant(variant)
+    if selected != ROUTING_VARIANT:
+        try:
+            await forward_variant(selected, "GET", "/warmup")
+        except HTTPException:
+            pass  # Warming is best effort; the route request reports errors.
+        return {"variant": selected}
+    background_tasks.add_task(warm_routing)
+    return {"variant": selected}
+
+
 @app.get("/routing_variants")
 async def routing_variants():
     return {
@@ -330,12 +360,43 @@ async def version():
     }
 
 
+_id_tokens: dict[str, tuple[float, str]] = {}
+
+
+def cached_id_token(audience: str) -> str:
+    """Identity tokens live one hour; reuse one instead of fetching per request."""
+    cached = _id_tokens.get(audience)
+    if cached and monotonic() - cached[0] < ID_TOKEN_LIFETIME_SECONDS:
+        return cached[1]
+    token = id_token.fetch_id_token(GoogleAuthRequest(), audience)
+    _id_tokens[audience] = (monotonic(), token)
+    return token
+
+
 def routing_auth_headers() -> dict[str, str]:
     if not OSRM_AUTH_AUDIENCE:
         return {}
 
-    token = id_token.fetch_id_token(GoogleAuthRequest(), OSRM_AUTH_AUDIENCE)
-    return {"Authorization": f"Bearer {token}"}
+    return {"Authorization": f"Bearer {cached_id_token(OSRM_AUTH_AUDIENCE)}"}
+
+
+_warmup_lock = Lock()
+_last_warmup = None
+
+
+def warm_routing() -> bool:
+    """Start the routing service with a short route; at most once a minute."""
+    global _last_warmup
+    with _warmup_lock:
+        if _last_warmup is not None and monotonic() - _last_warmup < WARMUP_INTERVAL_SECONDS:
+            return False
+        _last_warmup = monotonic()
+    try:
+        get_routing_response(f"{OSRM_BACKEND_URL}/route/v1/bike/{WARMUP_COORDINATES}",
+                             params={"overview": "false"})
+    except HTTPException as error:
+        logger.warning("Routing warm-up failed: %s", error.detail)
+    return True
 
 
 def get_routing_response(url, *, params, auth_context=None, timeout=None):
@@ -509,7 +570,7 @@ def _get_endpoint_routing_response(profile, coordinates, params):
     )
     if geo_store is None or response.status_code not in (200, 400):
         return response
-    deadline = perf_counter() + 8
+    deadline = perf_counter() + ENDPOINT_BUDGET_SECONDS
 
     def fetch_connection(points, query):
         remaining = deadline - perf_counter()
@@ -526,6 +587,8 @@ def _get_endpoint_routing_response(profile, coordinates, params):
         unavailable.status_code = 503
         return unavailable
 
+    # Abort slow (cold) geo.db reads once the budget is spent.
+    geo_store.set_progress_handler(lambda: int(perf_counter() > deadline), 1000)
     try:
         payload = endpoint_route(
             geo_store, profile, coordinates,
@@ -533,8 +596,13 @@ def _get_endpoint_routing_response(profile, coordinates, params):
             fetch_connection, ROUTING_VARIANT,
         )
     except (sqlite3.Error, ValueError, KeyError, TypeError):
-        logger.exception("Could not calculate endpoint pushing access")
+        if perf_counter() > deadline:
+            logger.warning("Endpoint access over budget; plain route answered")
+        else:
+            logger.exception("Could not calculate endpoint pushing access")
         return response
+    finally:
+        geo_store.set_progress_handler(None, 0)
     if payload is None:
         return response
     augmented = RoutingResponse()

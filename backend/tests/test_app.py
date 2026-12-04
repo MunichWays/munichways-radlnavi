@@ -55,6 +55,73 @@ class RoutingTimeoutTest(unittest.TestCase):
         self.assertEqual(504, raised.exception.status_code)
 
 
+class RoutingPerformanceTest(unittest.TestCase):
+    """Issue #55: the route itself must come quickly, also on a cold service."""
+
+    def setUp(self):
+        app._id_tokens.clear()
+        app._last_warmup = None
+
+    def test_identity_token_is_reused(self):
+        with (
+            patch.object(app, "OSRM_AUTH_AUDIENCE", "https://routing.example"),
+            patch.object(app.id_token, "fetch_id_token", return_value="token") as fetch,
+        ):
+            app.routing_auth_headers()
+            app.routing_auth_headers()
+        fetch.assert_called_once()
+
+    def test_warm_up_runs_at_most_once_a_minute(self):
+        with (
+            patch.object(app, "get") as get,
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            self.assertTrue(app.warm_routing())
+            self.assertFalse(app.warm_routing())
+        get.assert_called_once()
+        self.assertIn(app.WARMUP_COORDINATES, get.call_args.args[0])
+
+    def test_failed_warm_up_is_harmless(self):
+        with (
+            patch.object(app, "get", side_effect=app.Timeout()),
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            self.assertTrue(app.warm_routing())
+
+    def test_warmup_endpoint_answers_at_once_and_warms_in_background(self):
+        tasks = Mock()
+        result = asyncio.run(app.warmup(tasks))
+        self.assertEqual({"variant": "standard"}, result)
+        tasks.add_task.assert_called_once_with(app.warm_routing)
+
+    def test_slow_endpoint_access_answers_the_plain_route(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE t (x)")
+        db.executemany("INSERT INTO t VALUES (?)", [(i,) for i in range(1000)])
+        plain = Mock(status_code=200)
+        plain.json.return_value = {"code": "Ok", "routes": []}
+
+        def slow_endpoint_route(store, *args):
+            # A cross join long enough to exceed the budget.
+            store.execute("SELECT count(*) FROM t a, t b, t c").fetchone()
+            return {"code": "Ok", "routes": ["walked"]}
+
+        with (
+            patch.object(app, "geo_store", db),
+            patch.object(app, "ENDPOINT_BUDGET_SECONDS", 0.2),
+            patch.object(app, "get_routing_response", return_value=plain),
+            patch.object(app, "endpoint_route", side_effect=slow_endpoint_route),
+        ):
+            started = app.perf_counter()
+            response = app._get_endpoint_routing_response("bike", "11.5,48.1;11.6,48.2", {})
+            elapsed = app.perf_counter() - started
+        self.assertIs(plain, response)
+        self.assertLess(elapsed, 2)
+        # The budget handler is removed again for other geo.db users.
+        self.assertEqual(1000, db.execute("SELECT count(*) FROM t").fetchone()[0])
+
+
 class RouteTest(unittest.TestCase):
     def test_osrm_proxy_preserves_path_query_response_and_error_status(self):
         response = Mock()

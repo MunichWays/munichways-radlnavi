@@ -239,14 +239,27 @@ Bayern test setup:
 - The Bayern routing builds run on `e2-highcpu-32` in the Cloud Build region
   `global`: that machine type is blocked by quota in the European regions for
   this project. Images and services stay in `europe-west3`.
-- A cold Bayern routing container needs ~40–45 s to start, so the Bayern
-  APIs wait up to 90 s for routing (`ROUTING_TIMEOUT_SECONDS`, default 30) and
-  Cloud Run allows 150 s per request (default 60). The first route after an
-  idle period takes about a minute.
+- Bayern routing maps its graph instead of loading it (`OSRM_MMAP=1`,
+  `_OSRM_MMAP`; Oberbayern still loads): ready in ~1 s instead of ~40 s,
+  ~1.2 GiB used, so 2 GiB / 2 CPU. The first route after a start reads its
+  part of the graph (measured 5–15 s), later cold routes 1–3 s, warm routes
+  as before. The Bayern APIs still wait up to 90 s for routing
+  (`ROUTING_TIMEOUT_SECONDS`, default 30; Cloud Run 150 s, default 60).
+- `GET /warmup?variant=…` (202, at most one warm-up per minute and instance)
+  sends a short route to the routing service in the background; the frontend
+  calls it when the page opens, and an API start does the same. Routing is then
+  warm while start and destination are entered.
+- The walking access at the route ends (geo.db) has a budget of
+  `ENDPOINT_BUDGET_SECONDS` (default 2 s): after it the plain bicycle route is
+  answered. The Bayern geo.db is 11.4 GB and read lazily from the image, so the
+  first route in a new area could otherwise wait several seconds.
 - The test frontend `munichways-radlnavi-bayern-frontend` is built by
   *Deploy frontend* with region `bayern`: Bayern overlay and region mask,
-  stop search preferring all of Bayern, backend = the Bayern test API. The V20
-  street details stay Oberbayern-only.
+  backend = the Bayern test API. The V20 street details stay Oberbayern-only.
+- Address search (start, destination, stops) prefers the visible map area,
+  widened to at least ~20 km; before the map is shown it prefers Munich
+  (Bayern build: all of Bayern). Start and destination only offer places
+  within the map bounds.
 - Measured (issue #55): complete Bayern build ~1 h 40 min with a new map,
   42 min without a new geo database; routing uses ~4.8 of 8 GiB; warm routes
   0.7–2 s.

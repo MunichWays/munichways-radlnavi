@@ -16,6 +16,7 @@ const mockRatingsOptions: { zIndex?: number } = {};
 const mockMap = {
   on: (event: string, handler: Function) => { mockHandlers[event] = handler; },
   off: jest.fn(), getZoom: () => 16,
+  getBounds: () => ({ getWest: () => 11.5, getSouth: () => 48.1, getEast: () => 11.6, getNorth: () => 48.2 }),
   removeLayer: jest.fn(),
   invalidateSize: jest.fn(), setBearing: jest.fn(), fitBounds: jest.fn(),
   setView: jest.fn(),
@@ -332,6 +333,27 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(ratings).toHaveValue('all');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     second.unmount();
+  } finally {
+    global.fetch = originalFetch;
+    log.mockRestore();
+    warn.mockRestore();
+  }
+});
+
+test('opening the app warms up routing for the page variant', async () => {
+  const originalFetch = global.fetch;
+  const requests: string[] = [];
+  global.fetch = jest.fn(async (url: any) => {
+    requests.push(String(url));
+    return { ok: true, status: 200,
+      json: async () => url === '/region.json' ? { features: [{ geometry: { coordinates: [[]] } }] } : {} };
+  }) as any;
+  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    await renderApp();
+    // The test page URL selects the variant; any variant is warmed the same way.
+    await waitFor(() => expect(requests.some(url => /\/warmup\?variant=(standard|direct|discovery)$/.test(url))).toBe(true));
   } finally {
     global.fetch = originalFetch;
     log.mockRestore();

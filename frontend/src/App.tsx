@@ -39,6 +39,7 @@ import { useMapBackground } from './mapBackground';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
+import { searchViewbox, setVisibleSearchArea } from './searchArea';
 
 const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
@@ -149,14 +150,14 @@ interface QueryItem {
 
 async function geocode(value: string): Promise<Array<NominatimItem>> {
   if (value.trim().length > 0) {
+    // Prefer the visible map area (#55); keep only places on the routable map.
     const response = await fetch(
       `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
         value
-      )}&format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&viewbox=${SOUTH_WEST.lng},${SOUTH_WEST.lat},${NORTH_EAST.lng
-      },${NORTH_EAST.lat}&bounded=1&accept-language=${language()}`
+      )}&format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&viewbox=${searchViewbox()}&accept-language=${language()}`
     );
-    const places = await response.json();
-    return preferEntrances(places, value);
+    const places: NominatimItem[] = await response.json();
+    return preferEntrances(places.filter(place => MAP_BOUNDS.contains([Number(place.lat), Number(place.lon)])), value);
   } else {
     return [];
   }
@@ -427,6 +428,10 @@ function App() {
   }, [setCurrentPositionAsStart]);
 
   useEffect(() => {
+    // Start the routing service while start and destination are entered (#55).
+    // Best effort: an older backend without /warmup answers 404.
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/warmup?variant=${routingVariant}`)
+      .catch(() => undefined);
     fetch(`${process.env.REACT_APP_BACKEND_URL}/version`)
       .then(response => {
         if (!response.ok) {
@@ -837,6 +842,21 @@ function App() {
     }]);
     closeContextMenu();
   };
+
+  useEffect(() => {
+    if (map == null) return;
+    const updateSearchArea = () => {
+      const bounds = map.getBounds();
+      setVisibleSearchArea({ west: bounds.getWest(), south: bounds.getSouth(),
+        east: bounds.getEast(), north: bounds.getNorth() });
+    };
+    updateSearchArea();
+    map.on("moveend", updateSearchArea);
+    return () => {
+      map.off("moveend", updateSearchArea);
+      setVisibleSearchArea(null);
+    };
+  }, [map]);
 
   useEffect(() => {
     if (map != null) {

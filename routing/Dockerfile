@@ -52,5 +52,8 @@ LABEL org.opencontainers.image.revision=$VERSION
 COPY --from=builder /data /data
 
 ENV PORT=8080
+# OSRM_MMAP=1 maps the graph instead of loading it (#55): ready in ~1 s instead
+# of ~40 s for Bayern, data is read when a route needs it, far less memory.
+ENV OSRM_MMAP=0
 
-CMD ["osrm-routed", "--algorithm", "mld", "--port", "8080", "/data/map.osrm"]
+CMD ["sh", "-c", "exec osrm-routed --algorithm mld --port 8080 --mmap=${OSRM_MMAP} /data/map.osrm"]

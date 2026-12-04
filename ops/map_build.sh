@@ -20,13 +20,15 @@ case "$MAP_REGION" in
   oberbayern)
     prefix=munichways-radlnavi; suffix=''
     routing_memory=2Gi; routing_cpu=1; api_memory=1Gi
-    routing_timeout=30; request_timeout=60
+    routing_timeout=30; request_timeout=60; osrm_mmap=0
     routing_machine=(); geo_machine=(); routing_region=$LOCATION; timeout=3600s ;;
   bayern)
-    # Estimates from the Oberbayern build x3.3; see issue #55.
+    # Separate test services; measurements in issue #55.
     prefix=munichways-radlnavi-bayern; suffix=-bayern
-    routing_memory=8Gi; routing_cpu=2; api_memory=2Gi
-    # A cold Bayern routing container needs ~45 s before it answers.
+    # Graph mapped instead of loaded (#55): ~1.2 GiB used; the first reads
+    # after a start need the second CPU.
+    routing_memory=2Gi; routing_cpu=2; api_memory=2Gi; osrm_mmap=1
+    # Safety margin: the first route after a start can take ~15 s.
     routing_timeout=90; request_timeout=150
     routing_machine=(--machine-type=e2-highcpu-32 --disk-size=200)
     # Cloud Build allows e2-highcpu-32 only in the global region for this
@@ -41,7 +43,7 @@ esac
 # An empty suffix is the configs' default, so Oberbayern passes a no-op instead.
 images="_IMAGE_SUFFIX=$suffix"
 [ -n "$suffix" ] || images="_REPOSITORY=radlnavi"
-sizes="_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_API_MEMORY=$api_memory"
+sizes="_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_API_MEMORY=$api_memory,_OSRM_MMAP=$osrm_mmap"
 timeouts="_ROUTING_TIMEOUT=$routing_timeout,_REQUEST_TIMEOUT=$request_timeout"
 
 # submit <name> <config> <substitutions> [gcloud flags...]: one Cloud Build in
@@ -74,7 +76,7 @@ map() { submit map cloudbuild-map.yaml "_MAP_REGION=$MAP_REGION"; }
 geo() { submit geo cloudbuild-geo.yaml "_MAP_REGION=$MAP_REGION" "${geo_machine[@]}"; }
 standard() {
   BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \
-    "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout" \
+    "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout,_OSRM_MMAP=$osrm_mmap" \
     "${routing_machine[@]}"
 }
 api() {

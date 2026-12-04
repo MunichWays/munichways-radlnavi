@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.geo_store import ACCESS_NODE
 from src.geo_store import __initialize_geo_store as initialize_geo_store
 
 
@@ -35,3 +36,10 @@ class GeoStoreBuildTest(unittest.TestCase):
                 row[3] for row in db.execute("EXPLAIN QUERY PLAN " + query, (1, 2))
             )
             self.assertIn("COVERING INDEX", plan)
+            # #55: only highways, with their nodes in order.
+            way_id, packed = db.execute("SELECT way_id, nodes FROM access_ways").fetchone()
+            self.assertEqual(10, way_id)
+            self.assertEqual([(1, 11.0, 48.0), (2, 11.001, 48.001), (1, 11.0, 48.0)],
+                             list(ACCESS_NODE.iter_unpack(packed)))
+            self.assertEqual(1, db.execute(
+                "SELECT COUNT(*) FROM access_way_index").fetchone()[0])

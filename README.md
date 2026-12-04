@@ -259,6 +259,13 @@ Bayern test setup:
   requests, so this mostly progresses during later requests: the Bayern APIs
   run on `gen2` (`_API_EXECUTION_ENV`), where a new area is complete after
   about 3–4 routes; on `gen1` it never caught up.
+- The geo.db also holds `access_ways`: every highway with its nodes (id,
+  coordinates, tags of tagged nodes), the rows of one area next to each other
+  (Z-order), with its own R-tree `access_way_index`. The walking access reads
+  only this small part of the file instead of index, ways and nodes spread over
+  11 GB. Without the table (older geo.db) it reads the old tables as before;
+  `access_way_bounds` stays for older code. The route analysis (rating colours,
+  comfort, surface) still reads `ways`, `nodes` and `node_to_ways`.
 - The test frontend `munichways-radlnavi-bayern-frontend` is built by
   *Deploy frontend* with region `bayern`: Bayern overlay and region mask,
   backend = the Bayern test API. The V20 street details stay Oberbayern-only.

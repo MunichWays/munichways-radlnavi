@@ -116,10 +116,31 @@ class RoutingPerformanceTest(unittest.TestCase):
 
     def test_warmup_endpoint_answers_after_the_warm_up(self):
         # Cloud Run throttles the CPU once the answer is sent.
-        with patch.object(app, "warm_routing", return_value=True) as warm:
+        with patch.object(app, "warm_routing_and_wait", return_value=True) as warm:
             result = asyncio.run(app.warmup())
         self.assertEqual({"variant": "standard"}, result)
         warm.assert_called_once_with()
+
+    def test_warmup_request_waits_for_the_running_start_warm_up(self):
+        started, release = app.Event(), app.Event()
+
+        def slow(_):
+            started.set()
+            release.wait(5)
+
+        with patch.object(app, "_warm_route", side_effect=slow):
+            start = app.Thread(target=app.warm_routing)
+            start.start()
+            self.assertTrue(started.wait(5))
+            waiting = app.Thread(target=app.warm_routing_and_wait)
+            waiting.start()
+            waiting.join(0.2)
+            self.assertTrue(waiting.is_alive())
+            release.set()
+            waiting.join(5)
+            start.join(5)
+        self.assertFalse(waiting.is_alive())
+        self.assertTrue(app._warmup_done.is_set())
 
     def test_background_area_warm_up_is_deduplicated_and_bounded(self):
         submitted = []

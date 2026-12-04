@@ -6,7 +6,7 @@ import sqlite3
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
-from threading import Lock, Thread, local
+from threading import Event, Lock, Thread, local
 from dataclasses import dataclass, field
 from json import dumps, loads
 from math import floor, isfinite
@@ -328,7 +328,7 @@ async def warmup(variant: str | None = None):
         except HTTPException:
             pass  # Warming is best effort; the route request reports errors.
         return {"variant": selected}
-    await run_in_threadpool(warm_routing)
+    await run_in_threadpool(warm_routing_and_wait)
     return {"variant": selected}
 
 
@@ -421,6 +421,9 @@ def routing_auth_headers() -> dict[str, str]:
 
 _warmup_lock = Lock()
 _last_warmup = None
+# Set when no warm-up is running.
+_warmup_done = Event()
+_warmup_done.set()
 
 # geo.db areas are read completely in the background after a route had to be
 # answered without its walking access, so the next route there is complete.
@@ -478,9 +481,26 @@ def warm_routing() -> bool:
         if _last_warmup is not None and monotonic() - _last_warmup < WARMUP_INTERVAL_SECONDS:
             return False
         _last_warmup = monotonic()
-    with ThreadPoolExecutor(max_workers=WARMUP_PARALLEL, thread_name_prefix="warm-up") as pool:
-        list(pool.map(_warm_route, WARMUP_ROUTES))
+        _warmup_done.clear()
+    try:
+        with ThreadPoolExecutor(max_workers=WARMUP_PARALLEL, thread_name_prefix="warm-up") as pool:
+            list(pool.map(_warm_route, WARMUP_ROUTES))
+    finally:
+        _warmup_done.set()
     return True
+
+
+def warm_routing_and_wait() -> bool:
+    """Warm up, or wait for a warm-up that is already running.
+
+    An API start warms up by itself, and the app's /warmup usually is that
+    start's first request: it must keep the request open (and so the CPU)
+    until that warm-up is done instead of answering at once.
+    """
+    if warm_routing():
+        return True
+    _warmup_done.wait(ROUTING_TIMEOUT_SECONDS * 2)
+    return False
 
 
 def get_routing_response(url, *, params, auth_context=None, timeout=None):

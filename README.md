@@ -217,22 +217,54 @@ base itself. Changed Python dependencies (`poetry.lock`, `poetry.toml`,
 `/opt/app/geo/geo-source.txt` in the API image records region, map snapshot
 and build of the database.
 
-[ops/map_build.sh](./ops/map_build.sh) runs the builds for one region in order
-(map → geo ‖ Standard → API → Direct ‖ Discovery). The workflow
+[ops/map_build.sh](./ops/map_build.sh) runs the builds for one target in order
+(map → geo ‖ Standard → API → Direct ‖ Discovery). There are two targets,
+set up in [ops/build_target.sh](./ops/build_target.sh):
+
+- `produktion`: the production services `munichways-radlnavi-*`. Their map
+  region is the single line in [ops/production-region](./ops/production-region)
+  (`oberbayern` or `bayern`).
+- `bayern-test`: the test services `munichways-radlnavi-bayern-*`, always
+  Bayern.
+
+Sizes, timeouts and build machines follow the map region, so production on
+Bayern gets the Bayern test settings (see below). The workflow
 *Karten- und Routing-Build* (`weekly-routing-build.yaml`) calls it:
 
-- **weekly** (Sunday): Oberbayern map, geo database and Standard routing,
-  deployed to production. The production API is not deployed; the next
-  backend release picks up the new geo database.
-- **monthly** (1st): Oberbayern Direct and Discovery (production, if enabled)
-  and Bayern complete into the test services `munichways-radlnavi-bayern-*`
-  (routing 8 GiB / 2 CPU, API 2 GiB, larger build machines).
-- **manual**: switches for region (`oberbayern`/`bayern`/`beide`), profiles
-  (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden* and
-  *geo.db neu bauen*.
+- **weekly** (Sunday): production map, geo database and Standard routing.
+  The production API is not deployed; the next backend release picks up the
+  new geo database.
+- **monthly** (1st): production Direct and Discovery (if enabled) and the
+  Bayern test services complete.
+- **manual**: switches for target (`produktion`/`bayern-test`/`beide`),
+  profiles (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden*
+  and *geo.db neu bauen*.
 
-The manual backend deploy has the option *Karte neu laden* (`refresh_geo`):
-new Oberbayern map and geo database before the release (+ ~35 min).
+The backend and frontend deploys build production with its map region as
+well; the frontend deploy can also build the Bayern test frontend. The
+manual backend deploy has the option *Karte neu laden* (`refresh_geo`): new
+map and geo database of the production region before the release (Oberbayern
++ ~35 min, Bayern + ~75 min).
+
+Switching production to all of Bayern (and back the same way):
+
+1. Set `ops/production-region` to `bayern`, commit and push on the branch.
+2. *Deploy backend* from the branch (without *Karte neu laden*: it uses
+   `geo-base-bayern:latest` from the Bayern test builds). The production API
+   then runs with the Bayern geo database, 2 GiB, `gen2` and the Bayern
+   timeouts.
+3. *Karten- und Routing-Build* from the branch: target `produktion`, profile
+   `alle`, without new map and geo database (~45 min). Standard, Direct and
+   Discovery routing then run the Bayern graph with `OSRM_MMAP=1`, 2 CPU.
+4. *Deploy frontend* from the branch, target `produktion`: Bayern overlay and
+   map bounds.
+5. Test live, then merge to main. Until the merge the weekly build (main)
+   would rebuild Oberbayern.
+
+Between steps 2 and 3 the API knows Bayern while routing still has
+Oberbayern: routes outside Oberbayern fail for those minutes. A previous
+state comes back in seconds by sending the Cloud Run traffic to the previous
+revisions.
 
 Bayern test setup:
 

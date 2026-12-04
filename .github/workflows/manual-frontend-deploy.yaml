@@ -3,11 +3,11 @@ name: Deploy frontend
 on:
   workflow_dispatch:
     inputs:
-      region:
-        description: "Region (Bayern = Testfrontend munichways-radlnavi-bayern-frontend an der Bayern-Test-API)"
+      target:
+        description: "Ziel: Produktion (Karte laut ops/production-region) oder Bayern-Testfrontend munichways-radlnavi-bayern-frontend an der Bayern-Test-API"
         type: choice
-        options: [oberbayern, bayern]
-        default: oberbayern
+        options: [produktion, bayern-test]
+        default: produktion
   schedule:
     # After the Sunday/Monday V20 publication; daily checks also catch late runs.
     # 09:23 CET / 10:23 CEST. Unchanged snapshots do not trigger a build.
@@ -57,23 +57,23 @@ jobs:
 
       - name: Build and deploy frontend
         env:
-          MAP_REGION: ${{ inputs.region || 'oberbayern' }}
+          TARGET: ${{ inputs.target || 'produktion' }}
         run: |
           set -euo pipefail
-          extra=()
-          substitutions="COMMIT_SHA=${GITHUB_SHA}"
-          if [ "$MAP_REGION" = bayern ]; then
-            # #55: Bayern overlay from the 860 MB extract; ';' separates the
-            # substitutions because the search area contains commas.
-            prefix=munichways-radlnavi-bayern
-            substitutions="^;^COMMIT_SHA=${GITHUB_SHA};_MAP_REGION=bayern;_IMAGE_SUFFIX=-bayern"
-            substitutions+=";_API_SERVICE=${prefix}-api;_FRONTEND_SERVICE=${prefix}-frontend"
-            substitutions+=";_SEARCH_VIEWBOX=8.9,50.6,13.9,47.2"
-            extra=(--machine-type=e2-highcpu-8 --timeout=7200s)
+          # Map region, names and build machine (#55): ops/build_target.sh.
+          source ops/build_target.sh
+          echo "$TARGET: map region $MAP_REGION"
+          # ';' separates the substitutions: the search area contains commas.
+          substitutions="^;^COMMIT_SHA=${GITHUB_SHA};_MAP_REGION=${MAP_REGION}"
+          if [ -n "$suffix" ]; then
+            substitutions+=";_IMAGE_SUFFIX=${suffix};_API_SERVICE=${prefix}-api;_FRONTEND_SERVICE=${prefix}-frontend"
+          fi
+          if [ -n "$search_viewbox" ]; then
+            substitutions+=";_SEARCH_VIEWBOX=${search_viewbox}"
           fi
           gcloud builds submit --no-source \
             --project=munichways-radlnavi-prod \
             --region=europe-west3 \
             --config=cloudbuild-frontend.yaml \
-            "${extra[@]}" \
+            "${frontend_machine[@]}" \
             --substitutions="$substitutions"

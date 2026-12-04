@@ -15,8 +15,9 @@ from typing import List, Optional, Literal
 
 from pydantic import BaseModel, model_validator
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 from geopy import distance
 from google.auth.transport.requests import Request as GoogleAuthRequest
 from google.auth.exceptions import GoogleAuthError
@@ -65,6 +66,25 @@ class Way(object):
     tags: dict[str, str]
 
 
+def geo_region() -> str:
+    """Geofabrik extract of the bundled geo.db, e.g. europe/germany/bayern."""
+    try:
+        with open(os.path.join(script_dir, "../geo/geo-source.txt"), encoding="utf-8") as source:
+            for line in source:
+                if line.startswith("region="):
+                    return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return ""
+
+
+def warmup_routes(configured: str | None, region: str) -> tuple[str, ...]:
+    """WARMUP_COORDINATES (routes separated by |), else by map region."""
+    if configured:
+        return tuple(route for route in configured.split("|") if route)
+    return BAYERN_WARMUP if region == BAYERN_REGION else (MUNICH_WARMUP,)
+
+
 def get_geo_store() -> sqlite3.Connection:
     geo_folder = os.path.join(script_dir, "../geo")
     geo_store_path = os.path.join(geo_folder, "geo.db")
@@ -104,9 +124,22 @@ ROUTING_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_TIMEOUT_SECONDS", "30"))
 # this budget the plain bicycle route is answered. A large geo.db (Bayern) is
 # read lazily from the image, so the first query in a new area can be slow.
 ENDPOINT_BUDGET_SECONDS = float(os.environ.get("ENDPOINT_BUDGET_SECONDS", "2"))
-# A short route that starts the routing service before the first real one.
-WARMUP_COORDINATES = os.environ.get("WARMUP_COORDINATES", "11.5755,48.1374;11.5650,48.1393")
+# Short routes that start the routing service before the first real one.
+# OSRM reads its mapped graph lazily: each route loads the graph of its own
+# area. The Bayern services (whole state, issue #55) warm the large cities too.
+MUNICH_WARMUP = "11.5755,48.1374;11.5650,48.1393"
+BAYERN_WARMUP = (
+    MUNICH_WARMUP,
+    "11.0827,49.4456;11.0775,49.4540",  # Nuernberg Hbf -> Hauptmarkt
+    "10.8940,48.3640;10.8970,48.3740",  # Augsburg Koenigsplatz -> Dom
+    "12.0997,49.0119;12.0983,49.0196",  # Regensburg Hbf -> Dom
+    "9.9353,49.8016;9.9320,49.7936",    # Wuerzburg Hbf -> Dom
+)
+BAYERN_REGION = "europe/germany/bayern"
 WARMUP_INTERVAL_SECONDS = 60
+# At most two warm-up routes at a time: routing keeps room for real routes.
+WARMUP_PARALLEL = 2
+WARMUP_ROUTES = warmup_routes(os.environ.get("WARMUP_COORDINATES"), geo_region())
 ID_TOKEN_LIFETIME_SECONDS = 30 * 60
 
 # One keep-alive session instead of a new TLS connection per routing request.
@@ -281,8 +314,13 @@ async def health():
 
 
 @app.get("/warmup", status_code=202)
-async def warmup(background_tasks: BackgroundTasks, variant: str | None = None):
-    """Called when the app opens: start routing before the first route (#55)."""
+async def warmup(variant: str | None = None):
+    """Called when the app opens: start routing before the first route (#55).
+
+    Answers after the warm-up: Cloud Run throttles the CPU of an instance
+    without an open request, so a warm-up after the answer would stall.
+    Callers do not wait for it.
+    """
     selected = resolve_variant(variant)
     if selected != ROUTING_VARIANT:
         try:
@@ -290,7 +328,7 @@ async def warmup(background_tasks: BackgroundTasks, variant: str | None = None):
         except HTTPException:
             pass  # Warming is best effort; the route request reports errors.
         return {"variant": selected}
-    background_tasks.add_task(warm_routing)
+    await run_in_threadpool(warm_routing)
     return {"variant": selected}
 
 
@@ -420,20 +458,28 @@ def warm_area_later(profile, coordinates, params, original) -> bool:
     return True
 
 
+def _warm_route(coordinates):
+    # Also the geo.db pages of the area, read lazily from the image.
+    warm_area_later("bike", coordinates, [], {"code": "Ok"})
+    try:
+        get_routing_response(f"{OSRM_BACKEND_URL}/route/v1/bike/{coordinates}",
+                             params={"overview": "false"})
+    except HTTPException as error:
+        logger.warning("Routing warm-up %s failed: %s", coordinates, error.detail)
+
+
 def warm_routing() -> bool:
-    """Start the routing service with a short route; at most once a minute."""
+    """Start the routing service with short routes; at most once a minute.
+
+    Munich comes first; on Bayern the other cities follow, two at a time.
+    """
     global _last_warmup
     with _warmup_lock:
         if _last_warmup is not None and monotonic() - _last_warmup < WARMUP_INTERVAL_SECONDS:
             return False
         _last_warmup = monotonic()
-    # Also the shared geo.db index pages, read lazily from the image.
-    warm_area_later("bike", WARMUP_COORDINATES, [], {"code": "Ok"})
-    try:
-        get_routing_response(f"{OSRM_BACKEND_URL}/route/v1/bike/{WARMUP_COORDINATES}",
-                             params={"overview": "false"})
-    except HTTPException as error:
-        logger.warning("Routing warm-up failed: %s", error.detail)
+    with ThreadPoolExecutor(max_workers=WARMUP_PARALLEL, thread_name_prefix="warm-up") as pool:
+        list(pool.map(_warm_route, WARMUP_ROUTES))
     return True
 
 

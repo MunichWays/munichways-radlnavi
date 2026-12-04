@@ -78,8 +78,34 @@ class RoutingPerformanceTest(unittest.TestCase):
         ):
             self.assertTrue(app.warm_routing())
             self.assertFalse(app.warm_routing())
-        get.assert_called_once()
-        self.assertIn(app.WARMUP_COORDINATES, get.call_args.args[0])
+        self.assertEqual(len(app.WARMUP_ROUTES), get.call_count)
+        self.assertIn(app.WARMUP_ROUTES[0], get.call_args_list[0].args[0])
+
+    def test_bayern_also_warms_the_large_cities(self):
+        self.assertEqual((app.MUNICH_WARMUP,),
+                         app.warmup_routes(None, "europe/germany/bayern/oberbayern/oberbayern"))
+        bayern = app.warmup_routes(None, "europe/germany/bayern")
+        self.assertEqual(app.MUNICH_WARMUP, bayern[0])
+        self.assertEqual(5, len(bayern))
+        self.assertEqual(("1,2;3,4", "5,6;7,8"), app.warmup_routes("1,2;3,4|5,6;7,8", "europe/germany/bayern"))
+
+    def test_every_city_is_warmed_even_if_one_fails(self):
+        routes = ("a", "b", "c")
+        calls = []
+
+        def fetch(url, **_):
+            calls.append(url)
+            if url.endswith("/a"):
+                raise app.HTTPException(504, "timeout")
+
+        with (
+            patch.object(app, "WARMUP_ROUTES", routes),
+            patch.object(app, "get_routing_response", side_effect=fetch),
+            patch.object(app, "warm_area_later") as warm,
+        ):
+            self.assertTrue(app.warm_routing())
+        self.assertEqual({f"{app.OSRM_BACKEND_URL}/route/v1/bike/{r}" for r in routes}, set(calls))
+        self.assertEqual(3, warm.call_count)
 
     def test_failed_warm_up_is_harmless(self):
         with (
@@ -88,11 +114,12 @@ class RoutingPerformanceTest(unittest.TestCase):
         ):
             self.assertTrue(app.warm_routing())
 
-    def test_warmup_endpoint_answers_at_once_and_warms_in_background(self):
-        tasks = Mock()
-        result = asyncio.run(app.warmup(tasks))
+    def test_warmup_endpoint_answers_after_the_warm_up(self):
+        # Cloud Run throttles the CPU once the answer is sent.
+        with patch.object(app, "warm_routing", return_value=True) as warm:
+            result = asyncio.run(app.warmup())
         self.assertEqual({"variant": "standard"}, result)
-        tasks.add_task.assert_called_once_with(app.warm_routing)
+        warm.assert_called_once_with()
 
     def test_background_area_warm_up_is_deduplicated_and_bounded(self):
         submitted = []

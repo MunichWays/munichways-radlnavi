@@ -246,9 +246,14 @@ Bayern test setup:
   as before. The Bayern APIs still wait up to 90 s for routing
   (`ROUTING_TIMEOUT_SECONDS`, default 30; Cloud Run 150 s, default 60).
 - `GET /warmup?variant=…` (202, at most one warm-up per minute and instance)
-  sends a short route to the routing service in the background; the frontend
-  calls it when the page opens, and an API start does the same. Routing is then
-  warm while start and destination are entered.
+  sends short routes to the routing service; the frontend calls it when the
+  page opens, and an API start does the same. Routing is then warm while start
+  and destination are entered. The mapped graph is read per area, so on Bayern
+  (geo.db region `europe/germany/bayern`) Munich comes first and Nürnberg,
+  Augsburg, Regensburg and Würzburg follow, two at a time; Oberbayern warms
+  Munich only. `WARMUP_COORDINATES` (routes separated by `|`) overrides this.
+  The answer comes after the warm-up, because Cloud Run throttles the CPU once
+  a request is answered; callers do not wait for it.
 - The walking access at the route ends (geo.db) has a budget of
   `ENDPOINT_BUDGET_SECONDS` (default 2 s): after it the plain bicycle route is
   answered. The Bayern geo.db is 11.4 GB and read lazily from the image, so the

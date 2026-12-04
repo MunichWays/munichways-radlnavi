@@ -252,7 +252,10 @@ Bayern test setup:
 - The walking access at the route ends (geo.db) has a budget of
   `ENDPOINT_BUDGET_SECONDS` (default 2 s): after it the plain bicycle route is
   answered. The Bayern geo.db is 11.4 GB and read lazily from the image, so the
-  first route in a new area could otherwise wait several seconds.
+  first route in a new area could otherwise wait several seconds (~20 s on a
+  fresh instance). A background thread with its own connection then reads that
+  area completely, so the next route there is complete and fast; the warm-up
+  also reads the shared index pages.
 - The test frontend `munichways-radlnavi-bayern-frontend` is built by
   *Deploy frontend* with region `bayern`: Bayern overlay and region mask,
   backend = the Bayern test API. The V20 street details stay Oberbayern-only.

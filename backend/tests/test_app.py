@@ -94,6 +94,34 @@ class RoutingPerformanceTest(unittest.TestCase):
         self.assertEqual({"variant": "standard"}, result)
         tasks.add_task.assert_called_once_with(app.warm_routing)
 
+    def test_background_area_warm_up_is_deduplicated_and_bounded(self):
+        submitted = []
+        with (
+            patch.object(app._geo_warmer, "submit", side_effect=lambda *args: submitted.append(args)),
+            patch.object(app, "_geo_warm_pending", set()),
+        ):
+            self.assertTrue(app.warm_area_later("bike", "a", [], {}))
+            self.assertFalse(app.warm_area_later("bike", "a", [], {}))
+            self.assertTrue(app.warm_area_later("bike", "b", [], {}))
+            self.assertTrue(app.warm_area_later("bike", "c", [], {}))
+            self.assertFalse(app.warm_area_later("bike", "d", [], {}))
+        self.assertEqual(["a", "b", "c"], [args[2] for args in submitted])
+
+    def test_background_area_warm_up_reads_without_routing_requests(self):
+        db = Mock()
+        with (
+            patch.object(app, "get_geo_store", return_value=db),
+            patch.object(app, "endpoint_route") as route,
+            patch.object(app, "_geo_warm_pending", {"x"}),
+        ):
+            app._geo_warm_local.__dict__.pop("db", None)
+            app._warm_area("bike", "x", [], {"code": "Ok"})
+            self.assertEqual(set(), app._geo_warm_pending)
+        self.assertIs(db, route.call_args.args[0])
+        fetch = route.call_args.args[5]
+        self.assertEqual(503, fetch("11,48;12,48", []).status_code)
+        app._geo_warm_local.__dict__.pop("db", None)
+
     def test_slow_endpoint_access_answers_the_plain_route(self):
         import sqlite3
         db = sqlite3.connect(":memory:")
@@ -112,12 +140,15 @@ class RoutingPerformanceTest(unittest.TestCase):
             patch.object(app, "ENDPOINT_BUDGET_SECONDS", 0.2),
             patch.object(app, "get_routing_response", return_value=plain),
             patch.object(app, "endpoint_route", side_effect=slow_endpoint_route),
+            patch.object(app, "warm_area_later") as warm,
         ):
             started = app.perf_counter()
             response = app._get_endpoint_routing_response("bike", "11.5,48.1;11.6,48.2", {})
             elapsed = app.perf_counter() - started
         self.assertIs(plain, response)
         self.assertLess(elapsed, 2)
+        # The area is read completely in the background for the next route.
+        warm.assert_called_once_with("bike", "11.5,48.1;11.6,48.2", [], {"code": "Ok", "routes": []})
         # The budget handler is removed again for other geo.db users.
         self.assertEqual(1000, db.execute("SELECT count(*) FROM t").fetchone()[0])
 

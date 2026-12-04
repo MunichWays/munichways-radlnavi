@@ -4,8 +4,9 @@ import logging
 import os
 import sqlite3
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
-from threading import Lock, Thread
+from threading import Lock, Thread, local
 from dataclasses import dataclass, field
 from json import dumps, loads
 from math import floor, isfinite
@@ -383,6 +384,41 @@ def routing_auth_headers() -> dict[str, str]:
 _warmup_lock = Lock()
 _last_warmup = None
 
+# geo.db areas are read completely in the background after a route had to be
+# answered without its walking access, so the next route there is complete.
+# Own connection: sqlite connections stay in the thread that opened them.
+_geo_warmer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="geo-warm")
+_geo_warm_local = local()
+_geo_warm_pending: set[str] = set()
+_geo_warm_lock = Lock()
+GEO_WARM_QUEUE = 3
+
+
+def _warm_area(profile, coordinates, params, original):
+    try:
+        db = getattr(_geo_warm_local, "db", None)
+        if db is None:
+            db = _geo_warm_local.db = get_geo_store()
+        unavailable = RoutingResponse()
+        unavailable.status_code = 503
+        # Reads every walking-access page of both ends; no routing requests.
+        endpoint_route(db, profile, coordinates, params, original,
+                       lambda *_: unavailable, ROUTING_VARIANT)
+    except Exception:  # Best effort: warming must never affect routing.
+        logger.info("Background geo.db warm-up failed", exc_info=True)
+    finally:
+        with _geo_warm_lock:
+            _geo_warm_pending.discard(coordinates)
+
+
+def warm_area_later(profile, coordinates, params, original) -> bool:
+    with _geo_warm_lock:
+        if coordinates in _geo_warm_pending or len(_geo_warm_pending) >= GEO_WARM_QUEUE:
+            return False
+        _geo_warm_pending.add(coordinates)
+    _geo_warmer.submit(_warm_area, profile, coordinates, params, original)
+    return True
+
 
 def warm_routing() -> bool:
     """Start the routing service with a short route; at most once a minute."""
@@ -391,6 +427,8 @@ def warm_routing() -> bool:
         if _last_warmup is not None and monotonic() - _last_warmup < WARMUP_INTERVAL_SECONDS:
             return False
         _last_warmup = monotonic()
+    # Also the shared geo.db index pages, read lazily from the image.
+    warm_area_later("bike", WARMUP_COORDINATES, [], {"code": "Ok"})
     try:
         get_routing_response(f"{OSRM_BACKEND_URL}/route/v1/bike/{WARMUP_COORDINATES}",
                              params={"overview": "false"})
@@ -598,6 +636,9 @@ def _get_endpoint_routing_response(profile, coordinates, params):
     except (sqlite3.Error, ValueError, KeyError, TypeError):
         if perf_counter() > deadline:
             logger.warning("Endpoint access over budget; plain route answered")
+            warm_area_later(profile, coordinates,
+                            list(params.items()) if isinstance(params, dict) else list(params),
+                            response.json())
         else:
             logger.exception("Could not calculate endpoint pushing access")
         return response

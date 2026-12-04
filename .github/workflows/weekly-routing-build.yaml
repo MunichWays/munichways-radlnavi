@@ -1,10 +1,10 @@
 name: Karten- und Routing-Build
 
 # #55. Targets: produktion (map region in ops/production-region) and
-# bayern-test (separate test services munichways-radlnavi-bayern-*).
+# bayern-test (separate test services munichways-radlnavi-bayern-*, manual
+# only; deleted after production moved to Bayern, a run creates them again).
 # Weekly: production map, geo database and Standard routing.
-# Monthly: production Direct/Discovery (on the live Standard map) and the
-# Bayern test services complete.
+# Monthly: production Direct/Discovery (on the live Standard map).
 # Manual: any target/profile combination. The production API is not deployed
 # here; the next backend release picks up the new geo database.
 on:
@@ -66,7 +66,7 @@ jobs:
               "$1" "$2" "$3" "$4" "$api" "$5" "$6"
           }
           if [ "$EVENT" = schedule ] && [ "$SCHEDULE" = "15 1 1 * *" ]; then
-            matrix="[$(entry produktion false false false true true),$(entry bayern-test true true true true true)]"
+            matrix="[$(entry produktion false false false true true)]"
           elif [ "$EVENT" = schedule ]; then
             matrix="[$(entry produktion true true true false false)]"
           else

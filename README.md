@@ -225,7 +225,8 @@ set up in [ops/build_target.sh](./ops/build_target.sh):
   region is the single line in [ops/production-region](./ops/production-region)
   (`oberbayern` or `bayern`).
 - `bayern-test`: the test services `munichways-radlnavi-bayern-*`, always
-  Bayern.
+  Bayern. Manual only: they were deleted on 2026-12-04 after production
+  moved to Bayern; a manual run creates them again.
 
 Sizes, timeouts and build machines follow the map region, so production on
 Bayern gets the Bayern test settings (see below). The workflow
@@ -234,8 +235,7 @@ Bayern gets the Bayern test settings (see below). The workflow
 - **weekly** (Sunday): production map, geo database and Standard routing.
   The production API is not deployed; the next backend release picks up the
   new geo database.
-- **monthly** (1st): production Direct and Discovery (if enabled) and the
-  Bayern test services complete.
+- **monthly** (1st): production Direct and Discovery (if enabled).
 - **manual**: switches for target (`produktion`/`bayern-test`/`beide`),
   profiles (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden*
   and *geo.db neu bauen*.

@@ -234,6 +234,23 @@ and build of the database.
 The manual backend deploy has the option *Karte neu laden* (`refresh_geo`):
 new Oberbayern map and geo database before the release (+ ~35 min).
 
+Bayern test setup:
+
+- The Bayern routing builds run on `e2-highcpu-32` in the Cloud Build region
+  `global`: that machine type is blocked by quota in the European regions for
+  this project. Images and services stay in `europe-west3`.
+- A cold Bayern routing container needs ~40–45 s to start, so the Bayern
+  APIs wait up to 90 s for routing (`ROUTING_TIMEOUT_SECONDS`, default 30) and
+  Cloud Run allows 150 s per request (default 60). The first route after an
+  idle period takes about a minute.
+- The test frontend `munichways-radlnavi-bayern-frontend` is built by
+  *Deploy frontend* with region `bayern`: Bayern overlay and region mask,
+  stop search preferring all of Bayern, backend = the Bayern test API. The V20
+  street details stay Oberbayern-only.
+- Measured (issue #55): complete Bayern build ~1 h 40 min with a new map,
+  42 min without a new geo database; routing uses ~4.8 of 8 GiB; warm routes
+  0.7–2 s.
+
 Cloud Build needs `DOCKER_BUILDKIT=1`; the legacy builder would also build the
 unused download stages. Local `docker compose build` keeps downloading the
 extract itself; `--build-arg GEO_REGION=europe/monaco` (backend) or

@@ -31,6 +31,30 @@ class RoutingAuthenticationTest(unittest.TestCase):
             fetch.assert_called_once()
 
 
+class RoutingTimeoutTest(unittest.TestCase):
+    def test_routing_timeout_follows_configuration(self):
+        # Issue #55: the Bayern services wait longer for a cold routing graph.
+        with (
+            patch.object(app, "ROUTING_TIMEOUT_SECONDS", 90.0),
+            patch.object(app, "get") as get,
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            app.get_routing_response("http://routing:8080/route", params={})
+            app.get_routing_response("http://routing:8080/route", params={}, timeout=5)
+
+        self.assertEqual([90.0, 5], [call.kwargs["timeout"] for call in get.call_args_list])
+
+    def test_routing_timeout_reports_504(self):
+        with (
+            patch.object(app, "get", side_effect=app.Timeout()),
+            patch.object(app, "routing_auth_headers", return_value={}),
+            self.assertRaises(app.HTTPException) as raised,
+        ):
+            app.get_routing_response("http://routing:8080/route", params={})
+
+        self.assertEqual(504, raised.exception.status_code)
+
+
 class RouteTest(unittest.TestCase):
     def test_osrm_proxy_preserves_path_query_response_and_error_status(self):
         response = Mock()

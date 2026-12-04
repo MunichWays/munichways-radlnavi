@@ -13,14 +13,14 @@ from starlette.concurrency import run_in_threadpool
 
 
 class DirectRouteProxy:
-    def __init__(self, url, auth_headers, variant="direct"):
+    def __init__(self, url, auth_headers, variant="direct", timeout=45):
         self.variant = variant
         self.url = url.rstrip("/")
         self.auth_headers = auth_headers
         self.slots = asyncio.Semaphore(4)
         self.client = httpx.AsyncClient(
             limits=httpx.Limits(max_connections=4, max_keepalive_connections=4),
-            timeout=httpx.Timeout(45, connect=5, pool=0.1),
+            timeout=httpx.Timeout(timeout, connect=5, pool=0.1),
             follow_redirects=False,
         )
 

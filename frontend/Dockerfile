@@ -36,10 +36,12 @@ FROM map-builder AS app-builder
 ARG BACKEND_URL="https://backend.radlnavi.de"
 ARG VERSION="local"
 ARG COMMIT=""
+# Nominatim preference area for stop search; empty keeps the Munich default (#55).
+ARG SEARCH_VIEWBOX=""
 
 COPY src src
 
-RUN GENERATE_SOURCEMAP=false REACT_APP_BACKEND_URL="$BACKEND_URL" REACT_APP_VERSION="$VERSION" REACT_APP_COMMIT="$COMMIT" npm run build
+RUN GENERATE_SOURCEMAP=false REACT_APP_BACKEND_URL="$BACKEND_URL" REACT_APP_VERSION="$VERSION" REACT_APP_COMMIT="$COMMIT" REACT_APP_SEARCH_VIEWBOX="$SEARCH_VIEWBOX" npm run build
 
 # Keep the large, stable map tiles out of the frequently changing app layer.
 RUN rm -rf ./build/layers

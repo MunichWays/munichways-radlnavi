@@ -6,6 +6,9 @@ import { MAX_STOPS } from './routeTransfer';
 import { language, t } from './i18n';
 import { useLanguage } from './useLanguage';
 
+// Search preference area (lon,lat of two corners); the Bayern build sets its own (#55).
+const SEARCH_VIEWBOX = process.env.REACT_APP_SEARCH_VIEWBOX || '11.1,48.5,12,47.8';
+
 function Stop({ value, onChange, index }: any) {
   useLanguage();
   const [query, setQuery] = useState('');
@@ -17,7 +20,7 @@ function Stop({ value, onChange, index }: any) {
     const timer = setTimeout(async () => {
       if (!query.trim() || coordinate) return;
       try {
-        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&q=${encodeURIComponent(query)}&limit=5&viewbox=11.1,48.5,12,47.8&accept-language=${language()}`, { signal: controller.signal });
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&q=${encodeURIComponent(query)}&limit=5&viewbox=${SEARCH_VIEWBOX}&accept-language=${language()}`, { signal: controller.signal });
         if (!response.ok) return;
         const data = await response.json();
         if (!controller.signal.aborted && Array.isArray(data)) setOptions(preferEntrances(data, query));

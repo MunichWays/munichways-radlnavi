@@ -95,6 +95,9 @@ APP_COMMIT = os.environ.get("APP_COMMIT", "")
 ROUTING_VERSION = os.environ.get("ROUTING_VERSION", "unknown")
 ROUTING_COMMIT = os.environ.get("ROUTING_COMMIT", "")
 OSRM_VERSION = os.environ.get("OSRM_VERSION", "unknown")
+# Seconds to wait for the routing service. A cold Bayern graph needs ~45 s to
+# start (issue #55), so the Bayern services raise it; Oberbayern keeps 30 s.
+ROUTING_TIMEOUT_SECONDS = float(os.environ.get("ROUTING_TIMEOUT_SECONDS", "30"))
 
 default_origins = [
     "http://localhost",
@@ -118,9 +121,11 @@ async def lifespan(_: FastAPI):
         raise ValueError("ROUTING_VARIANT must be standard, direct or discovery")
     geo_store = get_geo_store()
     if ROUTING_VARIANT == "standard" and DIRECT_API_URL:
-        direct_proxy = DirectRouteProxy(DIRECT_API_URL, direct_auth_headers)
+        direct_proxy = DirectRouteProxy(DIRECT_API_URL, direct_auth_headers,
+                                        timeout=ROUTING_TIMEOUT_SECONDS + 15)
     if ROUTING_VARIANT == "standard" and DISCOVERY_API_URL:
-        discovery_proxy = DirectRouteProxy(DISCOVERY_API_URL, discovery_auth_headers, variant="discovery")
+        discovery_proxy = DirectRouteProxy(DISCOVERY_API_URL, discovery_auth_headers, variant="discovery",
+                                           timeout=ROUTING_TIMEOUT_SECONDS + 15)
     try:
         yield
     finally:
@@ -333,7 +338,7 @@ def routing_auth_headers() -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"}
 
 
-def get_routing_response(url, *, params, auth_context=None, timeout=30):
+def get_routing_response(url, *, params, auth_context=None, timeout=None):
     """Expose recoverable upstream failures on both public routing APIs."""
     try:
         if auth_context is None:
@@ -342,7 +347,8 @@ def get_routing_response(url, *, params, auth_context=None, timeout=30):
             if "headers" not in auth_context:
                 auth_context["headers"] = routing_auth_headers()
             headers = auth_context["headers"]
-        return get(url, params=params, headers=headers, timeout=timeout)
+        return get(url, params=params, headers=headers,
+                   timeout=ROUTING_TIMEOUT_SECONDS if timeout is None else timeout)
     except Timeout as error:
         raise HTTPException(504, "Routing timed out") from error
     except (RequestException, GoogleAuthError) as error:

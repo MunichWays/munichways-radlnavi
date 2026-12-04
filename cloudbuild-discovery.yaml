@@ -15,6 +15,9 @@ substitutions:
   _ROUTING_MEMORY: 2Gi
   _ROUTING_CPU: '1'
   _API_MEMORY: 1Gi
+  # A cold Bayern graph needs ~45 s to start: the Bayern services wait longer.
+  _ROUTING_TIMEOUT: '30'
+  _REQUEST_TIMEOUT: '60'
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -74,7 +77,7 @@ steps:
           --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/discovery-routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           --region='${_REGION}' --service-account='radlnavi-routing@$PROJECT_ID.iam.gserviceaccount.com' \
           --no-allow-unauthenticated --min-instances=0 --max-instances=1 \
-          --memory='${_ROUTING_MEMORY}' --cpu='${_ROUTING_CPU}' --concurrency=4 --timeout=60
+          --memory='${_ROUTING_MEMORY}' --cpu='${_ROUTING_CPU}' --concurrency=4 --timeout=${_REQUEST_TIMEOUT}
         routing_url="$$(gcloud run services describe '${_DISCOVERY_ROUTING_SERVICE}' --region '${_REGION}' --format='value(status.url)')"
         gcloud run services add-iam-policy-binding '${_DISCOVERY_ROUTING_SERVICE}' --region='${_REGION}' \
           --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker
@@ -82,8 +85,8 @@ steps:
           --image="$${api_image}" \
           --region='${_REGION}' --service-account='radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' \
           --allow-unauthenticated --min-instances=0 --max-instances=2 \
-          --memory='${_API_MEMORY}' --cpu=1 --concurrency=4 --timeout=60 \
-          --update-env-vars="ROUTING_VARIANT=discovery,OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},CORS_ORIGINS=$${api_cors},ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
+          --memory='${_API_MEMORY}' --cpu=1 --concurrency=4 --timeout=${_REQUEST_TIMEOUT} \
+          --update-env-vars="ROUTING_TIMEOUT_SECONDS=${_ROUTING_TIMEOUT},ROUTING_VARIANT=discovery,OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},CORS_ORIGINS=$${api_cors},ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
         gcloud run services add-iam-policy-binding '${_DISCOVERY_API_SERVICE}' --region='${_REGION}' \
           --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker
 

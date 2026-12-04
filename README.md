@@ -255,7 +255,10 @@ Bayern test setup:
   first route in a new area could otherwise wait several seconds (~20 s on a
   fresh instance). A background thread with its own connection then reads that
   area completely, so the next route there is complete and fast; the warm-up
-  also reads the shared index pages.
+  also reads the shared index pages. Cloud Run throttles the CPU between
+  requests, so this mostly progresses during later requests: the Bayern APIs
+  run on `gen2` (`_API_EXECUTION_ENV`), where a new area is complete after
+  about 3–4 routes; on `gen1` it never caught up.
 - The test frontend `munichways-radlnavi-bayern-frontend` is built by
   *Deploy frontend* with region `bayern`: Bayern overlay and region mask,
   backend = the Bayern test API. The V20 street details stay Oberbayern-only.

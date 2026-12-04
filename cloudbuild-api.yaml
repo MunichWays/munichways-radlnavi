@@ -16,6 +16,9 @@ substitutions:
   # A cold Bayern graph needs ~45 s to start: the Bayern services wait longer.
   _ROUTING_TIMEOUT: '30'
   _REQUEST_TIMEOUT: '60'
+  # gen2 reads the lazily loaded geo.db much faster (Bayern: 6-13 s instead
+  # of ~21 s for a new area); same price.
+  _API_EXECUTION_ENV: gen1
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -96,6 +99,7 @@ steps:
           --cpu=1 \
           --concurrency=20 \
           --timeout=${_REQUEST_TIMEOUT} \
+          --execution-environment=${_API_EXECUTION_ENV} \
           --update-env-vars="ROUTING_TIMEOUT_SECONDS=${_ROUTING_TIMEOUT},OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},SHARED_ROUTES_BUCKET=$PROJECT_ID-shared-routes,SHARE_PUBLIC_BASE_URL=https://radlnavi.munichways.de,CORS_ORIGINS=https://radlnavi.munichways.de;https://api.radlnavi.munichways.de;https://munichways-radlnavi-prod.web.app$${frontend_url:+;$${frontend_url}}"
 
   # The private bucket and API bucket permissions are a one-time prerequisite:

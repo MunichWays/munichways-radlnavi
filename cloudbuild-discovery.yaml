@@ -20,6 +20,9 @@ substitutions:
   _REQUEST_TIMEOUT: '60'
   # 1 maps the graph instead of loading it (fast cold start, little memory).
   _OSRM_MMAP: '0'
+  # gen2 reads the lazily loaded geo.db much faster (Bayern: 6-13 s instead
+  # of ~21 s for a new area); same price.
+  _API_EXECUTION_ENV: gen1
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -89,6 +92,7 @@ steps:
           --region='${_REGION}' --service-account='radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' \
           --allow-unauthenticated --min-instances=0 --max-instances=2 \
           --memory='${_API_MEMORY}' --cpu=1 --concurrency=4 --timeout=${_REQUEST_TIMEOUT} \
+          --execution-environment=${_API_EXECUTION_ENV} \
           --update-env-vars="ROUTING_TIMEOUT_SECONDS=${_ROUTING_TIMEOUT},ROUTING_VARIANT=discovery,OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},CORS_ORIGINS=$${api_cors},ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
         gcloud run services add-iam-policy-binding '${_DISCOVERY_API_SERVICE}' --region='${_REGION}' \
           --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker

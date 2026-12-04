@@ -3,6 +3,11 @@ substitutions:
   _REPOSITORY: radlnavi
   _API_SERVICE: munichways-radlnavi-api
   _FRONTEND_SERVICE: munichways-radlnavi-frontend
+  # #55: the Bayern test frontend passes _MAP_REGION=bayern, _IMAGE_SUFFIX=-bayern,
+  # its own service names and a stop-search area covering Bayern.
+  _MAP_REGION: oberbayern
+  _IMAGE_SUFFIX: ''
+  _SEARCH_VIEWBOX: ''
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -42,16 +47,18 @@ steps:
         frontend_version="$$(tr -d '\r\n' < frontend/VERSION)"
         docker build \
           --build-arg="BACKEND_URL=$${api_url}" \
+          --build-arg="REGION=$$(sh ops/map_region.sh '${_MAP_REGION}')" \
+          --build-arg="SEARCH_VIEWBOX=${_SEARCH_VIEWBOX}" \
           --build-arg="STREET_DETAILS_BUILD_ID=$BUILD_ID" \
           --build-arg="VERSION=$${frontend_version}" \
           --build-arg="COMMIT=$COMMIT_SHA" \
-          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend:$COMMIT_SHA' \
+          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           -f frontend/Dockerfile frontend
 
   - name: gcr.io/cloud-builders/docker
     id: push-frontend
     waitFor: [build-frontend]
-    args: [push, '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend:$COMMIT_SHA']
+    args: [push, '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend${_IMAGE_SUFFIX}:$COMMIT_SHA']
 
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk
     id: deploy-frontend
@@ -61,7 +68,7 @@ steps:
       - run
       - deploy
       - ${_FRONTEND_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend:$COMMIT_SHA
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend${_IMAGE_SUFFIX}:$COMMIT_SHA
       - --region=${_REGION}
       - --service-account=radlnavi-frontend@$PROJECT_ID.iam.gserviceaccount.com
       - --allow-unauthenticated
@@ -86,7 +93,7 @@ steps:
           --update-env-vars="CORS_ORIGINS=https://radlnavi.munichways.de;https://munichways-radlnavi-prod.web.app;$${frontend_url}"
 
 images:
-  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend:$COMMIT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/frontend${_IMAGE_SUFFIX}:$COMMIT_SHA
 
 options:
   logging: CLOUD_LOGGING_ONLY

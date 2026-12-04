@@ -17,14 +17,16 @@ steps:
     args:
       - -ceu
       - |
-        digest="$$(gcloud artifacts docker images describe '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo:latest' --format='value(image_summary.digest)' 2>/dev/null || true)"
-        if [ -n "$${digest}" ]; then
-          printf '%s' '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo@'"$${digest}" > /workspace/geo-source
-        else
-          echo 'No geo:latest image: building the geo database with a Geofabrik download.'
-          printf 'geo-data' > /workspace/geo-source
+        repo='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}'
+        geo="$$(sh ops/resolve_latest.sh "$${repo}/geo-base-oberbayern")"
+        map="$$(sh ops/resolve_latest.sh "$${repo}/map-oberbayern")"
+        if [ -z "$${geo}" ]; then
+          echo 'No geo-base-oberbayern:latest: building the Python environment and geo database here.'
+          geo=geo-base
         fi
-        cat /workspace/geo-source
+        printf '%s' "$${geo}" > /workspace/geo-source
+        printf '%s' "$${map:-map-download}" > /workspace/map-source
+        cat /workspace/geo-source /workspace/map-source
 
   - name: gcr.io/cloud-builders/docker
     id: build-api
@@ -34,10 +36,10 @@ steps:
       - -ceu
       - |
         backend_version="$$(tr -d '\r\n' < backend/VERSION)"
-        geo_source="$$(cat /workspace/geo-source)"
-        # BuildKit skips the unused download stage; the legacy builder would not.
+        # BuildKit skips the unused download stages; the legacy builder would not.
         DOCKER_BUILDKIT=1 docker build \
-          --build-arg="GEO_SOURCE=$${geo_source}" \
+          --build-arg="GEO_BASE=$$(cat /workspace/geo-source)" \
+          --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
           --build-arg="VERSION=$${backend_version}" \
           --build-arg="COMMIT=$COMMIT_SHA" \
           -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA' \

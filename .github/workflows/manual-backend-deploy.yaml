@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh_geo:
-        description: "Karte neu laden: geo.db mit Geofabrik-Download neu bauen (+ ~30 min). Sonst wird das letzte geo-Image verwendet."
+        description: "Karte neu laden: Karte der Produktionsregion (ops/production-region) laden und geo.db neu bauen (Oberbayern + ~35 min, Bayern + ~75 min). Sonst wird die letzte geo.db verwendet."
         type: boolean
         default: false
 
@@ -19,7 +19,8 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # Bayern with a new geo database: ~75 min before the release itself.
+    timeout-minutes: 180
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -33,19 +34,25 @@ jobs:
       - name: Set up Google Cloud CLI
         uses: google-github-actions/setup-gcloud@v3
 
-      - name: Rebuild geo database
+      - name: Refresh map and geo database
         if: ${{ inputs.refresh_geo }}
-        run: >-
-          gcloud builds submit --no-source
-          --project=munichways-radlnavi-prod
-          --region=europe-west3
-          --config=cloudbuild-geo.yaml
-          --substitutions=COMMIT_SHA=${GITHUB_SHA}
+        env:
+          TARGET: produktion
+          COMMIT_SHA: ${{ github.sha }}
+          DO_MAP: "true"
+          DO_GEO: "true"
+        run: bash ops/map_build.sh
 
       - name: Build and deploy backend
-        run: >-
-          gcloud builds submit --no-source
-          --project=munichways-radlnavi-prod
-          --region=europe-west3
-          --config=cloudbuild-api.yaml
-          --substitutions=COMMIT_SHA=${GITHUB_SHA}
+        env:
+          TARGET: produktion
+        run: |
+          set -euo pipefail
+          # Map region and sizes of production (#55): ops/production-region.
+          source ops/build_target.sh
+          echo "Production map region: $MAP_REGION"
+          gcloud builds submit --no-source \
+            --project=munichways-radlnavi-prod \
+            --region=europe-west3 \
+            --config=cloudbuild-api.yaml \
+            --substitutions="COMMIT_SHA=${GITHUB_SHA},_MAP_REGION=${MAP_REGION},_API_MEMORY=${api_memory},_ROUTING_TIMEOUT=${routing_timeout},_REQUEST_TIMEOUT=${request_timeout},_API_EXECUTION_ENV=${api_env}"

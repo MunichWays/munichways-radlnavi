@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from heapq import heappop, heappush
 from json import loads
 from math import asin, atan2, cos, degrees, radians, sin, sqrt
+from struct import Struct
 
 
 MAX_ACCESS_METERS = 500
@@ -24,6 +25,8 @@ CYCLING = {
     "secondary_link", "tertiary", "tertiary_link", "residential", "service",
     "living_street", "road", "unclassified",
 }
+# Layout of access_ways.nodes, written by geo_store.build_access_ways.
+ACCESS_NODE = Struct("<qdd")
 PASSABLE_BARRIERS = {"no", "gate", "lift_gate", "entrance", "bollard",
                      "cycle_barrier", "kerb", "block", "cattle_grid"}
 
@@ -156,36 +159,38 @@ class AccessGraph:
     def __init__(self, db, point, radius):
         self.nodes, self.ways, self.edges, self.exits = {}, {}, {}, set()
         self.cycling_ways = {}
-        if db is None or not db.execute(
-            "SELECT 1 FROM sqlite_master WHERE name='access_way_bounds'"
-        ).fetchone():
+        tables = set() if db is None else {row[0] for row in db.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE name IN ('access_way_index', 'access_way_bounds')")}
+        if not tables:
             return
         bounds = box(point, radius)
-        rows = db.execute(
-            "SELECT w.id, w.node_list, w.tags FROM access_way_bounds b "
-            "JOIN ways w ON w.id=b.id WHERE "
-            "b.max_lon>=? AND b.min_lon<=? AND b.max_lat>=? AND b.min_lat<=? LIMIT ?",
-            (*bounds, MAX_WAYS + 1),
-        ).fetchall()
-        if len(rows) > MAX_WAYS:
+        if "access_way_index" in tables:
+            rows, known = self.compact_rows(db, bounds)
+        else:
+            rows, known = self.way_rows(db, bounds), None
+        if rows is None:
             return
-        for way_id, refs, tags in rows:
-            tags = loads(tags)
+        # Way id order: the result does not depend on the index layout.
+        for way_id, refs, tags in sorted(rows, key=lambda row: row[0]):
             if walkable(tags):
-                self.ways[way_id] = (loads(refs), tags)
+                self.ways[way_id] = (refs, tags)
             elif rideable(tags):
-                self.cycling_ways[way_id] = loads(refs)
+                self.cycling_ways[way_id] = refs
         walking_nodes = {n for refs, _ in self.ways.values() for n in refs}
         node_ids = walking_nodes | {n for refs in self.cycling_ways.values() for n in refs}
         if len(node_ids) > MAX_NODES:
             self.ways = {}
             self.cycling_ways = {}
             return
-        for batch in batches(node_ids):
-            for i, lat, lon, tags in db.execute(
-                f"SELECT id, lat, lon, tags FROM nodes WHERE id IN ({','.join('?' for _ in batch)})", batch
-            ):
-                self.nodes[i] = Node((lon, lat), loads(tags))
+        if known is not None:
+            self.nodes = {i: known[i] for i in node_ids if i in known}
+        else:
+            for batch in batches(node_ids):
+                for i, lat, lon, tags in db.execute(
+                    f"SELECT id, lat, lon, tags FROM nodes WHERE id IN ({','.join('?' for _ in batch)})", batch
+                ):
+                    self.nodes[i] = Node((lon, lat), loads(tags))
         for refs, tags in self.ways.values():
             speed = 2 if tags.get("highway") == "steps" else 4
             direction = tags.get("oneway:foot")
@@ -201,6 +206,45 @@ class AccessGraph:
                     self.edges.setdefault(b, []).append(Edge(b, a, length, speed, tags.get("name", "")))
         for refs in self.cycling_ways.values():
             self.exits.update(walking_nodes.intersection(refs))
+
+    @staticmethod
+    def compact_rows(db, bounds):
+        """Ways with their nodes from one area of access_ways (#55).
+
+        Returns (rows, nodes), or (None, None) above MAX_WAYS.
+        """
+        rows = db.execute(
+            "SELECT a.way_id, a.tags, a.nodes, a.node_tags FROM access_way_index b "
+            "JOIN access_ways a ON a.id=b.id WHERE "
+            "b.max_lon>=? AND b.min_lon<=? AND b.max_lat>=? AND b.min_lat<=? LIMIT ?",
+            (*bounds, MAX_WAYS + 1),
+        ).fetchall()
+        if len(rows) > MAX_WAYS:
+            return None, None
+        result, nodes = [], {}
+        for way_id, tags, packed, node_tags in rows:
+            node_tags = loads(node_tags) if node_tags else {}
+            refs = []
+            for i, lon, lat in ACCESS_NODE.iter_unpack(packed):
+                refs.append(i)
+                # NaN: a referenced node that is missing from the extract.
+                if lon == lon and i not in nodes:
+                    nodes[i] = Node((lon, lat), node_tags.get(str(i), {}))
+            result.append((way_id, refs, loads(tags)))
+        return result, nodes
+
+    @staticmethod
+    def way_rows(db, bounds):
+        """Ways from access_way_bounds; nodes follow from the nodes table."""
+        rows = db.execute(
+            "SELECT w.id, w.node_list, w.tags FROM access_way_bounds b "
+            "JOIN ways w ON w.id=b.id WHERE "
+            "b.max_lon>=? AND b.min_lon<=? AND b.max_lat>=? AND b.min_lat<=? LIMIT ?",
+            (*bounds, MAX_WAYS + 1),
+        ).fetchall()
+        if len(rows) > MAX_WAYS:
+            return None
+        return [(way_id, loads(refs), loads(tags)) for way_id, refs, tags in rows]
 
     def cycling_gap(self, point):
         gap = float('inf')

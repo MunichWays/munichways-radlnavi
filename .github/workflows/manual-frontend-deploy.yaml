@@ -2,6 +2,12 @@ name: Deploy frontend
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Ziel: Produktion (Karte laut ops/production-region) oder Bayern-Testfrontend munichways-radlnavi-bayern-frontend an der Bayern-Test-API"
+        type: choice
+        options: [produktion, bayern-test]
+        default: produktion
   schedule:
     # After the Sunday/Monday V20 publication; daily checks also catch late runs.
     # 09:23 CET / 10:23 CEST. Unchanged snapshots do not trigger a build.
@@ -50,9 +56,24 @@ jobs:
         uses: google-github-actions/setup-gcloud@v3
 
       - name: Build and deploy frontend
-        run: >-
-          gcloud builds submit --no-source
-          --project=munichways-radlnavi-prod
-          --region=europe-west3
-          --config=cloudbuild-frontend.yaml
-          --substitutions=COMMIT_SHA=${GITHUB_SHA}
+        env:
+          TARGET: ${{ inputs.target || 'produktion' }}
+        run: |
+          set -euo pipefail
+          # Map region, names and build machine (#55): ops/build_target.sh.
+          source ops/build_target.sh
+          echo "$TARGET: map region $MAP_REGION"
+          # ';' separates the substitutions: the search area contains commas.
+          substitutions="^;^COMMIT_SHA=${GITHUB_SHA};_MAP_REGION=${MAP_REGION}"
+          if [ -n "$suffix" ]; then
+            substitutions+=";_IMAGE_SUFFIX=${suffix};_API_SERVICE=${prefix}-api;_FRONTEND_SERVICE=${prefix}-frontend"
+          fi
+          if [ -n "$search_viewbox" ]; then
+            substitutions+=";_SEARCH_VIEWBOX=${search_viewbox}"
+          fi
+          gcloud builds submit --no-source \
+            --project=munichways-radlnavi-prod \
+            --region=europe-west3 \
+            --config=cloudbuild-frontend.yaml \
+            "${frontend_machine[@]}" \
+            --substitutions="$substitutions"

@@ -7,6 +7,18 @@ substitutions:
   _API_SERVICE: munichways-radlnavi-api
   _DISCOVERY_API_SERVICE: munichways-radlnavi-discovery-api
   _DIRECT_API_SERVICE: munichways-radlnavi-direct-api
+  # #55: the Bayern test services pass _MAP_REGION=bayern, _IMAGE_SUFFIX=-bayern,
+  # their own service names and a larger _API_MEMORY.
+  _MAP_REGION: oberbayern
+  _IMAGE_SUFFIX: ''
+  _API_MEMORY: 1Gi
+  _FRONTEND_SERVICE: munichways-radlnavi-frontend
+  # A cold Bayern graph needs ~45 s to start: the Bayern services wait longer.
+  _ROUTING_TIMEOUT: '30'
+  _REQUEST_TIMEOUT: '60'
+  # gen2 reads the lazily loaded geo.db much faster (Bayern: 6-13 s instead
+  # of ~21 s for a new area); same price.
+  _API_EXECUTION_ENV: gen1
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -19,45 +31,52 @@ steps:
         cd /workspace/source
         git checkout "$COMMIT_SHA"
 
-  # Reuse the published geo database (cloudbuild-geo.yaml) instead of
-  # downloading Geofabrik on every release. Without one, build it here.
+  # Build on the published geo-base-<region> image (cloudbuild-geo.yaml)
+  # instead of downloading Geofabrik on every release. Without one, build the
+  # base here, from map-<region>:latest or else from a download.
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: resolve-geo
+    waitFor: [checkout-source]
     entrypoint: bash
     args:
       - -ceu
       - |
-        digest="$$(gcloud artifacts docker images describe '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo:latest' --format='value(image_summary.digest)' 2>/dev/null || true)"
-        if [ -n "$${digest}" ]; then
-          printf '%s' '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo@'"$${digest}" > /workspace/geo-source
-        else
-          echo 'No geo:latest image: building the geo database with a Geofabrik download.'
-          printf 'geo-data' > /workspace/geo-source
+        cd /workspace/source
+        repo='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}'
+        geo="$$(sh ops/resolve_latest.sh "$${repo}/geo-base-${_MAP_REGION}")"
+        map="$$(sh ops/resolve_latest.sh "$${repo}/map-${_MAP_REGION}")"
+        if [ -z "$${geo}" ]; then
+          echo 'No geo-base-${_MAP_REGION}:latest: building the Python environment and geo database here.'
+          geo=geo-base
         fi
-        cat /workspace/geo-source
+        printf '%s' "$${geo}" > /workspace/geo-source
+        printf '%s' "$${map:-map-download}" > /workspace/map-source
+        sh ops/map_region.sh '${_MAP_REGION}' > /workspace/geo-region
+        cat /workspace/geo-source /workspace/map-source
 
   - name: gcr.io/cloud-builders/docker
     id: build-api
-    waitFor: [checkout-source, resolve-geo]
+    waitFor: [resolve-geo]
     dir: source
     entrypoint: bash
     args:
       - -ceu
       - |
         backend_version="$$(tr -d '\r\n' < backend/VERSION)"
-        geo_source="$$(cat /workspace/geo-source)"
-        # BuildKit skips the unused download stage; the legacy builder would not.
+        # BuildKit skips the unused download stages; the legacy builder would not.
         DOCKER_BUILDKIT=1 docker build \
-          --build-arg="GEO_SOURCE=$${geo_source}" \
+          --build-arg="GEO_BASE=$$(cat /workspace/geo-source)" \
+          --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
+          --build-arg="GEO_REGION=$$(cat /workspace/geo-region)" \
           --build-arg="VERSION=$${backend_version}" \
           --build-arg="COMMIT=$COMMIT_SHA" \
-          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA' \
+          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           -f backend/Dockerfile backend
 
   - name: gcr.io/cloud-builders/docker
     id: push-api
     waitFor: [build-api]
-    args: [push, '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA']
+    args: [push, '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA']
 
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: deploy-api
@@ -67,18 +86,21 @@ steps:
       - -ceu
       - |
         routing_url="$$(gcloud run services describe '${_ROUTING_SERVICE}' --region '${_REGION}' --format='value(status.url)')"
+        # Keep the region's own frontend (e.g. the Bayern test frontend) allowed.
+        frontend_url="$$(gcloud run services describe '${_FRONTEND_SERVICE}' --region '${_REGION}' --format='value(status.url)' 2>/dev/null || true)"
         gcloud run deploy '${_API_SERVICE}' \
-          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA' \
+          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           --region='${_REGION}' \
           --service-account='radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' \
           --allow-unauthenticated \
           --min-instances=0 \
           --max-instances=2 \
-          --memory=1Gi \
+          --memory=${_API_MEMORY} \
           --cpu=1 \
           --concurrency=20 \
-          --timeout=60 \
-          --update-env-vars="OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},SHARED_ROUTES_BUCKET=$PROJECT_ID-shared-routes,SHARE_PUBLIC_BASE_URL=https://radlnavi.munichways.de,CORS_ORIGINS=https://radlnavi.munichways.de;https://api.radlnavi.munichways.de;https://munichways-radlnavi-prod.web.app"
+          --timeout=${_REQUEST_TIMEOUT} \
+          --execution-environment=${_API_EXECUTION_ENV} \
+          --update-env-vars="ROUTING_TIMEOUT_SECONDS=${_ROUTING_TIMEOUT},OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},SHARED_ROUTES_BUCKET=$PROJECT_ID-shared-routes,SHARE_PUBLIC_BASE_URL=https://radlnavi.munichways.de,CORS_ORIGINS=https://radlnavi.munichways.de;https://api.radlnavi.munichways.de;https://munichways-radlnavi-prod.web.app$${frontend_url:+;$${frontend_url}}"
 
   # The private bucket and API bucket permissions are a one-time prerequisite:
   # backend/configure_route_sharing.ps1. Do not grant storage-admin to the builder.
@@ -104,7 +126,7 @@ steps:
       - --region=${_REGION}
       - --standard=${_API_SERVICE}
       - --direct=${_DIRECT_API_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA
 
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: refresh-discovery-api
@@ -117,10 +139,10 @@ steps:
       - --region=${_REGION}
       - --standard=${_API_SERVICE}
       - --discovery=${_DISCOVERY_API_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA
 
 images:
-  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api:$COMMIT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/api${_IMAGE_SUFFIX}:$COMMIT_SHA
 
 options:
   logging: CLOUD_LOGGING_ONLY

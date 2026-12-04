@@ -2,6 +2,8 @@
 # Keep this image pinned until a Python-enabled replacement is verified.
 # Explicit rollout after the standard routing/API deployment has completed.
 # Reuse the DEPLOYED standard graph's PBF, never download a second snapshot.
+# #55: the Bayern test services pass _IMAGE_SUFFIX=-bayern, their own service
+# names and more memory/CPU.
 substitutions:
   _REGION: europe-west3
   _REPOSITORY: radlnavi
@@ -9,6 +11,18 @@ substitutions:
   _API_SERVICE: munichways-radlnavi-api
   _DIRECT_ROUTING_SERVICE: munichways-radlnavi-direct-routing
   _DIRECT_API_SERVICE: munichways-radlnavi-direct-api
+  _IMAGE_SUFFIX: ''
+  _ROUTING_MEMORY: 2Gi
+  _ROUTING_CPU: '1'
+  _API_MEMORY: 1Gi
+  # A cold Bayern graph needs ~45 s to start: the Bayern services wait longer.
+  _ROUTING_TIMEOUT: '30'
+  _REQUEST_TIMEOUT: '60'
+  # 1 maps the graph instead of loading it (fast cold start, little memory).
+  _OSRM_MMAP: '0'
+  # gen2 reads the lazily loaded geo.db much faster (Bayern: 6-13 s instead
+  # of ~21 s for a new area); same price.
+  _API_EXECUTION_ENV: gen1
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -46,12 +60,13 @@ steps:
         map_source="$$(cat /workspace/standard-routing-image)"
         routing_version="$$(tr -d '\r\n' < routing/VERSION)"
         test -n "$${map_source}"
-        docker pull "$${map_source}"
-        docker build --build-arg="MAP_SOURCE=$${map_source}" --build-arg=ROUTING_PROFILE=direct \
+        # BuildKit pulls MAP_SOURCE itself and skips the unused download stage.
+        DOCKER_BUILDKIT=1 docker build --build-arg="MAP_SOURCE=$${map_source}" --build-arg=ROUTING_PROFILE=direct \
+          --build-arg="BUILD_THREADS=$$(nproc)" \
           --build-arg="VERSION=$${routing_version}" \
-          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing:$COMMIT_SHA' \
+          -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           -f routing/Dockerfile routing
-        docker push '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing:$COMMIT_SHA'
+        docker push '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing${_IMAGE_SUFFIX}:$COMMIT_SHA'
 
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
     id: deploy-direct-services
@@ -64,10 +79,11 @@ steps:
         api_cors="$$(cat /workspace/api-cors)"
         test -n "$${api_image}"
         gcloud run deploy '${_DIRECT_ROUTING_SERVICE}' \
-          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing:$COMMIT_SHA' \
+          --image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           --region='${_REGION}' --service-account='radlnavi-routing@$PROJECT_ID.iam.gserviceaccount.com' \
           --no-allow-unauthenticated --min-instances=0 --max-instances=1 \
-          --memory=2Gi --cpu=1 --concurrency=4 --timeout=60
+          --memory='${_ROUTING_MEMORY}' --cpu='${_ROUTING_CPU}' --concurrency=4 --timeout=${_REQUEST_TIMEOUT} \
+          --update-env-vars=OSRM_MMAP=${_OSRM_MMAP}
         routing_url="$$(gcloud run services describe '${_DIRECT_ROUTING_SERVICE}' --region '${_REGION}' --format='value(status.url)')"
         gcloud run services add-iam-policy-binding '${_DIRECT_ROUTING_SERVICE}' --region='${_REGION}' \
           --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker
@@ -75,8 +91,9 @@ steps:
           --image="$${api_image}" \
           --region='${_REGION}' --service-account='radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' \
           --allow-unauthenticated --min-instances=0 --max-instances=2 \
-          --memory=1Gi --cpu=1 --concurrency=4 --timeout=60 \
-          --update-env-vars="ROUTING_VARIANT=direct,OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},CORS_ORIGINS=$${api_cors},ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
+          --memory='${_API_MEMORY}' --cpu=1 --concurrency=4 --timeout=${_REQUEST_TIMEOUT} \
+          --execution-environment=${_API_EXECUTION_ENV} \
+          --update-env-vars="ROUTING_TIMEOUT_SECONDS=${_ROUTING_TIMEOUT},ROUTING_VARIANT=direct,OSRM_BACKEND_URL=$${routing_url},OSRM_AUTH_AUDIENCE=$${routing_url},CORS_ORIGINS=$${api_cors},ROUTING_VERSION=$${routing_version},ROUTING_COMMIT=$COMMIT_SHA,OSRM_VERSION=26.6.5"
         gcloud run services add-iam-policy-binding '${_DIRECT_API_SERVICE}' --region='${_REGION}' \
           --member='serviceAccount:radlnavi-api@$PROJECT_ID.iam.gserviceaccount.com' --role=roles/run.invoker
 
@@ -92,7 +109,7 @@ steps:
           --update-env-vars="DIRECT_API_URL=$${direct_url},PUBLIC_DIRECT_API_URL=$${direct_url},DIRECT_API_AUTH_AUDIENCE="
 
 images:
-  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing:$COMMIT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/direct-routing${_IMAGE_SUFFIX}:$COMMIT_SHA
 options:
   logging: CLOUD_LOGGING_ONLY
 serviceAccount: projects/$PROJECT_ID/serviceAccounts/radlnavi-build@$PROJECT_ID.iam.gserviceaccount.com

@@ -31,6 +31,176 @@ class RoutingAuthenticationTest(unittest.TestCase):
             fetch.assert_called_once()
 
 
+class RoutingTimeoutTest(unittest.TestCase):
+    def test_routing_timeout_follows_configuration(self):
+        # Issue #55: the Bayern services wait longer for a cold routing graph.
+        with (
+            patch.object(app, "ROUTING_TIMEOUT_SECONDS", 90.0),
+            patch.object(app, "get") as get,
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            app.get_routing_response("http://routing:8080/route", params={})
+            app.get_routing_response("http://routing:8080/route", params={}, timeout=5)
+
+        self.assertEqual([90.0, 5], [call.kwargs["timeout"] for call in get.call_args_list])
+
+    def test_routing_timeout_reports_504(self):
+        with (
+            patch.object(app, "get", side_effect=app.Timeout()),
+            patch.object(app, "routing_auth_headers", return_value={}),
+            self.assertRaises(app.HTTPException) as raised,
+        ):
+            app.get_routing_response("http://routing:8080/route", params={})
+
+        self.assertEqual(504, raised.exception.status_code)
+
+
+class RoutingPerformanceTest(unittest.TestCase):
+    """Issue #55: the route itself must come quickly, also on a cold service."""
+
+    def setUp(self):
+        app._id_tokens.clear()
+        app._last_warmup = None
+
+    def test_identity_token_is_reused(self):
+        with (
+            patch.object(app, "OSRM_AUTH_AUDIENCE", "https://routing.example"),
+            patch.object(app.id_token, "fetch_id_token", return_value="token") as fetch,
+        ):
+            app.routing_auth_headers()
+            app.routing_auth_headers()
+        fetch.assert_called_once()
+
+    def test_warm_up_runs_at_most_once_a_minute(self):
+        with (
+            patch.object(app, "get") as get,
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            self.assertTrue(app.warm_routing())
+            self.assertFalse(app.warm_routing())
+        self.assertEqual(len(app.WARMUP_ROUTES), get.call_count)
+        self.assertIn(app.WARMUP_ROUTES[0], get.call_args_list[0].args[0])
+
+    def test_bayern_also_warms_the_large_cities(self):
+        self.assertEqual((app.MUNICH_WARMUP,),
+                         app.warmup_routes(None, "europe/germany/bayern/oberbayern/oberbayern"))
+        bayern = app.warmup_routes(None, "europe/germany/bayern")
+        self.assertEqual(app.MUNICH_WARMUP, bayern[0])
+        self.assertEqual(5, len(bayern))
+        self.assertEqual(("1,2;3,4", "5,6;7,8"), app.warmup_routes("1,2;3,4|5,6;7,8", "europe/germany/bayern"))
+
+    def test_every_city_is_warmed_even_if_one_fails(self):
+        routes = ("a", "b", "c")
+        calls = []
+
+        def fetch(url, **_):
+            calls.append(url)
+            if url.endswith("/a"):
+                raise app.HTTPException(504, "timeout")
+
+        with (
+            patch.object(app, "WARMUP_ROUTES", routes),
+            patch.object(app, "get_routing_response", side_effect=fetch),
+            patch.object(app, "warm_area_later") as warm,
+        ):
+            self.assertTrue(app.warm_routing())
+        self.assertEqual({f"{app.OSRM_BACKEND_URL}/route/v1/bike/{r}" for r in routes}, set(calls))
+        self.assertEqual(3, warm.call_count)
+
+    def test_failed_warm_up_is_harmless(self):
+        with (
+            patch.object(app, "get", side_effect=app.Timeout()),
+            patch.object(app, "routing_auth_headers", return_value={}),
+        ):
+            self.assertTrue(app.warm_routing())
+
+    def test_warmup_endpoint_answers_after_the_warm_up(self):
+        # Cloud Run throttles the CPU once the answer is sent.
+        with patch.object(app, "warm_routing_and_wait", return_value=True) as warm:
+            result = asyncio.run(app.warmup())
+        self.assertEqual({"variant": "standard"}, result)
+        warm.assert_called_once_with()
+
+    def test_warmup_request_waits_for_the_running_start_warm_up(self):
+        started, release = app.Event(), app.Event()
+
+        def slow(_):
+            started.set()
+            release.wait(5)
+
+        with patch.object(app, "_warm_route", side_effect=slow):
+            start = app.Thread(target=app.warm_routing)
+            start.start()
+            self.assertTrue(started.wait(5))
+            waiting = app.Thread(target=app.warm_routing_and_wait)
+            waiting.start()
+            waiting.join(0.2)
+            self.assertTrue(waiting.is_alive())
+            release.set()
+            waiting.join(5)
+            start.join(5)
+        self.assertFalse(waiting.is_alive())
+        self.assertTrue(app._warmup_done.is_set())
+
+    def test_background_area_warm_up_is_deduplicated_and_bounded(self):
+        submitted = []
+        with (
+            patch.object(app._geo_warmer, "submit", side_effect=lambda *args: submitted.append(args)),
+            patch.object(app, "_geo_warm_pending", set()),
+        ):
+            self.assertTrue(app.warm_area_later("bike", "a", [], {}))
+            self.assertFalse(app.warm_area_later("bike", "a", [], {}))
+            self.assertTrue(app.warm_area_later("bike", "b", [], {}))
+            self.assertTrue(app.warm_area_later("bike", "c", [], {}))
+            self.assertFalse(app.warm_area_later("bike", "d", [], {}))
+        self.assertEqual(["a", "b", "c"], [args[2] for args in submitted])
+
+    def test_background_area_warm_up_reads_without_routing_requests(self):
+        db = Mock()
+        with (
+            patch.object(app, "get_geo_store", return_value=db),
+            patch.object(app, "endpoint_route") as route,
+            patch.object(app, "_geo_warm_pending", {"x"}),
+        ):
+            app._geo_warm_local.__dict__.pop("db", None)
+            app._warm_area("bike", "x", [], {"code": "Ok"})
+            self.assertEqual(set(), app._geo_warm_pending)
+        self.assertIs(db, route.call_args.args[0])
+        fetch = route.call_args.args[5]
+        self.assertEqual(503, fetch("11,48;12,48", []).status_code)
+        app._geo_warm_local.__dict__.pop("db", None)
+
+    def test_slow_endpoint_access_answers_the_plain_route(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE t (x)")
+        db.executemany("INSERT INTO t VALUES (?)", [(i,) for i in range(1000)])
+        plain = Mock(status_code=200)
+        plain.json.return_value = {"code": "Ok", "routes": []}
+
+        def slow_endpoint_route(store, *args):
+            # A cross join long enough to exceed the budget.
+            store.execute("SELECT count(*) FROM t a, t b, t c").fetchone()
+            return {"code": "Ok", "routes": ["walked"]}
+
+        with (
+            patch.object(app, "geo_store", db),
+            patch.object(app, "ENDPOINT_BUDGET_SECONDS", 0.2),
+            patch.object(app, "get_routing_response", return_value=plain),
+            patch.object(app, "endpoint_route", side_effect=slow_endpoint_route),
+            patch.object(app, "warm_area_later") as warm,
+        ):
+            started = app.perf_counter()
+            response = app._get_endpoint_routing_response("bike", "11.5,48.1;11.6,48.2", {})
+            elapsed = app.perf_counter() - started
+        self.assertIs(plain, response)
+        self.assertLess(elapsed, 2)
+        # The area is read completely in the background for the next route.
+        warm.assert_called_once_with("bike", "11.5,48.1;11.6,48.2", [], {"code": "Ok", "routes": []})
+        # The budget handler is removed again for other geo.db users.
+        self.assertEqual(1000, db.execute("SELECT count(*) FROM t").fetchone()[0])
+
+
 class RouteTest(unittest.TestCase):
     def test_osrm_proxy_preserves_path_query_response_and_error_status(self):
         response = Mock()

@@ -1,10 +1,12 @@
-# Builds the backend geo database from a fresh Geofabrik extract and publishes
-# it as the data-only "geo" image. Nothing is deployed: the next backend
-# release (cloudbuild-api.yaml) picks up geo:latest without a download.
+# Builds the backend geo database from the shared map image map-<region>
+# (cloudbuild-map.yaml) and publishes it together with the Python environment
+# as geo-base-<region>. Nothing is deployed: the next backend release
+# (cloudbuild-api.yaml) builds on geo-base-<region>:latest without a download
+# and without uploading the database again.
 substitutions:
   _REGION: europe-west3
   _REPOSITORY: radlnavi
-  _GEO_REGION: europe/germany/bayern/oberbayern/oberbayern
+  _MAP_REGION: oberbayern
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -17,17 +19,28 @@ steps:
         cd /workspace/source
         git checkout "$COMMIT_SHA"
 
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: resolve-map
+    waitFor: [checkout-source]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        sh /workspace/source/ops/resolve_latest.sh '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/map-${_MAP_REGION}' > /workspace/map-source
+        test -s /workspace/map-source || { echo 'No map-${_MAP_REGION}:latest: run cloudbuild-map.yaml first.'; exit 1; }
+        cat /workspace/map-source
+
   - name: gcr.io/cloud-builders/docker
     id: build-geo
-    waitFor: [checkout-source]
+    waitFor: [resolve-map]
     dir: source
     entrypoint: bash
     args:
       - -ceu
       - |
-        image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo'
-        DOCKER_BUILDKIT=1 docker build --target=geo-data \
-          --build-arg='GEO_REGION=${_GEO_REGION}' \
+        image='${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/geo-base-${_MAP_REGION}'
+        DOCKER_BUILDKIT=1 docker build --target=geo-base \
+          --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
           --build-arg="GEO_SNAPSHOT=$BUILD_ID" \
           -t "$${image}:$BUILD_ID" -t "$${image}:latest" \
           -f backend/Dockerfile backend

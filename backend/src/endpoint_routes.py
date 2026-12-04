@@ -3,6 +3,7 @@
 from copy import deepcopy
 from dataclasses import replace
 from itertools import product
+from json import loads
 from math import isfinite
 
 from src.endpoint_access import AccessGraph, MAX_ACCESS_METERS, bearing, meters
@@ -266,7 +267,9 @@ chosen walking exits. Intermediate waypoints stay in that same bicycle route.
         response = fetch(core_text, list(core_params.items()))
         if response.status_code != 200:
             continue
-        payload = deepcopy(response.json())
+        # A fresh parse of the raw body is a private copy without deepcopy's cost.
+        content = getattr(response, "content", None)
+        payload = loads(content) if isinstance(content, (bytes, str)) else deepcopy(response.json())
         if payload.get("code") != "Ok" or not payload.get("routes"):
             continue
         route = payload["routes"][0]

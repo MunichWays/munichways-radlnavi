@@ -209,6 +209,16 @@ Each map region (`oberbayern`, `bayern`; Geofabrik paths in
 | `direct-routing[-bayern]`, `discovery-routing[-bayern]` | [cloudbuild-direct.yaml](./cloudbuild-direct.yaml), [cloudbuild-discovery.yaml](./cloudbuild-discovery.yaml) | graphs from the PBF of the *deployed* Standard graph |
 | `api[-bayern]` | [cloudbuild-api.yaml](./cloudbuild-api.yaml) | app code on top of `geo-base-<region>` |
 
+The rating map (#57, [cloudbuild-tiles.yaml](./cloudbuild-tiles.yaml)) is no
+image: built from `map-<region>`, it goes as `cycling-rating.pmtiles` and
+`cycling-rating.json` (rules version, OSM timestamp, km per colour) to the
+public bucket `gs://munichways-radlnavi-prod-tiles`, test targets as
+`cycling-rating-<suffix>.*`. The frontend reads it from
+`https://storage.googleapis.com/munichways-radlnavi-prod-tiles/cycling-rating.pmtiles`
+(`REACT_APP_CYCLING_RATING_URL`); the bucket is set up once with
+[ops/setup_tiles_bucket.sh](./ops/setup_tiles_bucket.sh). Bayern: e2-highcpu-8,
+about 35 minutes.
+
 A backend release builds on `geo-base-<region>:latest`: no download, no
 database rebuild, and the base layers are reused byte for byte, so only the
 app layers are uploaded. Without a `geo-base` image the release builds the
@@ -218,7 +228,7 @@ base itself. Changed Python dependencies (`poetry.lock`, `poetry.toml`,
 and build of the database.
 
 [ops/map_build.sh](./ops/map_build.sh) runs the builds for one target in order
-(map → geo ‖ Standard → API → Direct ‖ Discovery). There are two targets,
+(map → geo ‖ Standard ‖ rating map → API → Direct ‖ Discovery). There are three targets,
 set up in [ops/build_target.sh](./ops/build_target.sh):
 
 - `produktion`: the production services `munichways-radlnavi-*`. Their map
@@ -239,13 +249,14 @@ Sizes, timeouts and build machines follow the map region, so production on
 Bayern gets the Bayern test settings (see below). The workflow
 *Karten- und Routing-Build* (`weekly-routing-build.yaml`) calls it:
 
-- **weekly** (Sunday): production map, geo database and Standard routing.
+- **weekly** (Sunday): production map, geo database, Standard routing and
+  rating map.
   The production API is not deployed; the next backend release picks up the
   new geo database.
 - **monthly** (1st): production Direct and Discovery (if enabled).
 - **manual**: switches for target (`produktion`/`bayern-test`/`beide`),
   profiles (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden*
-  and *geo.db neu bauen*.
+  *geo.db neu bauen* and *Bewertungskarte* (rating map, default off).
 
 The backend and frontend deploys build production with its map region as
 well; the frontend deploy can also build the Bayern test frontend. The

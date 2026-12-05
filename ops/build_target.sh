@@ -34,6 +34,7 @@ case "$MAP_REGION" in
     routing_memory=2Gi; routing_cpu=1; api_memory=1Gi; api_env=gen1
     routing_timeout=30; request_timeout=60; osrm_mmap=0
     routing_machine=(); geo_machine=(); routing_region=europe-west3; timeout=3600s
+    tiles_machine=()
     frontend_machine=() ;;
   bayern)
     # Graph mapped instead of loaded (#55): ~1.2 GiB used; the first reads
@@ -48,6 +49,8 @@ case "$MAP_REGION" in
     # project (quota); images and services stay in europe-west3.
     routing_region=global
     geo_machine=(--machine-type=e2-highcpu-8 --disk-size=200)
+    # #57 rating map: the export needs ~4.5 GB for Bayern (1.4 GB Oberbayern).
+    tiles_machine=(--machine-type=e2-highcpu-8)
     timeout=7200s
     # Overlay from the 860 MB extract.
     frontend_machine=(--machine-type=e2-highcpu-8 --timeout=7200s) ;;

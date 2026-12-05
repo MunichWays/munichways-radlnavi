@@ -30,11 +30,12 @@ import "leaflet.vectorgrid";
 import RouteStops from './RouteStops';
 import RouteShare from './RouteShare';
 import StreetDetailsControl from './StreetDetailsDialog';
-import { StreetFeature, StreetNetworkMode, streetOsmText } from './streetDetails';
+import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
-import MapBackgroundControl from './MapBackgroundControl';
+import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
+import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
 import { useMapBackground } from './mapBackground';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
@@ -311,16 +312,15 @@ L.DomEvent.fakeStop = function () {
 
 let posChangeInterval = null;
 
-const munichWaysLayer = L.vectorGrid.protobuf("/layers/munichways/{z}/{x}/{y}.pbf", {
+// Rating -2..2 of the #57 map layer to the app's colour names.
+const RATING_COLOR_NAMES = new Map([[2, "green"], [1, "yellow"], [-1, "red"], [-2, "black"]]);
+
+const cyclingRatingLayer = createCyclingRatingLayer(({ rating }) => {
+  const color = appRatingColor(RATING_COLOR_NAMES.get(rating) || "grey");
+  return { color, weight: 1.5, dashArray: isStressfulRatingColor(color) ? "6 5" : undefined };
+}, {
   // Keep ratings above replacement base tiles, regardless of insertion order.
   zIndex: 2,
-  vectorTileLayerStyles: {
-    munichways: (prop) => ({
-      color: appRatingColor(prop.color),
-      dashArray: isStressfulRatingColor(prop.color) ? "6 5" : undefined,
-      weight: 1.5,
-    })
-  },
   interactive: false,
   rendererFactory: L.canvas.tile,
 });
@@ -387,7 +387,7 @@ function App() {
   const [highlightComfort, setHighlightComfort] = useState<string | null>(null);
   const [map, setMap] = useState<LMap | null>(null);
   const [mapBackground, setMapBackground] = useMapBackground();
-  const [streetNetworkMode, setStreetNetworkMode] = useState<StreetNetworkMode | 'none'>('all');
+  const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
   const [showAbout, setShowAbout] = useState(true);
   const [showDistricts, setShowDistricts] = useState(false);
   const [showImpressum, setShowImpressum] = useState(false);
@@ -501,15 +501,20 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (map) {
-      if (streetNetworkMode === 'all') {
-        munichWaysLayer.addTo(map);
-      } else {
-        munichWaysLayer.removeFrom(map);
-      }
+    if (!map) return;
+    return () => { cyclingRatingLayer.removeFrom(map); };
+  }, [map]);
+
+  useEffect(() => {
+    if (!map) return;
+    const sources = new Set([...ratingLayers].filter((layer): layer is RatingSource => layer !== 'priority'));
+    if (sources.size) {
+      cyclingRatingLayer.setSources(sources);
+      cyclingRatingLayer.addTo(map);
+    } else {
+      cyclingRatingLayer.removeFrom(map);
     }
-    return () => { if (map) munichWaysLayer.removeFrom(map); };
-  }, [map, streetNetworkMode]);
+  }, [map, ratingLayers]);
 
   useEffect(() => {
     if (map) {
@@ -1179,10 +1184,12 @@ function App() {
               onClick={() => stopHere(contextMenuPosition)}>
               {t('route.addStop')}
             </Button>
-            <StreetDetailsControl mode={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} query={contextMenuPosition} onHighlight={setHighlightedStreet} />
+            <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
+              query={contextMenuPosition} onHighlight={setHighlightedStreet} />
           </div>
 
-        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')} />
+        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
+          ratings={ratingLayers} onRatingsChange={setRatingLayers} />
 
         <Tooltip title={t('legend.title')}>
           <IconButton
@@ -1400,15 +1407,7 @@ function App() {
                   <Typography variant="subtitle2">{t('menu.lighting')}</Typography>
                   {illuminatedElement}
                 </section>}
-                <TextField select size="small" fullWidth label={t('menu.ratings')} value={streetNetworkMode}
-                    SelectProps={{ native: true }} InputLabelProps={{ shrink: true }}
-                    onChange={event => setStreetNetworkMode(event.target.value as StreetNetworkMode | 'none')}>
-                    <option value="all">{t('menu.ratingsAll')}</option>
-                    <option value="priority">{t('menu.ratingsPriority')}</option>
-                    <option value="none">{t('menu.ratingsNone')}</option>
-                  </TextField>
-                  <PriorityNetworkLayer map={map} visible={streetNetworkMode !== 'none'}
-                    source={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} />
+                <PriorityNetworkLayer map={map} visible={ratingLayers.has('priority')} source="priority" />
                 <FormControlLabel sx={{ m: 0, mt: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider' }} control={<Checkbox size="small" checked={showDistricts}
                   onChange={(_, checked) => setShowDistricts(checked)} />} label={t('menu.districts')} />
                 {showDistricts && <Typography variant="caption" color="text.secondary">

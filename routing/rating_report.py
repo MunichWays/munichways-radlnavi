@@ -10,6 +10,8 @@ class:bicycle and once by formula only, and writes to --out
   compare-ohne-vergleich.geojson  class:bicycle missing or formula without colour
                                   (GeoJSON for QGIS/uMap, no null values)
   cycling_context.lua             build context per way id for the formula
+  cycling-rating.geojsonl         --tiles only: every coloured way for the map
+                                  layer (tippecanoe input), see routing/README.md
 
 The rule module sees one way at a time, so this script adds what only the
 surroundings show, as flags for cycling_rating.context_options:
@@ -28,6 +30,7 @@ MunichWays V20 file (IST_RadlVorrangNetz_MunichWays_V20.geojson) by OSM id.
   python routing/rating_report.py oberbayern-latest.osm.pbf            # Stadt München
   python routing/rating_report.py map.osm.pbf --bbox 11.5,48.1,11.6,48.2 --v20 v20.geojson
   python routing/rating_report.py map.osm.pbf --bbox all --context-only --out /opt
+  python routing/rating_report.py map.osm.pbf --bbox all --tiles --out /tiles
 
 Needs osmium==3.7.0 and lupa==2.6, as the routing tests.
 """
@@ -287,6 +290,10 @@ class Report:
         self.flags = {}                         # way id -> context flags
         self.features = []
         self.mismatches = []
+        self.tiles = None                       # --tiles: open GeoJSON lines file
+        self.tile_ids = True
+        self.main_roads = []                    # --tiles: rated after all sidepaths
+        self.sidepaths = None                   # --tiles: finder over rated sidepaths
 
     def context(self, way_id, tags, pts):
         """Context flags of one way and the road beside a sidepath."""
@@ -398,6 +405,46 @@ class Report:
                 "type": "Feature", "properties": props,
                 "geometry": {"type": "LineString",
                              "coordinates": [[round(x, 5), round(y, 5)] for x, y in pts]}})
+
+    def tile_way(self, way_id, tags, pts, _refs):
+        """--tiles: one way of the map layer. Main roads wait for finish_tiles,
+        which needs every sidepath of the area."""
+        flags, _ = self.context(way_id, tags, pts)
+        if tags.get("highway") in MAIN_ROADS and "class:bicycle" not in tags:
+            self.main_roads.append((way_id, tags, pts, flags))
+            return
+        rating = self.emit(way_id, tags, pts, flags)
+        if rating is not None and "M" in flags:
+            self.sidepaths.add(pts, ("sidepath",))
+
+    def finish_tiles(self):
+        """The carriageway beside a sidepath stays without colour (#57): the
+        sidepath carries the main road's rating."""
+        for way_id, tags, pts, flags in self.main_roads:
+            if self.sidepaths.match(pts):
+                self.found["Fahrbahn neben Begleitweg, ohne Farbe"] += length_m(pts)
+            else:
+                self.emit(way_id, tags, pts, flags)
+        self.tiles.close()
+
+    def emit(self, way_id, tags, pts, flags):
+        """Writes one coloured way as a GeoJSON line for tippecanoe. class:bicycle
+        counts where set (source munichways), else the formula (source formel)."""
+        result = self.module.rate(self.make_way(self.lua.table_from(tags)),
+                                  self.module.context_options(flags or None))
+        rating = result.rating
+        if rating is None:
+            return None
+        source = "munichways" if result.source == "munichways" else "formel"
+        self.found[f"{COLOUR[rating]} ({source})"] += length_m(pts)
+        # Every colour at every zoom: the map style decides what to show when.
+        feature = {"type": "Feature", "properties": {"rating": rating, "source": source},
+                   "geometry": {"type": "LineString",
+                                "coordinates": [[round(x, 6), round(y, 6)] for x, y in pts]}}
+        if self.tile_ids:
+            feature["id"] = way_id
+        self.tiles.write(json.dumps(feature, separators=(",", ":")) + "\n")
+        return rating
 
     def write_context(self, out):
         stale = out / "cycling_sidepaths.lua"
@@ -513,6 +560,10 @@ def main():
     parser.add_argument("--out", type=Path, default=ROUTING.parent / ".local/rating-report")
     parser.add_argument("--context-only", action="store_true",
                         help="write only cycling_context.lua (routing build)")
+    parser.add_argument("--tiles", action="store_true",
+                        help="write only cycling-rating.geojsonl, the input of the map tiles")
+    parser.add_argument("--no-ids", action="store_true",
+                        help="--tiles without OSM way ids (smaller tiles)")
     parser.add_argument("--no-geojson", action="store_true")
     parser.add_argument("--v20", type=Path,
                         help="MunichWays V20 GeoJSON: adds ist_situation to the GeoJSON")
@@ -537,18 +588,38 @@ def main():
     finders = (ParallelFinder(args.distance, args.angle, args.share),
                ParallelFinder(args.minor_distance, args.angle, args.share),
                ParallelFinder(args.tram_distance, args.angle, args.tram_share))
-    network = Network(road_bbox, finders, with_context=not args.context_only)
+    network = Network(road_bbox, finders, with_context=not (args.context_only or args.tiles))
     network.apply_file(str(args.pbf), locations=True, idx="flex_mem")
 
-    v20 = load_v20(args.v20) if args.v20 and not args.context_only else {}
-    report = Report(finders, network, not (args.no_geojson or args.context_only), v20)
+    only = args.context_only or args.tiles
+    v20 = load_v20(args.v20) if args.v20 and not only else {}
+    report = Report(finders, network, not (args.no_geojson or only), v20)
+    args.out.mkdir(parents=True, exist_ok=True)
+    if args.tiles:
+        tiles = args.out / "cycling-rating.geojsonl"
+        report.tiles = tiles.open("w", encoding="utf-8", newline="\n")
+        report.tile_ids = not args.no_ids
+        report.sidepaths = ParallelFinder(args.distance, args.angle, 0.5)
+        WayReader(bbox, lambda _h: True, report.tile_way).apply_file(
+            str(args.pbf), locations=True, idx="flex_mem")
+        report.finish_tiles()
+        reader = osmium.io.Reader(str(args.pbf), osmium.osm.osm_entity_bits.NOTHING)
+        header = reader.header()
+        reader.close()
+        meta = {"rules_version": report.module.VERSION,
+                "osm_timestamp": header.get("osmosis_replication_timestamp") or None,
+                "km": {name: round(meters / 1000) for name, meters in sorted(report.found.items())}}
+        (args.out / "cycling-rating.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Karte -> {tiles}")
+        print(json.dumps(meta, ensure_ascii=False, indent=1))
+        return
     if args.context_only:
         reader = WayReader(bbox, (PATHS | CARRIAGEWAYS).__contains__, report.context_only)
     else:
         reader = WayReader(bbox, lambda _h: True, report.way)
     reader.apply_file(str(args.pbf), locations=True, idx="flex_mem")
 
-    args.out.mkdir(parents=True, exist_ok=True)
     report.write_context(args.out)
     print(f"{len(report.flags)} Wege mit Kontext -> {args.out / 'cycling_context.lua'}")
     if not args.context_only:

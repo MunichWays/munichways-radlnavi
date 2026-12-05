@@ -11,7 +11,7 @@ Object.assign(globalThis, { TextEncoder, TextDecoder });
 jest.setTimeout(15000);
 
 const mockHandlers: Record<string, Function> = {};
-const mockRatingsLayer = { addTo: jest.fn(), removeFrom: jest.fn() };
+const mockRatingsLayer = { addTo: jest.fn(), removeFrom: jest.fn(), setSources: jest.fn() };
 const mockRatingsOptions: { zIndex?: number } = {};
 const mockMap = {
   on: (event: string, handler: Function) => { mockHandlers[event] = handler; },
@@ -24,6 +24,10 @@ const mockMap = {
 const mockStreetSearch = jest.fn().mockResolvedValue({ manifest: { retrievedAt: '2026-10-31' }, candidates: [] });
 jest.mock('./PriorityNetworkLayer', () => ({ __esModule: true, default: ({ visible, source }: any) =>
   visible ? <div data-testid="v20-ratings" data-source={source} /> : null }));
+jest.mock('./cyclingRatingLayer', () => ({ createCyclingRatingLayer: (_style: any, options: any) => {
+  Object.assign(mockRatingsOptions, options);
+  return mockRatingsLayer;
+} }));
 jest.mock('./streetDetailsClient', () => ({ StreetDetailsClient: function () {
   return { search: mockStreetSearch, details: jest.fn(), dispose: jest.fn() };
 } }));
@@ -33,10 +37,6 @@ beforeEach(() => {
 });
 jest.mock("leaflet.vectorgrid", () => {
   const L = require("leaflet");
-  L.vectorGrid = { protobuf: (_url: string, options: any) => {
-    Object.assign(mockRatingsOptions, options);
-    return mockRatingsLayer;
-  } };
   L.control.zoom = () => ({ addTo: jest.fn() });
   (globalThis as any).L = L;
   return {};
@@ -307,31 +307,25 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(screen.getByTestId('map').closest('.App')).not.toHaveClass('radlnavi-basemap--reduced');
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('tile.openstreetmap.org');
     fireEvent.click(screen.getByText('Mehr'));
-    const ratings = screen.getByRole('combobox', { name: 'Bewertungen' });
     const districts = screen.getByRole('checkbox', { name: 'Stadtbezirke' });
-    expect(ratings).toHaveValue('all');
-    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'all');
-    fireEvent.click(districts);
-    fireEvent.change(ratings, { target: { value: 'none' } });
-    expect(ratings).toHaveValue('none');
-    expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
-    expect(districts).toBeChecked();
-    fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Luftbild Bayern' }));
-    expect(ratings).toHaveValue('none');
-    expect(districts).toBeChecked();
-    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
-    fireEvent.change(ratings, { target: { value: 'priority' } });
     expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
-    expect(districts).toBeChecked();
-    fireEvent.click(districts);
-    expect(ratings).toHaveValue('priority');
-    expect(Array.from((ratings as HTMLSelectElement).options).map(option => option.text)).toEqual([
-      'Alle Bewertungen', 'RadlVorrang-Netz', 'Keine Bewertungen',
-    ]);
-    fireEvent.change(ratings, { target: { value: 'all' } });
-    expect(ratings).toHaveValue('all');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
+    expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]].sort()).toEqual(['formel', 'munichways']);
+    fireEvent.click(districts);
+    fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Keine Bewertungen' }));
+    expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
+    expect(mockRatingsLayer.removeFrom).toHaveBeenLastCalledWith(mockMap);
+    expect(districts).toBeChecked();
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'class:bicycle' }));
+    expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]]).toEqual(['munichways']);
+    expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
+    expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'MunichWays RadlVorrang-Netz' }));
+    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Luftbild Bayern' }));
+    expect(screen.getByTestId('v20-ratings')).toBeInTheDocument();
+    expect(districts).toBeChecked();
     second.unmount();
   } finally {
     global.fetch = originalFetch;

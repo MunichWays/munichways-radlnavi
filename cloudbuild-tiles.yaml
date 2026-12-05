@@ -1,0 +1,70 @@
+# #57 rating map: builds cycling-rating.pmtiles (every street and path rated
+# green/yellow/red/black, class:bicycle where set, else the Universalformel)
+# from the shared map image map-<region> (cloudbuild-map.yaml), so it has the
+# same OSM snapshot as routing and geo database, and uploads it with
+# cycling-rating.json to the public bucket gs://<project>-tiles
+# (ops/setup_tiles_bucket.sh). Test targets write <name>-<suffix>.* instead.
+substitutions:
+  _REGION: europe-west3
+  _REPOSITORY: radlnavi
+  _MAP_REGION: oberbayern
+  _TILES_NAME: cycling-rating
+
+steps:
+  - name: gcr.io/cloud-builders/git
+    id: checkout-source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        git clone https://github.com/MunichWays/munichways-radlnavi.git /workspace/source
+        cd /workspace/source
+        git checkout "$COMMIT_SHA"
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: resolve-map
+    waitFor: [checkout-source]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        sh /workspace/source/ops/resolve_latest.sh '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/map-${_MAP_REGION}' > /workspace/map-source
+        test -s /workspace/map-source || { echo 'No map-${_MAP_REGION}:latest: run cloudbuild-map.yaml first.'; exit 1; }
+        cat /workspace/map-source
+
+  - name: gcr.io/cloud-builders/docker
+    id: build-tiles
+    waitFor: [resolve-map]
+    dir: source
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        DOCKER_BUILDKIT=1 docker build --target=tiles \
+          --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
+          --output type=local,dest=/workspace/tiles \
+          -f routing/Dockerfile routing
+        ls -l /workspace/tiles
+        cat /workspace/tiles/cycling-rating.json
+
+  # The archive first, then the metadata: a reader that sees the new JSON also
+  # gets the new tiles. PMTiles clients notice a replaced archive by its ETag.
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: upload-tiles
+    waitFor: [build-tiles]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        bucket='gs://$PROJECT_ID-tiles'
+        gcloud storage cp --cache-control='public, max-age=3600' \
+          /workspace/tiles/cycling-rating.pmtiles "$${bucket}/${_TILES_NAME}.pmtiles"
+        gcloud storage cp --cache-control='no-cache' \
+          /workspace/tiles/cycling-rating.json "$${bucket}/${_TILES_NAME}.json"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+serviceAccount: projects/$PROJECT_ID/serviceAccounts/radlnavi-build@$PROJECT_ID.iam.gserviceaccount.com
+
+timeout: 3600s

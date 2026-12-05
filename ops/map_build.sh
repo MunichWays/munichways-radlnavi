@@ -2,9 +2,11 @@
 # Map, geo database and routing builds for one target (#55).
 #
 #   TARGET=produktion|bayern-test|formel-test  COMMIT_SHA=<sha>
-#   DO_MAP DO_GEO DO_STANDARD DO_API DO_DIRECT DO_DISCOVERY = true|false
+#   DO_MAP DO_GEO DO_STANDARD DO_TILES DO_API DO_DIRECT DO_DISCOVERY = true|false
 #
-# Order: map -> (geo || standard routing) -> API -> (direct || discovery).
+# Order: map -> (geo || standard routing || rating map) -> API -> (direct || discovery).
+# The rating map (#57, cloudbuild-tiles.yaml) goes to gs://<project>-tiles as
+# cycling-rating<suffix>.pmtiles.
 # produktion builds the map region in ops/production-region into the
 # production services; the API is only deployed by the backend workflow, and
 # Direct/Discovery only if production has them enabled. bayern-test builds
@@ -59,6 +61,9 @@ parallel() {
 
 map() { submit map cloudbuild-map.yaml "_MAP_REGION=$MAP_REGION"; }
 geo() { submit geo cloudbuild-geo.yaml "_MAP_REGION=$MAP_REGION" "${geo_machine[@]}"; }
+tiles() {
+  submit rating-map cloudbuild-tiles.yaml "_MAP_REGION=$MAP_REGION,_TILES_NAME=cycling-rating$suffix" \n    "${tiles_machine[@]}"
+}
 standard() {
   BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \
     "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout,_OSRM_MMAP=$osrm_mmap$rating" \
@@ -96,6 +101,7 @@ step=()
 [ "${DO_MAP:-false}" = true ] && map
 [ "${DO_GEO:-false}" = true ] && step+=(geo)
 [ "${DO_STANDARD:-false}" = true ] && step+=(standard)
+[ "${DO_TILES:-false}" = true ] && step+=(tiles)
 [ ${#step[@]} -gt 0 ] && parallel "${step[@]}"
 [ "${DO_API:-false}" = true ] && api
 step=()

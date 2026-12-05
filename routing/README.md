@@ -126,6 +126,26 @@ A carriageway has tram rails when a `railway=tram` line runs within 4 m of its
 centre line over at least half its length (`--tram-distance`, `--tram-share`).
 Bus routes are the members of `route=bus`/`trolleybus` relations.
 
+**Map layer (prototype).** `--tiles` writes only `cycling-rating.geojsonl`, one
+line per coloured way, as input for tippecanoe: `rating` (-2, -1, 1, 2),
+`source` (`munichways` where `class:bicycle` is set, else `formel`) and the OSM
+way id as feature id (`--no-ids` leaves it out). A main road carriageway beside
+a detected sidepath (within 20 m over at least half its length) stays without
+colour, as do carriageways tagged with a separate sidepath; the sidepath carries
+the rating. The tiles hold every colour from zoom 10; the map style decides
+what to show at which zoom (the app's Radkarte hides red and yellow when
+zoomed out, #315).
+
+```shell
+python routing/rating_report.py map.osm.pbf --bbox all --tiles --out tiles
+tippecanoe -o cycling-rating.pmtiles -l cycling_rating -Z10 -z14 \
+  --maximum-tile-bytes=1048576 --drop-densest-as-needed tiles/cycling-rating.geojsonl
+```
+
+With the 1 MB tile limit no way is dropped at zoom 10 (Oberbayern: 66 MB,
+largest tile 768 KB; the default 500 KB limit drops up to half of the ways in
+Munich at zoom 10 and 11).
+
 **Test profiles.** The build argument `RADLNAVI_CLASS_BICYCLE` selects the
 rating source of the routing weight. Production leaves it empty:
 

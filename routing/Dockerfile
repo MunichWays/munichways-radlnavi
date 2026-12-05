@@ -36,6 +36,29 @@ RUN --mount=type=bind,from=map,source=/data,target=/map \
       python /build/rating_report.py /map/map.osm.pbf --bbox all --context-only --out /out; \
     else printf 'return {}\n' > /out/cycling_context.lua; fi
 
+# #57 rating map: every coloured way of the map as one PMTiles file plus
+# cycling-rating.json (rules version, OSM timestamp, km per colour), built by
+# cloudbuild-tiles.yaml with --target=tiles --output. Not part of the routing image.
+FROM python:3.12-slim AS rating-tiles
+ARG TIPPECANOE_VERSION=2.79.0
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends build-essential git libsqlite3-dev zlib1g-dev libexpat1 && \
+    rm -rf /var/lib/apt/lists/* && \
+    git clone -q --depth 1 --branch "$TIPPECANOE_VERSION" https://github.com/felt/tippecanoe /tippecanoe && \
+    make -C /tippecanoe -j"$(nproc)" tippecanoe && \
+    pip install --no-cache-dir lupa==2.6 osmium==3.7.0
+COPY cycling_rating.lua rating_report.py /build/
+RUN --mount=type=bind,from=map,source=/data,target=/map \
+    python /build/rating_report.py /map/map.osm.pbf --bbox all --tiles --out /work && \
+    mkdir /out && mv /work/cycling-rating.json /out/ && \
+    /tippecanoe/tippecanoe -q -o /out/cycling-rating.pmtiles -l cycling_rating -Z10 -z14 \
+      -n "MunichWays Radbewertung" --attribution "© OpenStreetMap contributors, MunichWays" \
+      --maximum-tile-bytes=1048576 --drop-densest-as-needed /work/cycling-rating.geojsonl && \
+    rm -rf /work
+
+FROM scratch AS tiles
+COPY --from=rating-tiles /out/ /
+
 FROM ${OSRM_IMAGE} AS builder
 
 ARG RADLNAVI_ROUTING_DATE

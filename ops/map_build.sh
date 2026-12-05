@@ -62,7 +62,8 @@ parallel() {
 map() { submit map cloudbuild-map.yaml "_MAP_REGION=$MAP_REGION"; }
 geo() { submit geo cloudbuild-geo.yaml "_MAP_REGION=$MAP_REGION" "${geo_machine[@]}"; }
 tiles() {
-  submit rating-map cloudbuild-tiles.yaml "_MAP_REGION=$MAP_REGION,_TILES_NAME=cycling-rating$suffix" \n    "${tiles_machine[@]}"
+  submit rating-map cloudbuild-tiles.yaml "_MAP_REGION=$MAP_REGION,_TILES_NAME=cycling-rating$suffix" \
+    "${tiles_machine[@]}"
 }
 standard() {
   BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \

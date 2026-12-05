@@ -23,12 +23,15 @@ RUN printf '%s\n' "$V20_SNAPSHOT" > /v20-snapshot && \
 
 # #57 comparison builds: sidepaths, tram rails and bus routes per way for the
 # formula test profile. Production (use) gets an empty table and never reads it.
+# pyosmium needs libexpat, which the slim image lacks.
 FROM python:3.12-slim AS rating-context
 ARG RADLNAVI_CLASS_BICYCLE
 COPY cycling_rating.lua rating_report.py /build/
 RUN --mount=type=bind,from=map,source=/data,target=/map \
     mkdir /out && \
     if [ "$RADLNAVI_CLASS_BICYCLE" = formula ]; then \
+      apt-get update && apt-get install -y --no-install-recommends libexpat1 && \
+      rm -rf /var/lib/apt/lists/* && \
       pip install --no-cache-dir lupa==2.6 osmium==3.7.0 && \
       python /build/rating_report.py /map/map.osm.pbf --bbox all --context-only --out /out; \
     else printf 'return {}\n' > /out/cycling_context.lua; fi

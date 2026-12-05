@@ -4,8 +4,13 @@
 #   TARGET=produktion   production services munichways-radlnavi-*; their map
 #                       region is ops/production-region (oberbayern|bayern)
 #   TARGET=bayern-test  test services munichways-radlnavi-bayern-*, all Bayern
+#   TARGET=formel-test  #57 comparison services munichways-radlnavi-formel-*:
+#                       Oberbayern, Standard routing weighted by the
+#                       Universalformel instead of class:bicycle
 #
 # Sizes and build machines follow the map region, names follow the target.
+# class_bicycle: RADLNAVI_CLASS_BICYCLE of the Standard routing ('' = production).
+class_bicycle=''
 case "${TARGET:?}" in
   produktion)
     MAP_REGION=$(tr -d ' \r\n' < "$(dirname "${BASH_SOURCE[0]}")/production-region")
@@ -16,7 +21,12 @@ case "${TARGET:?}" in
     MAP_REGION=bayern
     prefix=munichways-radlnavi-bayern; suffix=-bayern
     search_viewbox=8.9,50.6,13.9,47.2 ;;
-  *) echo "Unknown TARGET '$TARGET' (expected produktion or bayern-test)" >&2; return 1 ;;
+  formel-test)
+    # Routes are compared in Munich: Oberbayern is enough and builds cheaply.
+    MAP_REGION=oberbayern
+    prefix=munichways-radlnavi-formel; suffix=-formel
+    search_viewbox=''; class_bicycle=formula ;;
+  *) echo "Unknown TARGET '$TARGET' (expected produktion, bayern-test or formel-test)" >&2; return 1 ;;
 esac
 
 case "$MAP_REGION" in

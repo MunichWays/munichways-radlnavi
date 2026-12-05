@@ -1,8 +1,10 @@
 name: Karten- und Routing-Build
 
-# #55. Targets: produktion (map region in ops/production-region) and
+# #55. Targets: produktion (map region in ops/production-region),
 # bayern-test (separate test services munichways-radlnavi-bayern-*, manual
-# only; deleted after production moved to Bayern, a run creates them again).
+# only; deleted after production moved to Bayern, a run creates them again)
+# and formel-test (#57 comparison services munichways-radlnavi-formel-*,
+# Oberbayern, routing by the Universalformel instead of class:bicycle).
 # Weekly: production map, geo database and Standard routing.
 # Monthly: production Direct/Discovery (on the live Standard map).
 # Manual: any target/profile combination. The production API is not deployed
@@ -16,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Ziel: Produktion (Karte laut ops/production-region) oder Bayern-Testdienste munichways-radlnavi-bayern-*"
+        description: "Ziel: Produktion (Karte laut ops/production-region), Bayern-Testdienste munichways-radlnavi-bayern-* oder Formel-Vergleich munichways-radlnavi-formel-* (#57)"
         type: choice
-        options: [produktion, bayern-test, beide]
+        options: [produktion, bayern-test, beide, formel-test]
         default: produktion
       profile:
         description: "Routing-Profile"
@@ -59,9 +61,9 @@ jobs:
         run: |
           set -euo pipefail
           entry() { # target map geo standard direct discovery
-            # Bayern test API follows its own new geo database or routing graph.
+            # A test API follows its own new geo database or routing graph.
             api=false
-            if [ "$1" = bayern-test ] && { [ "$3" = true ] || [ "$4" = true ]; }; then api=true; fi
+            if [ "$1" != produktion ] && { [ "$3" = true ] || [ "$4" = true ]; }; then api=true; fi
             printf '{"target":"%s","map":%s,"geo":%s,"standard":%s,"api":%s,"direct":%s,"discovery":%s}' \
               "$1" "$2" "$3" "$4" "$api" "$5" "$6"
           }

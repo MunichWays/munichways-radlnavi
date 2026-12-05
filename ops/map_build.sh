@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Map, geo database and routing builds for one target (#55).
 #
-#   TARGET=produktion|bayern-test  COMMIT_SHA=<sha>
+#   TARGET=produktion|bayern-test|formel-test  COMMIT_SHA=<sha>
 #   DO_MAP DO_GEO DO_STANDARD DO_API DO_DIRECT DO_DISCOVERY = true|false
 #
 # Order: map -> (geo || standard routing) -> API -> (direct || discovery).
 # produktion builds the map region in ops/production-region into the
 # production services; the API is only deployed by the backend workflow, and
 # Direct/Discovery only if production has them enabled. bayern-test builds
-# Bayern into the separate test services munichways-radlnavi-bayern-*.
+# Bayern into the separate test services munichways-radlnavi-bayern-*,
+# formel-test the #57 comparison services munichways-radlnavi-formel-*.
 # Settings per target and map region: ops/build_target.sh.
 set -euo pipefail
 
@@ -25,6 +26,9 @@ source "$(dirname "$0")/build_target.sh"
 images="_IMAGE_SUFFIX=$suffix"
 [ -n "$suffix" ] || images="_REPOSITORY=radlnavi"
 sizes="_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_API_MEMORY=$api_memory,_OSRM_MMAP=$osrm_mmap"
+# #57 comparison services: Standard routing without class:bicycle.
+rating=''
+[ -z "$class_bicycle" ] || rating=",_CLASS_BICYCLE=$class_bicycle"
 timeouts="_ROUTING_TIMEOUT=$routing_timeout,_REQUEST_TIMEOUT=$request_timeout,_API_EXECUTION_ENV=$api_env"
 
 # submit <name> <config> <substitutions> [gcloud flags...]: one Cloud Build in
@@ -57,7 +61,7 @@ map() { submit map cloudbuild-map.yaml "_MAP_REGION=$MAP_REGION"; }
 geo() { submit geo cloudbuild-geo.yaml "_MAP_REGION=$MAP_REGION" "${geo_machine[@]}"; }
 standard() {
   BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \
-    "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout,_OSRM_MMAP=$osrm_mmap" \
+    "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout,_OSRM_MMAP=$osrm_mmap$rating" \
     "${routing_machine[@]}"
 }
 api() {

@@ -21,17 +21,17 @@ RUN printf '%s\n' "$V20_SNAPSHOT" > /v20-snapshot && \
       python /build_secret_tips.py --output /secret_tips.lua; \
     else printf 'return {}\n' > /secret_tips.lua; fi
 
-# #57 comparison builds: ways beside a main road for the formula test profile.
-# Production (use) gets an empty table and never reads it.
-FROM python:3.12-slim AS sidepaths
+# #57 comparison builds: sidepaths, tram rails and bus routes per way for the
+# formula test profile. Production (use) gets an empty table and never reads it.
+FROM python:3.12-slim AS rating-context
 ARG RADLNAVI_CLASS_BICYCLE
 COPY cycling_rating.lua rating_report.py /build/
 RUN --mount=type=bind,from=map,source=/data,target=/map \
     mkdir /out && \
     if [ "$RADLNAVI_CLASS_BICYCLE" = formula ]; then \
       pip install --no-cache-dir lupa==2.6 osmium==3.7.0 && \
-      python /build/rating_report.py /map/map.osm.pbf --bbox all --sidepaths-only --out /out; \
-    else printf 'return {}\n' > /out/cycling_sidepaths.lua; fi
+      python /build/rating_report.py /map/map.osm.pbf --bbox all --context-only --out /out; \
+    else printf 'return {}\n' > /out/cycling_context.lua; fi
 
 FROM ${OSRM_IMAGE} AS builder
 
@@ -53,7 +53,7 @@ COPY conditional_access.lua /opt/conditional_access.lua
 COPY guidance_way_type.lua /opt/guidance_way_type.lua
 COPY cycling_attributes.lua /opt/cycling_attributes.lua
 COPY cycling_rating.lua /opt/cycling_rating.lua
-COPY --from=sidepaths /out/cycling_sidepaths.lua /opt/cycling_sidepaths.lua
+COPY --from=rating-context /out/cycling_context.lua /opt/cycling_context.lua
 RUN test "$ROUTING_PROFILE" = bike -o "$ROUTING_PROFILE" = direct -o "$ROUTING_PROFILE" = discovery && \
     cp /opt/secret_tips.lua /data/secret_tips.lua && \
     sha256sum /data/map.osm.pbf > /data/map.sha256 && \

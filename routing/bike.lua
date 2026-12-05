@@ -43,19 +43,18 @@ if CLASS_BICYCLE_MODE ~= "use" and CLASS_BICYCLE_MODE ~= "ignore"
   and CLASS_BICYCLE_MODE ~= "formula" then
   error("RADLNAVI_CLASS_BICYCLE must be use, ignore or formula, not " .. CLASS_BICYCLE_MODE)
 end
--- Ways beside a main road, found geometrically by rating_report.py at build
--- time: OSRM sees one way at a time and cannot tell.
-local FORMULA_SIDEPATHS = CLASS_BICYCLE_MODE == "formula" and require("cycling_sidepaths") or {}
+-- Sidepaths, tram rails and bus routes per way id, found by rating_report.py
+-- at build time: OSRM sees one way at a time and cannot tell.
+local FORMULA_CONTEXT = CLASS_BICYCLE_MODE == "formula" and require("cycling_context") or {}
 
 local function munichways_rating_penalty(way)
   if CLASS_BICYCLE_MODE == "use" then
     return CLASS_BICYCLE_PENALTY[way:get_value_by_key("class:bicycle")] or UNRATED_PENALTY
   end
   if CLASS_BICYCLE_MODE == "formula" then
-    local rating = cycling_rating.rate(way, {
-      ignore_class_bicycle = true,
-      sidepath_of_major = FORMULA_SIDEPATHS[way:id()] or false,
-    }).rating
+    local options = cycling_rating.context_options(FORMULA_CONTEXT[way:id()],
+      {ignore_class_bicycle = true})
+    local rating = cycling_rating.rate(way, options).rating
     return FORMULA_PENALTY[rating] or UNRATED_PENALTY
   end
   return UNRATED_PENALTY

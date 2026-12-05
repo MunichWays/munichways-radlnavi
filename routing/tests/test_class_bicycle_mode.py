@@ -20,10 +20,10 @@ def load_bike(mode):
             package.preload[name] = function() return {} end
         end
         package.preload['secret_tips'] = function() return {} end
-        sidepaths_loaded = false
-        package.preload['cycling_sidepaths'] = function()
-            sidepaths_loaded = true
-            return {[42] = true}
+        context_loaded = false
+        package.preload['cycling_context'] = function()
+            context_loaded = true
+            return {[42] = 'M', [43] = 'm', [44] = 'B', [45] = 'T'}
         end
         os.getenv = function(key)
             if key == 'RADLNAVI_CLASS_BICYCLE' then return test_mode end
@@ -77,13 +77,17 @@ class ClassBicycleModeTest(unittest.TestCase):
             ({'highway': 'cycleway', 'width': '3'}, 1),
             ({'highway': 'cycleway', 'width': '3'}, 0.8, 42),
             ({'highway': 'cycleway'}, 0.45, 42),
+            ({'highway': 'cycleway'}, 0.8, 43),
+            ({'highway': 'residential', 'maxspeed': '50'}, 0.8),
+            ({'highway': 'residential', 'maxspeed': '50'}, 0.45, 44),
+            ({'highway': 'residential'}, 0.45, 45),
         ])
 
-    def test_only_formula_loads_the_sidepath_list(self):
+    def test_only_formula_loads_the_context(self):
         for mode, loaded in (('use', False), ('ignore', False), ('formula', True)):
             with self.subTest(mode=mode):
                 lua, _bike = load_bike(mode)
-                self.assertEqual(loaded, lua.globals().sidepaths_loaded)
+                self.assertEqual(loaded, lua.globals().context_loaded)
 
     def test_unknown_mode_fails_the_build(self):
         with self.assertRaises(LuaError):

@@ -13,7 +13,7 @@ COPY conditional_access.lua /opt/conditional_access.lua
 COPY guidance_way_type.lua /opt/guidance_way_type.lua
 COPY cycling_attributes.lua /opt/cycling_attributes.lua
 COPY cycling_rating.lua /opt/cycling_rating.lua
-COPY tests/cycling_sidepaths.lua /opt/cycling_sidepaths.lua
+COPY tests/cycling_context.lua /opt/cycling_context.lua
 COPY ${FIXTURE} /data/profile-fixture.osm
 
 RUN osrm-extract -p /opt/${ROUTING_PROFILE}.lua /data/profile-fixture.osm && \

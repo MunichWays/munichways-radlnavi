@@ -3,19 +3,31 @@
 Rates every highway in an area twice with the production Lua module, once from
 class:bicycle and once by formula only, and writes to --out
 
-  report.md               km confusion matrix, agreement per rule branch, largest mismatches
-  compare.geojson         every rated way with both values (QGIS, uMap, geojson.io)
-  cycling_sidepaths.lua   way ids found beside a main road
+  report.md                       km confusion matrix, agreement per rule branch
+                                  and per rule step, largest mismatches
+  compare-abweichung.geojson      ways whose colours differ
+  compare-gleich.geojson          ways with the same colour
+  compare-ohne-vergleich.geojson  class:bicycle missing or formula without colour
+                                  (GeoJSON for QGIS/uMap, no null values)
+  cycling_context.lua             build context per way id for the formula
 
-Ways beside a main road are found geometrically, because is_sidepath is rarely
-tagged in Bavaria: a cycleway/path/footway/track counts as sidepath when, over
-most of its length, a trunk..tertiary road runs parallel within a few metres.
-The routing build uses cycling_sidepaths.lua for RADLNAVI_CLASS_BICYCLE=formula
-(--sidepaths-only, see Dockerfile).
+The rule module sees one way at a time, so this script adds what only the
+surroundings show, as flags for cycling_rating.context_options:
+
+  M / m  sidepath: a cycleway/path/footway/track runs, over most of its length,
+         parallel within a few metres of a main road (trunk..tertiary), or else
+         of a minor street (residential, unclassified, road) open to motor
+         vehicles; is_sidepath is rarely tagged in Bavaria
+  T      tram rails: a railway=tram line runs along the carriageway's centre line
+  B      bus route: a minor street is a member of a route=bus/trolleybus relation
+
+The routing build uses cycling_context.lua for RADLNAVI_CLASS_BICYCLE=formula
+(--context-only, see Dockerfile). --v20 adds the Ist-Situation of the
+MunichWays V20 file (IST_RadlVorrangNetz_MunichWays_V20.geojson) by OSM id.
 
   python routing/rating_report.py oberbayern-latest.osm.pbf            # Stadt München
-  python routing/rating_report.py map.osm.pbf --bbox 11.5,48.1,11.6,48.2
-  python routing/rating_report.py map.osm.pbf --bbox all --sidepaths-only --out /opt
+  python routing/rating_report.py map.osm.pbf --bbox 11.5,48.1,11.6,48.2 --v20 v20.geojson
+  python routing/rating_report.py map.osm.pbf --bbox all --context-only --out /opt
 
 Needs osmium==3.7.0 and lupa==2.6, as the routing tests.
 """
@@ -25,6 +37,8 @@ from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
+import re
+import sys
 
 import osmium
 from lupa import LuaRuntime
@@ -36,13 +50,20 @@ RATINGS = (-2, -1, 1, 2, None)
 COLOUR = {-2: "schwarz", -1: "rot", 1: "gelb", 2: "grün", None: "ohne"}
 MAIN_ROADS = {"primary", "primary_link", "secondary", "secondary_link", "tertiary",
               "tertiary_link", "trunk", "trunk_link"}
+MINOR_STREETS = {"residential", "unclassified", "road"}
+FEW_CAR = {"residential", "unclassified", "living_street", "road", "service"}
+ROADS = MAIN_ROADS | {"residential", "unclassified", "living_street", "road"}
+CARRIAGEWAYS = ROADS | {"service"}
+QUIET_STREETS = {"residential", "unclassified", "living_street"}
 PATHS = {"cycleway", "path", "footway", "pedestrian", "bridleway", "track"}
-KEY_TAGS = ("highway", "name", "class:bicycle", "bicycle", "surface", "smoothness",
-            "width", "is_sidepath", "footway", "segregated", "cycleway", "cycleway:both",
-            "cycleway:left", "cycleway:right", "cycleway:both:lane",
+KEY_TAGS = ("highway", "name", "class:bicycle", "bicycle", "foot", "surface", "smoothness",
+            "cycleway:surface", "cycleway:smoothness", "width", "cycleway:width",
+            "is_sidepath", "is_sidepath:of", "footway", "segregated", "cycleway",
+            "cycleway:both", "cycleway:left", "cycleway:right", "cycleway:both:lane",
             "cycleway:right:lane", "cycleway:left:lane", "cycleway:both:width",
-            "cycleway:right:width", "cycleway:left:width", "oneway", "motor_vehicle",
-            "bicycle_road")
+            "cycleway:right:width", "cycleway:left:width", "oneway", "oneway:bicycle",
+            "motor_vehicle", "bicycle_road", "maxspeed", "zone:maxspeed", "lanes", "lit",
+            "parking:both", "parking:left", "parking:right", "sidewalk", "traffic_sign")
 EARTH_M = 6371000.0
 
 
@@ -52,6 +73,19 @@ def load_rating():
     make_way = lua.eval(
         "function(tags) return {get_value_by_key=function(self,key) return tags[key] end} end")
     return lua, module, make_way
+
+
+def load_v20(path):
+    """OSM way id -> Ist-Situation from the MunichWays V20 GeoJSON."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    current = {}
+    for feature in data["features"]:
+        props = feature.get("properties") or {}
+        osm_id = str(props.get("osm_id", "")).strip()
+        text = str(props.get("munichways_current") or "").strip()
+        if osm_id.isdigit() and text and text != "-":
+            current[int(osm_id)] = text
+    return current
 
 
 def project(lon, lat):
@@ -77,34 +111,29 @@ def segment_distance(px, py, ax, ay, bx, by):
     return math.hypot(px - ax - t * dx, py - ay - t * dy)
 
 
-class WayReader(osmium.SimpleHandler):
-    """Hands highway ways inside the area to a callback as (id, tags, [(lon, lat)])."""
-
-    def __init__(self, bbox, wanted, callback):
-        super().__init__()
-        self.bbox = bbox
-        self.wanted = wanted
-        self.callback = callback
-
-    def way(self, w):
-        highway = w.tags.get("highway")
-        if highway is None or not self.wanted(highway):
-            return
-        try:
-            pts = [(n.lon, n.lat) for n in w.nodes]
-        except osmium.InvalidLocationError:
-            return
-        if len(pts) < 2:
-            return
-        if self.bbox:
-            west, south, east, north = self.bbox
-            if not any(west <= lon <= east and south <= lat <= north for lon, lat in pts):
-                return
-        self.callback(w.id, {t.k: t.v for t in w.tags}, pts)
+def car_free(tags):
+    return "no" in (tags.get("motor_vehicle"), tags.get("motorcar"), tags.get("vehicle"))
 
 
-class SidepathFinder:
-    """Grid index over main-road segments; each path is sampled every few metres."""
+def in_bbox(bbox, pts):
+    if not bbox:
+        return True
+    west, south, east, north = bbox
+    return any(west <= lon <= east and south <= lat <= north for lon, lat in pts)
+
+
+def locations(w):
+    try:
+        pts = [(n.lon, n.lat) for n in w.nodes]
+    except osmium.InvalidLocationError:
+        return None
+    return pts if len(pts) >= 2 else None
+
+
+class ParallelFinder:
+    """Grid index over line segments (roads or tram lines). For another line,
+    sampled every few metres, finds the indexed line running parallel beside
+    most of it."""
 
     def __init__(self, distance, angle, share, step=10.0):
         self.distance = distance
@@ -114,13 +143,13 @@ class SidepathFinder:
         self.cell = max(distance * 2, 50.0)
         self.grid = defaultdict(list)
 
-    def add_road(self, _way_id, _tags, pts):
+    def add(self, pts, attrs):
         xy = [project(*p) for p in pts]
         for a, b in zip(xy, xy[1:]):
             length = math.hypot(b[0] - a[0], b[1] - a[1])
             if length == 0:
                 continue
-            seg = (a[0], a[1], b[0], b[1], (b[0] - a[0]) / length, (b[1] - a[1]) / length)
+            seg = (a[0], a[1], b[0], b[1], (b[0] - a[0]) / length, (b[1] - a[1]) / length, attrs)
             pad = self.distance
             for cx in range(int(math.floor((min(a[0], b[0]) - pad) / self.cell)),
                             int(math.floor((max(a[0], b[0]) + pad) / self.cell)) + 1):
@@ -128,9 +157,11 @@ class SidepathFinder:
                                 int(math.floor((max(a[1], b[1]) + pad) / self.cell)) + 1):
                     self.grid[(cx, cy)].append(seg)
 
-    def beside_main_road(self, pts):
+    def match(self, pts):
+        """(attrs, mean distance in m) of the line beside most of pts, or None."""
         xy = [project(*p) for p in pts]
-        total = near = 0.0
+        total = near = distance = 0.0
+        found = Counter()
         for a, b in zip(xy, xy[1:]):
             length = math.hypot(b[0] - a[0], b[1] - a[1])
             if length == 0:
@@ -143,51 +174,184 @@ class SidepathFinder:
                 px, py = a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])
                 total += piece
                 key = (int(math.floor(px / self.cell)), int(math.floor(py / self.cell)))
-                for ax, ay, bx, by, vx, vy in self.grid.get(key, ()):
+                for ax, ay, bx, by, vx, vy, attrs in self.grid.get(key, ()):
                     if abs(ux * vy - uy * vx) > self.max_sin:
                         continue  # not parallel
-                    if segment_distance(px, py, ax, ay, bx, by) <= self.distance:
+                    d = segment_distance(px, py, ax, ay, bx, by)
+                    if d <= self.distance:
                         near += piece
+                        distance += d * piece
+                        found[attrs] += piece
                         break
-        return total > 0 and near / total >= self.share
+        if total > 0 and near / total >= self.share:
+            return found.most_common(1)[0][0], distance / near
+        return None
 
-    def is_sidepath(self, tags, pts):
-        return (tags.get("highway") in PATHS and tags.get("is_sidepath") != "yes"
-                and self.beside_main_road(pts))
+
+class Network(osmium.SimpleHandler):
+    """First pass: roads and tram lines for the finders, bus routes and, for
+    the report, which road types meet at each node and street lengths by name."""
+
+    def __init__(self, bbox, finders, with_context):
+        super().__init__()
+        self.bbox = bbox
+        self.major, self.minor, self.tram = finders
+        self.with_context = with_context
+        self.nodes = {}                  # node id -> [roads, service ways]
+        self.street_m = Counter()        # street name -> m
+        self.bus_ways = set()
+
+    def way(self, w):
+        highway = w.tags.get("highway")
+        tram = w.tags.get("railway") == "tram" and w.tags.get("tunnel") != "yes"
+        if not tram and highway not in CARRIAGEWAYS:
+            return
+        pts = locations(w)
+        if pts is None or not in_bbox(self.bbox, pts):
+            return
+        if tram:
+            self.tram.add(pts, ("tram",))
+            return
+        road = (highway, w.tags.get("maxspeed"), w.tags.get("lanes"))
+        if highway in MAIN_ROADS:
+            self.major.add(pts, road)
+        elif highway in MINOR_STREETS and not car_free(w.tags):
+            self.minor.add(pts, road)
+        if not self.with_context:
+            return
+        slot = 0 if highway in ROADS else 1
+        for n in w.nodes:
+            self.nodes.setdefault(n.ref, [0, 0])[slot] += 1
+        name = w.tags.get("name")
+        if name and highway in QUIET_STREETS:
+            self.street_m[name] += length_m(pts)
+
+    def relation(self, r):
+        if r.tags.get("route") in ("bus", "trolleybus"):
+            self.bus_ways.update(m.ref for m in r.members if m.type == "w")
+
+
+class WayReader(osmium.SimpleHandler):
+    """Hands highway ways inside the area to a callback as (id, tags, [(lon, lat)], node ids)."""
+
+    def __init__(self, bbox, wanted, callback):
+        super().__init__()
+        self.bbox = bbox
+        self.wanted = wanted
+        self.callback = callback
+
+    def way(self, w):
+        highway = w.tags.get("highway")
+        if highway is None or not self.wanted(highway):
+            return
+        pts = locations(w)
+        if pts is None or not in_bbox(self.bbox, pts):
+            return
+        self.callback(w.id, {t.k: t.v for t in w.tags}, pts, [n.ref for n in w.nodes])
+
+
+STEP = re.compile(r"^(.*) ([+-]\d+)$")
+
+
+def rule_steps(reason):
+    """The base and every step of a formula reason, grouped for the report:
+    'path 2 | smoothness=bad -2 | width=0.8 -1' -> ['path 2', 'smoothness=bad -2', 'width -1']."""
+    keys = []
+    for part in reason.split(" | "):
+        match = STEP.match(part)
+        if not match:
+            keys.append(part)
+            continue
+        label, steps = match.groups()
+        if label.startswith(("width=", "cycleway:width=")):
+            label = label.split("=")[0]
+        elif label.startswith(("surface=", "cycleway:surface=")):
+            label = "surface ohne smoothness"
+        elif label.startswith("maxspeed "):
+            label = "maxspeed >= 50 + bus route"
+        keys.append(f"{label} {steps}")
+    return keys
 
 
 class Report:
-    def __init__(self, finder, with_features):
-        self.finder = finder
+    def __init__(self, finders, network, with_features, v20):
+        self.major, self.minor, self.tram = finders
+        self.network = network
         self.lua, self.module, self.make_way = load_rating()
-        self.formula = self.lua.table_from({"ignore_class_bicycle": True})
-        self.formula_sidepath = self.lua.table_from(
-            {"ignore_class_bicycle": True, "sidepath_of_major": True})
         self.with_features = with_features
+        self.v20 = v20
         self.matrix = Counter()                 # (class:bicycle, formula) -> m
         self.branches = defaultdict(Counter)    # branch -> total/both/agree m
-        self.geo = Counter()
-        self.sidepath_ids = []
+        self.steps = defaultdict(Counter)       # rule step -> both/agree/better/worse/severe m
+        self.found = Counter()                  # context found -> m
+        self.flags = {}                         # way id -> context flags
         self.features = []
         self.mismatches = []
 
-    def sidepath_only(self, way_id, tags, pts):
-        if self.finder.is_sidepath(tags, pts):
-            self.sidepath_ids.append(way_id)
+    def context(self, way_id, tags, pts):
+        """Context flags of one way and the road beside a sidepath."""
+        highway = tags.get("highway")
+        flags, beside = "", None
+        if highway in PATHS:
+            beside = self.major.match(pts)
+            if beside:
+                flags = "M"
+            else:
+                beside = self.minor.match(pts)
+                flags = "m" if beside else ""
+        elif highway in CARRIAGEWAYS:
+            if self.tram.match(pts):
+                flags += "T"
+            if highway in FEW_CAR and way_id in self.network.bus_ways:
+                flags += "B"
+        if flags:
+            self.flags[way_id] = flags
+        return flags, beside
 
-    def way(self, way_id, tags, pts):
+    def context_only(self, way_id, tags, pts, _refs):
+        self.context(way_id, tags, pts)
+
+    def junctions(self, refs, meters):
+        """Side streets and service ways (driveways, parking access) meeting the
+        path, per km. Ends count half: the neighbouring piece shares them."""
+        streets = services = 0.0
+        last = len(refs) - 1
+        for i, ref in enumerate(refs):
+            roads, service = self.network.nodes.get(ref, (0, 0))
+            weight = 0.5 if i in (0, last) else 1.0
+            if roads:
+                streets += weight
+            elif service:
+                services += weight
+        km = max(meters, 1.0) / 1000
+        return round(streets / km, 1), round(services / km, 1)
+
+    def street_context(self, tags, refs):
+        name = tags.get("name")
+        props = {}
+        if name and tags.get("highway") in QUIET_STREETS:
+            props["strasse_laenge_m"] = round(self.network.street_m[name])
+        ends = (self.network.nodes.get(refs[0], (0, 0)), self.network.nodes.get(refs[-1], (0, 0)))
+        props["sackgasse"] = "ja" if any(sum(end) <= 1 for end in ends) else "nein"
+        return props
+
+    def way(self, way_id, tags, pts, refs):
         meters = length_m(pts)
+        flags, beside = self.context(way_id, tags, pts)
         way = self.make_way(self.lua.table_from(tags))
-        geo = self.finder.is_sidepath(tags, pts)
-        result = self.module.rate(way, self.formula_sidepath if geo else self.formula)
+        options = self.module.context_options(
+            flags or None, self.lua.table_from({"ignore_class_bicycle": True}))
+        result = self.module.rate(way, options)
         formula = result.rating
-        if geo:
-            self.sidepath_ids.append(way_id)
-            if formula is not None:
-                self.geo["sidepath"] += meters
-                if self.module.rate(way, self.formula).rating != formula:
-                    self.geo["changed"] += meters
-        cb = self.module.from_class_bicycle(tags["class:bicycle"]) if "class:bicycle" in tags else None
+        if formula is not None:
+            for flag, name in (("M", "Begleitweg an Hauptstraße"), ("m", "Begleitweg an Nebenstraße"),
+                               ("T", "Tramgleise auf der Fahrbahn"), ("B", "Nebenstraße mit Buslinie")):
+                if flag in flags:
+                    self.found[name] += meters
+        # class:bicycle -3 and 3 are special cases and stay out of the comparison.
+        cb = self.module.from_class_bicycle(tags.get("class:bicycle", ""))
+        if tags.get("class:bicycle") in ("-3", "3"):
+            cb = None
         if cb is None and formula is None:
             return
         self.matrix[(cb, formula)] += meters
@@ -197,46 +361,92 @@ class Report:
             branch["both"] += meters
             if cb == formula:
                 branch["agree"] += meters
+            # Steps on the scale -2, -1, 1, 2 (no 0): 1 vs -1 = 1 step.
+            diff_simple = abs(cb - formula) - (1 if cb * formula < 0 else 0)
+            for key in rule_steps(result.reason):
+                step = self.steps[key]
+                step["both"] += meters
+                step["agree"] += meters if cb == formula else 0
+                step["better"] += meters if cb > formula else 0
+                step["worse"] += meters if cb < formula else 0
+                step["severe"] += meters if diff_simple >= 2 else 0
+        # No null values: uMap handles missing keys better than nulls.
         props = {"id": way_id, "class_bicycle": cb, "formula": formula,
+                 "class_bicycle_farbe": COLOUR[cb], "formel_farbe": COLOUR[formula],
                  "diff": None if cb is None or formula is None else formula - cb,
-                 "branch": result.branch, "reason": result.reason, "sidepath_geo": geo,
-                 "length_m": round(meters, 1)}
+                 "branch": result.branch, "reason": result.reason,
+                 "sidepath_geo": beside is not None, "length_m": round(meters, 1)}
+        if beside:
+            (props["main_road"], props["main_road_maxspeed"], props["main_road_lanes"]), distance = beside
+            props["abstand_m"] = round(distance, 1)
+            props["einmuendungen_km"], props["zufahrten_km"] = self.junctions(refs, meters)
+        if result.branch == "few_car":
+            props.update(self.street_context(tags, refs))
+        props["buslinie"] = "ja" if way_id in self.network.bus_ways else "nein"
+        if "T" in flags:
+            props["tram"] = "ja"
+        if cb is not None and formula is not None:
+            props["diff_simple"] = diff_simple
+        if way_id in self.v20:
+            props["ist_situation"] = self.v20[way_id]
         props.update({k: tags[k] for k in KEY_TAGS if k in tags})
-        if props["diff"] not in (None, 0):
+        props = {k: v for k, v in props.items() if v is not None}
+        if props.get("diff", 0) != 0:
             self.mismatches.append(props)
         if self.with_features:
             self.features.append({
                 "type": "Feature", "properties": props,
                 "geometry": {"type": "LineString",
-                             "coordinates": [[round(x, 6), round(y, 6)] for x, y in pts]}})
+                             "coordinates": [[round(x, 5), round(y, 5)] for x, y in pts]}})
 
-    def write_sidepaths(self, out):
-        (out / "cycling_sidepaths.lua").write_text(
-            "-- Generated by rating_report.py: ways beside a main road (#57).\nreturn {\n"
-            + "".join(f"  [{i}] = true,\n" for i in sorted(self.sidepath_ids)) + "}\n",
+    def write_context(self, out):
+        stale = out / "cycling_sidepaths.lua"
+        if stale.exists():
+            stale.unlink()
+        (out / "cycling_context.lua").write_text(
+            "-- Generated by rating_report.py (#57): context flags per way id,\n"
+            "-- see cycling_rating.context_options.\nreturn {\n"
+            + "".join(f'  [{i}] = "{f}",\n' for i, f in sorted(self.flags.items())) + "}\n",
             encoding="utf-8")
 
     def write(self, out, bbox, args):
         if self.with_features:
-            (out / "compare.geojson").write_text(
-                json.dumps({"type": "FeatureCollection", "features": self.features},
-                           ensure_ascii=False), encoding="utf-8")
+            # Three files, small enough for uMap: different colour, same colour,
+            # no comparison (class:bicycle missing or formula without colour).
+            files = {"compare-abweichung.geojson": lambda p: p.get("diff", 0) != 0,
+                     "compare-gleich.geojson": lambda p: p.get("diff") == 0,
+                     "compare-ohne-vergleich.geojson": lambda p: "diff" not in p}
+            stale = out / "compare.geojson"
+            if stale.exists():
+                stale.unlink()
+            for name, keep in files.items():
+                features = [f for f in self.features if keep(f["properties"])]
+                (out / name).write_text(
+                    json.dumps({"type": "FeatureCollection", "features": features},
+                               ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         both = sum(v for (cb, f), v in self.matrix.items() if cb is not None and f is not None)
         agree = sum(v for (cb, f), v in self.matrix.items() if cb is not None and cb == f)
         near = sum(v for (cb, f), v in self.matrix.items()
                    if cb is not None and f is not None and cb != f and f * cb > 0)
+        severe = sum(v for (cb, f), v in self.matrix.items()
+                     if cb is not None and f is not None and abs(cb - f) - (cb * f < 0) >= 2)
         lines = [
             "# Universalformel gegen class:bicycle",
             "",
-            f"Gebiet {bbox or 'ganze Datei'}, Regelversion {self.module.VERSION}. "
-            f"Begleitweg-Erkennung: Hauptstraße parallel (≤ {args.angle:g}°) innerhalb "
-            f"{args.distance:g} m auf ≥ {args.share:.0%} der Weglänge.",
+            f"Gebiet {bbox or 'ganze Datei'}, Regelversion {self.module.VERSION}, "
+            f"class:bicycle ±3 nicht verglichen. Begleitweg: Straße parallel (≤ {args.angle:g}°) "
+            f"innerhalb {args.distance:g} m (Hauptstraße) bzw. {args.minor_distance:g} m "
+            f"(Nebenstraße) auf ≥ {args.share:.0%} der Weglänge. Tramgleise: innerhalb "
+            f"{args.tram_distance:g} m der Fahrbahnachse auf ≥ {args.tram_share:.0%} der Länge.",
             "",
             f"- Wege mit beiden Werten: {both / 1000:,.1f} km. Gleiche Farbe: "
             f"{agree / max(both, 1):.0%}. Nur grün↔gelb oder rot↔schwarz verschieden: "
-            f"weitere {near / max(both, 1):.0%}.",
-            f"- Geometrisch als Begleitweg erkannt und bewertet: {self.geo['sidepath'] / 1000:,.1f} km, "
-            f"davon durch die Erkennung andere Farbe: {self.geo['changed'] / 1000:,.1f} km.",
+            f"weitere {near / max(both, 1):.0%}. Zwei oder mehr Stufen verschieden "
+            f"(diff_simple ≥ 2): {severe / 1000:,.1f} km.",
+        ]
+        for name, meters in self.found.most_common():
+            lines.append(f"- {name} (Formel bewertet): {meters / 1000:,.1f} km")
+        lines += [
             "",
             "## Kilometer je Farbe (Zeilen class:bicycle, Spalten Formel)",
             "",
@@ -253,14 +463,44 @@ class Report:
         for name, c in sorted(self.branches.items(), key=lambda kv: -kv[1]["total"]):
             share = f"{c['agree'] / c['both']:.0%}" if c["both"] else "–"
             lines.append(f"| {name} | {c['total'] / 1000:,.1f} | {c['both'] / 1000:,.1f} | {share} |")
-        lines += ["", f"## Größte Abweichungen (Top {args.top} nach Länge)", "",
-                  "| OSM-Weg | Name | highway | class:bicycle | Formel | Zweig | Grund | m |",
-                  "|---|---|---|---|---|---|---|---|"]
-        for m in sorted(self.mismatches, key=lambda p: -p["length_m"])[: args.top]:
+        lines += ["", "## Wirkung der Regelschritte (Wege mit beiden Werten)", "",
+                  "Grundwert und jeder Schritt, über den ein Weg seine Farbe bekommt. "
+                  "MunichWays besser/schlechter: class:bicycle liegt über/unter der Formel.", "",
+                  "| Grundwert oder Schritt | km | gleiche Farbe | MunichWays besser "
+                  "| MunichWays schlechter | diff_simple ≥ 2 |", "|---|---|---|---|---|---|"]
+        for key, c in sorted(self.steps.items(), key=lambda kv: -kv[1]["both"]):
+            if c["both"] < 1000:
+                continue
             lines.append(
-                f"| [{m['id']}](https://www.openstreetmap.org/way/{m['id']}) | {m.get('name', '')} "
-                f"| {m.get('highway', '')} | {COLOUR[m['class_bicycle']]} | {COLOUR[m['formula']]} "
-                f"| {m['branch']} | {m['reason']} | {m['length_m']:,.0f} |")
+                f"| {key} | {c['both'] / 1000:,.1f} | {c['agree'] / c['both']:.0%} "
+                f"| {c['better'] / c['both']:.0%} | {c['worse'] / c['both']:.0%} "
+                f"| {c['severe'] / 1000:,.1f} km |")
+        # Severity = |formula - class:bicycle|: 1 = green↔yellow or red↔black
+        # (same direction, less important), 2 = yellow↔red, 3 and 4 = further apart.
+        pairs = Counter()
+        for m in self.mismatches:
+            key = tuple(sorted((m["class_bicycle"], m["formula"]), reverse=True))
+            pairs[key] += m["length_m"]
+        lines += ["", "## Abweichungen nach Differenz", "",
+                  "| Differenz | Farben | km | Wege in der Top-Liste |", "|---|---|---|---|"]
+        for (a, b), meters in sorted(pairs.items(), key=lambda kv: (-(kv[0][0] - kv[0][1]), -kv[1])):
+            listed = "ja" if a - b > 1 else "nein"
+            lines.append(f"| {a - b} | {COLOUR[a]} ↔ {COLOUR[b]} | {meters / 1000:,.1f} | {listed} |")
+        # One top list per colour pair with difference >= 2, longest ways first.
+        for (a, b), meters in sorted(pairs.items(), key=lambda kv: (-(kv[0][0] - kv[0][1]), -kv[1])):
+            if a - b < 2:
+                continue
+            ways = [m for m in self.mismatches
+                    if tuple(sorted((m["class_bicycle"], m["formula"]), reverse=True)) == (a, b)]
+            lines += ["", f"## {COLOUR[a]} ↔ {COLOUR[b]} (Differenz {a - b}, {meters / 1000:,.1f} km): "
+                      f"Top {min(args.top, len(ways))} nach Länge", "",
+                      "| OSM-Weg | Name | highway | class:bicycle | Formel | Grund | m |",
+                      "|---|---|---|---|---|---|---|"]
+            for m in sorted(ways, key=lambda p: -p["length_m"])[: args.top]:
+                lines.append(
+                    f"| [{m['id']}](https://www.openstreetmap.org/way/{m['id']}) | {m.get('name', '')} "
+                    f"| {m.get('highway', '')} | {COLOUR[m['class_bicycle']]} | {COLOUR[m['formula']]} "
+                    f"| {m['reason']} | {m['length_m']:,.0f} |")
         (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
         return lines
 
@@ -271,36 +511,48 @@ def main():
     parser.add_argument("--bbox", default=",".join(map(str, MUNICH_BBOX)),
                         help="west,south,east,north or 'all' (default: Stadt München)")
     parser.add_argument("--out", type=Path, default=ROUTING.parent / ".local/rating-report")
-    parser.add_argument("--sidepaths-only", action="store_true",
-                        help="write only cycling_sidepaths.lua (routing build)")
+    parser.add_argument("--context-only", action="store_true",
+                        help="write only cycling_context.lua (routing build)")
     parser.add_argument("--no-geojson", action="store_true")
+    parser.add_argument("--v20", type=Path,
+                        help="MunichWays V20 GeoJSON: adds ist_situation to the GeoJSON")
     parser.add_argument("--distance", type=float, default=20.0,
                         help="max. distance path to main-road centre line in m")
+    parser.add_argument("--minor-distance", type=float, default=15.0,
+                        help="max. distance path to minor-street centre line in m")
     parser.add_argument("--angle", type=float, default=25.0, help="max. angle in degrees")
     parser.add_argument("--share", type=float, default=0.6,
-                        help="share of the path length beside a main road")
-    parser.add_argument("--top", type=int, default=40)
+                        help="share of the path length beside the road")
+    parser.add_argument("--tram-distance", type=float, default=4.0,
+                        help="max. distance tram line to carriageway centre line in m")
+    parser.add_argument("--tram-share", type=float, default=0.5,
+                        help="share of the carriageway length with tram rails")
+    parser.add_argument("--top", type=int, default=20, help="ways per colour pair")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # report lines contain ≤ and ↔
 
     bbox = None if args.bbox == "all" else tuple(float(v) for v in args.bbox.split(","))
     # The road pass reaches a bit beyond the area, so paths at its edge find their road.
     road_bbox = bbox and (bbox[0] - 0.003, bbox[1] - 0.002, bbox[2] + 0.003, bbox[3] + 0.002)
-    finder = SidepathFinder(args.distance, args.angle, args.share)
-    WayReader(road_bbox, MAIN_ROADS.__contains__, finder.add_road).apply_file(
-        str(args.pbf), locations=True, idx="flex_mem")
+    finders = (ParallelFinder(args.distance, args.angle, args.share),
+               ParallelFinder(args.minor_distance, args.angle, args.share),
+               ParallelFinder(args.tram_distance, args.angle, args.tram_share))
+    network = Network(road_bbox, finders, with_context=not args.context_only)
+    network.apply_file(str(args.pbf), locations=True, idx="flex_mem")
 
-    report = Report(finder, with_features=not (args.no_geojson or args.sidepaths_only))
-    if args.sidepaths_only:
-        reader = WayReader(bbox, PATHS.__contains__, report.sidepath_only)
+    v20 = load_v20(args.v20) if args.v20 and not args.context_only else {}
+    report = Report(finders, network, not (args.no_geojson or args.context_only), v20)
+    if args.context_only:
+        reader = WayReader(bbox, (PATHS | CARRIAGEWAYS).__contains__, report.context_only)
     else:
         reader = WayReader(bbox, lambda _h: True, report.way)
     reader.apply_file(str(args.pbf), locations=True, idx="flex_mem")
 
     args.out.mkdir(parents=True, exist_ok=True)
-    report.write_sidepaths(args.out)
-    print(f"{len(report.sidepath_ids)} Begleitwege -> {args.out / 'cycling_sidepaths.lua'}")
-    if not args.sidepaths_only:
-        print("\n".join(report.write(args.out, bbox, args)[:8]))
+    report.write_context(args.out)
+    print(f"{len(report.flags)} Wege mit Kontext -> {args.out / 'cycling_context.lua'}")
+    if not args.context_only:
+        print("\n".join(report.write(args.out, bbox, args)[:12]))
 
 
 if __name__ == "__main__":

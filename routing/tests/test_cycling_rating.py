@@ -47,6 +47,31 @@ class CyclingRatingTest(unittest.TestCase):
                 with self.subTest(highway=highway, surface=surface):
                     self.assertNotEqual(0, self.rate(tags).rating)
 
+    def test_context_flags_from_the_build(self):
+        expected = {
+            None: {},
+            "": {"tram": False, "bus_route": False},
+            "M": {"sidepath": "major", "tram": False, "bus_route": False},
+            "m": {"sidepath": "minor", "tram": False, "bus_route": False},
+            "Mm": {"sidepath": "major", "tram": False, "bus_route": False},
+            "TB": {"tram": True, "bus_route": True},
+        }
+        for flags, options in expected.items():
+            with self.subTest(flags=flags):
+                table = self.module.context_options(flags)
+                self.assertEqual(options, dict(table.items()))
+
+    def test_reason_lists_base_and_steps(self):
+        result = self.rate(
+            {"highway": "path", "segregated": "yes", "oneway": "yes",
+             "cycleway:width": "2.5", "smoothness": "excellent"}, {"sidepath": "major"})
+        self.assertEqual(
+            "sidepath of main road -1 | smoothness=excellent +1 | cycleway:width=2.5 +1",
+            result.reason)
+        result = self.rate({"highway": "cycleway", "smoothness": "bad"}, {"sidepath": "major"})
+        self.assertEqual(
+            "sidepath of main road -1 | smoothness=bad -2 | sidepath at least red", result.reason)
+
     def test_class_bicycle_mapping_matches_tile_colours(self):
         expected = {"-3": -2, "-2": -2, "-1": -1, "1": 1, "2": 2, "3": 2,
                     "0": None, "x": None, "1.5": None, "4": None}

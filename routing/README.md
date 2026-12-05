@@ -68,6 +68,50 @@ oneway protection and the original Gerner Straße. Regenerate that fixture with
 It also checks the original Ludwigsbrücke and Golo-Mann-Weg OSM geometries;
 see [fixture provenance](tests/fixtures/README.md#cycleway-attribute-examples).
 
+## Cycling rating (Universalformel, #57)
+
+`cycling_rating.lua` rates one way as -2/-1/1/2 (black, red, yellow, green) or
+no colour. It uses `class:bicycle` when present, otherwise the MunichWays
+Universalformel from highway class, surface/smoothness, cycling space on main
+roads and width. Sidepaths are rated like their main road. The module only
+reads tags, so the routing profile, a later tile build and the Python tests run
+the same code. Cases: `tests/cycling-rating-cases.json`, run with
+`python routing/tests/test_cycling_rating.py` (`lupa==2.6`).
+
+**Comparison report.** `rating_report.py` rates an area twice, from
+`class:bicycle` and by formula only, and writes a km confusion matrix,
+agreement per rule branch, the largest mismatches and `compare.geojson` (both
+values per way, for QGIS/uMap/geojson.io) to `.local/rating-report/`. The
+default area is the city of Munich, where `class:bicycle` is nearly complete:
+
+```shell
+pip install lupa==2.6 osmium==3.7.0
+python routing/rating_report.py oberbayern-latest.osm.pbf
+python routing/rating_report.py map.osm.pbf --bbox 11.5,48.1,11.6,48.2
+```
+
+Sidepaths are rarely tagged (`is_sidepath`), so the report finds them
+geometrically: a path counts as sidepath when a trunk..tertiary road runs
+parallel within 20 m over at least 60 % of its length (`--distance`,
+`--angle`, `--share`).
+
+**Test profiles.** The build argument `RADLNAVI_CLASS_BICYCLE` selects the
+rating source of the routing weight. Production leaves it empty:
+
+| Value | Weight factor |
+|---|---|
+| empty or `use` | `class:bicycle` as before (-3 → 0 … 3 → 1.2), untagged 0.55 |
+| `ignore` | 0.55 for every way: routing without any rating |
+| `formula` | Universalformel instead of `class:bicycle`: -2 → 0.25, -1 → 0.45, 1 → 0.8, 2 → 1, no colour 0.55 |
+
+With `formula` the build first runs `rating_report.py --sidepaths-only` on the
+map and passes the sidepath ids as `cycling_sidepaths.lua`, which takes about
+2 minutes for Oberbayern. Any other value stops the build. For a comparison
+service in Cloud Build, pass `_CLASS_BICYCLE=formula` (or `ignore`) together
+with its own `_ROUTING_SERVICE`. The setting affects Standard, Direct and
+Discovery alike, because Direct and Discovery build on `bike.lua`, but only the Standard
+pipeline passes it today.
+
 ## Seasonal bicycle access
 
 Node tags apply only within the element's `start_date`/`end_date` lifetime

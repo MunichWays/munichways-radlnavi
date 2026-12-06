@@ -68,6 +68,11 @@ starts of test services and of the API at night and at 05:00, `/warmup` calls,
 and long Bavaria routes (10–25 s). It stays visible under Monitoring > Alerting.
 Outages are mailed by the scheduled route check and the 5xx policies.
 
+On 2026-12-06 a mail alert was added for the public rating tiles bucket
+`gs://munichways-radlnavi-prod-tiles`: more than 5 GB sent in 24 hours
+(first day of app and web use: 0.4 GB). The bucket and its CORS are open, so
+other sites or apps could use the tiles at our egress cost (~0.12 USD/GB).
+
 Previously, uptime checks called the standard API `/health` every 300 seconds and
 a standard OSRM route every 900 seconds. On 2026-11-07 these were replaced with
 three Scheduler HTTP jobs (`radlnavi-route-check-standard`, `-direct`, `-discovery`):

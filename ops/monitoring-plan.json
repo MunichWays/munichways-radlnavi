@@ -404,6 +404,39 @@
         "mimeType": "text/markdown",
         "content": "Betroffenen Dienst und Revision im Monitoring pruefen, dann Fehlerlogs und Traffic vergleichen. Bei Speicherproblemen nach 'Memory limit' suchen. Vor Ressourcenanpassung Parallelitaet und Kosten pruefen. Keine automatische Skalierungs- oder Speicheranpassung."
       }
+    },
+    {
+      "displayName": "RadNavi - Kachel-Traffic ueber 5 GB pro Tag",
+      "combiner": "OR",
+      "enabled": true,
+      "conditions": [
+        {
+          "displayName": "Kachel-Bucket: mehr als 5 GB in 24 Stunden",
+          "conditionThreshold": {
+            "filter": "resource.type=\"gcs_bucket\" AND resource.labels.bucket_name=\"munichways-radlnavi-prod-tiles\" AND metric.type=\"storage.googleapis.com/network/sent_bytes_count\"",
+            "aggregations": [
+              {
+                "alignmentPeriod": "86400s",
+                "perSeriesAligner": "ALIGN_SUM",
+                "crossSeriesReducer": "REDUCE_SUM"
+              }
+            ],
+            "comparison": "COMPARISON_GT",
+            "thresholdValue": 5368709120,
+            "duration": "0s",
+            "trigger": {
+              "count": 1
+            }
+          }
+        }
+      ],
+      "alertStrategy": {
+        "autoClose": "86400s"
+      },
+      "documentation": {
+        "mimeType": "text/markdown",
+        "content": "Ungewoehnlich viel Download aus gs://munichways-radlnavi-prod-tiles (Bewertungskarte). Pruefen, ob eine fremde Webseite oder App die Kacheln nutzt (Abrufe, Herkunft). Gegenmassnahmen: CORS auf eigene Seiten beschraenken, Datei unter neuen Pfad legen."
+      }
     }
   ]
 }

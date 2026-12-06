@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import random
 import sqlite3
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -416,6 +417,95 @@ class SegmentAnalysisTest(unittest.TestCase):
                 },
             )
             self.assertEqual(6000, result["analysis"]["totalDistance"])
+
+    def ratings(self, *rows):
+        """The map's way ratings (#321): (way id, rating, rated by formula)."""
+        ratings = sqlite3.connect(":memory:")
+        self.addCleanup(ratings.close)
+        ratings.execute(
+            "CREATE TABLE way_rating (id INTEGER PRIMARY KEY, rating INTEGER, formula INTEGER)"
+        )
+        ratings.executemany("INSERT INTO way_rating VALUES (?, ?, ?)", rows)
+        store = patch.object(app, "rating_store", ratings)
+        store.start()
+        self.addCleanup(store.stop)
+
+    def test_comfort_index_uses_the_map_rating_where_class_bicycle_is_missing(self):
+        # Mixed route as in #321: class:bicycle on a quarter, formula elsewhere.
+        self.way(10, [1, 2], rating="2")
+        self.way(20, [2, 3, 4, 5], rating=None)
+        self.ratings((10, 2, 0), (20, 1, 1))
+        result = self.analyze([1, 2, 3, 4, 5])
+        comfort = result["comfort"]
+        self.assertEqual(100, comfort["coverage"])
+        self.assertTrue(comfort["sufficientCoverage"])
+        # 100 m green, 300 m yellow: (100 + 3 * 70) / 4 = 77.5.
+        self.assertEqual(78, comfort["index"])
+        self.assertEqual({"osm": 25, "formula": 75, "none": 0}, comfort["sources"])
+        self.assertEqual(25, comfort["distribution"]["green"])
+        self.assertEqual(75, comfort["distribution"]["yellow"])
+        # The Untergrund tab still shows the class:bicycle values themselves.
+        self.assertEqual(
+            {"2": 100, "unknown": 300},
+            {k: v.distance for k, v in result["tag_distribution"]["class:bicycle"].items()},
+        )
+
+    def test_ways_without_map_rating_fall_back_to_class_bicycle_or_stay_unrated(self):
+        self.way(10, [1, 2], rating="-1")
+        self.way(20, [2, 3], rating=None)
+        self.way(30, [3, 4], rating=None)
+        self.ratings((30, -2, 1))
+        comfort = self.analyze([1, 2, 3, 4])["comfort"]
+        self.assertEqual(67, comfort["coverage"])
+        self.assertIsNone(comfort["index"])
+        # Thirds; the largest-remainder rounding gives the first one 34.
+        self.assertEqual({"osm": 34, "formula": 33, "none": 33}, comfort["sources"])
+        self.assertEqual(67, comfort["distribution"]["red"] + comfort["distribution"]["black"])
+        self.assertEqual(33, comfort["distribution"]["unrated"])
+
+    def test_without_way_ratings_class_bicycle_only_as_before(self):
+        self.way(10, [1, 2], rating="2")
+        self.way(20, [2, 3, 4, 5], rating=None)
+        with patch.object(app, "rating_store", None):
+            comfort = self.analyze([1, 2, 3, 4, 5])["comfort"]
+        self.assertEqual(25, comfort["coverage"])
+        self.assertIsNone(comfort["index"])
+        self.assertEqual({"osm": 25, "formula": 0, "none": 75}, comfort["sources"])
+
+    def test_broken_way_ratings_do_not_break_the_analysis(self):
+        self.way(10, [1, 2], rating="2")
+        broken = sqlite3.connect(":memory:")
+        self.addCleanup(broken.close)
+        with patch.object(app, "rating_store", broken), self.assertLogs(app.logger, "ERROR"):
+            comfort = self.analyze([1, 2])["comfort"]
+        self.assertEqual(100, comfort["index"])
+
+
+class RatingStoreTest(unittest.TestCase):
+    def test_missing_file_means_class_bicycle_only(self):
+        with patch.object(app, "RATING_WAYS_PATH", "/does/not/exist.sqlite"):
+            self.assertIsNone(app.get_rating_store())
+
+    def test_reads_the_export_of_rating_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ways.sqlite"
+            con = sqlite3.connect(path)
+            con.executescript(
+                "CREATE TABLE way_rating (id INTEGER PRIMARY KEY, rating INTEGER NOT NULL, "
+                "formula INTEGER NOT NULL) WITHOUT ROWID;"
+                "INSERT INTO way_rating VALUES (7, -1, 1);"
+                "CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);"
+                "INSERT INTO meta VALUES ('rules_version', '3');"
+            )
+            con.commit()
+            con.close()
+            with patch.object(app, "RATING_WAYS_PATH", str(path)):
+                store = app.get_rating_store()
+            try:
+                with patch.object(app, "rating_store", store):
+                    self.assertEqual({7: (-1, True)}, app.way_ratings({7, 8}))
+            finally:
+                store.close()
 
 
 class AnalysisContextTest(unittest.TestCase):

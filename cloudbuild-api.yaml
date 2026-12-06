@@ -19,6 +19,8 @@ substitutions:
   # gen2 reads the lazily loaded geo.db much faster (Bayern: 6-13 s instead
   # of ~21 s for a new area); same price.
   _API_EXECUTION_ENV: gen1
+  # #321: way ratings of the rating map (cloudbuild-tiles.yaml) for the comfort index.
+  _TILES_NAME: cycling-rating
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -54,9 +56,21 @@ steps:
         sh ops/map_region.sh '${_MAP_REGION}' > /workspace/geo-region
         cat /workspace/geo-source /workspace/map-source
 
+  # Without the file (no map build yet) the API rates with class:bicycle only.
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:591.0.0
+    id: fetch-way-ratings
+    waitFor: [checkout-source]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        gcloud storage cp 'gs://$PROJECT_ID-tiles/${_TILES_NAME}-ways.sqlite' \
+          /workspace/source/backend/ratings/cycling-rating-ways.sqlite \
+          || echo 'No ${_TILES_NAME}-ways.sqlite: comfort index from class:bicycle only.'
+
   - name: gcr.io/cloud-builders/docker
     id: build-api
-    waitFor: [resolve-geo]
+    waitFor: [resolve-geo, fetch-way-ratings]
     dir: source
     entrypoint: bash
     args:

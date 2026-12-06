@@ -2,7 +2,8 @@ const {createProxyMiddleware} = require("http-proxy-middleware");
 const fs = require('fs');
 const path = require('path');
 
-const API_URL = "https://munichways-radlnavi-api-melvpv5saa-ey.a.run.app";
+// RADLNAVI_API=http://localhost:8000 uses a locally started backend instead.
+const API_URL = process.env.RADLNAVI_API || "https://munichways-radlnavi-api-melvpv5saa-ey.a.run.app";
 const FRONTEND_URL = "https://radlnavi.munichways.de";
 
 module.exports = function setupProxy(app) {

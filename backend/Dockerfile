@@ -64,6 +64,9 @@ RUN sha256sum --check --status /opt/app/deps.sha256 || poetry install
 
 RUN test -s /opt/app/geo/geo.db && cat /opt/app/geo/geo-source.txt
 
+# #321: way ratings (cloudbuild-api.yaml fetches them; locally only the README).
+COPY ratings/ /opt/app/ratings/
+
 COPY src/app.py src/route_analysis.py src/cycling_attributes.py src/direct_proxy.py src/endpoint_access.py src/endpoint_routes.py src/shared_routes.py src/big_junctions.py src/junction_sequences.py src/big_junctions.json src/__init__.py /opt/app/src/
 
 # Validate the actual packaged catalog, including optional sequence imports.

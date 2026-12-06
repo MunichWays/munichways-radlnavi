@@ -12,6 +12,8 @@ class:bicycle and once by formula only, and writes to --out
   cycling_context.lua             build context per way id for the formula
   cycling-rating.geojsonl         --tiles only: every coloured way for the map
                                   layer (tippecanoe input), see routing/README.md
+  cycling-rating-ways.sqlite      --tiles only: rating and source per way id, for
+                                  the comfort index of the API (#321)
 
 The rule module sees one way at a time, so this script adds what only the
 surroundings show, as flags for cycling_rating.context_options:
@@ -42,6 +44,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sqlite3
 import sys
 
 import osmium
@@ -309,6 +312,8 @@ class Report:
         self.sidepaths = None                   # --tiles: finder over rated sidepaths
         # --tiles, per written way: rating, first and last node, length in m
         self.tile_ends = (array("b"), array("q"), array("q"), array("f"))
+        # --tiles, per written way: id and 1 if the formula rated it (else class:bicycle)
+        self.way_ratings = (array("q"), array("b"))
 
     def context(self, way_id, tags, pts):
         """Context flags of one way and the road beside a sidepath."""
@@ -504,6 +509,8 @@ class Report:
         self.found[f"{COLOUR[rating]} ({source})"] += meters
         for column, value in zip(self.tile_ends, (rating, refs[0], refs[-1], meters)):
             column.append(value)
+        self.way_ratings[0].append(way_id)
+        self.way_ratings[1].append(source == "formel")
         # reason: base and steps of the rating ('path 2 | surface=gravel -1'),
         # explained in the RadlNavi details (frontend/src/ratingReason.ts).
         feature = {"type": "Feature",
@@ -514,6 +521,23 @@ class Report:
             feature["id"] = way_id
         self.tiles.write(json.dumps(feature, separators=(",", ":")) + "\n")
         return rating
+
+    def write_way_ratings(self, path, meta):
+        """Rating and source of every coloured way (#321): the API rates the
+        ways of a route with it, as the map shows them."""
+        path.unlink(missing_ok=True)
+        ids, formula = self.way_ratings
+        con = sqlite3.connect(path)
+        with con:
+            con.execute("CREATE TABLE way_rating (id INTEGER PRIMARY KEY, rating INTEGER NOT NULL, "
+                        "formula INTEGER NOT NULL) WITHOUT ROWID")
+            con.executemany("INSERT OR IGNORE INTO way_rating VALUES (?, ?, ?)",
+                            zip(ids, self.tile_ends[0], formula))
+            con.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
+            con.executemany("INSERT INTO meta VALUES (?, ?)",
+                            [(key, str(value)) for key, value in meta.items() if key != "km"])
+        con.execute("VACUUM")
+        con.close()
 
     def write_context(self, out):
         stale = out / "cycling_sidepaths.lua"
@@ -680,6 +704,7 @@ def main():
                 "km": {name: round(meters / 1000) for name, meters in sorted(report.found.items())}}
         (args.out / "cycling-rating.json").write_text(
             json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        report.write_way_ratings(args.out / "cycling-rating-ways.sqlite", meta)
         print(f"Karte -> {tiles}")
         print(json.dumps(meta, ensure_ascii=False, indent=1))
         return

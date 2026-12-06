@@ -43,10 +43,12 @@ Configured on 2026-11-04 in `munichways-radlnavi-prod`.
   APIs since 2026-11-07), >5 HTTP 5xx per service in 5 minutes.
 - Alerts notify `thomas.haeusler@munichways.de`. The two legacy uptime checks
   were replaced by daytime Scheduler route checks on 2026-11-07 (see below).
-- Budget requested: EUR 20/calendar month, project only; thresholds 50%, 80%,
-  100% actual and 100% forecast. NOT CREATED: Budget API list/create returns HTTP 403.
-  An administrator with billing.budgets permissions must configure it.
-  Budget notifications are not a spending cap.
+- Budget "RadlNavi monatlich": EUR 30/calendar month on the billing account,
+  with mail alerts (set up by the billing administrator; the Budget API returns
+  HTTP 403 for the deploy login, so it is not managed here). Budget
+  notifications are not a spending cap. December 2026 reached about EUR 25 by
+  the 6th, about EUR 10 of it from the many builds on 2026-12-04: run only the
+  builds that are needed.
 
 Reproduce: `python ops/configure_monitoring.py` writes the JSON plan without cloud
 changes. `python ops/configure_monitoring.py --apply` uses the current gcloud login
@@ -67,6 +69,11 @@ week before, it opened 81 incidents (~160 mails) without a real outage: cold
 starts of test services and of the API at night and at 05:00, `/warmup` calls,
 and long Bavaria routes (10–25 s). It stays visible under Monitoring > Alerting.
 Outages are mailed by the scheduled route check and the 5xx policies.
+
+On 2026-12-06 a mail alert was added for the public rating tiles bucket
+`gs://munichways-radlnavi-prod-tiles`: more than 5 GB sent in 24 hours
+(first day of app and web use: 0.4 GB). The bucket and its CORS are open, so
+other sites or apps could use the tiles at our egress cost (~0.12 USD/GB).
 
 Previously, uptime checks called the standard API `/health` every 300 seconds and
 a standard OSRM route every 900 seconds. On 2026-11-07 these were replaced with

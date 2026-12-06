@@ -133,6 +133,11 @@ analysis error. Each entry in `routes` receives a `comfort` object:
     "yellow": 18,
     "green": 68,
     "unrated": 5
+  },
+  "sources": {
+    "osm": 20,
+    "formula": 75,
+    "none": 5
   }
 }
 ```
@@ -141,6 +146,13 @@ analysis error. Each entry in `routes` receives a `comfort` object:
 70 percent of the analyzed route is rated. `coverage` and all values in
 `distribution` are integer percentages; the distribution always sums to 100.
 Unknown `class:bicycle` values are included in `unrated`.
+
+Each way is rated as the rating map shows it (#321): `class:bicycle` where set,
+otherwise the MunichWays formula. `sources` gives the share of the route per
+source in percent (`osm`, `formula`, `none` = not rated). The API image carries
+the ratings per way from the tiles build (`cycling-rating-ways.sqlite`, see
+[backend/ratings](./backend/ratings/README.md)); without that file it rates
+with `class:bicycle` only, as before.
 
 The option is explicitly opt-in: requests without `comfort=true` remain an
 unchanged OSRM proxy without comfort-analysis overhead. If optional comfort
@@ -207,7 +219,8 @@ Each map region (`oberbayern`, `bayern`; Geofabrik paths in
 
 The rating map (#57, [cloudbuild-tiles.yaml](./cloudbuild-tiles.yaml)) is no
 image: built from `map-<region>`, it goes as `cycling-rating.pmtiles` and
-`cycling-rating.json` (rules version, OSM timestamp, km per colour) to the
+`cycling-rating.json` (rules version, OSM timestamp, km per colour) plus
+`cycling-rating-ways.sqlite` (rating per way id for the comfort index, #321) to the
 public bucket `gs://munichways-radlnavi-prod-tiles`, test targets as
 `cycling-rating-<suffix>.*`. The frontend reads it from
 `https://storage.googleapis.com/munichways-radlnavi-prod-tiles/cycling-rating.pmtiles`

@@ -422,6 +422,8 @@ test('outside the routing area: no route, context menu only explains the colouri
     open(52.52, 13.405);
     expect(await screen.findByText('Außerhalb Bayerns: keine Route und keine Wegdetails.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('href', '/formel/#ausserhalb');
+    // Same site with opener: the page's back link returns to this tab and its route.
+    expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('rel', 'opener');
     expect(screen.queryByText('Route von hier')).not.toBeInTheDocument();
     expect(screen.queryByText('Zur App wechseln')).not.toBeInTheDocument(); // desktop
     open(48.137, 11.575);

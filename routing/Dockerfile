@@ -50,7 +50,7 @@ RUN apt-get update && \
 COPY cycling_rating.lua rating_report.py /build/
 RUN --mount=type=bind,from=map,source=/data,target=/map \
     python /build/rating_report.py /map/map.osm.pbf --bbox all --tiles --out /work && \
-    mkdir /out && mv /work/cycling-rating.json /out/ && \
+    mkdir /out && mv /work/cycling-rating.json /work/cycling-rating-ways.sqlite /out/ && \
     /tippecanoe/tippecanoe -q -o /out/cycling-rating.pmtiles -l cycling_rating -Z10 -z14 \
       -n "MunichWays Radbewertung" --attribution "© OpenStreetMap contributors, MunichWays" \
       --maximum-tile-bytes=1048576 --drop-densest-as-needed /work/cycling-rating.geojsonl && \

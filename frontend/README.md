@@ -67,6 +67,8 @@ Snapshot lokal eingelesen werden. Erzeugte Dateien liegen unter
 `public/street-details/` und werden nicht eingecheckt. Der Docker-Build erstellt
 sie in einer eigenen Stage. Ohne lokale Daten verwendet `npm start` den
 Produktionsproxy; dafür muss diese Version bereits veröffentlicht sein.
+Mit `$env:RADLNAVI_API='http://localhost:8000'` vor `npm start` gehen die
+API-Anfragen an ein lokal gestartetes Backend statt an die Produktion.
 
 Automatisierte Prüfungen:
 

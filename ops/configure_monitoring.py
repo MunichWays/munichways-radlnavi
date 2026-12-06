@@ -15,6 +15,9 @@ ROOT = f"projects/{PROJECT}"
 FILTER = 'resource.type="cloud_run_revision" AND resource.labels.service_name=starts_with("munichways-radlnavi-")'
 LATENCY_POLICY = "RadNavi - Antwortzeit p95 nach Dienst"
 LEGACY_LATENCY_POLICY = "RadNavi - Antwortzeit p95 ueber 10 Sekunden"
+TILES_BUCKET = f"{PROJECT}-tiles"
+TILES_POLICY = "RadNavi - Kachel-Traffic ueber 5 GB pro Tag"
+TILES_DAILY_BYTES = 5 * 1024 ** 3
 ALTERNATIVE_SERVICES = ('("munichways-radlnavi-direct-api", '
                         '"munichways-radlnavi-discovery-api")')
 # Test targets scale to zero; their cold starts are expected and not alerted.
@@ -94,6 +97,21 @@ def plan():
     )
     alternatives["conditionThreshold"]["thresholdValue"] = 30000
     latency["conditions"].append(alternatives)
+    # Public rating tiles (#57): anyone may load them, we pay the egress
+    # (~0.12 USD/GB). Normal use is well below 1 GB a day; a mail at 5 GB.
+    tiles = {"filter": f'resource.type="gcs_bucket" AND resource.labels.bucket_name="{TILES_BUCKET}" '
+                       'AND metric.type="storage.googleapis.com/network/sent_bytes_count"',
+             "aggregations": [{"alignmentPeriod": "86400s", "perSeriesAligner": "ALIGN_SUM",
+                               "crossSeriesReducer": "REDUCE_SUM"}]}
+    policies.append({"displayName": TILES_POLICY, "combiner": "OR", "enabled": True,
+        "conditions": [{"displayName": "Kachel-Bucket: mehr als 5 GB in 24 Stunden", "conditionThreshold": {
+            **tiles, "comparison": "COMPARISON_GT", "thresholdValue": TILES_DAILY_BYTES,
+            "duration": "0s", "trigger": {"count": 1}}}],
+        "alertStrategy": {"autoClose": "86400s"},
+        "documentation": {"mimeType": "text/markdown", "content":
+            f"Ungewoehnlich viel Download aus gs://{TILES_BUCKET} (Bewertungskarte). Pruefen, ob eine "
+            "fremde Webseite oder App die Kacheln nutzt (Abrufe, Herkunft). Gegenmassnahmen: CORS auf "
+            "eigene Seiten beschraenken, Datei unter neuen Pfad legen."}})
     return dashboard, policies
 
 

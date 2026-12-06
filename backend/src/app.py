@@ -101,6 +101,23 @@ def get_geo_store() -> sqlite3.Connection:
 
 
 geo_store: Optional[sqlite3.Connection] = None
+# #321: rating and source of every coloured way, from the weekly map build
+# (routing/rating_report.py --tiles), as the RadlNavi map shows them. Without
+# the file the comfort index uses class:bicycle only, as before.
+RATING_WAYS_PATH = os.environ.get(
+    "CYCLING_RATING_WAYS", os.path.join(script_dir, "../ratings/cycling-rating-ways.sqlite"))
+rating_store: Optional[sqlite3.Connection] = None
+
+
+def get_rating_store() -> Optional[sqlite3.Connection]:
+    if not os.path.exists(RATING_WAYS_PATH):
+        logger.info("No way ratings at %s: comfort index from class:bicycle only", RATING_WAYS_PATH)
+        return None
+    db_con = sqlite3.connect(f"file:{RATING_WAYS_PATH}?mode=ro&nolock=1", uri=True,
+                             check_same_thread=False)
+    meta = dict(db_con.execute("SELECT key, value FROM meta"))
+    logger.info("Way ratings: rules %s, OSM %s", meta.get("rules_version"), meta.get("osm_timestamp"))
+    return db_con
 OSRM_BACKEND_URL = os.environ["OSRM_BACKEND_URL"]
 OSRM_AUTH_AUDIENCE = os.environ.get("OSRM_AUTH_AUDIENCE")
 ROUTING_VARIANT = os.environ.get("ROUTING_VARIANT", "standard")
@@ -163,10 +180,16 @@ origins = [
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global geo_store, direct_proxy, discovery_proxy
+    global geo_store, rating_store, direct_proxy, discovery_proxy
     if ROUTING_VARIANT not in ("standard", "direct", "discovery"):
         raise ValueError("ROUTING_VARIANT must be standard, direct or discovery")
     geo_store = get_geo_store()
+    try:
+        rating_store = get_rating_store()
+    except sqlite3.Error:
+        # Optional data: a broken file must never stop the API.
+        logger.exception("Way ratings unavailable: comfort index from class:bicycle only")
+        rating_store = None
     if ROUTING_VARIANT == "standard" and DIRECT_API_URL:
         direct_proxy = DirectRouteProxy(DIRECT_API_URL, direct_auth_headers,
                                         timeout=ROUTING_TIMEOUT_SECONDS + 15)
@@ -187,6 +210,9 @@ async def lifespan(_: FastAPI):
             discovery_proxy = None
         geo_store.close()
         geo_store = None
+        if rating_store is not None:
+            rating_store.close()
+            rating_store = None
 
 
 app = FastAPI(lifespan=lifespan)
@@ -754,6 +780,56 @@ COMFORT_CLASSES = {
 }
 
 
+# Share of the route by where its colour comes from (#321).
+RATING_SOURCES = ("osm", "formula", "none")
+
+
+def way_ratings(way_ids) -> dict[int, tuple[int, bool]]:
+    """Way id -> (rating, rated by the formula) for the ways that have one."""
+    store = rating_store
+    if store is None or not way_ids:
+        return {}
+    result = {}
+    try:
+        for batch in lookup_batches(store, sorted(way_ids)):
+            result.update(
+                (row[0], (row[1], bool(row[2])))
+                for row in store.execute(
+                    f"SELECT id, rating, formula FROM way_rating WHERE id IN ({','.join('?' * len(batch))})",
+                    batch,
+                )
+            )
+    except sqlite3.Error:
+        logger.exception("Way rating lookup failed: comfort index from class:bicycle only")
+        return {}
+    return result
+
+
+def segment_rating(segment, ratings) -> tuple[str, str]:
+    """Comfort class key (as class:bicycle) and source of one segment: the
+    map's rating of its way, else its class:bicycle, else unrated."""
+    rated = ratings.get(segment.way_id) if segment.way_id is not None else None
+    if rated is not None:
+        return str(rated[0]), "formula" if rated[1] else "osm"
+    value = segment.tag_value("class:bicycle")
+    if value in COMFORT_CLASSES:
+        return value, "osm"
+    return value, "none"
+
+
+def percentages(distances: dict[str, float]) -> dict[str, int]:
+    """Whole percentages that add up to 100 (largest remainders)."""
+    total = sum(distances.values())
+    if total <= 0:
+        return {key: 0 for key in distances}
+    exact = {key: value / total * 100 for key, value in distances.items()}
+    result = {key: floor(value) for key, value in exact.items()}
+    remainder = 100 - sum(result.values())
+    for key in sorted(exact, key=lambda key: exact[key] - result[key], reverse=True)[:remainder]:
+        result[key] += 1
+    return result
+
+
 def calculate_comfort_index(class_distribution: dict[str, TagInfo]) -> dict:
     """Aggregate an existing class:bicycle distribution without further I/O."""
     distances = {category: 0.0 for category in (*COMFORT_SCORES, "unrated")}
@@ -769,24 +845,7 @@ def calculate_comfort_index(class_distribution: dict[str, TagInfo]) -> dict:
     )
     index = int(weighted_score / rated_distance + 0.5) if rated_distance > 0 else None
 
-    distribution = {category: 0 for category in distances}
-    if total_distance > 0:
-        exact_percentages = {
-            category: category_distance / total_distance * 100
-            for category, category_distance in distances.items()
-        }
-        distribution = {
-            category: floor(percentage)
-            for category, percentage in exact_percentages.items()
-        }
-        remainder = 100 - sum(distribution.values())
-        largest_fractions = sorted(
-            exact_percentages,
-            key=lambda category: exact_percentages[category] - distribution[category],
-            reverse=True,
-        )
-        for category in largest_fractions[:remainder]:
-            distribution[category] += 1
+    distribution = percentages(distances)
 
     return {
         "index": index if coverage_ratio >= MIN_COMFORT_COVERAGE else None,
@@ -914,6 +973,9 @@ def retrieve_route_segments(legs):
 def analyze_route(legs: list[AnalysisLeg], *, details: bool = False):
     segments = retrieve_route_segments(legs)
     distributions = {tag: defaultdict(TagInfo) for tag in INTERESTING_TAGS}
+    ratings = way_ratings({s.way_id for s in segments if s.way_id is not None})
+    rated = defaultdict(TagInfo)
+    sources = {source: 0.0 for source in RATING_SOURCES}
     previous = None
     geometry = None
     seen_ways = set()
@@ -925,6 +987,9 @@ def analyze_route(legs: list[AnalysisLeg], *, details: bool = False):
             distributions[tag][
                 segment.tag_value(tag)
             ].distance += segment.distance
+        rating, source = segment_rating(segment, ratings)
+        rated[rating].distance += segment.distance
+        sources[source] += segment.distance
         if details and segment.coordinates is not None:
             # Merge only consecutive occurrences of the same way within a leg.
             # Returning to a way after a detour must start a new LineString.
@@ -954,7 +1019,8 @@ def analyze_route(legs: list[AnalysisLeg], *, details: bool = False):
             geometry = None
         previous = segment
     metadata = analysis_metadata(legs, segments)
-    comfort = calculate_comfort_index(distributions["class:bicycle"])
+    comfort = calculate_comfort_index(rated)
+    comfort["sources"] = percentages(sources)
     if not metadata["distanceComplete"]:
         # An absent node without an OSRM distance has unknown length. Do not
         # turn coverage of the remaining fragments into coverage of the route.

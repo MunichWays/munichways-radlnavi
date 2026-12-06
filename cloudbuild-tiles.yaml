@@ -2,7 +2,8 @@
 # green/yellow/red/black, class:bicycle where set, else the Universalformel)
 # from the shared map image map-<region> (cloudbuild-map.yaml), so it has the
 # same OSM snapshot as routing and geo database, and uploads it with
-# cycling-rating.json to the public bucket gs://<project>-tiles
+# cycling-rating.json and cycling-rating-ways.sqlite (#321, rating per way for
+# the API's comfort index) to the public bucket gs://<project>-tiles
 # (ops/setup_tiles_bucket.sh). Test targets write <name>-<suffix>.* instead.
 substitutions:
   _REGION: europe-west3
@@ -59,6 +60,10 @@ steps:
         bucket='gs://$PROJECT_ID-tiles'
         gcloud storage cp --cache-control='public, max-age=3600' \
           /workspace/tiles/cycling-rating.pmtiles "$${bucket}/${_TILES_NAME}.pmtiles"
+        # #321: rating per way id for the comfort index; the next backend
+        # release (cloudbuild-api.yaml) copies it into the API image.
+        gcloud storage cp --cache-control='no-cache' \
+          /workspace/tiles/cycling-rating-ways.sqlite "$${bucket}/${_TILES_NAME}-ways.sqlite"
         gcloud storage cp --cache-control='no-cache' \
           /workspace/tiles/cycling-rating.json "$${bucket}/${_TILES_NAME}.json"
 

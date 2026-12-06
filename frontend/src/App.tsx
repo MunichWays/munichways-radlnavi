@@ -41,7 +41,8 @@ import { useMapBackground } from './mapBackground';
 import { readMapView, rememberMapView } from './mapView';
 import { loadRoutingArea, RoutingArea } from './routingArea';
 import { appLink, mobilePlatform } from './appLink';
-import { FORMULA_PAGE } from './ratingReason';
+import { FORMULA_LINK, FORMULA_PAGE } from './ratingReason';
+import { ComfortSources, comfortSourceParts } from './comfortSources';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
@@ -125,6 +126,7 @@ interface ComfortInfo {
   coverage: number;
   sufficientCoverage: boolean;
   distribution: Record<string, number>;
+  sources?: ComfortSources;
 }
 
 function shortVersion(version: string): string {
@@ -907,6 +909,7 @@ function App() {
       ...category,
       percentage: comfortInfo.distribution[category.key] || 0,
     }));
+    const sourceParts = comfortSourceParts(comfortInfo.sources);
 
     comfortElement = <div className="comfort-index">
       <div className="comfort-index-heading">
@@ -941,6 +944,15 @@ function App() {
           rel="noreferrer"
         >{t('comfort.explanation')}</Link>
       </small>
+      {sourceParts.length > 0 && <small>
+        {t('comfort.sources')}:{" "}
+        {sourceParts.map((part, i) => <React.Fragment key={part.key}>
+          {i > 0 && " · "}
+          {part.anchor == null
+            ? part.text
+            : <Link href={`${FORMULA_PAGE}#${part.anchor}`} {...FORMULA_LINK}>{part.text}</Link>}
+        </React.Fragment>)}
+      </small>}
     </div>;
   }
 
@@ -1142,7 +1154,7 @@ function App() {
             {contextMenuPosition && routingArea?.contains(contextMenuPosition.lat, contextMenuPosition.lng) === false ? <>
               <Typography variant="body2" sx={{ px: 1, py: 0.5 }}>{t('menu.outsideArea')}</Typography>
               <Button color="primary" sx={{ textTransform: "none" }} href={`${FORMULA_PAGE}#ausserhalb`}
-                target="_blank" rel="noopener noreferrer" onClick={closeContextMenu}>
+                {...FORMULA_LINK} onClick={closeContextMenu}>
                 {t('why.formulaLink')}
               </Button>
               {mobileApp && <Button color="primary" sx={{ textTransform: "none" }} href={appLink(mobileApp)}

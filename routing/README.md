@@ -135,7 +135,9 @@ Bus routes are the members of `route=bus`/`trolleybus` relations.
 **Map layer (prototype).** `--tiles` writes only `cycling-rating.geojsonl`, one
 line per coloured way, as input for tippecanoe: `rating` (-2, -1, 1, 2),
 `source` (`munichways` where `class:bicycle` is set, else `formel`) and the OSM
-way id as feature id (`--no-ids` leaves it out). A main road carriageway beside
+way id as feature id (`--no-ids` leaves it out). Next to it, it writes
+`cycling-rating-ways.sqlite`, rating and source per way id, which the API uses
+for the comfort index of a route (#321). A main road carriageway beside
 a detected sidepath (within 20 m over at least half its length) stays without
 colour, as do carriageways tagged with a separate sidepath; the sidepath carries
 the rating. From zoom 13 the tiles hold every way. Zoomed out, only long

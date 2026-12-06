@@ -10,6 +10,9 @@ import { streetOsmText, streetRating, streetWidth } from './streetDetails';
 
 // How RadlNavi rates ways, for everyone (public/formel/index.html).
 export const FORMULA_PAGE = '/formel/';
+// Opens it in a new tab whose back link closes that tab again: RadlNavi keeps
+// its route (browsers default to noopener for new tabs).
+export const FORMULA_LINK = { target: '_blank', rel: 'opener' } as const;
 
 export type ReasonLine = { text: string; steps?: number };
 export type RatingExplanation = { lines: ReasonLine[] };

@@ -61,6 +61,13 @@ Both conditions retain the 5-minute p95 alignment and 10-minute duration.
 Read-back verified the conditions and preserved notification channel.
 No minimum-instance changes were made.
 
+On 2026-12-06 the latency policy stopped sending mail (no notification channel)
+and excludes the test targets (`munichways-radlnavi-formel-*`, `-bayern-*`). In the
+week before, it opened 81 incidents (~160 mails) without a real outage: cold
+starts of test services and of the API at night and at 05:00, `/warmup` calls,
+and long Bavaria routes (10–25 s). It stays visible under Monitoring > Alerting.
+Outages are mailed by the scheduled route check and the 5xx policies.
+
 Previously, uptime checks called the standard API `/health` every 300 seconds and
 a standard OSRM route every 900 seconds. On 2026-11-07 these were replaced with
 three Scheduler HTTP jobs (`radlnavi-route-check-standard`, `-direct`, `-discovery`):

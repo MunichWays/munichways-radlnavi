@@ -60,8 +60,8 @@ steps:
         bucket='gs://$PROJECT_ID-tiles'
         gcloud storage cp --cache-control='public, max-age=3600' \
           /workspace/tiles/cycling-rating.pmtiles "$${bucket}/${_TILES_NAME}.pmtiles"
-        # #321: rating per way id for the comfort index; the API build that
-        # follows in the weekly run copies it into the API image.
+        # #321: rating per way id for the comfort index; the next backend
+        # release (cloudbuild-api.yaml) copies it into the API image.
         gcloud storage cp --cache-control='no-cache' \
           /workspace/tiles/cycling-rating-ways.sqlite "$${bucket}/${_TILES_NAME}-ways.sqlite"
         gcloud storage cp --cache-control='no-cache' \

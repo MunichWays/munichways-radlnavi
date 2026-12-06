@@ -6,6 +6,7 @@ import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
 import { language, MessageKey, t } from './i18n';
 import { RatedWay } from './cyclingRatingLayer';
+import { explainRating, FORMULA_PAGE, stepLabel } from './ratingReason';
 import { useLanguage } from './useLanguage';
 
 export type StreetQuery = { lat: number; lng: number; zoom: number };
@@ -15,17 +16,25 @@ type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature |
 
 const RATING_COLOR_NAMES: Record<number, string> = { 2: 'green', 1: 'yellow', [-1]: 'red', [-2]: 'black' };
 
-// Ways outside the MunichWays data (Masterliste/V20): rating, its source and the OSM way.
+// Ways outside the MunichWays data (Masterliste/V20): colour, why it has this
+// colour, and the OSM way where the data can be checked.
 function RatedWayFields({ way }: { way: RatedWay }) {
   useLanguage();
   const rating = streetRating({ color: RATING_COLOR_NAMES[way.rating] });
+  const explanation = explainRating(way.reason, way.source);
   return <>
     <p><span className="street-rating-dot" style={{ backgroundColor: rating.color }} />{rating.label}
-      {' · '}{t(way.source === 'munichways' ? 'street.sourceClassBicycle' : 'street.sourceFormula')}</p>
-    <p>{t('street.noMasterData')}</p>
-    <dl><div className="street-detail-row"><dt>OpenStreetMap:</dt>{' '}<dd>
-      <a href={`https://www.openstreetmap.org/way/${way.id}`} target="_blank" rel="noopener noreferrer">{t('street.osmWay', { id: way.id })}</a>
-    </dd></div></dl>
+      {' – '}{t(way.source === 'munichways' ? 'street.sourceClassBicycle' : 'street.sourceFormula')}</p>
+    {explanation && <section aria-label={t('why.title')}>
+      <h3 className="street-detail-name">{t('why.title')}</h3>
+      <ul className="rating-reason">{explanation.lines.map((line, i) => <li key={i}>
+        {line.text}{line.steps !== undefined && <>{' → '}{stepLabel(line.steps)}</>}
+      </li>)}</ul>
+    </section>}
+    <p><a href={way.source === 'munichways' ? `${FORMULA_PAGE}#osm-bewertungs-level` : FORMULA_PAGE} target="_blank" rel="noopener noreferrer">
+      {t(way.source === 'munichways' ? 'why.levelLink' : 'why.formulaLink')}</a></p>
+    <p><a href={`https://www.openstreetmap.org/way/${way.id}`} target="_blank" rel="noopener noreferrer">{t('street.osmWay', { id: way.id })}</a></p>
+    <p className="street-snapshot">{t('street.osmFix')}</p>
   </>;
 }
 

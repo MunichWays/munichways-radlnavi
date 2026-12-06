@@ -246,14 +246,15 @@ test("Route hierhin survives unavailable direct service and retry preserves rout
     fireEvent.click(screen.getByText("Route von hier"));
     open(48.105727, 11.593405);
     fireEvent.click(screen.getByText("Route hierhin"));
-    expect(await screen.findByRole("alert", {}, { timeout: 5000 })).toHaveTextContent("Direkte Route ist derzeit nicht verfügbar");
+    // The boundary layers (shown from the start) report their own load errors here.
+    expect(await screen.findByText(/Direkte Route ist derzeit nicht verfügbar/, {}, { timeout: 5000 })).toHaveAttribute("role", "alert");
     expect(screen.getByTestId("map")).toBeInTheDocument();
     expect(screen.queryByText("Navigation starten")).not.toBeInTheDocument();
     available = true;
     fireEvent.click(screen.getByText("Erneut versuchen"));
     expect(await screen.findByText("Navigation starten", {}, { timeout: 5000 })).toBeEnabled();
     expect(await screen.findByText(/Die Route bleibt nutzbar/, {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Direkte Route ist derzeit nicht verfügbar/)).not.toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
     unmount();
   } finally {
@@ -311,17 +312,22 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(screen.getByTestId('map').closest('.App')).not.toHaveClass('radlnavi-basemap--reduced');
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('tile.openstreetmap.org');
     fireEvent.click(screen.getByText('Mehr'));
-    const districts = screen.getByRole('checkbox', { name: 'Stadtbezirke' });
+    const districts = screen.getByRole('checkbox', { name: 'München' });
+    // Both boundaries are shown from the start.
+    expect(districts).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Bayern' })).toBeChecked();
     expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]].sort()).toEqual(['formel', 'munichways']);
+    fireEvent.click(districts);
+    expect(districts).not.toBeChecked();
     fireEvent.click(districts);
     fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Keine Bewertungen' }));
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
     expect(mockRatingsLayer.removeFrom).toHaveBeenLastCalledWith(mockMap);
     expect(districts).toBeChecked();
-    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'class:bicycle' }));
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'OSM-Bewertungs-Level' }));
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]]).toEqual(['munichways']);
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
@@ -389,5 +395,45 @@ test('language switch translates the planner, keeps the route plan and is rememb
   } finally {
     act(() => setLanguageForTest('de'));
     global.fetch = originalFetch; log.mockRestore(); warn.mockRestore();
+  }
+});
+
+test('outside the routing area: no route, context menu only explains the colouring', async () => {
+  const { resetRoutingAreaForTest } = require('./routingArea');
+  resetRoutingAreaForTest();
+  const originalFetch = global.fetch;
+  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const requests: string[] = [];
+  const munich = [[11.4, 48.0], [11.8, 48.0], [11.8, 48.3], [11.4, 48.3], [11.4, 48.0]];
+  global.fetch = jest.fn(async (url: any) => {
+    requests.push(String(url));
+    const body = url === '/region.json'
+      ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [munich] } }] }
+      : String(url).includes('nominatim') ? [] : {};
+    return { ok: true, status: 200, json: async () => body } as Response;
+  });
+  try {
+    const { unmount } = await renderApp();
+    const open = (lat: number, lng: number) => act(() => {
+      mockHandlers.contextmenu({ originalEvent: { preventDefault() {}, clientX: 100, clientY: 100 }, latlng: { lat, lng } });
+    });
+    await waitFor(() => expect(requests).toContain('/region.json'));
+    open(52.52, 13.405);
+    expect(await screen.findByText('Außerhalb Bayerns: keine Route und keine Wegdetails.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('href', '/formel/#ausserhalb');
+    expect(screen.queryByText('Route von hier')).not.toBeInTheDocument();
+    expect(screen.queryByText('Zur App wechseln')).not.toBeInTheDocument(); // desktop
+    open(48.137, 11.575);
+    fireEvent.click(screen.getByText('Route von hier'));
+    const end = screen.getByRole('combobox', { name: 'Ziel' });
+    fireEvent.change(end, { target: { value: '52.52, 13.405' } });
+    fireEvent.click(await screen.findByRole('option', { name: '52.52, 13.405' }));
+    expect(await screen.findByText(/Dieser Punkt liegt außerhalb Bayerns/, {}, { timeout: 5000 })).toHaveAttribute('role', 'alert');
+    expect(screen.queryByText('Erneut versuchen')).not.toBeInTheDocument();
+    expect(requests.some(url => url.includes('/route/v1/bike/'))).toBe(false);
+    unmount();
+  } finally {
+    global.fetch = originalFetch; log.mockRestore(); warn.mockRestore(); resetRoutingAreaForTest();
   }
 });

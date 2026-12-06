@@ -30,7 +30,7 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
   const dialog = await screen.findByRole('dialog');
   expect(await within(dialog).findByText('Altostraße')).toBeInTheDocument();
-  expect(dialog).toHaveTextContent('Sehr stressig · OSM-Fahrradbewertung: -2');
+  expect(dialog).toHaveTextContent('Sehr stressig · OSM-Bewertungs-Level: -2');
   expect(dialog).toHaveTextContent('Viel befahrene Straße');
   expect(dialog).toHaveTextContent('Radweg verbreitern');
   expect(dialog).toHaveTextContent('2,5 Meter');
@@ -50,16 +50,22 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(highlight).toHaveBeenLastCalledWith(null);
 });
-test('a rated way without V20 data shows its rating, source and OSM link', async () => {
+test('a rated way without V20 data shows its rating, why, and the OSM link', async () => {
   mockSearch.mockResolvedValue({ manifest, candidates: [] });
-  const ratedWayAt = jest.fn().mockResolvedValue({ id: 4711, rating: -1, source: 'formel' });
+  const ratedWayAt = jest.fn().mockResolvedValue({ id: 4711, rating: 1, source: 'formel',
+    reason: 'path 2 | surface=gravel -1' });
   render(<StreetDetailsControl query={query} onHighlight={jest.fn()} ratedWayAt={ratedWayAt} />);
   fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
   const dialog = await screen.findByRole('dialog');
   expect(ratedWayAt).toHaveBeenCalledWith(48.1, 11.501);
-  expect(dialog).toHaveTextContent('MunichWays Formel, aus OSM-Daten berechnet');
-  expect(dialog).toHaveTextContent('keine MunichWays-Streckendaten');
-  expect(within(dialog).getByRole('link', { name: 'OSM-Weg 4711', hidden: true }))
+  expect(dialog).toHaveTextContent('berechnet mit der MunichWays Formel');
+  expect(within(dialog).getByRole('link', { name: 'So rechnet die MunichWays Formel', hidden: true }))
+    .toHaveAttribute('href', '/formel/');
+  expect(dialog).toHaveTextContent('Warum diese Farbe?');
+  expect(dialog).toHaveTextContent('Ausgangswert: Weg ohne Autoverkehr – Grün');
+  expect(dialog).toHaveTextContent('Oberfläche: Schotter → eine Stufe schlechter');
+  expect(dialog).not.toHaveTextContent('Masterliste');
+  expect(within(dialog).getByRole('link', { name: 'Weg 4711 in OpenStreetMap ansehen', hidden: true }))
     .toHaveAttribute('href', 'https://www.openstreetmap.org/way/4711');
   expect(mockDetails).not.toHaveBeenCalled();
 });
@@ -69,7 +75,7 @@ test('V20 data take precedence over the rated way', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
   const dialog = await screen.findByRole('dialog');
   expect(await within(dialog).findByText('Altostraße')).toBeInTheDocument();
-  expect(dialog).not.toHaveTextContent('OSM-Weg 4711');
+  expect(dialog).not.toHaveTextContent('Weg 4711 in OpenStreetMap');
 });
 test('requires a choice for parallel streets and fetches only the selected candidate', async () => {
   mockSearch.mockResolvedValue({ manifest, candidates: [candidate(), candidate('224', 'Nebenweg')] });

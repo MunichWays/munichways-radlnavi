@@ -53,7 +53,7 @@ test('ratings are a multiple choice that keeps the menu open, with all and none 
   expect(screen.getByRole('menu')).toBeInTheDocument();
   fireEvent.click(item('Keine Bewertungen'));
   expect(screen.getByTestId('ratings')).toHaveTextContent(/^$/);
-  expect(item('class:bicycle')).toHaveAttribute('aria-checked', 'false');
+  expect(item('OSM-Bewertungs-Level')).toHaveAttribute('aria-checked', 'false');
   fireEvent.click(item('MunichWays RadlVorrang-Netz'));
   expect(screen.getByTestId('ratings')).toHaveTextContent(/^priority$/);
   fireEvent.click(item('Alle Bewertungen'));

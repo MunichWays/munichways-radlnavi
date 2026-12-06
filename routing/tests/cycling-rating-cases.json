@@ -19,7 +19,7 @@
   {"id": "bicycle-no-excluded", "tags": {"highway": "residential", "bicycle": "no"}, "rating": null},
   {"id": "dismount-excluded", "tags": {"highway": "cycleway", "bicycle": "dismount"}, "rating": null},
   {"id": "private-excluded", "tags": {"highway": "service", "access": "private"}, "rating": null},
-  {"id": "private-with-bicycle-allowed", "tags": {"highway": "track", "access": "private", "bicycle": "yes"}, "rating": 2, "source": "formel"},
+  {"id": "private-with-bicycle-allowed", "tags": {"highway": "track", "tracktype": "grade1", "access": "private", "bicycle": "yes"}, "rating": 2, "source": "formel"},
   {"id": "impassable-excluded", "tags": {"highway": "path", "smoothness": "impassable"}, "rating": null},
   {"id": "steps-excluded", "tags": {"highway": "steps"}, "rating": null},
   {"id": "driveway-excluded", "tags": {"highway": "service", "service": "driveway"}, "rating": null},
@@ -83,5 +83,20 @@
   {"id": "v2-main-road-lane-tram-black", "tags": {"highway": "secondary", "cycleway:both": "lane"}, "options": {"tram": true}, "rating": -2, "source": "formel"},
   {"id": "v2-main-road-lane-1-25m-stays-red", "tags": {"highway": "secondary", "cycleway:both": "lane", "cycleway:both:width": "1.25"}, "rating": -1, "source": "formel"},
   {"id": "v2-main-road-lane-0-9m-black", "tags": {"highway": "secondary", "cycleway:both": "lane", "cycleway:both:width": "0.9"}, "rating": -2, "source": "formel"},
-  {"id": "v2-main-road-lane-2-2m-yellow", "tags": {"highway": "secondary", "cycleway:both": "lane", "cycleway:both:width": "2.2"}, "rating": 1, "source": "formel"}
+  {"id": "v2-main-road-lane-2-2m-yellow", "tags": {"highway": "secondary", "cycleway:both": "lane", "cycleway:both:width": "2.2"}, "rating": 1, "source": "formel"},
+
+  {"id": "v3-track-grade5-black-roeckersberg-902776918", "tags": {"highway": "track", "tracktype": "grade5"}, "rating": -2, "source": "formel"},
+  {"id": "v3-track-grade1-green", "tags": {"highway": "track", "tracktype": "grade1"}, "rating": 2, "source": "formel"},
+  {"id": "v3-track-grade2-yellow", "tags": {"highway": "track", "tracktype": "grade2"}, "rating": 1, "source": "formel"},
+  {"id": "v3-track-grade3-red", "tags": {"highway": "track", "tracktype": "grade3"}, "rating": -1, "source": "formel"},
+  {"id": "v3-track-grade4-red", "tags": {"highway": "track", "tracktype": "grade4", "surface": "ground"}, "rating": -1, "source": "formel"},
+  {"id": "v3-track-without-details-yellow", "tags": {"highway": "track"}, "rating": 1, "source": "formel"},
+  {"id": "v3-track-asphalt-without-tracktype-green", "tags": {"highway": "track", "surface": "asphalt"}, "rating": 2, "source": "formel"},
+  {"id": "v3-track-smoothness-leads-over-tracktype", "tags": {"highway": "track", "tracktype": "grade4", "smoothness": "good"}, "rating": 2, "source": "formel"},
+  {"id": "v3-tracktype-leads-over-surface", "tags": {"highway": "cycleway", "tracktype": "grade3", "surface": "asphalt"}, "rating": -1, "source": "formel"},
+  {"id": "v3-cycleway-smoothness-bad-red", "tags": {"highway": "cycleway", "smoothness": "bad"}, "rating": -1, "source": "formel"},
+  {"id": "v3-path-without-details-stays-green", "tags": {"highway": "path", "bicycle": "designated"}, "rating": 2, "source": "formel"},
+  {"id": "v3-street-tracktype-grade2-red", "tags": {"highway": "unclassified", "tracktype": "grade2"}, "rating": -1, "source": "formel"},
+  {"id": "v3-street-tracktype-grade1-yellow", "tags": {"highway": "unclassified", "tracktype": "grade1", "surface": "sett"}, "rating": 1, "source": "formel"},
+  {"id": "v3-unknown-tracktype-falls-back-to-surface", "tags": {"highway": "track", "tracktype": "grade3;grade2", "surface": "asphalt"}, "rating": 2, "source": "formel"}
 ]

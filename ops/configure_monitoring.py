@@ -17,6 +17,13 @@ LATENCY_POLICY = "RadNavi - Antwortzeit p95 nach Dienst"
 LEGACY_LATENCY_POLICY = "RadNavi - Antwortzeit p95 ueber 10 Sekunden"
 ALTERNATIVE_SERVICES = ('("munichways-radlnavi-direct-api", '
                         '"munichways-radlnavi-discovery-api")')
+# Test targets scale to zero; their cold starts are expected and not alerted.
+NO_TEST_SERVICES = (' AND NOT resource.labels.service_name=starts_with("munichways-radlnavi-formel-")'
+                    ' AND NOT resource.labels.service_name=starts_with("munichways-radlnavi-bayern-")')
+# Latency stays visible in Alerting, but sends no mail: with little traffic a
+# single cold start or long Bavaria route exceeds the p95 threshold. Outages
+# are mailed by the scheduled route check and the 5xx policies.
+SILENT_POLICIES = (LATENCY_POLICY,)
 
 
 def aggregation(aligner, reducer="REDUCE_MAX"):
@@ -77,7 +84,7 @@ def plan():
     standard = latency["conditions"][0]
     standard["displayName"] = "Uebrige Dienste: p95 ueber 10 Sekunden"
     standard["conditionThreshold"]["filter"] += (
-        f" AND NOT resource.labels.service_name=one_of{ALTERNATIVE_SERVICES}"
+        f" AND NOT resource.labels.service_name=one_of{ALTERNATIVE_SERVICES}" + NO_TEST_SERVICES
     )
     alternatives = json.loads(json.dumps(standard))
     alternatives["displayName"] = "Direct/Discovery API: p95 ueber 30 Sekunden"
@@ -134,7 +141,7 @@ def main():
     dashboard_name = result["name"]
     existing = api("v3", f"{ROOT}/alertPolicies").get("alertPolicies", [])
     for policy in policies:
-        policy["notificationChannels"] = channels
+        policy["notificationChannels"] = [] if policy["displayName"] in SILENT_POLICIES else channels
         names = {policy["displayName"]}
         if policy["displayName"] == LATENCY_POLICY:
             names.add(LEGACY_LATENCY_POLICY)

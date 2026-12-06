@@ -33,10 +33,15 @@ import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
+import RegionLayer from './RegionLayer';
 import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
 import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
 import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
+import { readMapView, rememberMapView } from './mapView';
+import { loadRoutingArea, RoutingArea } from './routingArea';
+import { appLink, mobilePlatform } from './appLink';
+import { FORMULA_PAGE } from './ratingReason';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
@@ -47,7 +52,7 @@ const ROUTE_BLUE = "#0057D9";
 
 const RATING_COLORS = {
   black: "#4D4D4D",
-  green: "#27F5A5",
+  green: "#298A63",
   yellow: "#E6B800",
   red: "#F44336",
   grey: "#9C9D9F",
@@ -387,12 +392,19 @@ function App() {
   const [highlightComfort, setHighlightComfort] = useState<string | null>(null);
   const [map, setMap] = useState<LMap | null>(null);
   const [mapBackground, setMapBackground] = useMapBackground();
+  // Start where the map was left last time (stored in the browser).
+  const [initialView] = useState(readMapView);
+  useEffect(() => map ? rememberMapView(map) : undefined, [map]);
   const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
   // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
-  const [showDistricts, setShowDistricts] = useState(false);
+  const [showDistricts, setShowDistricts] = useState(true);
+  const [showRegions, setShowRegions] = useState(true);
+  const [routingArea, setRoutingArea] = useState<RoutingArea | null>(null);
+  const [mobileApp] = useState(() => mobilePlatform());
+  useEffect(() => { void loadRoutingArea().then(setRoutingArea); }, []);
   const [showImpressum, setShowImpressum] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
@@ -652,6 +664,13 @@ function App() {
 
   const calculateRoute = useCallback(async (startPosition, endPosition, stops, signal: AbortSignal) => {
     try {
+      // Outside the extract OSRM snaps to the nearest border road, far away.
+      const area = await loadRoutingArea();
+      if (signal.aborted) return;
+      if (area && [startPosition, ...stops, endPosition].some(p => !area.contains(Number(p.lat), Number(p.lon)))) {
+        setRoutingError(t('error.outsideArea'));
+        return;
+      }
       const nextRoute = await fetchRoute(
         `${process.env.REACT_APP_BACKEND_URL || ''}/route/v1/bike/${[startPosition, ...stops, endPosition].map(p => `${p.lon},${p.lat}`).join(';')}?variant=${routingVariant}&steps=true&overview=full&geometries=geojson&annotations=nodes,distance&alternatives=false&continue_straight=default&junction_guidance=true`,
         signal);
@@ -1120,28 +1139,38 @@ function App() {
               top: Math.max(8, Math.min(contextMenuPosition?.top || 0, document.documentElement.clientHeight - 330)),
             }}
           >
-            <Button
-              color="primary"
-              sx={{ textTransform: "none" }}
-              onClick={() => routeFromHere(contextMenuPosition)}
-            >
-              {t('route.from')}
-            </Button>
-            <Button
-              color="primary"
-              sx={{ textTransform: "none" }}
-              onClick={() => routeToHere(contextMenuPosition)}
-            >
-              {t('route.to')}
-            </Button>
-            <Button color="primary" sx={{ textTransform: "none" }}
-              disabled={stops.length >= MAX_STOPS}
-              onClick={() => stopHere(contextMenuPosition)}>
-              {t('route.addStop')}
-            </Button>
-            <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
-              query={contextMenuPosition} onHighlight={setHighlightedStreet}
-              ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
+            {contextMenuPosition && routingArea?.contains(contextMenuPosition.lat, contextMenuPosition.lng) === false ? <>
+              <Typography variant="body2" sx={{ px: 1, py: 0.5 }}>{t('menu.outsideArea')}</Typography>
+              <Button color="primary" sx={{ textTransform: "none" }} href={`${FORMULA_PAGE}#ausserhalb`}
+                target="_blank" rel="noopener noreferrer" onClick={closeContextMenu}>
+                {t('why.formulaLink')}
+              </Button>
+              {mobileApp && <Button color="primary" sx={{ textTransform: "none" }} href={appLink(mobileApp)}
+                onClick={closeContextMenu}>{t('app.switch')}</Button>}
+            </> : <>
+              <Button
+                color="primary"
+                sx={{ textTransform: "none" }}
+                onClick={() => routeFromHere(contextMenuPosition)}
+              >
+                {t('route.from')}
+              </Button>
+              <Button
+                color="primary"
+                sx={{ textTransform: "none" }}
+                onClick={() => routeToHere(contextMenuPosition)}
+              >
+                {t('route.to')}
+              </Button>
+              <Button color="primary" sx={{ textTransform: "none" }}
+                disabled={stops.length >= MAX_STOPS}
+                onClick={() => stopHere(contextMenuPosition)}>
+                {t('route.addStop')}
+              </Button>
+              <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
+                query={contextMenuPosition} onHighlight={setHighlightedStreet}
+                ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
+            </>}
           </div>
 
         {mapBackground === 'radkarte' && !radkarteFailed &&
@@ -1338,7 +1367,7 @@ function App() {
             </div>
             {routingError && <Typography role="alert" color="error" sx={{m: 2}}>{routingError}</Typography>}
             {analysisError && <Typography role="status" sx={{m: 2}}>{analysisError}</Typography>}
-            {routingError && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
+            {routingError && routingError !== t('error.outsideArea') && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
             <TextField label={t('route.name')} value={routeName} onChange={e => setRouteName(e.target.value)} inputProps={{ maxLength: 200 }} size="small" />
             {routeMetaElement}
             {route && map ? <Button variant="contained" startIcon={<CenterFocusWeak/>}
@@ -1372,6 +1401,12 @@ function App() {
                   {t('menu.districtsHint')}
                 </Typography>}
                 <DistrictLayer map={map} visible={showDistricts} streetSelection={contextMenuPosition || highlightedStreet} />
+                <FormControlLabel sx={{ m: 0 }} control={<Checkbox size="small" checked={showRegions}
+                  onChange={(_, checked) => setShowRegions(checked)} />} label={t('menu.regions')} />
+                {showRegions && <Typography variant="caption" color="text.secondary">
+                  {t('menu.regionsHint')}
+                </Typography>}
+                <RegionLayer map={map} visible={showRegions} />
                 <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>{t('menu.checkInstructions')}</Button>
                 <Link component="button" underline="hover" onClick={() => setShowAbout(true)}>
                   {t('menu.about')}
@@ -1468,8 +1503,8 @@ function App() {
 
         <LeafletMap
           className="map"
-          center={[48.134991, 11.584225]}
-          zoom={14}
+          center={[initialView.lat, initialView.lng]}
+          zoom={initialView.zoom}
           zoomSnap={0.5}
           zoomDelta={0.5}
           zoomAnimation={true}

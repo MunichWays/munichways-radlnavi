@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So bewertet RadlNavi die Wege – MunichWays Formel</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Wie RadlNavi die Farbe eines Wegs bestimmt: Happy-Bike-Level, OSM-Bewertungs-Level (class:bicycle) und die MunichWays Formel.">
+<!-- Keep in step with routing/cycling_rating.lua (rules) and
+     frontend/src/coarseRatingStyle.ts (coarse colouring outside Bayern).
+     Colours always from green to black. Examples: OSM data of 01.12.2026. -->
+<style>
+  :root { --green: #298A63; --yellow: #E6B800; --red: #F44336; --black: #4D4D4D; --blue: #00769B; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #202124; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+  header img { width: 140px; height: 40px; object-fit: contain; object-position: left; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 12px 0 8px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid #ddd; }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  a { color: var(--blue); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; }
+  th { background: #f4f7f9; font-weight: 600; }
+  code { background: #f1f3f4; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+  .c { display: inline-block; min-width: 4.6em; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; font-size: 0.85rem; text-align: center; }
+  .green { background: var(--green); } .yellow { background: var(--yellow); color: #202124; }
+  .red { background: var(--red); } .black { background: var(--black); }
+  .scale { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .note { background: #EAF8FD; padding: 12px 14px; border-radius: 6px; }
+  .gap { border-left: 6px solid var(--black); background: #f4f4f4; padding: 12px 14px; border-radius: 0 6px 6px 0; }
+  .back { display: inline-block; margin-top: 8px; }
+  footer { margin-top: 40px; color: #5f6368; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="/"><img src="/logo-munichways.svg" alt="MunichWays"></a>
+  <h1>So bewertet RadlNavi die Wege</h1>
+  <a class="back" href="/">← zurück zu RadlNavi</a>
+</header>
+
+<p>RadlNavi färbt Straßen und Wege danach, wie angenehm oder stressig sie sich mit dem Rad fahren lassen.
+Die Farbe kommt aus einer von drei Quellen, in dieser Reihenfolge:</p>
+<ol>
+  <li><a href="#osm-bewertungs-level">OSM-Bewertungs-Level</a>: von der OSM-Gemeinschaft in OpenStreetMap eingetragen,</li>
+  <li><a href="#formel">MunichWays Formel</a>: aus OpenStreetMap-Daten berechnet, für alle anderen Wege in Bayern,</li>
+  <li><a href="#ausserhalb">grobe Einfärbung</a> außerhalb Bayerns.</li>
+</ol>
+<p>Im Menü <em>Kartenansicht</em> lassen sich die Quellen einzeln ein- und ausblenden. Ein Rechtsklick (am Handy: lange drücken)
+auf einen Weg und „Details anzeigen“ zeigt, woher seine Farbe kommt und warum.</p>
+
+<h2 id="happy-bike-level">1. Die Farben: Happy-Bike-Level</h2>
+<p>Das Happy-Bike-Level von MunichWays beschreibt, wie sich ein Abschnitt mit dem Rad anfühlt:</p>
+<div class="scale">
+  <span class="c green">grün</span> gemütlich
+  <span class="c yellow">gelb</span> durchschnittlich
+  <span class="c red">rot</span> stressig
+  <span class="c black">schwarz</span> sehr stressig – eine Lücke im Radnetz
+</div>
+<p>Rot und Schwarz zeichnet die Karte gestrichelt.
+<a href="https://www.munichways.de/berwertungskriterien-radwege/" target="_blank" rel="noopener noreferrer">Ausführliche Bewertungskriterien von MunichWays</a></p>
+
+<h2 id="osm-bewertungs-level">2. OSM-Bewertungs-Level (class:bicycle)</h2>
+<p>Das OSM-Bewertungs-Level ist ein Standard in OpenStreetMap: Im Schlüssel
+<a href="https://wiki.openstreetmap.org/wiki/DE:Key:class:bicycle" target="_blank" rel="noopener noreferrer"><code>class:bicycle</code></a>
+bewertet die OSM-Gemeinschaft, wie gut sich ein Weg mit dem Rad fahren lässt, von 3 bis −3.
+Auch in München stammen diese Angaben aus der ganzen Community. MunichWays nutzt sie und zeigt sie in den Farben des Happy-Bike-Levels.
+Wo ein OSM-Bewertungs-Level eingetragen ist, hat es Vorrang vor der Formel.</p>
+<table>
+  <tr><th><code>class:bicycle</code></th><th>Farbe</th></tr>
+  <tr><td>3, 2</td><td><span class="c green">grün</span></td></tr>
+  <tr><td>1</td><td><span class="c yellow">gelb</span></td></tr>
+  <tr><td>−1</td><td><span class="c red">rot</span></td></tr>
+  <tr><td>−2, −3</td><td><span class="c black">schwarz</span></td></tr>
+</table>
+<p>Der Wert 0 (keine Aussage) zählt nicht; dann rechnet die Formel.</p>
+
+<h2 id="formel">3. Die MunichWays Formel</h2>
+<p>Für alle Wege in Bayern ohne OSM-Bewertungs-Level berechnet RadlNavi die Farbe aus den OpenStreetMap-Daten.
+Die Formel beginnt mit einem <strong>Ausgangswert</strong> je nach Art des Wegs und verschiebt ihn dann um
+<strong>Stufen</strong> auf der Skala</p>
+<div class="scale"><span class="c green">grün</span> – <span class="c yellow">gelb</span> – <span class="c red">rot</span> – <span class="c black">schwarz</span></div>
+<p>Stufen addieren sich; das Ergebnis bleibt zwischen Grün und Schwarz.</p>
+
+<h3>Ausgangswert</h3>
+<table>
+  <tr><th>Art des Wegs</th><th>Ausgangswert</th></tr>
+  <tr><td>Weg ohne Autoverkehr: Radweg, Weg, Feld- und Waldweg; Fußweg, Fußgängerzone und Reitweg nur mit Radfreigabe</td><td><span class="c green">grün</span></td></tr>
+  <tr><td>Nebenstraße ohne Kfz-Verkehr</td><td><span class="c green">grün</span></td></tr>
+  <tr><td>Radweg neben einer Nebenstraße</td><td><span class="c yellow">gelb</span></td></tr>
+  <tr><td>Nebenstraße: Wohnstraße, Nebenstraße, verkehrsberuhigter Bereich, Erschließungsweg</td><td><span class="c yellow">gelb</span></td></tr>
+  <tr><td>Radweg neben einer Hauptstraße (Begleitweg)</td><td><span class="c red">rot</span></td></tr>
+  <tr><td>Hauptstraße mit Radfahrstreifen oder Radweg auf der Fahrbahnseite</td><td><span class="c red">rot</span></td></tr>
+  <tr><td>Hauptstraße ohne eigenen Platz fürs Rad – <strong>auch mit Schutzstreifen</strong></td><td><span class="c black">schwarz</span></td></tr>
+</table>
+<p class="gap"><strong>Schwarz heißt: Lücke im Radnetz – auch mit Schutzstreifen.</strong>
+Ein Schutzstreifen ist nur eine schmale, gestrichelte Linie am Fahrbahnrand, die Autos überfahren dürfen,
+oft eingeklemmt zwischen parkenden Autos und schnellem Verkehr. Das ist keine angenehme Radinfrastruktur.
+Deshalb zählt die MunichWays Formel eine Hauptstraße mit Schutzstreifen wie eine Hauptstraße ohne jeden Platz fürs Rad.</p>
+<p>Bei Hauptstraßen zählt die schlechtere Straßenseite, bei Einbahnstraßen die besser ausgestattete.
+Ein Radfahrstreifen ab 2,2 m Breite zählt eine Stufe besser, unter 1,0 m eine Stufe schlechter.</p>
+
+<h3>Stufen</h3>
+<table>
+  <tr><th>Merkmal</th><th>Stufen</th></tr>
+  <tr><td colspan="2"><strong>Oberfläche</strong>: zählt nur die erste vorhandene Angabe dieser Liste</td></tr>
+  <tr><td>Ebenheit (<a href="https://wiki.openstreetmap.org/wiki/DE:Key:smoothness" target="_blank" rel="noopener noreferrer"><code>smoothness</code></a>): sehr gut / gut / mittel / schlecht / sehr schlecht und schlechter</td><td>+1 (nur auf Radwegen) / 0 / −1 / −2 / −3</td></tr>
+  <tr><td>sonst Wegzustand (<a href="https://wiki.openstreetmap.org/wiki/DE:Key:tracktype" target="_blank" rel="noopener noreferrer"><code>tracktype</code></a>): grade1 fest / grade2 überwiegend fest / grade3 gemischt, grade4 überwiegend weich / grade5 weich</td><td>0 / −1 / −2 / −3</td></tr>
+  <tr><td>sonst Oberfläche (<a href="https://wiki.openstreetmap.org/wiki/DE:Key:surface" target="_blank" rel="noopener noreferrer"><code>surface</code></a>): Asphalt, Beton, Pflastersteine, verdichteter Belag, feiner Schotter und andere feste Beläge / Natursteinpflaster, Kopfsteinpflaster, Rasengitter, Schotter, Kies, Erde, Gras, Sand und andere unbefestigte Beläge</td><td>0 / −1</td></tr>
+  <tr><td>sonst, bei einem Feld- oder Waldweg ohne jede dieser Angaben</td><td>−1</td></tr>
+  <tr><td colspan="2"><strong>Breite</strong> von Radwegen und Wegen</td></tr>
+  <tr><td>in einer Richtung befahren: ab 2,2 m / unter 1,0 m</td><td>+1 / −1</td></tr>
+  <tr><td>in beiden Richtungen oder mit Fußgängern geteilt: ab 4,0 m / bis 2,2 m</td><td>+1 / −1</td></tr>
+  <tr><td colspan="2"><strong>Umfeld</strong></td></tr>
+  <tr><td>Straßenbahngleise auf der Fahrbahn</td><td>−1</td></tr>
+  <tr><td>Nebenstraße mit Tempo 50 oder mehr und Buslinie</td><td>−1</td></tr>
+</table>
+<p>Ein Feldweg wird so je nach Wegzustand grün (grade1), gelb (grade2), rot (grade3, grade4) oder schwarz (grade5);
+ohne jede Angabe gelb.</p>
+
+<h3>Besondere Regeln</h3>
+<ul>
+  <li>Ein Radweg neben einer Straße wird nie schwarz, höchstens rot.</li>
+  <li>Hat eine Hauptstraße einen eigenen Radweg daneben, trägt dieser Radweg die Farbe; die Fahrbahn bleibt ohne Farbe.</li>
+  <li>Keine Farbe bekommen Autobahnen und Schnellstraßen, Treppen, Wege mit Radverbot oder „Absteigen“,
+      private Wege ohne Radfreigabe, unpassierbare Wege, Einfahrten und Parkplatzgassen.</li>
+</ul>
+
+<h3>Beispiele</h3>
+<table>
+  <tr><th>Weg</th><th>Rechnung</th><th>Farbe</th></tr>
+  <tr><td>Gemeinsamer Geh- und Radweg, asphaltiert, Ebenheit sehr gut<br><a href="https://www.openstreetmap.org/way/85796606" target="_blank" rel="noopener noreferrer">OSM-Weg 85796606</a></td><td>grün, Ebenheit sehr gut +1 (bleibt grün)</td><td><span class="c green">grün</span></td></tr>
+  <tr><td>Radweg neben einer Hauptstraße, 2,5 m breit, eine Richtung<br><a href="https://www.openstreetmap.org/way/128129661" target="_blank" rel="noopener noreferrer">OSM-Weg 128129661</a></td><td>rot, Breite +1</td><td><span class="c yellow">gelb</span></td></tr>
+  <tr><td>Wohnstraße mit Natursteinpflaster, München<br><a href="https://www.openstreetmap.org/way/992517649" target="_blank" rel="noopener noreferrer">OSM-Weg 992517649</a></td><td>gelb, Oberfläche −1</td><td><span class="c red">rot</span></td></tr>
+  <tr><td>Feldweg mit Wegzustand grade5, Röckersberg<br><a href="https://www.openstreetmap.org/way/902776918" target="_blank" rel="noopener noreferrer">OSM-Weg 902776918</a></td><td>grün, Wegzustand −3</td><td><span class="c black">schwarz</span></td></tr>
+  <tr><td>Hauptstraße mit Schutzstreifen auf beiden Seiten, Gautinger Straße<br><a href="https://www.openstreetmap.org/way/373667284" target="_blank" rel="noopener noreferrer">OSM-Weg 373667284</a></td><td>schwarz: Schutzstreifen zählen nicht als Platz fürs Rad</td><td><span class="c black">schwarz</span></td></tr>
+</table>
+<p>Die Beispiele zeigen den OSM-Stand vom Dezember 2026; wer die Daten dort ändert, ändert auch die Farbe.</p>
+
+<h2 id="ausserhalb">4. Außerhalb Bayerns: grobe Einfärbung</h2>
+<p>Außerhalb Bayerns gibt es keine Formel-Daten. Die Radkarte färbt dort grob nach der Art des Wegs, mit denselben Regeln wie die MunichWays-App:</p>
+<table>
+  <tr><td><span class="c green">grün</span></td><td>befestigte Radwege, für Räder freigegebene Wege, Feld- und Waldwege</td></tr>
+  <tr><td><span class="c yellow">gelb</span></td><td>Wohn-, Neben- und Erschließungsstraßen (ab Zoomstufe 13)</td></tr>
+  <tr><td><span class="c red">rot</span></td><td>Haupt- und Durchgangsstraßen (ab Zoomstufe 14)</td></tr>
+</table>
+<p>Unbefestigt zählt eine Stufe schlechter. Einbahn-Wege (meist Radwege neben Straßen) bleiben ohne Farbe; die Straße daneben trägt sie.</p>
+
+<h2 id="daten">Daten und Fehler</h2>
+<p class="note">Die Farben folgen den OpenStreetMap-Daten und werden jede Woche neu berechnet.
+Stimmt eine Farbe nicht, liegt das meist an fehlenden oder falschen Angaben in OpenStreetMap, etwa beim Wegzustand oder der Oberfläche.
+Wer sie dort korrigiert, sieht die Änderung nach der nächsten wöchentlichen Aktualisierung.
+Hinweise gern an <a href="mailto:mail@munichways.de?subject=RadlNavi%20Formel">mail@munichways.de</a>.</p>
+
+<footer>MunichWays Formel, Regelversion 3 (Dezember 2026). <a href="/">Zurück zu RadlNavi</a></footer>
+</main>
+</body>
+</html>

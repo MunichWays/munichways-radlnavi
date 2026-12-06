@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { COARSE_LAYER_IDS, coarseRatingLayers } from './coarseRatingStyle';
 
 // Radkarte background (#57): the app's map style drawn by MapLibre GL inside a
 // Leaflet layer. Routes, ratings and rotation stay in Leaflet. The GL map sits
@@ -23,7 +24,30 @@ export function createGlBackgroundLayer(style: string = RADKARTE_STYLE) {
       // WebGL missing or blocked: the constructor throws and the caller falls back.
       this._gl = new maplibregl.Map({ container: this._container, style, interactive: false,
         attributionControl: false, center: [0, 0], zoom: 0 });
+      this._gl.on('style.load', () => {
+        const gl = this._gl;
+        const before = gl.getLayer('building') ? 'building' : undefined;
+        for (const layer of coarseRatingLayers()) {
+          if (!gl.getLayer(layer.id)) gl.addLayer(layer as any, before);
+        }
+        this._applyCoarseRatings();
+      });
       this._update();
+    },
+
+    // Coarse rating outside Bayern on or off (with the "MunichWays Formel" choice).
+    setCoarseRatings(this: any, visible: boolean) {
+      this._coarseVisible = visible;
+      this._applyCoarseRatings();
+      return this;
+    },
+
+    _applyCoarseRatings(this: any) {
+      const gl = this._gl;
+      if (!gl?.style) return;
+      for (const id of COARSE_LAYER_IDS) {
+        if (gl.getLayer(id)) gl.setLayoutProperty(id, 'visibility', this._coarseVisible === false ? 'none' : 'visible');
+      }
     },
 
     onRemove(this: any) {

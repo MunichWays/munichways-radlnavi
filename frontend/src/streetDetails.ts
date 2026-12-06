@@ -143,15 +143,15 @@ type Rating = { label: Record<Language, string>; color: string };
 const classes: Record<string, Rating> = {
   '3': { label: { de: 'Hervorragend', en: 'Excellent' }, color: '#27F5A5' },
   '2': { label: { de: 'Gemütlich', en: 'Comfortable' }, color: '#27F5A5' },
-  '1': { label: { de: 'Durchschnittlich', en: 'Average' }, color: '#FFD000' },
+  '1': { label: { de: 'Durchschnittlich', en: 'Average' }, color: '#E6B800' },
   '0': { label: { de: 'Keine Aussage', en: 'No rating' }, color: '#9C9D9F' },
   '-1': { label: { de: 'Stressig', en: 'Stressful' }, color: '#F44336' },
-  '-2': { label: { de: 'Sehr stressig', en: 'Very stressful' }, color: '#000000' },
-  '-3': { label: { de: 'Unter allen Umständen vermeiden', en: 'Avoid at all costs' }, color: '#000000' },
+  '-2': { label: { de: 'Sehr stressig', en: 'Very stressful' }, color: '#4D4D4D' },
+  '-3': { label: { de: 'Unter allen Umständen vermeiden', en: 'Avoid at all costs' }, color: '#4D4D4D' },
 };
 const colors: Record<string, Rating> = {
-  green: { label: { de: 'Grün', en: 'Green' }, color: '#27F5A5' }, yellow: { label: { de: 'Gelb', en: 'Yellow' }, color: '#FFD000' },
-  red: { label: { de: 'Rot', en: 'Red' }, color: '#F44336' }, black: { label: { de: 'Schwarz', en: 'Black' }, color: '#000000' },
+  green: { label: { de: 'Grün', en: 'Green' }, color: '#27F5A5' }, yellow: { label: { de: 'Gelb', en: 'Yellow' }, color: '#E6B800' },
+  red: { label: { de: 'Rot', en: 'Red' }, color: '#F44336' }, black: { label: { de: 'Schwarz', en: 'Black' }, color: '#4D4D4D' },
   blue: { label: { de: 'Blau', en: 'Blue' }, color: '#00BCF2' }, grey: { label: { de: 'Grau', en: 'Grey' }, color: '#9C9D9F' },
 };
 export function streetRating(p: StreetProperties) {

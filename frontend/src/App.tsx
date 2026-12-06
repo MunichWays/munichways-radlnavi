@@ -46,9 +46,9 @@ const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
 
 const RATING_COLORS = {
-  black: "#000000",
+  black: "#4D4D4D",
   green: "#27F5A5",
-  yellow: "#FFD000",
+  yellow: "#E6B800",
   red: "#F44336",
   grey: "#9C9D9F",
   brown: "#8D6E63",
@@ -1145,7 +1145,7 @@ function App() {
           </div>
 
         {mapBackground === 'radkarte' && !radkarteFailed &&
-          <RadkarteBackground map={map} onFailure={onRadkarteFailure} />}
+          <RadkarteBackground map={map} onFailure={onRadkarteFailure} coarseRatings={ratingLayers.has('formel')} />}
         <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
           ratings={ratingLayers} onRatingsChange={setRatingLayers} />
 

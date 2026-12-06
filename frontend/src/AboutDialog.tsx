@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
 import { useLanguage } from './useLanguage';
 import { FORMULA_PAGE } from './ratingReason';
+import { appLink, mobilePlatform } from './appLink';
+import { t } from './i18n';
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <Link href={href} target="_blank" rel="noopener noreferrer">{children}</Link>;
@@ -9,6 +11,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export default function AboutDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const en = useLanguage() === 'en';
+  const [mobileApp] = useState(() => mobilePlatform());
   const readViewport = () => ({
     width: window.visualViewport?.width || document.documentElement.clientWidth || window.innerWidth,
     height: window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight,
@@ -28,6 +31,10 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       window.visualViewport?.removeEventListener('scroll', fit);
     };
   }, [open]);
+  const appSwitch = mobileApp && <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', my: 1.5 }}>
+    <Button variant="contained" href={appLink(mobileApp)} sx={{ textTransform: 'none' }}>{t('app.switch')}</Button>
+    <Typography variant="body2" color="text.secondary">{t('app.switchHint')}</Typography>
+  </Box>;
   return <Dialog open={open} onClose={onClose} aria-labelledby="radlnavi-info-title" maxWidth={false}
     sx={{ width: viewport.width, height: viewport.height, left: viewport.left, top: viewport.top, right: 'auto', bottom: 'auto' }}
     PaperProps={{ sx: { width: 560, maxWidth: 'calc(100% - 24px)', m: 1.5,
@@ -52,6 +59,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <Box component="p" sx={{ bgcolor: '#EAF8FD', p: 1.5, borderRadius: 1 }}>
         👉 <strong>Right-click on a PC or long-press on a phone on a street section to see its rating and more information.</strong>
       </Box>
+      {appSwitch}
       <details>
         <summary>What do the colours mean?</summary>
         <p><strong>1. Happy Bike Level (MunichWays)</strong><br />The Happy Bike Level describes how pleasant or stressful a street section is to ride by bike: green comfortable, yellow average, red stressful, black very stressful – a gap in the cycling network.</p>
@@ -85,6 +93,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <Box component="p" sx={{ bgcolor: '#EAF8FD', p: 1.5, borderRadius: 1 }}>
         👉 <strong>Rechtsklick am PC oder lange drücken am Handy auf einen Straßenabschnitt, um seine Bewertung und weitere Informationen zu sehen.</strong>
       </Box>
+      {appSwitch}
       <details>
         <summary>Was bedeuten die Farben?</summary>
         <p><strong>1. Happy-Bike-Level (MunichWays)</strong><br />Das Happy-Bike-Level beschreibt, wie angenehm oder stressig sich ein Straßenabschnitt mit dem Rad fahren lässt: grün gemütlich, gelb durchschnittlich, rot stressig, schwarz sehr stressig – eine Lücke im Radnetz.</p>

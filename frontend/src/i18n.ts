@@ -45,6 +45,10 @@ const de = {
   'error.analysis': 'Radl-Komfort und Wegdetails sind derzeit nicht verfügbar. Die Route bleibt nutzbar.',
   'error.direct': 'Direkte Route ist derzeit nicht verfügbar. Bitte prüfen, ob der Direkt-Dienst läuft, und erneut versuchen.',
   'error.route': 'Die Route konnte nicht berechnet werden. Bitte erneut versuchen.',
+  'error.outsideArea': 'Dieser Punkt liegt außerhalb Bayerns. RadlNavi plant Routen nur innerhalb Bayerns.',
+  'app.switch': 'Zur App wechseln',
+  'app.switchHint': 'Die MunichWays-App navigiert mit Sprachansagen.',
+  'menu.outsideArea': 'Außerhalb Bayerns: keine Route und keine Wegdetails.',
   'error.sharedExpired': 'Dieser Link ist abgelaufen oder nicht mehr verfügbar.',
   'error.sharedLoad': 'Route konnte nicht geladen werden. Bitte die Seite erneut öffnen.',
 
@@ -377,6 +381,10 @@ const en: Record<MessageKey, string> = {
   'error.analysis': 'Cycling comfort and path details are currently unavailable. The route can still be used.',
   'error.direct': 'The direct route is currently unavailable. Please check that the direct service is running and try again.',
   'error.route': 'The route could not be calculated. Please try again.',
+  'error.outsideArea': 'This point is outside Bavaria. RadlNavi plans routes only within Bavaria.',
+  'app.switch': 'Switch to the app',
+  'app.switchHint': 'The MunichWays app navigates with voice guidance.',
+  'menu.outsideArea': 'Outside Bavaria: no route and no way details.',
   'error.sharedExpired': 'This link has expired or is no longer available.',
   'error.sharedLoad': 'The route could not be loaded. Please open the page again.',
 

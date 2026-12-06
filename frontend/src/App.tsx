@@ -39,6 +39,9 @@ import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
 import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
 import { readMapView, rememberMapView } from './mapView';
+import { loadRoutingArea, RoutingArea } from './routingArea';
+import { appLink, mobilePlatform } from './appLink';
+import { FORMULA_PAGE } from './ratingReason';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
@@ -397,8 +400,11 @@ function App() {
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
-  const [showDistricts, setShowDistricts] = useState(false);
-  const [showRegions, setShowRegions] = useState(false);
+  const [showDistricts, setShowDistricts] = useState(true);
+  const [showRegions, setShowRegions] = useState(true);
+  const [routingArea, setRoutingArea] = useState<RoutingArea | null>(null);
+  const [mobileApp] = useState(() => mobilePlatform());
+  useEffect(() => { void loadRoutingArea().then(setRoutingArea); }, []);
   const [showImpressum, setShowImpressum] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
@@ -658,6 +664,13 @@ function App() {
 
   const calculateRoute = useCallback(async (startPosition, endPosition, stops, signal: AbortSignal) => {
     try {
+      // Outside the extract OSRM snaps to the nearest border road, far away.
+      const area = await loadRoutingArea();
+      if (signal.aborted) return;
+      if (area && [startPosition, ...stops, endPosition].some(p => !area.contains(Number(p.lat), Number(p.lon)))) {
+        setRoutingError(t('error.outsideArea'));
+        return;
+      }
       const nextRoute = await fetchRoute(
         `${process.env.REACT_APP_BACKEND_URL || ''}/route/v1/bike/${[startPosition, ...stops, endPosition].map(p => `${p.lon},${p.lat}`).join(';')}?variant=${routingVariant}&steps=true&overview=full&geometries=geojson&annotations=nodes,distance&alternatives=false&continue_straight=default&junction_guidance=true`,
         signal);
@@ -1126,28 +1139,38 @@ function App() {
               top: Math.max(8, Math.min(contextMenuPosition?.top || 0, document.documentElement.clientHeight - 330)),
             }}
           >
-            <Button
-              color="primary"
-              sx={{ textTransform: "none" }}
-              onClick={() => routeFromHere(contextMenuPosition)}
-            >
-              {t('route.from')}
-            </Button>
-            <Button
-              color="primary"
-              sx={{ textTransform: "none" }}
-              onClick={() => routeToHere(contextMenuPosition)}
-            >
-              {t('route.to')}
-            </Button>
-            <Button color="primary" sx={{ textTransform: "none" }}
-              disabled={stops.length >= MAX_STOPS}
-              onClick={() => stopHere(contextMenuPosition)}>
-              {t('route.addStop')}
-            </Button>
-            <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
-              query={contextMenuPosition} onHighlight={setHighlightedStreet}
-              ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
+            {contextMenuPosition && routingArea?.contains(contextMenuPosition.lat, contextMenuPosition.lng) === false ? <>
+              <Typography variant="body2" sx={{ px: 1, py: 0.5 }}>{t('menu.outsideArea')}</Typography>
+              <Button color="primary" sx={{ textTransform: "none" }} href={`${FORMULA_PAGE}#ausserhalb`}
+                target="_blank" rel="noopener noreferrer" onClick={closeContextMenu}>
+                {t('why.formulaLink')}
+              </Button>
+              {mobileApp && <Button color="primary" sx={{ textTransform: "none" }} href={appLink(mobileApp)}
+                onClick={closeContextMenu}>{t('app.switch')}</Button>}
+            </> : <>
+              <Button
+                color="primary"
+                sx={{ textTransform: "none" }}
+                onClick={() => routeFromHere(contextMenuPosition)}
+              >
+                {t('route.from')}
+              </Button>
+              <Button
+                color="primary"
+                sx={{ textTransform: "none" }}
+                onClick={() => routeToHere(contextMenuPosition)}
+              >
+                {t('route.to')}
+              </Button>
+              <Button color="primary" sx={{ textTransform: "none" }}
+                disabled={stops.length >= MAX_STOPS}
+                onClick={() => stopHere(contextMenuPosition)}>
+                {t('route.addStop')}
+              </Button>
+              <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
+                query={contextMenuPosition} onHighlight={setHighlightedStreet}
+                ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
+            </>}
           </div>
 
         {mapBackground === 'radkarte' && !radkarteFailed &&
@@ -1344,7 +1367,7 @@ function App() {
             </div>
             {routingError && <Typography role="alert" color="error" sx={{m: 2}}>{routingError}</Typography>}
             {analysisError && <Typography role="status" sx={{m: 2}}>{analysisError}</Typography>}
-            {routingError && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
+            {routingError && routingError !== t('error.outsideArea') && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
             <TextField label={t('route.name')} value={routeName} onChange={e => setRouteName(e.target.value)} inputProps={{ maxLength: 200 }} size="small" />
             {routeMetaElement}
             {route && map ? <Button variant="contained" startIcon={<CenterFocusWeak/>}

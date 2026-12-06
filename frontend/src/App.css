@@ -194,6 +194,10 @@
   text-align: center;
   cursor: pointer;
 }
+/* Regierungsbezirke: the name, centred on its point. */
+.region-label-anchor { overflow: visible; }
+.region-label { position: absolute; transform: translate(-50%, -50%); padding: 0 8px; white-space: nowrap; }
+.region-label-anchor:focus-visible .region-label { outline: 2px solid #00769b; outline-offset: 2px; }
 .district-label:hover, .district-label:focus-visible {
   color: #004d69;
   border-color: #00769b;

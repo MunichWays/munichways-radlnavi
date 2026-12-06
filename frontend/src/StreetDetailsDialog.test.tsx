@@ -30,7 +30,7 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
   const dialog = await screen.findByRole('dialog');
   expect(await within(dialog).findByText('Altostraße')).toBeInTheDocument();
-  expect(dialog).toHaveTextContent('Sehr stressig · OSM-Fahrradbewertung: -2');
+  expect(dialog).toHaveTextContent('Sehr stressig · OSM-Bewertungs-Level: -2');
   expect(dialog).toHaveTextContent('Viel befahrene Straße');
   expect(dialog).toHaveTextContent('Radweg verbreitern');
   expect(dialog).toHaveTextContent('2,5 Meter');
@@ -58,7 +58,9 @@ test('a rated way without V20 data shows its rating, why, and the OSM link', asy
   fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
   const dialog = await screen.findByRole('dialog');
   expect(ratedWayAt).toHaveBeenCalledWith(48.1, 11.501);
-  expect(dialog).toHaveTextContent('mit der MunichWays-Formel aus OpenStreetMap berechnet');
+  expect(dialog).toHaveTextContent('berechnet mit der MunichWays Formel');
+  expect(within(dialog).getByRole('link', { name: 'So rechnet die MunichWays Formel', hidden: true }))
+    .toHaveAttribute('href', '/formel/');
   expect(dialog).toHaveTextContent('Warum diese Farbe?');
   expect(dialog).toHaveTextContent('Ausgangswert: Weg ohne Autoverkehr – Grün');
   expect(dialog).toHaveTextContent('Oberfläche: Schotter → eine Stufe schlechter');

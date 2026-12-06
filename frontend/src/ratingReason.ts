@@ -8,6 +8,9 @@ import { streetOsmText, streetRating, streetWidth } from './streetDetails';
 // The first part is the starting point and its colour, every further part a
 // step up or down the scale black, red, yellow, green.
 
+// How RadlNavi rates ways, for everyone (public/formel/index.html).
+export const FORMULA_PAGE = '/formel/';
+
 export type ReasonLine = { text: string; steps?: number };
 export type RatingExplanation = { lines: ReasonLine[] };
 

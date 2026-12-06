@@ -33,10 +33,12 @@ import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
+import RegionLayer from './RegionLayer';
 import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
 import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
 import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
+import { readMapView, rememberMapView } from './mapView';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
@@ -387,12 +389,16 @@ function App() {
   const [highlightComfort, setHighlightComfort] = useState<string | null>(null);
   const [map, setMap] = useState<LMap | null>(null);
   const [mapBackground, setMapBackground] = useMapBackground();
+  // Start where the map was left last time (stored in the browser).
+  const [initialView] = useState(readMapView);
+  useEffect(() => map ? rememberMapView(map) : undefined, [map]);
   const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
   // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
   const [showDistricts, setShowDistricts] = useState(false);
+  const [showRegions, setShowRegions] = useState(false);
   const [showImpressum, setShowImpressum] = useState(false);
   const [showLegend, setShowLegend] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
@@ -1372,6 +1378,12 @@ function App() {
                   {t('menu.districtsHint')}
                 </Typography>}
                 <DistrictLayer map={map} visible={showDistricts} streetSelection={contextMenuPosition || highlightedStreet} />
+                <FormControlLabel sx={{ m: 0 }} control={<Checkbox size="small" checked={showRegions}
+                  onChange={(_, checked) => setShowRegions(checked)} />} label={t('menu.regions')} />
+                {showRegions && <Typography variant="caption" color="text.secondary">
+                  {t('menu.regionsHint')}
+                </Typography>}
+                <RegionLayer map={map} visible={showRegions} />
                 <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>{t('menu.checkInstructions')}</Button>
                 <Link component="button" underline="hover" onClick={() => setShowAbout(true)}>
                   {t('menu.about')}
@@ -1468,8 +1480,8 @@ function App() {
 
         <LeafletMap
           className="map"
-          center={[48.134991, 11.584225]}
-          zoom={14}
+          center={[initialView.lat, initialView.lng]}
+          zoom={initialView.zoom}
           zoomSnap={0.5}
           zoomDelta={0.5}
           zoomAnimation={true}

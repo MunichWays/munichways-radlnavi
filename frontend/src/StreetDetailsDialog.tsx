@@ -6,7 +6,7 @@ import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
 import { language, MessageKey, t } from './i18n';
 import { RatedWay } from './cyclingRatingLayer';
-import { explainRating, stepLabel } from './ratingReason';
+import { explainRating, FORMULA_PAGE, stepLabel } from './ratingReason';
 import { useLanguage } from './useLanguage';
 
 export type StreetQuery = { lat: number; lng: number; zoom: number };
@@ -31,6 +31,8 @@ function RatedWayFields({ way }: { way: RatedWay }) {
         {line.text}{line.steps !== undefined && <>{' → '}{stepLabel(line.steps)}</>}
       </li>)}</ul>
     </section>}
+    <p><a href={way.source === 'munichways' ? `${FORMULA_PAGE}#osm-bewertungs-level` : FORMULA_PAGE} target="_blank" rel="noopener noreferrer">
+      {t(way.source === 'munichways' ? 'why.levelLink' : 'why.formulaLink')}</a></p>
     <p><a href={`https://www.openstreetmap.org/way/${way.id}`} target="_blank" rel="noopener noreferrer">{t('street.osmWay', { id: way.id })}</a></p>
     <p className="street-snapshot">{t('street.osmFix')}</p>
   </>;

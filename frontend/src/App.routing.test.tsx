@@ -311,7 +311,8 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(screen.getByTestId('map').closest('.App')).not.toHaveClass('radlnavi-basemap--reduced');
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('tile.openstreetmap.org');
     fireEvent.click(screen.getByText('Mehr'));
-    const districts = screen.getByRole('checkbox', { name: 'Stadtbezirke' });
+    const districts = screen.getByRole('checkbox', { name: 'München' });
+    expect(screen.getByRole('checkbox', { name: 'Bayern' })).not.toBeChecked();
     expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]].sort()).toEqual(['formel', 'munichways']);
@@ -321,7 +322,7 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
     expect(mockRatingsLayer.removeFrom).toHaveBeenLastCalledWith(mockMap);
     expect(districts).toBeChecked();
-    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'class:bicycle' }));
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'OSM-Bewertungs-Level' }));
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]]).toEqual(['munichways']);
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();

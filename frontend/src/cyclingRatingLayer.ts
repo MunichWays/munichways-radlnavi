@@ -11,7 +11,7 @@ export const CYCLING_RATING_URL = process.env.REACT_APP_CYCLING_RATING_URL
 export const MIN_DATA_ZOOM = 10;
 export const MAX_DATA_ZOOM = 14;
 
-// `source` of a way: class:bicycle (MunichWays rating) or the Universalformel.
+// `source` of a way: class:bicycle (OSM rating level, mapped by the OSM community) or the Universalformel.
 export type RatingSource = 'munichways' | 'formel';
 // reason: base and steps of the rating, see ratingReason.ts (older tiles have none).
 export type RatingProperties = { rating: number; source: RatingSource; reason?: string };

@@ -23,7 +23,7 @@ test('formula reasons become a starting point and steps', () => {
     'Tempo 50 und Buslinie → eine Stufe schlechter',
   ]);
   expect(lines('main road, worse side -2')).toEqual([
-    'Ausgangswert: Hauptstraße ohne Radfahrstreifen oder Radweg (oder nur mit Schutzstreifen), die schlechtere Straßenseite zählt – Schwarz',
+    'Ausgangswert: Hauptstraße ohne Radfahrstreifen oder Radweg (ein Schutzstreifen reicht nicht: Lücke im Radnetz); maßgeblich ist die schlechtere Straßenseite – Schwarz',
   ]);
   expect(lines('oneway main road -1')?.[0]).toBe('Ausgangswert: Hauptstraße mit Radfahrstreifen oder Radweg – Rot');
   expect(lines('service without motor vehicles 2')?.[0]).toContain('ohne Kfz-Verkehr – Grün');
@@ -41,7 +41,7 @@ test('formula reasons become a starting point and steps', () => {
 
 test('class:bicycle, missing and unknown reasons', () => {
   expect(lines('class:bicycle=-1', 'munichways')).toEqual([
-    'MunichWays hat diesen Weg selbst bewertet (in OpenStreetMap als class:bicycle = -1 eingetragen).',
+    'Die OSM-Gemeinschaft hat diesen Weg in OpenStreetMap bewertet: OSM-Bewertungs-Level class:bicycle = -1. Es hat Vorrang vor der Formel.',
   ]);
   expect(explainRating(undefined, 'formel')).toBeNull();
   expect(explainRating('garbage', 'formel')).toBeNull();

@@ -2,6 +2,9 @@
 -- optionally, routing. Pure Lua: reads tags only through
 -- way:get_value_by_key(key), so OSRM, the tile build and the Python tests
 -- (lupa) run the same code. Keep routing/tests/cycling-rating-cases.json green.
+-- The description for everyone, frontend/public/formel/index.html (RadlNavi
+-- /formel/), and the explanation in frontend/src/ratingReason.ts follow these
+-- rules: keep them in step.
 --
 -- Result: {rating = -2 | -1 | 1 | 2 | nil, source = 'munichways' | 'formel' | nil,
 --          branch = string, reason = string}
@@ -109,7 +112,7 @@ local function result(rating, source, branch, reason)
   return {rating=rating, source=source, branch=branch, reason=reason}
 end
 
--- class:bicycle (MunichWays rating, -3..3) to the four colours.
+-- class:bicycle (OSM rating level by the OSM community, -3..3) to the four colours.
 function M.from_class_bicycle(value)
   local n = tonumber(value)
   if n == nil or n ~= math.floor(n) or n == 0 or n < -3 or n > 3 then return nil end

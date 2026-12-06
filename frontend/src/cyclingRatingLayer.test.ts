@@ -1,4 +1,15 @@
-import { createCyclingRatingLayer, dataTile, overzoom } from './cyclingRatingLayer';
+import { createCyclingRatingLayer, dataTile, nearestWay, overzoom } from './cyclingRatingLayer';
+
+test('nearestWay finds the closest way of a visible source within the radius', () => {
+  const layer = { extent: 4096, features: [
+    { id: 1, properties: { rating: 2, source: 'formel' as const }, geometry: [[{ x: 0, y: 100 }, { x: 1000, y: 100 }]] },
+    { id: 2, properties: { rating: -1, source: 'munichways' as const }, geometry: [[{ x: 0, y: 130 }, { x: 1000, y: 130 }]] },
+  ] };
+  const both = new Set(['formel', 'munichways'] as const);
+  expect(nearestWay(layer, { x: 500, y: 125 }, 50, both)).toEqual({ id: 2, rating: -1, source: 'munichways' });
+  expect(nearestWay(layer, { x: 500, y: 125 }, 50, new Set(['formel'] as const))).toEqual({ id: 1, rating: 2, source: 'formel' });
+  expect(nearestWay(layer, { x: 500, y: 300 }, 50, both)).toBeNull();
+});
 
 jest.mock('pmtiles', () => ({ PMTiles: function () { return { getZxy: jest.fn() }; } }));
 

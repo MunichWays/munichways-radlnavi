@@ -50,6 +50,27 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(highlight).toHaveBeenLastCalledWith(null);
 });
+test('a rated way without V20 data shows its rating, source and OSM link', async () => {
+  mockSearch.mockResolvedValue({ manifest, candidates: [] });
+  const ratedWayAt = jest.fn().mockResolvedValue({ id: 4711, rating: -1, source: 'formel' });
+  render(<StreetDetailsControl query={query} onHighlight={jest.fn()} ratedWayAt={ratedWayAt} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  const dialog = await screen.findByRole('dialog');
+  expect(ratedWayAt).toHaveBeenCalledWith(48.1, 11.501);
+  expect(dialog).toHaveTextContent('MunichWays Formel, aus OSM-Daten berechnet');
+  expect(dialog).toHaveTextContent('keine MunichWays-Streckendaten');
+  expect(within(dialog).getByRole('link', { name: 'OSM-Weg 4711', hidden: true }))
+    .toHaveAttribute('href', 'https://www.openstreetmap.org/way/4711');
+  expect(mockDetails).not.toHaveBeenCalled();
+});
+test('V20 data take precedence over the rated way', async () => {
+  const ratedWayAt = jest.fn().mockResolvedValue({ id: 4711, rating: 2, source: 'munichways' });
+  render(<StreetDetailsControl query={query} onHighlight={jest.fn()} ratedWayAt={ratedWayAt} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  const dialog = await screen.findByRole('dialog');
+  expect(await within(dialog).findByText('Altostraße')).toBeInTheDocument();
+  expect(dialog).not.toHaveTextContent('OSM-Weg 4711');
+});
 test('requires a choice for parallel streets and fetches only the selected candidate', async () => {
   mockSearch.mockResolvedValue({ manifest, candidates: [candidate(), candidate('224', 'Nebenweg')] });
   const highlight = jest.fn();

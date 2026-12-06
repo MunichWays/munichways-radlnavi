@@ -13,7 +13,6 @@ import {
   Popup,
   Polyline,
   Tooltip as LeafletTooltip,
-  Polygon
 } from "react-leaflet";
 import { LatLngBounds, LeafletEvent, LeafletMouseEvent, Map as LMap, Icon as LeafletIcon } from "leaflet";
 import { throttle } from "lodash";
@@ -36,6 +35,7 @@ import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
 import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
 import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
+import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
@@ -388,6 +388,9 @@ function App() {
   const [map, setMap] = useState<LMap | null>(null);
   const [mapBackground, setMapBackground] = useMapBackground();
   const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
+  // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
+  const [radkarteFailed, setRadkarteFailed] = useState(false);
+  const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
   const [showDistricts, setShowDistricts] = useState(false);
   const [showImpressum, setShowImpressum] = useState(false);
@@ -399,7 +402,6 @@ function App() {
   const [wakeLock, setWakeLock] = useState<WakeLockSentinel | null>(null);
   const [nextNavigationStep, setNextNavigationStep] = useState<NavigationStep>(null);
   const [lineToRoute, setLineToRoute] = useState<LineGeo | null>(null);
-  const [regionShape, setRegionShape] = useState<Polygon | null>(null);
   const [gpsMode, setGpsMode] = useState<"gps_off" | "gps_not_fixed" | "gps_fixed">("gps_off");
   const [versionInfo, setVersionInfo] = useState<VersionInfo | null>(null);
   const initialPositionRequested = React.useRef(false);
@@ -443,49 +445,6 @@ function App() {
       .catch(error => console.warn("Could not load backend versions", error));
   }, []);
 
-  const loadRegionShape = async () => {
-    const regionGeoJson = await fetch("/region.json");
-    const regionPoly = (await regionGeoJson.json()).features[0];
-    console.log(regionPoly);
-    const regionCoords = regionPoly.geometry.coordinates[0];
-    console.log(regionCoords);
-    regionCoords.unshift([
-      0,
-      90
-    ],
-      [
-        180,
-        90
-      ],
-      [
-        180,
-        -90
-      ],
-      [
-        0,
-        -90
-      ],
-      [
-        -180,
-        -90
-      ],
-      [
-        -180,
-        0
-      ],
-      [
-        -180,
-        90
-      ],
-      [
-        0,
-        90
-      ]);
-    const regionCoordsFixed = regionCoords.map(([x, y]) => [y, x]);
-    console.log(regionCoordsFixed);
-    setRegionShape(regionCoordsFixed);
-  };
-
   useEffect(() => {
     if (!map) {
       return;
@@ -495,10 +454,6 @@ function App() {
     const resizeTimer = window.setTimeout(resizeMap, 300);
     return () => window.clearTimeout(resizeTimer);
   }, [map, menuMinimized])
-
-  useEffect(() => {
-    loadRegionShape();
-  }, []);
 
   useEffect(() => {
     if (!map) return;
@@ -1185,9 +1140,12 @@ function App() {
               {t('route.addStop')}
             </Button>
             <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
-              query={contextMenuPosition} onHighlight={setHighlightedStreet} />
+              query={contextMenuPosition} onHighlight={setHighlightedStreet}
+              ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
           </div>
 
+        {mapBackground === 'radkarte' && !radkarteFailed &&
+          <RadkarteBackground map={map} onFailure={onRadkarteFailure} />}
         <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
           ratings={ratingLayers} onRatingsChange={setRatingLayers} />
 
@@ -1516,12 +1474,11 @@ function App() {
           zoomDelta={0.5}
           zoomAnimation={true}
           zoomControl={false}
-          maxBounds={MAP_BOUNDS}
           ref={setMap}
           rotate={true}
           tapHold={true}
         >
-          <TileLayer
+          {mapBackground === 'radkarte' && !radkarteFailed ? null : <TileLayer
             key={mapBackground === 'bavaria-aerial' ? 'bavaria-aerial' : 'osm'}
             className="radlnavi-basemap"
             zIndex={1}
@@ -1532,7 +1489,7 @@ function App() {
               ? 'https://wmtsod1.bayernwolke.de/wmts/by_dop/smerc/{z}/{x}/{y}'
               : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
             maxNativeZoom={19}
-          />
+          />}
           {inspectedStep?.maneuver?.location && <Marker icon={endMarkerIcon}
             position={[inspectedStep.maneuver.location[1], inspectedStep.maneuver.location[0]]}>
             <Popup>{t('inspect.popup')}: {inspectedStep.maneuver.type} / {inspectedStep.maneuver.modifier || '—'}
@@ -1603,7 +1560,6 @@ function App() {
               lineToRoute
             }></Polyline>
           }
-          {regionShape == null ? null : <Polygon fillColor="black" weight={0} fillOpacity={0.5} positions={regionShape}></Polygon>}
           {highlightedStreet && <Polyline positions={highlightedStreet.geometry.coordinates.map(([lng, lat]) => [lat, lng])}
             pathOptions={{ color: '#8E24AA', weight: 9, opacity: 0.85 }} interactive={false} />}
         </LeafletMap>

@@ -6,9 +6,10 @@ export const MAP_BACKGROUND_PREFERENCE = 'radlnavi.mapBackground';
 function readPreference(): MapBackground {
   try {
     const stored = window.localStorage.getItem(MAP_BACKGROUND_PREFERENCE);
-    return stored === 'reduced' || stored === 'bavaria-aerial' ? stored : 'standard';
+    // The former default 'standard' (OSM raster) becomes the Radkarte once.
+    return stored === 'osm' || stored === 'reduced' || stored === 'bavaria-aerial' ? stored : 'radkarte';
   } catch {
-    return 'standard';
+    return 'radkarte';
   }
 }
 

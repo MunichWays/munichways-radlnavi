@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import MapBackgroundControl, { ALL_RATING_LAYERS, MapBackground, RatingLayer } from './MapBackgroundControl';
 
 function Example({ onChange = () => {} }: { onChange?: (value: MapBackground) => void }) {
-  const [background, setBackground] = useState<MapBackground>('standard');
+  const [background, setBackground] = useState<MapBackground>('radkarte');
   return <MapBackgroundControl value={background} onChange={value => {
     onChange(value);
     setBackground(value);
@@ -17,7 +17,9 @@ test('selects one background and closes the menu without another callback for th
   const button = screen.getByRole('button', { name: 'Kartenansicht auswählen' });
   expect(button).toHaveAttribute('aria-expanded', 'false');
   fireEvent.click(button);
-  expect(screen.getByRole('menuitemradio', { name: 'Standard' })).toHaveAttribute('aria-checked', 'true');
+  expect(screen.getByRole('menuitemradio', { name: 'Radkarte' })).toHaveAttribute('aria-checked', 'true');
+  expect(screen.getAllByRole('menuitemradio').map(item => item.textContent))
+    .toEqual(['Radkarte', 'OSM', 'Reduziert', 'Luftbild Bayern']);
   fireEvent.click(screen.getByRole('menuitemradio', { name: 'Reduziert' }));
   expect(changed).toHaveBeenCalledTimes(1);
   expect(changed).toHaveBeenLastCalledWith('reduced');
@@ -28,15 +30,15 @@ test('selects one background and closes the menu without another callback for th
   expect(changed).toHaveBeenCalledTimes(1);
   await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
   fireEvent.click(button);
-  fireEvent.click(screen.getByRole('menuitemradio', { name: 'Standard' }));
-  expect(changed).toHaveBeenLastCalledWith('standard');
+  fireEvent.click(screen.getByRole('menuitemradio', { name: 'OSM' }));
+  expect(changed).toHaveBeenLastCalledWith('osm');
 });
 
 test('ratings are a multiple choice that keeps the menu open, with all and none as shortcuts', () => {
   function Ratings() {
     const [ratings, setRatings] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
     return <>
-      <MapBackgroundControl value="standard" onChange={() => {}} ratings={ratings} onRatingsChange={setRatings} />
+      <MapBackgroundControl value="radkarte" onChange={() => {}} ratings={ratings} onRatingsChange={setRatings} />
       <output data-testid="ratings">{[...ratings].sort().join(',')}</output>
     </>;
   }

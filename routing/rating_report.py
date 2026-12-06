@@ -36,6 +36,7 @@ Needs osmium==3.7.0 and lupa==2.6, as the routing tests.
 """
 
 import argparse
+from array import array
 from collections import Counter, defaultdict
 import json
 import math
@@ -68,6 +69,18 @@ KEY_TAGS = ("highway", "name", "class:bicycle", "bicycle", "foot", "surface", "s
             "motor_vehicle", "bicycle_road", "maxspeed", "zone:maxspeed", "lanes", "lit",
             "parking:both", "parking:left", "parking:right", "sidewalk", "traffic_sign")
 EARTH_M = 6371000.0
+# Map layer, zoomed out (#57): only long stretches (ways of one colour joined
+# end to end) stay, black goes first, then red, yellow, green. Minimum stretch
+# length in m for zoom 10, 11 and 12; from zoom 13 every way is in the tiles.
+STRETCH_ZOOMS = {2: (3000, 1000, 200), 1: (5000, 2000, 400),
+                 -1: (8000, 3000, 800), -2: (10000, 4000, 1000)}
+
+
+def stretch_minzoom(rating, meters):
+    for zoom, minimum in zip((10, 11, 12), STRETCH_ZOOMS[rating]):
+        if meters >= minimum:
+            return zoom
+    return 13
 
 
 def load_rating():
@@ -294,6 +307,8 @@ class Report:
         self.tile_ids = True
         self.main_roads = []                    # --tiles: rated after all sidepaths
         self.sidepaths = None                   # --tiles: finder over rated sidepaths
+        # --tiles, per written way: rating, first and last node, length in m
+        self.tile_ends = (array("b"), array("q"), array("q"), array("f"))
 
     def context(self, way_id, tags, pts):
         """Context flags of one way and the road beside a sidepath."""
@@ -406,28 +421,77 @@ class Report:
                 "geometry": {"type": "LineString",
                              "coordinates": [[round(x, 5), round(y, 5)] for x, y in pts]}})
 
-    def tile_way(self, way_id, tags, pts, _refs):
+    def tile_way(self, way_id, tags, pts, refs):
         """--tiles: one way of the map layer. Main roads wait for finish_tiles,
         which needs every sidepath of the area."""
         flags, _ = self.context(way_id, tags, pts)
         if tags.get("highway") in MAIN_ROADS and "class:bicycle" not in tags:
-            self.main_roads.append((way_id, tags, pts, flags))
+            self.main_roads.append((way_id, tags, pts, refs, flags))
             return
-        rating = self.emit(way_id, tags, pts, flags)
+        rating = self.emit(way_id, tags, pts, refs, flags)
         if rating is not None and "M" in flags:
             self.sidepaths.add(pts, ("sidepath",))
 
     def finish_tiles(self):
         """The carriageway beside a sidepath stays without colour (#57): the
         sidepath carries the main road's rating."""
-        for way_id, tags, pts, flags in self.main_roads:
+        for way_id, tags, pts, refs, flags in self.main_roads:
             if self.sidepaths.match(pts):
                 self.found["Fahrbahn neben Begleitweg, ohne Farbe"] += length_m(pts)
             else:
-                self.emit(way_id, tags, pts, flags)
+                self.emit(way_id, tags, pts, refs, flags)
+        self.main_roads = []
         self.tiles.close()
+        self.add_minzoom(Path(self.tiles.name))
 
-    def emit(self, way_id, tags, pts, flags):
+    def stretch_lengths(self):
+        """Length of the stretch of every written way: ways of one colour are
+        joined where exactly two of them end at a node, so a stretch ends at
+        every junction of its colour and at every change of colour."""
+        ratings, firsts, lasts, meters = self.tile_ends
+        parent = array("q", range(len(ratings)))
+
+        def root(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+
+        first_at, joins = {}, []      # (node, colour) -> way, or -1 - index in joins
+        for i, rating in enumerate(ratings):
+            for node in {firsts[i], lasts[i]}:
+                key = node * 5 + rating + 2
+                seen = first_at.get(key)
+                if seen is None:
+                    first_at[key] = i
+                elif seen >= 0:
+                    first_at[key] = -1 - len(joins)
+                    joins.append((seen, i))
+                else:
+                    joins[-1 - seen] = None   # a third way: junction
+        del first_at
+        for pair in joins:
+            if pair:
+                parent[root(pair[0])] = root(pair[1])
+        total = defaultdict(float)
+        for i, m in enumerate(meters):
+            total[root(i)] += m
+        return [total[root(i)] for i in range(len(ratings))]
+
+    def add_minzoom(self, path):
+        """Rewrites the GeoJSON lines with each way's minimum zoom (STRETCH_ZOOMS)."""
+        lengths = self.stretch_lengths()
+        ratings = self.tile_ends[0]
+        staged = path.with_suffix(".staged")
+        with path.open(encoding="utf-8") as source, \
+                staged.open("w", encoding="utf-8", newline="\n") as target:
+            for i, line in enumerate(source):
+                zoom = stretch_minzoom(ratings[i], lengths[i])
+                self.found[f"ab Zoom {zoom}"] += self.tile_ends[3][i]
+                target.write(line.rstrip("\n")[:-1] + ',"tippecanoe":{"minzoom":%d}}\n' % zoom)
+        staged.replace(path)
+
+    def emit(self, way_id, tags, pts, refs, flags):
         """Writes one coloured way as a GeoJSON line for tippecanoe. class:bicycle
         counts where set (source munichways), else the formula (source formel)."""
         result = self.module.rate(self.make_way(self.lua.table_from(tags)),
@@ -436,8 +500,10 @@ class Report:
         if rating is None:
             return None
         source = "munichways" if result.source == "munichways" else "formel"
-        self.found[f"{COLOUR[rating]} ({source})"] += length_m(pts)
-        # Every colour at every zoom: the map style decides what to show when.
+        meters = length_m(pts)
+        self.found[f"{COLOUR[rating]} ({source})"] += meters
+        for column, value in zip(self.tile_ends, (rating, refs[0], refs[-1], meters)):
+            column.append(value)
         feature = {"type": "Feature", "properties": {"rating": rating, "source": source},
                    "geometry": {"type": "LineString",
                                 "coordinates": [[round(x, 6), round(y, 6)] for x, y in pts]}}

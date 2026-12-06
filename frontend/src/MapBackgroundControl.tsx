@@ -8,7 +8,8 @@ import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 import { MessageKey, t } from './i18n';
 import { useLanguage } from './useLanguage';
 
-export type MapBackground = 'standard' | 'reduced' | 'bavaria-aerial';
+// radkarte: the app's map style (MapLibre); osm: the OSM raster map, as before.
+export type MapBackground = 'radkarte' | 'osm' | 'reduced' | 'bavaria-aerial';
 
 // Rating overlays, any combination (#57): the Universalformel and class:bicycle
 // from the rating map, the MunichWays RadlVorrang-Netz from V20.
@@ -63,12 +64,13 @@ export default function MapBackgroundControl({ value, onChange, reducedLabel = '
       anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       MenuListProps={{ 'aria-labelledby': 'map-background-button' }}>
-      {(['standard', 'reduced', 'bavaria-aerial'] as const).map(background => <MenuItem
+      {(['radkarte', 'osm', 'reduced', 'bavaria-aerial'] as const).map(background => <MenuItem
         key={background} role="menuitemradio" aria-checked={value === background}
         selected={value === background} onClick={() => choose(background)}
         sx={{ minHeight: 48 }}>
         <ListItemIcon>{value === background ? <RadioButtonChecked /> : <RadioButtonUnchecked />}</ListItemIcon>
-        <ListItemText>{background === 'standard' ? t('map.standard') : background === 'reduced' ? reducedLabel : t('map.aerial')}</ListItemText>
+        <ListItemText>{background === 'radkarte' ? t('map.radkarte') : background === 'osm' ? t('map.osm')
+          : background === 'reduced' ? reducedLabel : t('map.aerial')}</ListItemText>
       </MenuItem>)}
       <Divider />
       <ListSubheader sx={{ lineHeight: '32px' }}>{t('menu.ratings')}</ListSubheader>

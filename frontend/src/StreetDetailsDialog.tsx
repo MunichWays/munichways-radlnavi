@@ -5,10 +5,29 @@ import { StreetDetailsClient } from './streetDetailsClient';
 import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
 import { language, MessageKey, t } from './i18n';
+import { RatedWay } from './cyclingRatingLayer';
 import { useLanguage } from './useLanguage';
 
 export type StreetQuery = { lat: number; lng: number; zoom: number };
-type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature | null) => void; mode?: StreetNetworkMode };
+type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature | null) => void; mode?: StreetNetworkMode;
+  // The rated way of the #57 rating map at a position, for ways without V20 data.
+  ratedWayAt?: (lat: number, lng: number) => Promise<RatedWay | null> };
+
+const RATING_COLOR_NAMES: Record<number, string> = { 2: 'green', 1: 'yellow', [-1]: 'red', [-2]: 'black' };
+
+// Ways outside the MunichWays data (Masterliste/V20): rating, its source and the OSM way.
+function RatedWayFields({ way }: { way: RatedWay }) {
+  useLanguage();
+  const rating = streetRating({ color: RATING_COLOR_NAMES[way.rating] });
+  return <>
+    <p><span className="street-rating-dot" style={{ backgroundColor: rating.color }} />{rating.label}
+      {' · '}{t(way.source === 'munichways' ? 'street.sourceClassBicycle' : 'street.sourceFormula')}</p>
+    <p>{t('street.noMasterData')}</p>
+    <dl><div className="street-detail-row"><dt>OpenStreetMap:</dt>{' '}<dd>
+      <a href={`https://www.openstreetmap.org/way/${way.id}`} target="_blank" rel="noopener noreferrer">{t('street.osmWay', { id: way.id })}</a>
+    </dd></div></dl>
+  </>;
+}
 
 function DetailFields({ properties: p }: { properties: StreetProperties }) {
   useLanguage();
@@ -55,7 +74,7 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
 }
 
 /** One owner for menu search, dialog loads and cancellation; route state is never touched. */
-export default function StreetDetailsControl({ query, onHighlight, mode = 'all' }: Props) {
+export default function StreetDetailsControl({ query, onHighlight, mode = 'all', ratedWayAt }: Props) {
   useLanguage();
   // Worker and client errors are German; English shows a general message (#37).
   const message = (error: Error, fallback: MessageKey) => language() === 'de' && error.message ? error.message : t(fallback);
@@ -71,24 +90,29 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
   const [detailError, setDetailError] = useState('');
   const [detailRetry, setDetailRetry] = useState(0);
   const [detailBusy, setDetailBusy] = useState(false);
+  const [ratedWay, setRatedWay] = useState<RatedWay | null>(null);
+  const [windowWay, setWindowWay] = useState<RatedWay | null>(null);
   if (!clientRef.current) clientRef.current = new StreetDetailsClient();
   useEffect(() => () => clientRef.current?.dispose(), []);
   useEffect(() => { setOpen(false); setSelected(null); setProperties(null); onHighlight(null); }, [mode, onHighlight]);
 
   useEffect(() => {
     const controller = new AbortController();
-    setSearch(null); setSearchError(''); setSearchBusy(false);
+    setSearch(null); setSearchError(''); setSearchBusy(false); setRatedWay(null);
     // Panning/clicking the map closes only the context menu, not the floating window.
     if (!query) return () => controller.abort();
     setOpen(false); setSelected(null); setProperties(null); onHighlight(null);
     if (query.zoom < 14) return () => controller.abort();
     setSearchBusy(true);
+    ratedWayAt?.(query.lat, query.lng)
+      .then(way => { if (!controller.signal.aborted) setRatedWay(way); })
+      .catch(() => {});  // the V20 search reports its own errors
     clientRef.current!.search(query.lat, query.lng, query.zoom, controller.signal, mode)
       .then(result => { if (!controller.signal.aborted) setSearch(result); })
       .catch(error => { if (!controller.signal.aborted) setSearchError(message(error, 'street.searchFailed')); })
       .finally(() => { if (!controller.signal.aborted) setSearchBusy(false); });
     return () => controller.abort();
-  }, [query, searchRetry, onHighlight, mode]);
+  }, [query, searchRetry, onHighlight, mode, ratedWayAt]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -105,8 +129,10 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
   }, [open, windowSearch, selected, detailRetry, onHighlight]);
 
   const close = () => { setOpen(false); onHighlight(null); };
+  const v20Found = Boolean(search && search.candidates.length);
   const showDetails = () => {
-    setWindowSearch(search);
+    setWindowWay(v20Found ? null : ratedWay);
+    setWindowSearch(v20Found ? search : null);
     setSelected(search?.candidates.length === 1 ? search.candidates[0] : null);
     setOpen(true);
   };
@@ -114,7 +140,7 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
     {query && <div className="street-menu-status" aria-live="polite">
       {query.zoom < 14 ? <p>{t('street.zoomIn')}</p> : searchBusy ? <p role="status">{t('street.searching')}</p> :
         searchError ? <><p role="alert">{searchError}</p><Button onClick={() => setSearchRetry(v => v + 1)}>{t('street.searchRetry')}</Button></> :
-          search && search.candidates.length ? <Button onClick={showDetails}>{t('street.show')}</Button> : null}
+          v20Found || ratedWay ? <Button onClick={showDetails}>{t('street.show')}</Button> : null}
     </div>}
     <FloatingMapWindow open={open} onClose={close} title={t('street.title')}>
         {properties && <MapillaryPreview properties={properties} />}
@@ -130,6 +156,7 @@ export default function StreetDetailsControl({ query, onHighlight, mode = 'all' 
         {detailBusy && <div role="status"><p>{t('street.loading')}</p><LinearProgress /></div>}
         {detailError && <Alert severity="error" action={<Button color="inherit" onClick={() => setDetailRetry(v => v + 1)}>{t('common.retry')}</Button>}>{detailError}</Alert>}
         {properties && <DetailFields properties={properties} />}
+        {windowWay && <RatedWayFields way={windowWay} />}
         {windowSearch && <p className="street-snapshot">{streetSourceLabel(windowSearch.manifest)}</p>}
     </FloatingMapWindow>
   </>;

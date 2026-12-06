@@ -24,6 +24,7 @@ const mockMap = {
 const mockStreetSearch = jest.fn().mockResolvedValue({ manifest: { retrievedAt: '2026-10-31' }, candidates: [] });
 jest.mock('./PriorityNetworkLayer', () => ({ __esModule: true, default: ({ visible, source }: any) =>
   visible ? <div data-testid="v20-ratings" data-source={source} /> : null }));
+jest.mock('./RadkarteBackground', () => ({ __esModule: true, default: () => <div data-testid="radkarte" /> }));
 jest.mock('./cyclingRatingLayer', () => ({ createCyclingRatingLayer: (_style: any, options: any) => {
   Object.assign(mockRatingsOptions, options);
   return mockRatingsLayer;
@@ -284,9 +285,12 @@ test('background choice preserves the map and camera, persists, and restores Sta
     const bearingCalls = mockMap.setBearing.mock.calls.length;
     const ratingsRemovals = mockRatingsLayer.removeFrom.mock.calls.length;
     expect(mockRatingsOptions.zIndex).toBe(2);
-    expect(screen.getByTestId('base-tiles')).toHaveAttribute('data-z-index', '1');
+    expect(screen.getByTestId('radkarte')).toBeInTheDocument();
+    expect(screen.queryByTestId('base-tiles')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Dezent' }));
+    expect(screen.queryByTestId('radkarte')).not.toBeInTheDocument();
+    expect(screen.getByTestId('base-tiles')).toHaveAttribute('data-z-index', '1');
     expect(screen.getByTestId('map').closest('.App')).toHaveClass('radlnavi-basemap--reduced');
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
     fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
@@ -303,7 +307,7 @@ test('background choice preserves the map and camera, persists, and restores Sta
     const second = await renderApp();
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('/by_dop/smerc/');
     fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Standard' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'OSM' }));
     expect(screen.getByTestId('map').closest('.App')).not.toHaveClass('radlnavi-basemap--reduced');
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('tile.openstreetmap.org');
     fireEvent.click(screen.getByText('Mehr'));

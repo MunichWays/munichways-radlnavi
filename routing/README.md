@@ -132,9 +132,19 @@ line per coloured way, as input for tippecanoe: `rating` (-2, -1, 1, 2),
 way id as feature id (`--no-ids` leaves it out). A main road carriageway beside
 a detected sidepath (within 20 m over at least half its length) stays without
 colour, as do carriageways tagged with a separate sidepath; the sidepath carries
-the rating. The tiles hold every colour from zoom 10; the map style decides
-what to show at which zoom (the app's Radkarte hides red and yellow when
-zoomed out, #315).
+the rating. From zoom 13 the tiles hold every way. Zoomed out, only long
+stretches stay, so the map draws fast: ways of one colour are joined where
+exactly two of them end at a node, and a stretch needs, for zoom 10/11/12,
+
+| Colour | Zoom 10 | Zoom 11 | Zoom 12 |
+|---|---|---|---|
+| green | 3 km | 1 km | 200 m |
+| yellow | 5 km | 2 km | 400 m |
+| red | 8 km | 3 km | 800 m |
+| black | 10 km | 4 km | 1 km |
+
+(`STRETCH_ZOOMS`): black goes first, then red, yellow, green. A map style can
+hide more (the app's Radkarte hides red and yellow when zoomed out, #315).
 
 ```shell
 python routing/rating_report.py map.osm.pbf --bbox all --tiles --out tiles

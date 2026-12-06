@@ -14,7 +14,7 @@ test.each([['3', 'Hervorragend'], ['2', 'Gemütlich'], ['1', 'Durchschnittlich']
   expect(streetRating({ osm_class_bicycle: value, color: 'red' }).label).toBe(label);
 });
 test('unknown/missing classes use known exported colors or an explicit unrated label', () => {
-  expect(streetRating({ munichways_color: 'gelb' }).color).toBe('#FFD000');
+  expect(streetRating({ munichways_color: 'gelb' }).color).toBe('#E6B800');
   expect(streetRating({ color: 'green' }).label).toBe('Grün');
   expect(streetRating({ osm_class_bicycle: 'invalid', color: 'unknown' }).label).toBe('Nicht bewertet');
 });

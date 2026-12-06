@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Ziel: Produktion (Karte laut ops/production-region) oder Bayern-Testfrontend munichways-radlnavi-bayern-frontend an der Bayern-Test-API"
+        description: "Ziel: Produktion (Karte laut ops/production-region), Bayern-Testfrontend an der Bayern-Test-API oder Formel-Vergleich munichways-radlnavi-formel-frontend (#57)"
         type: choice
-        options: [produktion, bayern-test]
+        options: [produktion, bayern-test, formel-test]
         default: produktion
   schedule:
     # After the Sunday/Monday V20 publication; daily checks also catch late runs.

@@ -51,7 +51,7 @@ export default function PriorityNetworkLayer({ map, visible, source = 'priority'
         style: feature => {
           const rating = streetRating(feature.properties);
           return { color: rating.color, weight: 1.5,
-            dashArray: ['#F44336', '#000000'].includes(rating.color) ? '6 5' : undefined };
+            dashArray: ['#F44336', '#4D4D4D'].includes(rating.color) ? '6 5' : undefined };
         } });
       layer.addTo(map!);
     }

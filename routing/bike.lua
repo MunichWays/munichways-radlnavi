@@ -10,6 +10,7 @@ limit = require("lib/maxspeed").limit
 local conditional_access = require("conditional_access")
 local guidance_way_type = require("guidance_way_type")
 local cycling_attributes = require("cycling_attributes")
+local cycling_rating = require("cycling_rating")
 
 local WAY_CLASS_BICYCLE = 1
 local WAY_CLASS_QUIET = 2
@@ -22,6 +23,41 @@ local MAJOR_ROAD_CROSSING_PENALTY = 30
 -- that value has an effect, rather than falling back to the carriageway.
 local function get_cycling_tag(way, key, forward)
   return cycling_attributes.resolve(way, key, forward ~= false).value
+end
+
+-- MunichWays ratings (class:bicycle) as a factor on the routing rate.
+-- RADLNAVI_CLASS_BICYCLE selects the source for comparison builds (#57):
+--   use     (default, production) class:bicycle, untagged ways 0.55
+--   ignore  no rating at all, every way 0.55
+--   formula Universalformel from cycling_rating.lua instead of class:bicycle
+local CLASS_BICYCLE_PENALTY = {
+  ["-3"] = 0, ["-2"] = 0.25, ["-1"] = 0.45, ["1"] = 0.8, ["2"] = 1, ["3"] = 1.2,
+}
+local FORMULA_PENALTY = {[-2] = 0.25, [-1] = 0.45, [1] = 0.8, [2] = 1}
+local UNRATED_PENALTY = 0.55
+local CLASS_BICYCLE_MODE = os.getenv("RADLNAVI_CLASS_BICYCLE")
+if CLASS_BICYCLE_MODE == nil or CLASS_BICYCLE_MODE == "" then
+  CLASS_BICYCLE_MODE = "use"
+end
+if CLASS_BICYCLE_MODE ~= "use" and CLASS_BICYCLE_MODE ~= "ignore"
+  and CLASS_BICYCLE_MODE ~= "formula" then
+  error("RADLNAVI_CLASS_BICYCLE must be use, ignore or formula, not " .. CLASS_BICYCLE_MODE)
+end
+-- Sidepaths, tram rails and bus routes per way id, found by rating_report.py
+-- at build time: OSRM sees one way at a time and cannot tell.
+local FORMULA_CONTEXT = CLASS_BICYCLE_MODE == "formula" and require("cycling_context") or {}
+
+local function munichways_rating_penalty(way)
+  if CLASS_BICYCLE_MODE == "use" then
+    return CLASS_BICYCLE_PENALTY[way:get_value_by_key("class:bicycle")] or UNRATED_PENALTY
+  end
+  if CLASS_BICYCLE_MODE == "formula" then
+    local options = cycling_rating.context_options(FORMULA_CONTEXT[way:id()],
+      {ignore_class_bicycle = true})
+    local rating = cycling_rating.rate(way, options).rating
+    return FORMULA_PENALTY[rating] or UNRATED_PENALTY
+  end
+  return UNRATED_PENALTY
 end
 
 function setup()
@@ -825,31 +861,9 @@ function process_way(profile, way, result)
   end
 
   -- munichways ratings
-  local class_bicycle = way:get_value_by_key("class:bicycle")
-  local class_bicycle_penalty = 0.55
+  local class_bicycle_penalty = munichways_rating_penalty(way)
   local separate_cycleway_penalty_forward = 1
   local separate_cycleway_penalty_backward = 1
-
-  if class_bicycle then
-    if class_bicycle == "-3" then
-      class_bicycle_penalty = 0
-    end
-    if class_bicycle == "-2" then
-      class_bicycle_penalty = 0.25
-    end
-    if class_bicycle == "-1" then
-      class_bicycle_penalty = 0.45
-    end
-    if class_bicycle == "1" then
-      class_bicycle_penalty = 0.8
-    end
-    if class_bicycle == "2" then
-      class_bicycle_penalty = 1
-    end
-    if class_bicycle == "3" then
-      class_bicycle_penalty = 1.2
-    end
-  end
 
   -- A separately mapped cycleway does not by itself make the carriageway
   -- illegal for bicycles. Apply only a modest directional preference for the
@@ -1016,6 +1030,8 @@ end
 
 return {
   get_cycling_tag = get_cycling_tag,
+  munichways_rating_penalty = munichways_rating_penalty,
+  class_bicycle_mode = CLASS_BICYCLE_MODE,
   setup = setup,
   process_way = process_way,
   process_node = process_node,

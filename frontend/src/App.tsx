@@ -13,7 +13,6 @@ import {
   Popup,
   Polyline,
   Tooltip as LeafletTooltip,
-  Polygon
 } from "react-leaflet";
 import { LatLngBounds, LeafletEvent, LeafletMouseEvent, Map as LMap, Icon as LeafletIcon } from "leaflet";
 import { throttle } from "lodash";
@@ -30,11 +29,13 @@ import "leaflet.vectorgrid";
 import RouteStops from './RouteStops';
 import RouteShare from './RouteShare';
 import StreetDetailsControl from './StreetDetailsDialog';
-import { StreetFeature, StreetNetworkMode, streetOsmText } from './streetDetails';
+import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
-import MapBackgroundControl from './MapBackgroundControl';
+import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
+import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
+import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
@@ -45,9 +46,9 @@ const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
 
 const RATING_COLORS = {
-  black: "#000000",
+  black: "#4D4D4D",
   green: "#27F5A5",
-  yellow: "#FFD000",
+  yellow: "#E6B800",
   red: "#F44336",
   grey: "#9C9D9F",
   brown: "#8D6E63",
@@ -311,16 +312,15 @@ L.DomEvent.fakeStop = function () {
 
 let posChangeInterval = null;
 
-const munichWaysLayer = L.vectorGrid.protobuf("/layers/munichways/{z}/{x}/{y}.pbf", {
+// Rating -2..2 of the #57 map layer to the app's colour names.
+const RATING_COLOR_NAMES = new Map([[2, "green"], [1, "yellow"], [-1, "red"], [-2, "black"]]);
+
+const cyclingRatingLayer = createCyclingRatingLayer(({ rating }) => {
+  const color = appRatingColor(RATING_COLOR_NAMES.get(rating) || "grey");
+  return { color, weight: 1.5, dashArray: isStressfulRatingColor(color) ? "6 5" : undefined };
+}, {
   // Keep ratings above replacement base tiles, regardless of insertion order.
   zIndex: 2,
-  vectorTileLayerStyles: {
-    munichways: (prop) => ({
-      color: appRatingColor(prop.color),
-      dashArray: isStressfulRatingColor(prop.color) ? "6 5" : undefined,
-      weight: 1.5,
-    })
-  },
   interactive: false,
   rendererFactory: L.canvas.tile,
 });
@@ -387,7 +387,10 @@ function App() {
   const [highlightComfort, setHighlightComfort] = useState<string | null>(null);
   const [map, setMap] = useState<LMap | null>(null);
   const [mapBackground, setMapBackground] = useMapBackground();
-  const [streetNetworkMode, setStreetNetworkMode] = useState<StreetNetworkMode | 'none'>('all');
+  const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
+  // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
+  const [radkarteFailed, setRadkarteFailed] = useState(false);
+  const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
   const [showDistricts, setShowDistricts] = useState(false);
   const [showImpressum, setShowImpressum] = useState(false);
@@ -399,7 +402,6 @@ function App() {
   const [wakeLock, setWakeLock] = useState<WakeLockSentinel | null>(null);
   const [nextNavigationStep, setNextNavigationStep] = useState<NavigationStep>(null);
   const [lineToRoute, setLineToRoute] = useState<LineGeo | null>(null);
-  const [regionShape, setRegionShape] = useState<Polygon | null>(null);
   const [gpsMode, setGpsMode] = useState<"gps_off" | "gps_not_fixed" | "gps_fixed">("gps_off");
   const [versionInfo, setVersionInfo] = useState<VersionInfo | null>(null);
   const initialPositionRequested = React.useRef(false);
@@ -443,49 +445,6 @@ function App() {
       .catch(error => console.warn("Could not load backend versions", error));
   }, []);
 
-  const loadRegionShape = async () => {
-    const regionGeoJson = await fetch("/region.json");
-    const regionPoly = (await regionGeoJson.json()).features[0];
-    console.log(regionPoly);
-    const regionCoords = regionPoly.geometry.coordinates[0];
-    console.log(regionCoords);
-    regionCoords.unshift([
-      0,
-      90
-    ],
-      [
-        180,
-        90
-      ],
-      [
-        180,
-        -90
-      ],
-      [
-        0,
-        -90
-      ],
-      [
-        -180,
-        -90
-      ],
-      [
-        -180,
-        0
-      ],
-      [
-        -180,
-        90
-      ],
-      [
-        0,
-        90
-      ]);
-    const regionCoordsFixed = regionCoords.map(([x, y]) => [y, x]);
-    console.log(regionCoordsFixed);
-    setRegionShape(regionCoordsFixed);
-  };
-
   useEffect(() => {
     if (!map) {
       return;
@@ -497,19 +456,20 @@ function App() {
   }, [map, menuMinimized])
 
   useEffect(() => {
-    loadRegionShape();
-  }, []);
+    if (!map) return;
+    return () => { cyclingRatingLayer.removeFrom(map); };
+  }, [map]);
 
   useEffect(() => {
-    if (map) {
-      if (streetNetworkMode === 'all') {
-        munichWaysLayer.addTo(map);
-      } else {
-        munichWaysLayer.removeFrom(map);
-      }
+    if (!map) return;
+    const sources = new Set([...ratingLayers].filter((layer): layer is RatingSource => layer !== 'priority'));
+    if (sources.size) {
+      cyclingRatingLayer.setSources(sources);
+      cyclingRatingLayer.addTo(map);
+    } else {
+      cyclingRatingLayer.removeFrom(map);
     }
-    return () => { if (map) munichWaysLayer.removeFrom(map); };
-  }, [map, streetNetworkMode]);
+  }, [map, ratingLayers]);
 
   useEffect(() => {
     if (map) {
@@ -1179,10 +1139,15 @@ function App() {
               onClick={() => stopHere(contextMenuPosition)}>
               {t('route.addStop')}
             </Button>
-            <StreetDetailsControl mode={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} query={contextMenuPosition} onHighlight={setHighlightedStreet} />
+            <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
+              query={contextMenuPosition} onHighlight={setHighlightedStreet}
+              ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
           </div>
 
-        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')} />
+        {mapBackground === 'radkarte' && !radkarteFailed &&
+          <RadkarteBackground map={map} onFailure={onRadkarteFailure} coarseRatings={ratingLayers.has('formel')} />}
+        <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
+          ratings={ratingLayers} onRatingsChange={setRatingLayers} />
 
         <Tooltip title={t('legend.title')}>
           <IconButton
@@ -1400,15 +1365,7 @@ function App() {
                   <Typography variant="subtitle2">{t('menu.lighting')}</Typography>
                   {illuminatedElement}
                 </section>}
-                <TextField select size="small" fullWidth label={t('menu.ratings')} value={streetNetworkMode}
-                    SelectProps={{ native: true }} InputLabelProps={{ shrink: true }}
-                    onChange={event => setStreetNetworkMode(event.target.value as StreetNetworkMode | 'none')}>
-                    <option value="all">{t('menu.ratingsAll')}</option>
-                    <option value="priority">{t('menu.ratingsPriority')}</option>
-                    <option value="none">{t('menu.ratingsNone')}</option>
-                  </TextField>
-                  <PriorityNetworkLayer map={map} visible={streetNetworkMode !== 'none'}
-                    source={streetNetworkMode === 'none' ? 'all' : streetNetworkMode} />
+                <PriorityNetworkLayer map={map} visible={ratingLayers.has('priority')} source="priority" />
                 <FormControlLabel sx={{ m: 0, mt: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider' }} control={<Checkbox size="small" checked={showDistricts}
                   onChange={(_, checked) => setShowDistricts(checked)} />} label={t('menu.districts')} />
                 {showDistricts && <Typography variant="caption" color="text.secondary">
@@ -1517,12 +1474,11 @@ function App() {
           zoomDelta={0.5}
           zoomAnimation={true}
           zoomControl={false}
-          maxBounds={MAP_BOUNDS}
           ref={setMap}
           rotate={true}
           tapHold={true}
         >
-          <TileLayer
+          {mapBackground === 'radkarte' && !radkarteFailed ? null : <TileLayer
             key={mapBackground === 'bavaria-aerial' ? 'bavaria-aerial' : 'osm'}
             className="radlnavi-basemap"
             zIndex={1}
@@ -1533,7 +1489,7 @@ function App() {
               ? 'https://wmtsod1.bayernwolke.de/wmts/by_dop/smerc/{z}/{x}/{y}'
               : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
             maxNativeZoom={19}
-          />
+          />}
           {inspectedStep?.maneuver?.location && <Marker icon={endMarkerIcon}
             position={[inspectedStep.maneuver.location[1], inspectedStep.maneuver.location[0]]}>
             <Popup>{t('inspect.popup')}: {inspectedStep.maneuver.type} / {inspectedStep.maneuver.modifier || '—'}
@@ -1604,7 +1560,6 @@ function App() {
               lineToRoute
             }></Polyline>
           }
-          {regionShape == null ? null : <Polygon fillColor="black" weight={0} fillOpacity={0.5} positions={regionShape}></Polygon>}
           {highlightedStreet && <Polyline positions={highlightedStreet.geometry.coordinates.map(([lng, lat]) => [lat, lng])}
             pathOptions={{ color: '#8E24AA', weight: 9, opacity: 0.85 }} interactive={false} />}
         </LeafletMap>

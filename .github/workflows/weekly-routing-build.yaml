@@ -1,9 +1,11 @@
 name: Karten- und Routing-Build
 
-# #55. Targets: produktion (map region in ops/production-region) and
+# #55. Targets: produktion (map region in ops/production-region),
 # bayern-test (separate test services munichways-radlnavi-bayern-*, manual
-# only; deleted after production moved to Bayern, a run creates them again).
-# Weekly: production map, geo database and Standard routing.
+# only; deleted after production moved to Bayern, a run creates them again)
+# and formel-test (#57 comparison services munichways-radlnavi-formel-*,
+# Oberbayern, routing by the Universalformel instead of class:bicycle).
+# Weekly: production map, geo database, Standard routing and rating map (#57).
 # Monthly: production Direct/Discovery (on the live Standard map).
 # Manual: any target/profile combination. The production API is not deployed
 # here; the next backend release picks up the new geo database.
@@ -16,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Ziel: Produktion (Karte laut ops/production-region) oder Bayern-Testdienste munichways-radlnavi-bayern-*"
+        description: "Ziel: Produktion (Karte laut ops/production-region), Bayern-Testdienste munichways-radlnavi-bayern-* oder Formel-Vergleich munichways-radlnavi-formel-* (#57)"
         type: choice
-        options: [produktion, bayern-test, beide]
+        options: [produktion, bayern-test, beide, formel-test]
         default: produktion
       profile:
         description: "Routing-Profile"
@@ -33,6 +35,10 @@ on:
         description: "geo.db für das Backend neu bauen"
         type: boolean
         default: true
+      rating_map:
+        description: "Bewertungskarte (#57) neu bauen und in den Bucket laden"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -56,19 +62,20 @@ jobs:
           PROFILE: ${{ inputs.profile }}
           MAP: ${{ inputs.refresh_map }}
           GEO: ${{ inputs.refresh_geo }}
+          TILES: ${{ inputs.rating_map }}
         run: |
           set -euo pipefail
-          entry() { # target map geo standard direct discovery
-            # Bayern test API follows its own new geo database or routing graph.
+          entry() { # target map geo standard direct discovery tiles
+            # A test API follows its own new geo database or routing graph.
             api=false
-            if [ "$1" = bayern-test ] && { [ "$3" = true ] || [ "$4" = true ]; }; then api=true; fi
-            printf '{"target":"%s","map":%s,"geo":%s,"standard":%s,"api":%s,"direct":%s,"discovery":%s}' \
-              "$1" "$2" "$3" "$4" "$api" "$5" "$6"
+            if [ "$1" != produktion ] && { [ "$3" = true ] || [ "$4" = true ]; }; then api=true; fi
+            printf '{"target":"%s","map":%s,"geo":%s,"standard":%s,"api":%s,"direct":%s,"discovery":%s,"tiles":%s}' \
+              "$1" "$2" "$3" "$4" "$api" "$5" "$6" "$7"
           }
           if [ "$EVENT" = schedule ] && [ "$SCHEDULE" = "15 1 1 * *" ]; then
-            matrix="[$(entry produktion false false false true true)]"
+            matrix="[$(entry produktion false false false true true false)]"
           elif [ "$EVENT" = schedule ]; then
-            matrix="[$(entry produktion true true true false false)]"
+            matrix="[$(entry produktion true true true false false true)]"
           else
             standard=false; direct=false; discovery=false
             case "$PROFILE" in
@@ -81,7 +88,7 @@ jobs:
             targets="$TARGET"; [ "$TARGET" = beide ] && targets="produktion bayern-test"
             matrix=""
             for target in $targets; do
-              matrix="$matrix${matrix:+,}$(entry "$target" "$MAP" "$GEO" "$standard" "$direct" "$discovery")"
+              matrix="$matrix${matrix:+,}$(entry "$target" "$MAP" "$GEO" "$standard" "$direct" "$discovery" "$TILES")"
             done
             matrix="[$matrix]"
           fi
@@ -118,6 +125,7 @@ jobs:
           DO_MAP: ${{ matrix.map }}
           DO_GEO: ${{ matrix.geo }}
           DO_STANDARD: ${{ matrix.standard }}
+          DO_TILES: ${{ matrix.tiles }}
           DO_API: ${{ matrix.api }}
           DO_DIRECT: ${{ matrix.direct }}
           DO_DISCOVERY: ${{ matrix.discovery }}

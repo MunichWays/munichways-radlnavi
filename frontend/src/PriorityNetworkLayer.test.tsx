@@ -51,7 +51,7 @@ test.each([['all', 'geometry.json'], ['munichways-only', 'munichways-only-v1.jso
     await waitFor(() => expect(mockGeoJSON).toHaveBeenCalled());
     expect(global.fetch).toHaveBeenLastCalledWith(`/street-details/${'a'.repeat(64)}/${file}`, expect.anything());
     const options = mockGeoJSON.mock.calls[0][1];
-    expect(options.style({ properties: { munichways_color: 'gelb' } }).color).toBe('#FFD000');
+    expect(options.style({ properties: { munichways_color: 'gelb' } }).color).toBe('#E6B800');
     if (source === 'munichways-only') {
       expect(await screen.findByRole('status')).toHaveTextContent('Keine Strecken ohne OSM-ID');
     }

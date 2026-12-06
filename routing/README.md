@@ -68,6 +68,114 @@ oneway protection and the original Gerner Straße. Regenerate that fixture with
 It also checks the original Ludwigsbrücke and Golo-Mann-Weg OSM geometries;
 see [fixture provenance](tests/fixtures/README.md#cycleway-attribute-examples).
 
+## Cycling rating (Universalformel, #57)
+
+`cycling_rating.lua` rates one way as -2/-1/1/2 (black, red, yellow, green) or
+no colour. It uses `class:bicycle` when present, otherwise the MunichWays
+Universalformel. Version 2 starts from a base value per way type and moves it
+by steps on the scale black, red, yellow, green (there is no 0):
+
+| Base value | Colour |
+|---|---|
+| path without motor traffic (cycleway, path, track; footway with bicycle permission) | green |
+| sidepath beside a main road (trunk..tertiary) | red |
+| sidepath beside a minor street (residential, unclassified, road) | yellow |
+| minor street; closed to motor vehicles | yellow; green |
+| main road with own cycling space (lane, track); without, or advisory lane | red; black |
+
+| Step | Steps |
+|---|---|
+| `smoothness` excellent (cycle paths only) / intermediate / bad / very_bad or worse | +1 / -1 / -2 / -3 |
+| without `smoothness`: cobblestone or unpaved `surface` | -1 |
+| width of a one-direction cycling space (`cycleway:width`, else `width`) < 1.0 m / ≥ 2.2 m | -1 / +1 |
+| width with `oneway=no`, or of a whole path shared with pedestrians ≤ 2.2 m / ≥ 4.0 m | -1 / +1 |
+| tram rails on the carriageway | -1 |
+| minor street with `maxspeed` ≥ 50 on a bus route | -1 |
+
+A sidepath is never black: MunichWays rates 1 % of them black, and 1.0–1.5 m
+is the usual sidepath width in Munich, already part of the base value. The
+reason of each result lists the base value and every step. The module only
+reads tags, so the routing profile, a later tile build and the Python tests run
+the same code; what only the surroundings show (sidepath, tram rails, bus
+route) comes from the caller as options. Cases:
+`tests/cycling-rating-cases.json`, run with
+`python routing/tests/test_cycling_rating.py` (`lupa==2.6`).
+
+**Comparison report.** `rating_report.py` rates an area twice, from
+`class:bicycle` and by formula only, and writes a km confusion matrix,
+agreement per rule branch and per rule step, the largest mismatches and three
+GeoJSON files for QGIS/uMap, without null values: `compare-abweichung`
+(colours differ), `compare-gleich` (same colour) and `compare-ohne-vergleich`
+(`class:bicycle` missing or formula without colour), all in
+`.local/rating-report/`. `class:bicycle` -3 and 3 stay out of the comparison.
+The default area is the city of Munich, where `class:bicycle` is nearly
+complete. `--v20` adds the Ist-Situation of the MunichWays V20 file
+(`IST_RadlVorrangNetz_MunichWays_V20.geojson`) by OSM id:
+
+```shell
+pip install lupa==2.6 osmium==3.7.0
+python routing/rating_report.py oberbayern-latest.osm.pbf --v20 v20.geojson
+python routing/rating_report.py map.osm.pbf --bbox 11.5,48.1,11.6,48.2
+```
+
+The report finds the context geometrically, because tags rarely say so in
+Bavaria. A path is a sidepath when a trunk..tertiary road runs parallel within
+20 m over at least 60 % of its length, or else a minor street open to motor
+vehicles within 15 m (`--distance`, `--minor-distance`, `--angle`, `--share`).
+A carriageway has tram rails when a `railway=tram` line runs within 4 m of its
+centre line over at least half its length (`--tram-distance`, `--tram-share`).
+Bus routes are the members of `route=bus`/`trolleybus` relations.
+
+**Map layer (prototype).** `--tiles` writes only `cycling-rating.geojsonl`, one
+line per coloured way, as input for tippecanoe: `rating` (-2, -1, 1, 2),
+`source` (`munichways` where `class:bicycle` is set, else `formel`) and the OSM
+way id as feature id (`--no-ids` leaves it out). A main road carriageway beside
+a detected sidepath (within 20 m over at least half its length) stays without
+colour, as do carriageways tagged with a separate sidepath; the sidepath carries
+the rating. From zoom 13 the tiles hold every way. Zoomed out, only long
+stretches stay, so the map draws fast: ways of one colour are joined where
+exactly two of them end at a node, and a stretch needs, for zoom 10/11/12,
+
+| Colour | Zoom 10 | Zoom 11 | Zoom 12 |
+|---|---|---|---|
+| green | 3 km | 1 km | 200 m |
+| yellow | 5 km | 2 km | 400 m |
+| red | 8 km | 3 km | 800 m |
+| black | 10 km | 4 km | 1 km |
+
+(`STRETCH_ZOOMS`): black goes first, then red, yellow, green. A map style can
+hide more (the app's Radkarte hides red and yellow when zoomed out, #315).
+
+```shell
+python routing/rating_report.py map.osm.pbf --bbox all --tiles --out tiles
+tippecanoe -o cycling-rating.pmtiles -l cycling_rating -Z10 -z14 \
+  --maximum-tile-bytes=1048576 --drop-densest-as-needed tiles/cycling-rating.geojsonl
+```
+
+With the 1 MB tile limit no way is dropped at zoom 10 (Oberbayern: 66 MB,
+largest tile 768 KB; the default 500 KB limit drops up to half of the ways in
+Munich at zoom 10 and 11).
+
+**Test profiles.** The build argument `RADLNAVI_CLASS_BICYCLE` selects the
+rating source of the routing weight. Production leaves it empty:
+
+| Value | Weight factor |
+|---|---|
+| empty or `use` | `class:bicycle` as before (-3 → 0 … 3 → 1.2), untagged 0.55 |
+| `ignore` | 0.55 for every way: routing without any rating |
+| `formula` | Universalformel instead of `class:bicycle`: -2 → 0.25, -1 → 0.45, 1 → 0.8, 2 → 1, no colour 0.55 |
+
+With `formula` the build first runs `rating_report.py --context-only` on the
+map and passes sidepaths, tram rails and bus routes per way id as
+`cycling_context.lua`, which takes about 3 minutes and 1.2 GB of memory for
+Oberbayern. Any other value stops the build. The build target `formel-test`
+(see the [build targets](../README.md#map-geo-database-and-routing-builds-55))
+deploys such a comparison with its own routing, API and frontend; a single
+routing build takes `_CLASS_BICYCLE=formula` (or `ignore`) together with its
+own `_ROUTING_SERVICE`. The setting affects Standard, Direct and
+Discovery alike, because Direct and Discovery build on `bike.lua`, but only the Standard
+pipeline passes it today.
+
 ## Seasonal bicycle access
 
 Node tags apply only within the element's `start_date`/`end_date` lifetime

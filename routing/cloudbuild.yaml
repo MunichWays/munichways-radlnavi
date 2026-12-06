@@ -14,6 +14,8 @@ substitutions:
   _REQUEST_TIMEOUT: '60'
   # 1 maps the graph instead of loading it (fast cold start, little memory).
   _OSRM_MMAP: '0'
+  # #57 comparison services only: ignore | formula. Empty = class:bicycle (production).
+  _CLASS_BICYCLE: ''
 
 steps:
   - name: gcr.io/cloud-builders/git
@@ -51,6 +53,7 @@ steps:
           --build-arg="MAP_SOURCE=$$(cat /workspace/map-source)" \
           --build-arg="BUILD_THREADS=$$(nproc)" \
           --build-arg="RADLNAVI_ROUTING_DATE=$BUILD_ID" \
+          --build-arg="RADLNAVI_CLASS_BICYCLE=${_CLASS_BICYCLE}" \
           --build-arg="VERSION=$${routing_version}" \
           -t '${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/routing${_IMAGE_SUFFIX}:$COMMIT_SHA' \
           -f routing/Dockerfile routing

@@ -504,7 +504,10 @@ class Report:
         self.found[f"{COLOUR[rating]} ({source})"] += meters
         for column, value in zip(self.tile_ends, (rating, refs[0], refs[-1], meters)):
             column.append(value)
-        feature = {"type": "Feature", "properties": {"rating": rating, "source": source},
+        # reason: base and steps of the rating ('path 2 | surface=gravel -1'),
+        # explained in the RadlNavi details (frontend/src/ratingReason.ts).
+        feature = {"type": "Feature",
+                   "properties": {"rating": rating, "source": source, "reason": result.reason},
                    "geometry": {"type": "LineString",
                                 "coordinates": [[round(x, 6), round(y, 6)] for x, y in pts]}}
         if self.tile_ids:

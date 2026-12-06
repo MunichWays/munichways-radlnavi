@@ -72,7 +72,7 @@ see [fixture provenance](tests/fixtures/README.md#cycleway-attribute-examples).
 
 `cycling_rating.lua` rates one way as -2/-1/1/2 (black, red, yellow, green) or
 no colour. It uses `class:bicycle` when present, otherwise the MunichWays
-Universalformel. Version 2 starts from a base value per way type and moves it
+Universalformel. Version 3 starts from a base value per way type and moves it
 by steps on the scale black, red, yellow, green (there is no 0):
 
 | Base value | Colour |
@@ -85,13 +85,19 @@ by steps on the scale black, red, yellow, green (there is no 0):
 
 | Step | Steps |
 |---|---|
-| `smoothness` excellent (cycle paths only) / intermediate / bad / very_bad or worse | +1 / -1 / -2 / -3 |
-| without `smoothness`: cobblestone or unpaved `surface` | -1 |
+| surface quality from the first mapped of: | |
+| – `smoothness` excellent (cycle paths only) / good / intermediate / bad / very_bad or worse | +1 / 0 / -1 / -2 / -3 |
+| – `tracktype` grade1 / grade2 / grade3, grade4 / grade5 | 0 / -1 / -2 / -3 |
+| – `surface` cobblestone or unpaved / other | -1 / 0 |
+| – none of them on a `highway=track` | -1 |
 | width of a one-direction cycling space (`cycleway:width`, else `width`) < 1.0 m / ≥ 2.2 m | -1 / +1 |
 | width with `oneway=no`, or of a whole path shared with pedestrians ≤ 2.2 m / ≥ 4.0 m | -1 / +1 |
 | tram rails on the carriageway | -1 |
 | minor street with `maxspeed` ≥ 50 on a bus route | -1 |
 
+Version 3 (06.12.2026) adds `tracktype` as OSM defines it, so a track is
+green, yellow, red, red, black for grade1 to grade5 and yellow without any
+surface information; a wrongly mapped grade is fixed in OSM, not in the rule.
 A sidepath is never black: MunichWays rates 1 % of them black, and 1.0–1.5 m
 is the usual sidepath width in Munich, already part of the base value. The
 reason of each result lists the base value and every step. The module only

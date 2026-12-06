@@ -4,7 +4,7 @@ This project has the code basis for frontend and backend of radlnavi.de. A webpa
 
 Routing is done via the [backend service](./backend/), is based on the open source projekt OSRM (Open Source Routing Machine) and uses the rules and speeds given in the [bike.lua](./routing/bike.lua) file.
 
-The [frontend service](./frontend/) interacts with the user and also features an overlay of the different route segments that have been annotated with `class:bicycle`. Therefor, the script [load_munichways.mjs](./frontend/load_munichways.mjs) needs to be executed, while development or eventually, when a new version of the frontend is build via docker.
+The [frontend service](./frontend/) interacts with the user and shows the cycling rating map (#57): `class:bicycle` where set, otherwise the MunichWays formula, from the weekly built `cycling-rating.pmtiles` in the tiles bucket. The frontend build also publishes `/region.json` (routing area from Geofabrik's outline, [make_region.mjs](./frontend/make_region.mjs)), which the MunichWays app reads.
 
 # Development
 
@@ -50,15 +50,11 @@ npm start
 
 Open <http://localhost:3000> if the browser does not open automatically.
 
-In development, API and MunichWays vector-tile requests use relative URLs. The
-proxy in `frontend/src/setupProxy.js` forwards:
-
-- `/route`, `/tag_distribution`, and `/version` to the deployed MunichWays API
-- `/layers/munichways` to the deployed MunichWays frontend, which provides the
-  generated rating tiles
-
-This makes both routing and the colored MunichWays ratings available locally
-without browser CORS restrictions. The development proxy is used only by
+In development, API requests use relative URLs. The proxy in
+`frontend/src/setupProxy.js` forwards `/route`, `/tag_distribution`, `/version`
+and `/shared_routes` to the deployed MunichWays API, and `/street-details` to the
+deployed frontend unless local V20 data exists. The rating map is read directly
+from the public tiles bucket (or `REACT_APP_CYCLING_RATING_URL`). The development proxy is used only by
 `npm start`; it does not affect production builds.
 
 Run `npm install --legacy-peer-deps` only after the initial checkout or when the

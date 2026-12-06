@@ -47,7 +47,7 @@ const ROUTE_BLUE = "#0057D9";
 
 const RATING_COLORS = {
   black: "#4D4D4D",
-  green: "#27F5A5",
+  green: "#298A63",
   yellow: "#E6B800",
   red: "#F44336",
   grey: "#9C9D9F",

@@ -8,7 +8,9 @@
 -- rating -2 black, -1 red, 1 yellow, 2 green; nil = no colour.
 --
 -- Version 2 (05.12.2026, Thomas' uMap review, checked against class:bicycle
--- in Munich): base value by way type, then steps up or down. A step moves one
+-- in Munich): base value by way type, then steps up or down. Version 3
+-- (06.12.2026, Thomas): one rule for the surface quality of every way, see
+-- Steps; tracktype as OSM defines it. A step moves one
 -- colour on the scale black, red, yellow, green (there is no 0); the steps add
 -- up and the result stays within black..green. The reason lists the base and
 -- every step.
@@ -23,9 +25,13 @@
 --   main road with own cycling space (lane, track)                  red
 --   main road without own cycling space or with an advisory lane    black
 -- Steps
---   smoothness excellent +1 (cycle paths only), good 0, intermediate -1,
---   bad -2, very_bad or worse -3; without smoothness, cobblestone and
---   unpaved surfaces -1
+--   surface quality, from the first of these that is mapped:
+--     smoothness  excellent +1 (cycle paths only), good 0, intermediate -1,
+--                 bad -2, very_bad or worse -3
+--     tracktype   grade1 0, grade2 -1, grade3 and grade4 -2, grade5 -3
+--                 (a track: green, yellow, red, black)
+--     surface     cobblestone and unpaved surfaces -1, others 0
+--     none of them on a track -1 (yellow)
 --   width of the cycling space (paths and cycle lanes/tracks):
 --     one direction            < 1.0 m -1, >= 2.2 m +1
 --     oneway=no, or the width of a path shared with pedestrians (the whole
@@ -35,7 +41,7 @@
 -- A sidepath is never black (MunichWays rates 1 % of them black); 1.0-1.5 m
 -- is the usual sidepath width and already part of its base value.
 -- Main roads: the worse side counts, on oneways the better mapped side.
-local M = {VERSION = '2'}
+local M = {VERSION = '3'}
 
 local EXCLUDED_HIGHWAYS = {
   motorway=true, motorway_link=true, trunk=true, trunk_link=true, steps=true,
@@ -63,7 +69,8 @@ local SMOOTHNESS_STEPS = {
   excellent=1, good=0, intermediate=-1, bad=-2,
   very_bad=-3, horrible=-3, very_horrible=-3,
 }
--- Only used without smoothness. Cobblestone and unpaved surfaces are
+local TRACKTYPE_STEPS = {grade1=0, grade2=-1, grade3=-2, grade4=-2, grade5=-3}
+-- Only used without smoothness and tracktype. Cobblestone and unpaved surfaces are
 -- downgraded; paving_stones, concrete:plates and compacted stay neutral.
 -- fine_gravel, grass_paver, concrete:lanes and cobblestone:flattened are open
 -- detail questions; current choice: fine_gravel neutral, the others downgraded.
@@ -139,21 +146,34 @@ local function maxspeed(tag)
   return tonumber(v and v:match('^%d+'))
 end
 
--- Steps are collected as {label, steps} for the reason text.
-local function add(steps, label, n)
-  if n ~= 0 then steps[#steps + 1] = {label, n} end
+-- Steps are collected as {label, steps} for the reason text; keep: also a
+-- step of 0, so the reason names the tag the surface quality comes from.
+local function add(steps, label, n, keep)
+  if n ~= 0 or keep then steps[#steps + 1] = {label, n} end
 end
 
-local function surface_steps(tag, cycle_path, steps)
+-- Surface quality (version 3): smoothness, else tracktype, else surface; a
+-- track without any of them -1. Unknown values count as not mapped, except
+-- an unknown smoothness, which stays neutral as before.
+local function surface_steps(highway, tag, cycle_path, steps)
   local smoothness = tag('cycleway:smoothness') or tag('smoothness')
   if smoothness then
     local n = SMOOTHNESS_STEPS[smoothness] or 0
     if n > 0 and not cycle_path then n = 0 end
-    add(steps, 'smoothness=' .. smoothness, n)
+    add(steps, 'smoothness=' .. smoothness, n, true)
+    return
+  end
+  local tracktype = tag('tracktype')
+  if TRACKTYPE_STEPS[tracktype] then
+    add(steps, 'tracktype=' .. tracktype, TRACKTYPE_STEPS[tracktype], true)
     return
   end
   local surface = tag('cycleway:surface') or tag('surface')
-  if BAD_SURFACE[surface] then add(steps, 'surface=' .. surface, -1) end
+  if surface then
+    add(steps, 'surface=' .. surface, BAD_SURFACE[surface] and -1 or 0, true)
+    return
+  end
+  if highway == 'track' then add(steps, 'track without surface details', -1) end
 end
 
 -- One direction: < 1.0 m -1, >= 2.2 m +1. Two-way or shared with
@@ -278,14 +298,14 @@ function M.rate(way, options)
         sidepath = 'minor'
       end
     end
-    surface_steps(tag, true, steps)
+    surface_steps(highway, tag, true, steps)
     path_width_steps(highway, tag, steps)
     if sidepath == 'major' then
       return rated('sidepath', -1, 'sidepath of main road', steps, -1)
     elseif sidepath == 'minor' then
       return rated('sidepath_minor', 1, 'sidepath of minor street', steps, -1)
     end
-    return rated('no_car', 2, 'path', steps)
+    return rated('no_car', 2, highway == 'track' and 'track' or 'path', steps)
   end
 
   if FEW_CAR[highway] then
@@ -300,7 +320,7 @@ function M.rate(way, options)
       or (CAR_BANNED[tag('vehicle')] and BICYCLE_ALLOWED[bicycle]) then
       base, base_reason = 2, highway .. ' without motor vehicles'
     end
-    surface_steps(tag, false, steps)
+    surface_steps(highway, tag, false, steps)
     if options.tram then add(steps, 'tram rails', -1) end
     local speed = maxspeed(tag)
     if options.bus_route and speed and speed >= 50 then
@@ -339,7 +359,7 @@ function M.rate(way, options)
     base = math.min(left or right, right or left)
     base_reason = 'main road, worse side'
   end
-  surface_steps(tag, false, steps)
+  surface_steps(highway, tag, false, steps)
   if options.tram then add(steps, 'tram rails', -1) end
   return rated('many_car', base, base_reason, steps)
 end

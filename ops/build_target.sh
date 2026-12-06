@@ -52,7 +52,7 @@ case "$MAP_REGION" in
     # #57 rating map: the export needs ~4.5 GB for Bayern (1.4 GB Oberbayern).
     tiles_machine=(--machine-type=e2-highcpu-8)
     timeout=7200s
-    # Overlay from the 860 MB extract.
-    frontend_machine=(--machine-type=e2-highcpu-8 --timeout=7200s) ;;
+    # The frontend no longer reads the extract (#57: no /layers/munichways).
+    frontend_machine=() ;;
   *) echo "Unknown map region '$MAP_REGION' (expected oberbayern or bayern)" >&2; return 1 ;;
 esac

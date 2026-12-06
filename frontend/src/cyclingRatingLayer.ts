@@ -13,7 +13,8 @@ export const MAX_DATA_ZOOM = 14;
 
 // `source` of a way: class:bicycle (MunichWays rating) or the Universalformel.
 export type RatingSource = 'munichways' | 'formel';
-export type RatingProperties = { rating: number; source: RatingSource };
+// reason: base and steps of the rating, see ratingReason.ts (older tiles have none).
+export type RatingProperties = { rating: number; source: RatingSource; reason?: string };
 // A rated way near a map position, for the details window.
 export type RatedWay = RatingProperties & { id: number };
 type Point = { x: number; y: number };
@@ -54,7 +55,8 @@ export function nearestWay(layer: TileLayer | undefined, p: Point, maxDistance: 
         const distance = segmentDistance(p, line[i - 1], line[i]);
         if (distance <= bestDistance) {
           bestDistance = distance;
-          best = { id: Number(feature.id), rating: properties.rating, source: properties.source };
+          best = { id: Number(feature.id), rating: properties.rating, source: properties.source,
+            ...(properties.reason ? { reason: properties.reason } : {}) };
         }
       }
     }

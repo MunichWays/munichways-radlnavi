@@ -1,4 +1,4 @@
-import { explainRating, stepLabel } from './ratingReason';
+import { explainRating, formulaPage, stepLabel } from './ratingReason';
 import { setLanguageForTest as setLanguage } from './i18n';
 
 const lines = (reason: string, source = 'formel') =>
@@ -53,4 +53,12 @@ test('English', () => {
     'Starting point: Path without motor traffic – Green',
     'Surface: Gravel → one step worse',
   ]);
+});
+
+test('the formula page follows the language, with the same section ids', () => {
+  expect(formulaPage()).toBe('/formel/');
+  expect(formulaPage('osm-bewertungs-level')).toBe('/formel/#osm-bewertungs-level');
+  setLanguage('en');
+  expect(formulaPage()).toBe('/formel/en/');
+  expect(formulaPage('ausserhalb')).toBe('/formel/en/#ausserhalb');
 });

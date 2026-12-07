@@ -251,6 +251,12 @@ zusammengeführten Katalog ab und kopiert Bericht und Routen ins Repository (Bei
 Wird eine bereits aktive Kreuzung nachträglich geändert, neu bestätigt und in der App geprüft,
 ersetzt `--replace <site-id>` ihren Katalogeintrag an derselben Stelle; die K-Nummer bleibt
 (Beispiel Batch 16: K110 mit Fahrbahn-Gates Exit-5/Entry-6).
+Wird eine bisher geteilte Kreuzung als eine gesamte Kreuzung neu geprüft (neue Site-ID), steht
+die Ersetzung ausdrücklich in `docs/large-junction-analysis/junction-supersessions.json`. Die
+technische Prüfung nimmt die ersetzten Live-Kreuzungen dann aus dem Vergleichskatalog; die
+Aktivierung entfernt sie aus dem Katalog und setzt ihre Sites auf „ausgeschlossen“ mit der neuen
+K-Nummer. Nach dem Deployment trägt `mark_deployed_live.py` sie als „ersetzt“ ein (Beispiel
+Batch 24: BA08 P1 als K146 ersetzt K35/K37 Landsberger Straße / Trappentreustraße).
 Ein Sonderfall, den Thomas mit seinen einzelnen Fehlern freigibt, wird mit
 `--accept-special <site-id>` aktiviert: Jeder Prüfpunkt muss eine deaktivierte Beziehung
 betreffen (dort normale Ansagen). Beim Abspielen darf eine deaktivierte Route nur dann eine

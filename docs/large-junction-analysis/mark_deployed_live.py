@@ -10,7 +10,10 @@ that commit. A site becomes live only if it is confirmed with current evidence
 and production serves exactly the junction activated in the branch (same
 polygon and movements as the working catalog). A site whose newer geometry is
 only in the branch (e.g. replaced via --replace) stays "branch-ready" until its
-own deployment. Afterwards review-deployment-state.json is refreshed.
+own deployment. A live site superseded in the branch by a whole-junction
+replacement (activate_app_checks.py, junction-supersessions.json) is recorded as
+"ersetzt" once production no longer serves it but serves its replacement.
+Afterwards review-deployment-state.json is refreshed.
 """
 import argparse
 from datetime import datetime, timezone
@@ -62,6 +65,15 @@ def live_candidates(snapshot, served, branch):
         yield site, sum(bool(m.get('enabled')) for m in junction['movements'])
 
 
+def superseded_candidates(state, served):
+    """Site ids whose live junction production dropped in favour of its served replacement."""
+    for site_id, edit in state['sites'].items():
+        evidence = edit.get('technicalEvidence') or {}
+        if (evidence.get('supersededBy') and evidence.get('deploymentStatus') == 'live'
+                and site_id not in served and evidence['supersededBy'] in served):
+            yield site_id, evidence
+
+
 def mark(run_id=None, dry_run=False):
     version, served = production()
     commit = version['backendCommit']
@@ -75,10 +87,22 @@ def mark(run_id=None, dry_run=False):
         store = ProjectStore(path)
         with store.lock:
             found = list(live_candidates(store.snapshot(), served, branch))
-            if not found or dry_run:
+            state, _ = store._read()
+            replaced = list(superseded_candidates(state, served))
+            for site_id, evidence in replaced:
+                print(f"{'würde ' if dry_run else ''}ERSETZT {site_id} durch K{evidence['supersededByNumber']} [{path.name}]")
+            if not (found or replaced) or dry_run:
                 marked += [(path.name, s['number'], s['name'], n) for s, n in found]
                 continue
-            state, _ = store._read()
+            for site_id, evidence in replaced:
+                evidence.update(deploymentStatus='superseded', liveMovements=0, branchMovements=0,
+                    backendVersion=version['backend'], deploymentRun=run and run['url'],
+                    deployment=f"ERSETZT durch K{evidence['supersededByNumber']} · Backend {version['backend']}"
+                               f" · Commit {commit[:7]} · abgeglichen {now.date().isoformat()}")
+                edit = state['sites'][site_id]
+                edit['version'] += 1
+                edit.setdefault('history', []).append(dict(at=now.isoformat(), action='superseded-live',
+                    backendVersion=version['backend'], backendCommit=commit, supersededBy=evidence['supersededBy']))
             for site, count in found:
                 edit = state['sites'][site['id']]
                 evidence = edit['technicalEvidence']

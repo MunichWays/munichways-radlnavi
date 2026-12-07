@@ -17,6 +17,12 @@ catalog after its geometry was changed and re-approved and re-checked in the
 app: the runtime entry is replaced in place and the site keeps its K number.
 Only explicitly named sites are replaced.
 
+A site listed in junction-supersessions.json (a split junction reviewed again as
+one whole junction, e.g. BA08 P1 for K35/K37) removes the live junctions it
+supersedes from the catalog. Their review sites are set to "ausgeschlossen" with
+the replacing K number; they stay documented as live until the deployment, when
+mark_deployed_live.py records them as replaced.
+
 --accept-special <site id> activates a special case (standard=False) that Thomas
 released with its individual failures: every issue must concern a movement that
 stays disabled (normal guidance there); the enabled movements must all be
@@ -31,6 +37,7 @@ from pathlib import Path
 import shutil
 from unittest.mock import patch
 
+from junction_supersessions import load as load_supersessions
 import verify_munich_project as checks
 from junction_review.store import ProjectStore, atomic_write
 from src.big_junctions import add_guidance, validate_catalog
@@ -165,6 +172,33 @@ def replay(catalog, records, fixtures):
     return positive, others
 
 
+def _record_superseded(supersede, numbers, version, authorization):
+    """Exclude the replaced live sites in their projects; live status stays until the deployment."""
+    recorded = []
+    for new_id, old_ids in supersede.items():
+        for old_id in old_ids:
+            path = next((p for p in sorted(PROJECTS.iterdir()) if (p / 'project.json').exists()
+                         and any(s['id'] == old_id for s in ProjectStore(p).snapshot()['sites'])), None)
+            if path is None:
+                raise ValueError('Superseded site not found in any project: ' + old_id)
+            store = ProjectStore(path)
+            site = next(s for s in store.snapshot()['sites'] if s['id'] == old_id)
+            note = f"Ersetzt durch K{numbers[new_id]} ({new_id}, gesamte Kreuzung) mit Backend {version}. {authorization}"
+            store.save(old_id, dict(expectedVersion=site['editVersion'], status='excluded', note=note))
+            with store.lock:
+                state, dataset = store._read()
+                base = next(s for s in dataset['sites'] if s['id'] == old_id)
+                edit = state['sites'][old_id]
+                evidence = edit.setdefault('technicalEvidence', deepcopy(base.get('evidence') or {}))
+                evidence.update(supersededBy=new_id, supersededByNumber=numbers[new_id], supersedingBackendVersion=version)
+                edit['version'] += 1
+                edit['history'].append(dict(at=datetime.now(timezone.utc).isoformat(), action='superseded-in-branch',
+                                            supersededBy=new_id, backendVersion=version))
+                atomic_write(path / 'project.json', state)
+            recorded.append(dict(id=old_id, projectId=path.name, number=site.get('number'), supersededBy=new_id))
+    return recorded
+
+
 def activate(project_ids, batch, prefix, version, catalog_version, authorization, replace=(), special=()):
     current = read(CATALOG)
     runtime_ids = {j['id'] for j in current['junctions']}
@@ -189,7 +223,12 @@ def activate(project_ids, batch, prefix, version, catalog_version, authorization
         candidates.append(_renumber(candidate, f'K{number}'))
         records.append(dict(record, number=number, reportNumberOnly=False, appCheckFolder=folder.name))
     new = {c['id']: c for c in candidates}
-    kept = [new.pop(j['id']) if j['id'] in replace else j for j in current['junctions']]
+    mapping = load_supersessions()
+    supersede = {c['id']: mapping[c['id']]['supersedes'] for c in candidates if c['id'] in mapping}
+    old = {i for ids in supersede.values() for i in ids}
+    if old - runtime_ids or old & (replace | set(new)):
+        raise ValueError('Superseded junctions must be live and not re-activated: ' + ', '.join(sorted(old)))
+    kept = [new.pop(j['id']) if j['id'] in replace else j for j in current['junctions'] if j['id'] not in old]
     result = dict(current, version=catalog_version, junctions=kept + [c for c in candidates if c['id'] in new])
     validate_catalog(result)
     folders = {r['id']: f for (_, _, f, r, _) in found}
@@ -238,10 +277,12 @@ def activate(project_ids, batch, prefix, version, catalog_version, authorization
                 movements=count, appCheckFolder=folder.name, reviewBinding=record['reviewBinding'],
                 geometryRevision=record['geometryRevision']))
         atomic_write(store.directory / 'project.json', state)
+    superseded = _record_superseded(supersede, {s['id']: assigned.get(s['id'], s.get('number')) for _, s, *_ in found},
+                                    version, authorization)
     enabled = [m for j in result['junctions'] if j['enabled'] for m in j['movements'] if m.get('enabled')]
     atomic_write(ROOT / (prefix + '-activation.json'), dict(backendVersion=version, catalogVersion=catalog_version,
         status='branch-ready', authorization=authorization, batch=batch, activated=activated, assignedNumbers=assigned,
-        replaced=sorted(replace), acceptedSpecialCases=sorted(set(special)),
+        replaced=sorted(replace), superseded=superseded, acceptedSpecialCases=sorted(set(special)),
         replay=dict(positive=positive, others=others),
         activeJunctions=sum(j['enabled'] for j in result['junctions']), activeMovements=len(enabled)))
     print('Activated', len(candidates), 'cases;', sum(j['enabled'] for j in result['junctions']), 'junctions;',

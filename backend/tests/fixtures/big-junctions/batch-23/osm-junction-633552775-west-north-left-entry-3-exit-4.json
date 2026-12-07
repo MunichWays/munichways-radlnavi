@@ -1,0 +1,748 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              14000023372,
+              14000023373,
+              410281790,
+              1286838958,
+              444693371,
+              444693370,
+              410281789,
+              13711434506,
+              13711434507,
+              32220133,
+              633552776,
+              444402263,
+              13711434521,
+              410281786,
+              13711434520,
+              674310131,
+              3689553824,
+              410281785,
+              410281784,
+              5038703653,
+              410281791,
+              2861040690
+            ],
+            "distance": [
+              15.63501124,
+              8.933388343,
+              28.28993718,
+              9.792767463,
+              10.31624996,
+              10.06915731,
+              5.581510924,
+              10.25450017,
+              6.039386201,
+              13.36850627,
+              11.93995606,
+              6.556828403,
+              5.57906521,
+              4.508644046,
+              1.921233354,
+              4.634120644,
+              4.776245915,
+              13.69046425,
+              27.75163819,
+              26.68359262,
+              26.59517807
+            ]
+          },
+          "duration": 137.1,
+          "summary": "Wilramstraße, Rosenheimer Straße",
+          "weight": 305.1,
+          "distance": 252.9,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    89
+                  ],
+                  "location": [
+                    11.612125,
+                    48.115362
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612125,
+                    48.115362
+                  ],
+                  [
+                    11.612335,
+                    48.115364
+                  ],
+                  [
+                    11.612455,
+                    48.115364
+                  ],
+                  [
+                    11.612835,
+                    48.115366
+                  ],
+                  [
+                    11.612966,
+                    48.115374
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 89,
+                "bearing_before": 0,
+                "location": [
+                  11.612125,
+                  48.115362
+                ],
+                "type": "depart"
+              },
+              "name": "Wilramstraße",
+              "mode": "cycling",
+              "weight": 80.8,
+              "duration": 44.6,
+              "distance": 62.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.612966,
+                    48.115374
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612966,
+                    48.115374
+                  ],
+                  [
+                    11.612939,
+                    48.115465
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 348,
+                "bearing_before": 87,
+                "location": [
+                  11.612966,
+                  48.115374
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Rosenheimer Straße",
+              "mode": "cycling",
+              "weight": 11.4,
+              "duration": 5.9,
+              "distance": 10.3
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    false,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    75,
+                    165,
+                    240
+                  ],
+                  "location": [
+                    11.612939,
+                    48.115465
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.613069,
+                    48.11549
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612939,
+                    48.115465
+                  ],
+                  [
+                    11.613069,
+                    48.11549
+                  ],
+                  [
+                    11.613141,
+                    48.115504
+                  ],
+                  [
+                    11.613274,
+                    48.115528
+                  ],
+                  [
+                    11.61335,
+                    48.115547
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 73,
+                "bearing_before": 348,
+                "location": [
+                  11.612939,
+                  48.115465
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 40.7,
+              "duration": 13.9,
+              "distance": 31.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    120,
+                    255,
+                    300
+                  ],
+                  "location": [
+                    11.61335,
+                    48.115547
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.61335,
+                    48.115547
+                  ],
+                  [
+                    11.613496,
+                    48.115477
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 125,
+                "bearing_before": 70,
+                "location": [
+                  11.61335,
+                  48.115547
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Kirchseeoner Straße",
+              "mode": "cycling",
+              "weight": 9.9,
+              "duration": 5.1,
+              "distance": 13.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    150,
+                    255,
+                    300,
+                    330
+                  ],
+                  "location": [
+                    11.613496,
+                    48.115477
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.613496,
+                    48.115477
+                  ],
+                  [
+                    11.61365,
+                    48.115507
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 73,
+                "bearing_before": 125,
+                "location": [
+                  11.613496,
+                  48.115477
+                ],
+                "modifier": "left",
+                "type": "continue"
+              },
+              "name": "Kirchseeoner Straße",
+              "mode": "cycling",
+              "weight": 34.8,
+              "duration": 14.1,
+              "distance": 11.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    150,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.61365,
+                    48.115507
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    150,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.61356,
+                    48.115598
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    150,
+                    330
+                  ],
+                  "location": [
+                    11.613474,
+                    48.115679
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    false,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    150,
+                    285,
+                    330
+                  ],
+                  "location": [
+                    11.613439,
+                    48.115715
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    150,
+                    330
+                  ],
+                  "location": [
+                    11.613336,
+                    48.115817
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    60,
+                    150,
+                    330
+                  ],
+                  "location": [
+                    11.612896,
+                    48.116208
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.61365,
+                    48.115507
+                  ],
+                  [
+                    11.613601,
+                    48.115556
+                  ],
+                  [
+                    11.61356,
+                    48.115598
+                  ],
+                  [
+                    11.613527,
+                    48.115632
+                  ],
+                  [
+                    11.61351,
+                    48.115645
+                  ],
+                  [
+                    11.613474,
+                    48.115679
+                  ],
+                  [
+                    11.613439,
+                    48.115715
+                  ],
+                  [
+                    11.613336,
+                    48.115817
+                  ],
+                  [
+                    11.613113,
+                    48.116017
+                  ],
+                  [
+                    11.612896,
+                    48.116208
+                  ],
+                  [
+                    11.612679,
+                    48.116398
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 324,
+                "bearing_before": 73,
+                "location": [
+                  11.61365,
+                  48.115507
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Rosenheimer Straße",
+              "mode": "cycling",
+              "weight": 127.5,
+              "duration": 53.5,
+              "distance": 122.7
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    143
+                  ],
+                  "location": [
+                    11.612679,
+                    48.116398
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612679,
+                    48.116398
+                  ],
+                  [
+                    11.612679,
+                    48.116398
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 323,
+                "location": [
+                  11.612679,
+                  48.116398
+                ],
+                "type": "arrive"
+              },
+              "name": "Rosenheimer Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.612125,
+            48.115362
+          ],
+          [
+            11.612335,
+            48.115364
+          ],
+          [
+            11.612455,
+            48.115364
+          ],
+          [
+            11.612835,
+            48.115366
+          ],
+          [
+            11.612966,
+            48.115374
+          ],
+          [
+            11.612939,
+            48.115465
+          ],
+          [
+            11.613069,
+            48.11549
+          ],
+          [
+            11.613141,
+            48.115504
+          ],
+          [
+            11.613274,
+            48.115528
+          ],
+          [
+            11.61335,
+            48.115547
+          ],
+          [
+            11.613496,
+            48.115477
+          ],
+          [
+            11.61365,
+            48.115507
+          ],
+          [
+            11.613601,
+            48.115556
+          ],
+          [
+            11.61356,
+            48.115598
+          ],
+          [
+            11.613527,
+            48.115632
+          ],
+          [
+            11.61351,
+            48.115645
+          ],
+          [
+            11.613474,
+            48.115679
+          ],
+          [
+            11.613439,
+            48.115715
+          ],
+          [
+            11.613336,
+            48.115817
+          ],
+          [
+            11.613113,
+            48.116017
+          ],
+          [
+            11.612896,
+            48.116208
+          ],
+          [
+            11.612679,
+            48.116398
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 305.1,
+      "duration": 137.1,
+      "distance": 252.9
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "XG1ZgI3gC4AFAAAAIwAAAAAAAAAAAAAA3bITQAIpekEAAAAAAAAAAAQAAAAcAAAAAAAAAAAAAACoBgAA3S-xAKIu3gLdL7EAoy7eAgAAnwWNVOwW",
+      "location": [
+        11.612125,
+        48.115362
+      ],
+      "name": "Wilramstraße",
+      "distance": 0.1111927541
+    },
+    {
+      "hint": "TVgCgP___392AAAAjQAAAAAAAAAAAAAA7cLUQVcVoUAAAAAAAAAAADQAAAA_AAAAAAAAAAAAAACoBgAABzKxAK4y3gIHMrEArjLeAgAALxSNVOwW",
+      "location": [
+        11.612679,
+        48.116398
+      ],
+      "name": "Rosenheimer Straße",
+      "distance": 0
+    }
+  ]
+}

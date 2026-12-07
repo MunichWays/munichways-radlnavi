@@ -1,0 +1,382 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              4538145081,
+              4538145080,
+              4538145079,
+              4538145078,
+              4538145076,
+              3653295730,
+              821071801,
+              3404415064,
+              3205788461,
+              3205788256
+            ],
+            "distance": [
+              1.890780707,
+              26.61927663,
+              22.99773964,
+              5.220495191,
+              12.3206028,
+              15.71366962,
+              5.895096462,
+              26.58223299,
+              31.06805604
+            ]
+          },
+          "duration": 35.3,
+          "summary": "Kirchseeoner Straße, Innsbrucker Ring",
+          "weight": 77.1,
+          "distance": 148.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    100
+                  ],
+                  "location": [
+                    11.616463,
+                    48.115574
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.616463,
+                    48.115574
+                  ],
+                  [
+                    11.616488,
+                    48.115571
+                  ],
+                  [
+                    11.616838,
+                    48.115522
+                  ],
+                  [
+                    11.617137,
+                    48.11547
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 100,
+                "bearing_before": 0,
+                "location": [
+                  11.616463,
+                  48.115574
+                ],
+                "type": "depart"
+              },
+              "name": "Kirchseeoner Straße",
+              "mode": "cycling",
+              "weight": 24.2,
+              "duration": 11.1,
+              "distance": 51.5
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    105,
+                    165,
+                    285
+                  ],
+                  "location": [
+                    11.617137,
+                    48.11547
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    105,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.617157,
+                    48.115425
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.617137,
+                    48.11547
+                  ],
+                  [
+                    11.617157,
+                    48.115425
+                  ],
+                  [
+                    11.617313,
+                    48.115388
+                  ],
+                  [
+                    11.617487,
+                    48.115308
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 163,
+                "bearing_before": 104,
+                "location": [
+                  11.617137,
+                  48.11547
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 24.7,
+              "duration": 11.5,
+              "distance": 33.3
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    180,
+                    300
+                  ],
+                  "location": [
+                    11.617487,
+                    48.115308
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.617377,
+                    48.115028
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.617487,
+                    48.115308
+                  ],
+                  [
+                    11.617489,
+                    48.115255
+                  ],
+                  [
+                    11.617377,
+                    48.115028
+                  ],
+                  [
+                    11.617232,
+                    48.114766
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 185,
+                "bearing_before": 123,
+                "location": [
+                  11.617487,
+                  48.115308
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Innsbrucker Ring",
+              "mode": "cycling",
+              "weight": 28.2,
+              "duration": 12.7,
+              "distance": 63.5
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    20
+                  ],
+                  "location": [
+                    11.617232,
+                    48.114766
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.617232,
+                    48.114766
+                  ],
+                  [
+                    11.617232,
+                    48.114766
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 200,
+                "location": [
+                  11.617232,
+                  48.114766
+                ],
+                "type": "arrive"
+              },
+              "name": "Innsbrucker Ring",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.616463,
+            48.115574
+          ],
+          [
+            11.616488,
+            48.115571
+          ],
+          [
+            11.616838,
+            48.115522
+          ],
+          [
+            11.617137,
+            48.11547
+          ],
+          [
+            11.617157,
+            48.115425
+          ],
+          [
+            11.617313,
+            48.115388
+          ],
+          [
+            11.617487,
+            48.115308
+          ],
+          [
+            11.617489,
+            48.115255
+          ],
+          [
+            11.617377,
+            48.115028
+          ],
+          [
+            11.617232,
+            48.114766
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 77.1,
+      "duration": 35.3,
+      "distance": 148.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "221ZgP___39gAAAAaAAAAH0BAADGAAAA9hrBQRoF8j9KiL5C03dGQisAAAAvAAAAqwAAAFkAAACoBgAAz0CxAHYv3gLPQLEAdi_eAgYAPwaNVOwW",
+      "location": [
+        11.616463,
+        48.115574
+      ],
+      "name": "Kirchseeoner Straße",
+      "distance": 0
+    },
+    {
+      "hint": "vG1ZgP___3-KAAAAjAAAAAAAAAAAAAAAYYv4QVcIuz4AAAAAAAAAAD4AAAA_AAAAAAAAAAAAAACoBgAA0EOxAE4s3gLQQ7EATizeAgAAjwyNVOwW",
+      "location": [
+        11.617232,
+        48.114766
+      ],
+      "name": "Innsbrucker Ring",
+      "distance": 0
+    }
+  ]
+}

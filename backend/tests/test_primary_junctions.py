@@ -4,12 +4,37 @@ import json
 from pathlib import Path
 import unittest
 
+from unittest.mock import patch
+
 from src.big_junctions import add_guidance, catalog, reviewed_arm_topology, validate_catalog
+
+FIXTURES = Path(__file__).parent / 'fixtures/big-junctions'
+# K35/K37 were superseded in 2.8.1 by the whole junction K146; their frozen split
+# entries keep the consecutive-split-area behaviour tested.
+SPLIT = json.loads((FIXTURES / 'batch-06-split-catalog.json').read_text(encoding='utf-8'))['junctions']
+SUPERSEDING = 'osm-junction-295156'
+
+
+def split_catalog():
+    value = deepcopy(catalog())
+    value['junctions'] = [j for j in value['junctions'] if j['id'] != SUPERSEDING] + deepcopy(SPLIT)
+    return value
 
 
 class PrimaryJunctionTests(unittest.TestCase):
+    def test_superseded_split_junctions_left_the_runtime_catalog(self):
+        ids = {j['id'] for j in catalog()['junctions']}
+        self.assertIn(SUPERSEDING, ids)
+        self.assertFalse({j['id'] for j in SPLIT} & ids)
+
     def test_real_routes_preserve_data_and_match_reviewed_movements(self):
-        paths = list((Path(__file__).parent / 'fixtures/big-junctions/batch-06').glob('*.json'))
+        value = split_catalog()
+        validate_catalog(value)
+        with patch('src.big_junctions.catalog', return_value=value):
+            self._real_routes()
+
+    def _real_routes(self):
+        paths = list((FIXTURES / 'batch-06').glob('*.json'))
         self.assertEqual(len(paths), 40)
         positive = right = combined = 0
         for path in paths:
@@ -46,7 +71,7 @@ class PrimaryJunctionTests(unittest.TestCase):
         self.assertEqual((positive, right, combined), (26, 12, 2))
 
     def test_one_way_arms_require_explicit_lists_and_reject_unavailable_direction(self):
-        site = deepcopy(next(j for j in catalog()['junctions'] if j['id'] == 'landsberger-trappentreu'))
+        site = deepcopy(next(j for j in SPLIT if j['id'] == 'landsberger-trappentreu'))
         self.assertEqual(site['armTopology']['gates']['north']['exits'], [])
         self.assertEqual(site['armTopology']['gates']['south']['entries'], [])
         self.assertIsNotNone(reviewed_arm_topology(site))

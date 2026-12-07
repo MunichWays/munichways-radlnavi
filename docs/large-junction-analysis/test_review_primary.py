@@ -5,6 +5,7 @@ import json
 import sys
 import unittest
 
+from junction_supersessions import superseded_by
 from prepare_primary_review import ROOT, SOURCE, DRAFTS, OUT, prepare
 
 sys.path.insert(0, str(ROOT.parents[1] / 'backend'))
@@ -27,9 +28,14 @@ class PrimaryReviewTests(unittest.TestCase):
     def test_review_decisions_match_active_catalog(self):
         runtime = json.loads((ROOT.parents[1] / 'backend/src/big_junctions.json').read_text(encoding='utf-8'))
         runtime_ids = {j['id'] for j in runtime['junctions']}
+        # K35/K37 were reviewed again as one whole junction (K146, batch 24) and left the catalog.
+        superseded = superseded_by({'osm-junction-295156'})
         self.assertEqual([s['number'] for s in self.sites], [34, 35, 36, 37])
         for site in self.sites:
-            self.assertIn(site['id'], runtime_ids)
+            if site['id'] in superseded:
+                self.assertNotIn(site['id'], runtime_ids)
+            else:
+                self.assertIn(site['id'], runtime_ids)
             self.assertFalse(site['enabled'])
             self.assertTrue(site['polygonApproved'])
             self.assertEqual(site['status'], 'geometry-approved')

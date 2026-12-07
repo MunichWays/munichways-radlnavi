@@ -1,0 +1,363 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              14000023372,
+              14000023373,
+              410281790,
+              1286838958,
+              444693371,
+              444693372,
+              5038703652,
+              444693376,
+              5113189315,
+              1286838954,
+              5113189311
+            ],
+            "distance": [
+              15.63501124,
+              8.933388343,
+              28.28993718,
+              9.792767463,
+              10.48681782,
+              21.11269262,
+              4.607873822,
+              9.967579864,
+              7.241318166,
+              7.384268685
+            ]
+          },
+          "duration": 49,
+          "summary": "Wilramstraße",
+          "weight": 91.4,
+          "distance": 123.5,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    89
+                  ],
+                  "location": [
+                    11.612125,
+                    48.115362
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612125,
+                    48.115362
+                  ],
+                  [
+                    11.612335,
+                    48.115364
+                  ],
+                  [
+                    11.612455,
+                    48.115364
+                  ],
+                  [
+                    11.612835,
+                    48.115366
+                  ],
+                  [
+                    11.612966,
+                    48.115374
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 89,
+                "bearing_before": 0,
+                "location": [
+                  11.612125,
+                  48.115362
+                ],
+                "type": "depart"
+              },
+              "name": "Wilramstraße",
+              "mode": "cycling",
+              "weight": 66.8,
+              "duration": 37.6,
+              "distance": 62.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.612966,
+                    48.115374
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.612997,
+                    48.115282
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    180,
+                    330
+                  ],
+                  "location": [
+                    11.61306,
+                    48.114968
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    180
+                  ],
+                  "location": [
+                    11.613054,
+                    48.114903
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.612966,
+                    48.115374
+                  ],
+                  [
+                    11.612997,
+                    48.115282
+                  ],
+                  [
+                    11.613067,
+                    48.115098
+                  ],
+                  [
+                    11.613076,
+                    48.115057
+                  ],
+                  [
+                    11.61306,
+                    48.114968
+                  ],
+                  [
+                    11.613054,
+                    48.114903
+                  ],
+                  [
+                    11.613065,
+                    48.114837
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 165,
+                "bearing_before": 87,
+                "location": [
+                  11.612966,
+                  48.115374
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 24.6,
+              "duration": 11.4,
+              "distance": 60.8
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    354
+                  ],
+                  "location": [
+                    11.613065,
+                    48.114837
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.613065,
+                    48.114837
+                  ],
+                  [
+                    11.613065,
+                    48.114837
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 174,
+                "location": [
+                  11.613065,
+                  48.114837
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.612125,
+            48.115362
+          ],
+          [
+            11.612335,
+            48.115364
+          ],
+          [
+            11.612455,
+            48.115364
+          ],
+          [
+            11.612835,
+            48.115366
+          ],
+          [
+            11.612966,
+            48.115374
+          ],
+          [
+            11.612997,
+            48.115282
+          ],
+          [
+            11.613067,
+            48.115098
+          ],
+          [
+            11.613076,
+            48.115057
+          ],
+          [
+            11.61306,
+            48.114968
+          ],
+          [
+            11.613054,
+            48.114903
+          ],
+          [
+            11.613065,
+            48.114837
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 91.4,
+      "duration": 49,
+      "distance": 123.5
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "XG1ZgI3gC4AFAAAAIwAAAAAAAAAAAAAA3bITQAIpekEAAAAAAAAAAAQAAAAcAAAAAAAAAAAAAACoBgAA3S-xAKIu3gLdL7EAoy7eAgAAnwWNVOwW",
+      "location": [
+        11.612125,
+        48.115362
+      ],
+      "name": "Wilramstraße",
+      "distance": 0.1111927541
+    },
+    {
+      "hint": "RW5ZgP___38gAAAAPgAAAAAAAAAAAAAA7kvsQIC-z0AAAAAAAAAAAA4AAAAcAAAAAAAAAAAAAACoBgAAiTOxAJUs3gKJM7EAlSzeAgAA3wqNVOwW",
+      "location": [
+        11.613065,
+        48.114837
+      ],
+      "name": "",
+      "distance": 0
+    }
+  ]
+}

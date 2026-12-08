@@ -1,0 +1,1105 @@
+{
+  "note": "Frozen K35/K37 (batch-06) split entries, superseded in 2.8.1 by K146 (osm-junction-295156). Keeps the consecutive-split-area tests independent of the runtime catalog.",
+  "junctions": [
+    {
+      "id": "landsberger-trappentreu",
+      "name": "Landsberger Straße / Trappentreustraße / Donnersbergerbrücke (West)",
+      "enabled": true,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.533717106955997,
+              48.140135435106004
+            ],
+            [
+              11.533827606955997,
+              48.13981343510601
+            ],
+            [
+              11.533874306955997,
+              48.13979093510601
+            ],
+            [
+              11.53416,
+              48.13977280369997
+            ],
+            [
+              11.53416,
+              48.14029961759533
+            ],
+            [
+              11.533993393044003,
+              48.140310564893994
+            ],
+            [
+              11.533778006955998,
+              48.140310564893994
+            ],
+            [
+              11.533717106955997,
+              48.140279164894
+            ],
+            [
+              11.533717106955997,
+              48.140135435106004
+            ]
+          ]
+        ]
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [
+              [
+                11.533896649,
+                48.140310565
+              ]
+            ],
+            "exits": []
+          },
+          "east": {
+            "entries": [
+              [
+                11.53416,
+                48.140220532
+              ]
+            ],
+            "exits": [
+              [
+                11.53416,
+                48.139853022
+              ]
+            ]
+          },
+          "south": {
+            "entries": [],
+            "exits": [
+              [
+                11.533977397,
+                48.139784393
+              ]
+            ]
+          },
+          "west": {
+            "entries": [
+              [
+                11.533799092,
+                48.139896527
+              ]
+            ],
+            "exits": [
+              [
+                11.533717107,
+                48.140212041
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-16",
+          "evidence": "Thomas approved K35 v3; clockwise gate membership in review-batch-06-primary-images; verified Standard routes."
+        }
+      },
+      "movements": [
+        {
+          "id": "north-east-left-entry-4-exit-5",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "north",
+          "exitArm": "east",
+          "entry": [
+            11.533896802248151,
+            48.140310564893994
+          ],
+          "exit": [
+            11.53416,
+            48.139852804381846
+          ],
+          "corridor": [
+            [
+              11.533896802248151,
+              48.140310564893994
+            ],
+            [
+              11.533886,
+              48.140239
+            ],
+            [
+              11.533825,
+              48.140207
+            ],
+            [
+              11.533849,
+              48.140145
+            ],
+            [
+              11.533877,
+              48.140068
+            ],
+            [
+              11.533887,
+              48.140038
+            ],
+            [
+              11.533917,
+              48.139956
+            ],
+            [
+              11.533935,
+              48.139885
+            ],
+            [
+              11.533982,
+              48.139863
+            ],
+            [
+              11.534077,
+              48.139858
+            ],
+            [
+              11.53416,
+              48.139852804381846
+            ]
+          ],
+          "approach": [
+            [
+              11.53391030855293,
+              48.14040004416316
+            ],
+            [
+              11.533896802248151,
+              48.140310564893994
+            ]
+          ],
+          "departure": [
+            [
+              11.53416,
+              48.139852804381846
+            ],
+            [
+              11.53429417796501,
+              48.13984440513521
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K35 v3; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-north-east-left-entry-4-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "north-south-straight-entry-4-exit-3",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "north",
+          "exitArm": "south",
+          "entry": [
+            11.533896802248151,
+            48.140310564893994
+          ],
+          "exit": [
+            11.533977357973052,
+            48.13978439501036
+          ],
+          "corridor": [
+            [
+              11.533896802248151,
+              48.140310564893994
+            ],
+            [
+              11.533886,
+              48.140239
+            ],
+            [
+              11.533825,
+              48.140207
+            ],
+            [
+              11.533849,
+              48.140145
+            ],
+            [
+              11.533877,
+              48.140068
+            ],
+            [
+              11.533887,
+              48.140038
+            ],
+            [
+              11.533917,
+              48.139956
+            ],
+            [
+              11.533935,
+              48.139885
+            ],
+            [
+              11.533982,
+              48.139863
+            ],
+            [
+              11.533977357973052,
+              48.13978439501036
+            ]
+          ],
+          "approach": [
+            [
+              11.53391030855293,
+              48.14040004416316
+            ],
+            [
+              11.533896802248151,
+              48.140310564893994
+            ]
+          ],
+          "departure": [
+            [
+              11.533977357973052,
+              48.13978439501036
+            ],
+            [
+              11.533972051145243,
+              48.139694532726104
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K35 v3; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-north-south-straight-entry-4-exit-3.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-south-left-entry-5-exit-3",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "east",
+          "exitArm": "south",
+          "entry": [
+            11.53416,
+            48.14022069440459
+          ],
+          "exit": [
+            11.533977357973052,
+            48.13978439501036
+          ],
+          "corridor": [
+            [
+              11.53416,
+              48.14022069440459
+            ],
+            [
+              11.534019,
+              48.14023
+            ],
+            [
+              11.533886,
+              48.140239
+            ],
+            [
+              11.533825,
+              48.140207
+            ],
+            [
+              11.533849,
+              48.140145
+            ],
+            [
+              11.533877,
+              48.140068
+            ],
+            [
+              11.533887,
+              48.140038
+            ],
+            [
+              11.533917,
+              48.139956
+            ],
+            [
+              11.533935,
+              48.139885
+            ],
+            [
+              11.533982,
+              48.139863
+            ],
+            [
+              11.533977357973052,
+              48.13978439501036
+            ]
+          ],
+          "approach": [
+            [
+              11.534294113684155,
+              48.14021184328627
+            ],
+            [
+              11.53416,
+              48.14022069440459
+            ]
+          ],
+          "departure": [
+            [
+              11.533977357973052,
+              48.13978439501036
+            ],
+            [
+              11.533972051145243,
+              48.139694532726104
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K35 v3; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-east-south-left-entry-5-exit-3.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "east-west-straight-entry-5-exit-4",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.53416,
+            48.14022069440459
+          ],
+          "exit": [
+            11.533717106955997,
+            48.14021174602833
+          ],
+          "corridor": [
+            [
+              11.53416,
+              48.14022069440459
+            ],
+            [
+              11.534019,
+              48.14023
+            ],
+            [
+              11.533886,
+              48.140239
+            ],
+            [
+              11.533825,
+              48.140207
+            ],
+            [
+              11.533717106955997,
+              48.14021174602833
+            ]
+          ],
+          "approach": [
+            [
+              11.534294113684155,
+              48.14021184328627
+            ],
+            [
+              11.53416,
+              48.14022069440459
+            ]
+          ],
+          "departure": [
+            [
+              11.533717106955997,
+              48.14021174602833
+            ],
+            [
+              11.533582630800005,
+              48.140217661401756
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K35 v3; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-east-west-straight-entry-5-exit-4.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "west-east-straight-entry-3-exit-5",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "west",
+          "exitArm": "east",
+          "entry": [
+            11.533799153516961,
+            48.13989634919985
+          ],
+          "exit": [
+            11.53416,
+            48.139852804381846
+          ],
+          "corridor": [
+            [
+              11.533799153516961,
+              48.13989634919985
+            ],
+            [
+              11.533935,
+              48.139885
+            ],
+            [
+              11.533982,
+              48.139863
+            ],
+            [
+              11.534077,
+              48.139858
+            ],
+            [
+              11.53416,
+              48.139852804381846
+            ]
+          ],
+          "approach": [
+            [
+              11.533665430229293,
+              48.13990752101882
+            ],
+            [
+              11.533799153516961,
+              48.13989634919985
+            ]
+          ],
+          "departure": [
+            [
+              11.53416,
+              48.139852804381846
+            ],
+            [
+              11.53429417796501,
+              48.13984440513521
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K35 v3; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-west-east-straight-entry-3-exit-5.json; unchanged Standard response passes production matching."
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "date": "2026-11-16",
+        "evidence": "Thomas approved K35 v3; review-batch-06-primary-routes.json"
+      }
+    },
+    {
+      "id": "landsberger-trappentreu-ost",
+      "name": "Landsberger Straße / Trappentreustraße / Donnersbergerbrücke (Ost)",
+      "enabled": true,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.53465,
+              48.13974170602661
+            ],
+            [
+              11.534742506955997,
+              48.139735835106
+            ],
+            [
+              11.534957893044002,
+              48.139735835106
+            ],
+            [
+              11.535033793044002,
+              48.139772635106006
+            ],
+            [
+              11.535033793044002,
+              48.139916364894
+            ],
+            [
+              11.534982893044003,
+              48.140229564894
+            ],
+            [
+              11.534938493044002,
+              48.14024846489399
+            ],
+            [
+              11.53465,
+              48.14026742100238
+            ],
+            [
+              11.53465,
+              48.13974170602661
+            ]
+          ]
+        ]
+      },
+      "armTopology": {
+        "clockwise": [
+          "north",
+          "east",
+          "south",
+          "west"
+        ],
+        "gates": {
+          "north": {
+            "entries": [],
+            "exits": [
+              [
+                11.534789215,
+                48.140258274
+              ]
+            ]
+          },
+          "east": {
+            "entries": [
+              [
+                11.534997107,
+                48.140142105
+              ]
+            ],
+            "exits": [
+              [
+                11.535033793,
+                48.139841465
+              ]
+            ]
+          },
+          "south": {
+            "entries": [
+              [
+                11.534848485,
+                48.139735835
+              ]
+            ],
+            "exits": []
+          },
+          "west": {
+            "entries": [
+              [
+                11.53465,
+                48.139822345
+              ]
+            ],
+            "exits": [
+              [
+                11.53465,
+                48.140187978
+              ]
+            ]
+          }
+        },
+        "review": {
+          "status": "approved",
+          "date": "2026-11-16",
+          "evidence": "Thomas approved K37 v2; clockwise gate membership in review-batch-06-primary-images; verified Standard routes."
+        }
+      },
+      "movements": [
+        {
+          "id": "east-west-straight-entry-1-exit-5",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "east",
+          "exitArm": "west",
+          "entry": [
+            11.534997105425374,
+            48.140142112677
+          ],
+          "exit": [
+            11.53465,
+            48.14018834080717
+          ],
+          "corridor": [
+            [
+              11.534997105425374,
+              48.140142112677
+            ],
+            [
+              11.534875,
+              48.140158
+            ],
+            [
+              11.534831,
+              48.140177
+            ],
+            [
+              11.534716,
+              48.140184
+            ],
+            [
+              11.53465,
+              48.14018834080717
+            ]
+          ],
+          "approach": [
+            [
+              11.535129382323301,
+              48.140124901928196
+            ],
+            [
+              11.534997105425374,
+              48.140142112677
+            ]
+          ],
+          "departure": [
+            [
+              11.53465,
+              48.14018834080717
+            ],
+            [
+              11.534515881851231,
+              48.140197161731756
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K37 v2; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-ost-east-west-straight-entry-1-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "south-north-straight-entry-2-exit-1",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "south",
+          "exitArm": "north",
+          "entry": [
+            11.534848852026775,
+            48.139735835106
+          ],
+          "exit": [
+            11.534788970202223,
+            48.14025828964108
+          ],
+          "corridor": [
+            [
+              11.534848852026775,
+              48.139735835106
+            ],
+            [
+              11.534849,
+              48.139753
+            ],
+            [
+              11.53485,
+              48.139808
+            ],
+            [
+              11.534926,
+              48.139845
+            ],
+            [
+              11.53492,
+              48.139879
+            ],
+            [
+              11.534915,
+              48.139907
+            ],
+            [
+              11.53491,
+              48.13994
+            ],
+            [
+              11.534908,
+              48.139949
+            ],
+            [
+              11.534905,
+              48.139969
+            ],
+            [
+              11.534903,
+              48.139978
+            ],
+            [
+              11.534899,
+              48.140003
+            ],
+            [
+              11.534896,
+              48.14002
+            ],
+            [
+              11.534894,
+              48.140034
+            ],
+            [
+              11.534891,
+              48.14005
+            ],
+            [
+              11.534884,
+              48.140088
+            ],
+            [
+              11.534879,
+              48.140131
+            ],
+            [
+              11.534875,
+              48.140158
+            ],
+            [
+              11.534831,
+              48.140177
+            ],
+            [
+              11.53479,
+              48.140231
+            ],
+            [
+              11.534788970202223,
+              48.14025828964108
+            ]
+          ],
+          "approach": [
+            [
+              11.534848076763428,
+              48.13964590455769
+            ],
+            [
+              11.534848852026775,
+              48.139735835106
+            ]
+          ],
+          "departure": [
+            [
+              11.534788970202223,
+              48.14025828964108
+            ],
+            [
+              11.534784633483625,
+              48.14034817421842
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K37 v2; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-ost-south-north-straight-entry-2-exit-1.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "south-west-left-entry-2-exit-5",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "south",
+          "exitArm": "west",
+          "entry": [
+            11.534848852026775,
+            48.139735835106
+          ],
+          "exit": [
+            11.53465,
+            48.14018834080717
+          ],
+          "corridor": [
+            [
+              11.534848852026775,
+              48.139735835106
+            ],
+            [
+              11.534849,
+              48.139753
+            ],
+            [
+              11.53485,
+              48.139808
+            ],
+            [
+              11.534926,
+              48.139845
+            ],
+            [
+              11.53492,
+              48.139879
+            ],
+            [
+              11.534915,
+              48.139907
+            ],
+            [
+              11.53491,
+              48.13994
+            ],
+            [
+              11.534908,
+              48.139949
+            ],
+            [
+              11.534905,
+              48.139969
+            ],
+            [
+              11.534903,
+              48.139978
+            ],
+            [
+              11.534899,
+              48.140003
+            ],
+            [
+              11.534896,
+              48.14002
+            ],
+            [
+              11.534894,
+              48.140034
+            ],
+            [
+              11.534891,
+              48.14005
+            ],
+            [
+              11.534884,
+              48.140088
+            ],
+            [
+              11.534879,
+              48.140131
+            ],
+            [
+              11.534875,
+              48.140158
+            ],
+            [
+              11.534831,
+              48.140177
+            ],
+            [
+              11.534716,
+              48.140184
+            ],
+            [
+              11.53465,
+              48.14018834080717
+            ]
+          ],
+          "approach": [
+            [
+              11.534848076763428,
+              48.13964590455769
+            ],
+            [
+              11.534848852026775,
+              48.139735835106
+            ]
+          ],
+          "departure": [
+            [
+              11.53465,
+              48.14018834080717
+            ],
+            [
+              11.534515881851231,
+              48.140197161731756
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K37 v2; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-ost-south-west-left-entry-2-exit-5.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "west-north-left-entry-5-exit-1",
+          "enabled": true,
+          "movement": "left",
+          "entryArm": "west",
+          "exitArm": "north",
+          "entry": [
+            11.53465,
+            48.1398221314554
+          ],
+          "exit": [
+            11.534788970202223,
+            48.14025828964108
+          ],
+          "corridor": [
+            [
+              11.53465,
+              48.1398221314554
+            ],
+            [
+              11.534716,
+              48.139818
+            ],
+            [
+              11.53485,
+              48.139808
+            ],
+            [
+              11.534926,
+              48.139845
+            ],
+            [
+              11.53492,
+              48.139879
+            ],
+            [
+              11.534915,
+              48.139907
+            ],
+            [
+              11.53491,
+              48.13994
+            ],
+            [
+              11.534908,
+              48.139949
+            ],
+            [
+              11.534905,
+              48.139969
+            ],
+            [
+              11.534903,
+              48.139978
+            ],
+            [
+              11.534899,
+              48.140003
+            ],
+            [
+              11.534896,
+              48.14002
+            ],
+            [
+              11.534894,
+              48.140034
+            ],
+            [
+              11.534891,
+              48.14005
+            ],
+            [
+              11.534884,
+              48.140088
+            ],
+            [
+              11.534879,
+              48.140131
+            ],
+            [
+              11.534875,
+              48.140158
+            ],
+            [
+              11.534831,
+              48.140177
+            ],
+            [
+              11.53479,
+              48.140231
+            ],
+            [
+              11.534788970202223,
+              48.14025828964108
+            ]
+          ],
+          "approach": [
+            [
+              11.534515822034988,
+              48.139830530702035
+            ],
+            [
+              11.53465,
+              48.1398221314554
+            ]
+          ],
+          "departure": [
+            [
+              11.534788970202223,
+              48.14025828964108
+            ],
+            [
+              11.534784633483625,
+              48.14034817421842
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K37 v2; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-ost-west-north-left-entry-5-exit-1.json; unchanged Standard response passes production matching."
+          }
+        },
+        {
+          "id": "west-east-straight-entry-5-exit-2",
+          "enabled": true,
+          "movement": "straight",
+          "entryArm": "west",
+          "exitArm": "east",
+          "entry": [
+            11.53465,
+            48.1398221314554
+          ],
+          "exit": [
+            11.535033793044002,
+            48.139841980587
+          ],
+          "corridor": [
+            [
+              11.53465,
+              48.1398221314554
+            ],
+            [
+              11.534716,
+              48.139818
+            ],
+            [
+              11.53485,
+              48.139808
+            ],
+            [
+              11.534926,
+              48.139845
+            ],
+            [
+              11.535033793044002,
+              48.139841980587
+            ]
+          ],
+          "approach": [
+            [
+              11.534515822034988,
+              48.139830530702035
+            ],
+            [
+              11.53465,
+              48.1398221314554
+            ]
+          ],
+          "departure": [
+            [
+              11.535033793044002,
+              48.139841980587
+            ],
+            [
+              11.535168441483842,
+              48.13983820892202
+            ]
+          ],
+          "review": {
+            "status": "approved",
+            "date": "2026-11-16",
+            "evidence": "Thomas approved K37 v2; legal directed frozen OSM corridor, batch-06/landsberger-trappentreu-ost-west-east-straight-entry-5-exit-2.json; unchanged Standard response passes production matching."
+          }
+        }
+      ],
+      "review": {
+        "status": "approved",
+        "date": "2026-11-16",
+        "evidence": "Thomas approved K37 v2; review-batch-06-primary-routes.json"
+      }
+    }
+  ]
+}

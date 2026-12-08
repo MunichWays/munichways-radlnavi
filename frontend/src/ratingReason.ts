@@ -1,4 +1,4 @@
-import { t, MessageKey } from './i18n';
+import { language, t, MessageKey } from './i18n';
 import { streetOsmText, streetRating, streetWidth } from './streetDetails';
 
 // Explains the colour of a way on the rating map (#57) from the "reason" the
@@ -8,8 +8,12 @@ import { streetOsmText, streetRating, streetWidth } from './streetDetails';
 // The first part is the starting point and its colour, every further part a
 // step up or down the scale black, red, yellow, green.
 
-// How RadlNavi rates ways, for everyone (public/formel/index.html).
-export const FORMULA_PAGE = '/formel/';
+// How RadlNavi rates ways, for everyone: public/formel/index.html, in English
+// public/formel/en/index.html. Both pages have the same section ids.
+export function formulaPage(anchor?: string): string {
+  const page = language() === 'en' ? '/formel/en/' : '/formel/';
+  return anchor ? `${page}#${anchor}` : page;
+}
 // Opens it in a new tab whose back link closes that tab again: RadlNavi keeps
 // its route (browsers default to noopener for new tabs).
 export const FORMULA_LINK = { target: '_blank', rel: 'opener' } as const;

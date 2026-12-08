@@ -17,7 +17,8 @@ from src.big_junctions import catalog, validate_catalog
 ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-batch-17-ba06-ba07-app',
                'review-batch-18-k105-app', 'review-batch-19-two-way-app',
                'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
-               'review-batch-22-ba14-p3-app')
+               'review-batch-22-ba14-p3-app', 'review-batch-23-ba16-app',
+               'review-batch-24-ba08-p1-app')
 
 
 def read(path):
@@ -257,6 +258,32 @@ class Batch22Tests(AppActivation, unittest.TestCase):
         result = read(app.ROOT / self.PREFIX / self.manifest['activated'][0]['appCheckFolder'] / 'result.json')
         self.assertIn(['Entry-2', 'Entry-7'], result['variants']['entry'])
         self.assertEqual((result['passed'], result['attempted']), (13, 15))
+
+
+class Batch23Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-23-ba16-app', 'batch-23'
+    NUMBERS, VERSION = {143, 144, 145}, '2.8.1'
+    REPLAY = (22, 14)
+
+    def test_wilramstrasse_road_and_path_are_one_exit(self):
+        # BA16 P18 / K145: routes to road Exit-2 cross through cycleway Exit-3 (covered, not failed).
+        item = next(i for i in self.manifest['activated'] if i['id'] == 'osm-junction-633552775')
+        result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+        self.assertEqual(result['variants']['exit'], [['Exit-2', 'Exit-3']])
+        self.assertEqual({c['exitLabel'] for c in result['coveredByVariant']}, {'Exit-2'})
+        self.assertEqual((result['passed'], result['attempted'], result['rightVerified']), (6, 8, 4))
+
+
+class Batch24Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-24-ba08-p1-app', 'batch-24'
+    NUMBERS, VERSION = {146}, '2.8.1'
+    REPLAY = (8, 4)
+
+    def test_whole_junction_supersedes_the_split_halves(self):
+        superseded = {(s['id'], s['number'], s['supersededBy']) for s in self.manifest['superseded']}
+        self.assertEqual(superseded, {('landsberger-trappentreu', 35, 'osm-junction-295156'),
+                                      ('landsberger-trappentreu-ost', 37, 'osm-junction-295156')})
+        self.assertFalse({'landsberger-trappentreu', 'landsberger-trappentreu-ost'} & {j['id'] for j in catalog()['junctions']})
 
 
 if __name__ == '__main__':

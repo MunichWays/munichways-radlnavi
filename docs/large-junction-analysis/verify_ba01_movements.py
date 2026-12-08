@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 import json
 from unittest.mock import patch
 
+from junction_supersessions import superseded_by
 import verify_ba09_movements as check
 
 ROOT = check.ROOT
@@ -52,7 +53,11 @@ def run(collect=False):
     manifest = read(MANIFEST) if MANIFEST.exists() else {}
     base = deepcopy(check.catalog())
     identifiers = {s['id'] for s in sites}
-    base['junctions'] = [j for j in base['junctions'] if j['id'] not in identifiers]
+    # Explicitly superseded live junctions (merged split junctions) leave the comparison catalog too.
+    replaced = superseded_by(identifiers)
+    if replaced:
+        print('PHASE Ersetzt im Prüfkatalog: ' + ', '.join(sorted(replaced)), flush=True)
+    base['junctions'] = [j for j in base['junctions'] if j['id'] not in identifiers | replaced]
     records, candidates = [], []
     for site in sites:
         tasks, samples = check.plan(site)

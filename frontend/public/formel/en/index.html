@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How RadlNavi rates ways – MunichWays formula</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="How RadlNavi sets the colour of a way: Happy Bike Level, OSM rating level (class:bicycle) and the MunichWays formula.">
+<link rel="alternate" hreflang="de" href="/formel/">
+<link rel="alternate" hreflang="en" href="/formel/en/">
+<!-- English version of ../index.html: same sections and ids (the app links
+     to them). Keep both pages in step with routing/cycling_rating.lua and
+     frontend/src/coarseRatingStyle.ts. Colours always from green to black. -->
+<style>
+  :root { --green: #298A63; --yellow: #E6B800; --red: #F44336; --black: #4D4D4D; --blue: #00769B; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #202124; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+  header img { width: 140px; height: 40px; object-fit: contain; object-position: left; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 12px 0 8px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid #ddd; }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  a { color: var(--blue); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; }
+  th { background: #f4f7f9; font-weight: 600; }
+  code { background: #f1f3f4; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+  .c { display: inline-block; min-width: 4.6em; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; font-size: 0.85rem; text-align: center; }
+  .green { background: var(--green); } .yellow { background: var(--yellow); color: #202124; }
+  .red { background: var(--red); } .black { background: var(--black); }
+  .scale { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .note { background: #EAF8FD; padding: 12px 14px; border-radius: 6px; }
+  .gap { border-left: 6px solid var(--black); background: #f4f4f4; padding: 12px 14px; border-radius: 0 6px 6px 0; }
+  .back, .lang { display: inline-block; margin-top: 8px; }
+  .lang { margin-left: 16px; }
+  footer { margin-top: 40px; color: #5f6368; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="/"><img src="/logo-munichways.svg" alt="MunichWays"></a>
+  <h1>How RadlNavi rates ways</h1>
+  <a class="back" href="/">← Back to RadlNavi</a>
+  <a class="lang" href="/formel/" hreflang="de" lang="de">Deutsch</a>
+</header>
+
+<p>RadlNavi colours streets and paths by how pleasant or stressful they are to ride by bike.
+The colour comes from one of three sources, in this order:</p>
+<ol>
+  <li><a href="#osm-bewertungs-level">OSM rating level</a>: mapped in OpenStreetMap by the OSM community,</li>
+  <li><a href="#formel">MunichWays formula</a>: computed from OpenStreetMap data, for all other ways in Bavaria,</li>
+  <li><a href="#ausserhalb">coarse colouring</a> outside Bavaria.</li>
+</ol>
+<p>In the <em>Map view</em> menu you can show and hide each source. Right-click a way (on a phone: long-press)
+and choose “Show details” to see where its colour comes from and why.</p>
+
+<h2 id="happy-bike-level">1. The colours: Happy Bike Level</h2>
+<p>The MunichWays Happy Bike Level describes how a section feels by bike:</p>
+<div class="scale">
+  <span class="c green">green</span> comfortable
+  <span class="c yellow">yellow</span> average
+  <span class="c red">red</span> stressful
+  <span class="c black">black</span> very stressful – a gap in the cycling network
+</div>
+<p>The map draws red and black as dashed lines.
+<a href="https://www.munichways.de/berwertungskriterien-radwege/" target="_blank" rel="noopener noreferrer">Detailed MunichWays rating criteria (German)</a></p>
+
+<h2 id="osm-bewertungs-level">2. OSM rating level (class:bicycle)</h2>
+<p>The OSM rating level is a standard in OpenStreetMap: in the key
+<a href="https://wiki.openstreetmap.org/wiki/Key:class:bicycle" target="_blank" rel="noopener noreferrer"><code>class:bicycle</code></a>
+the OSM community rates how well a way can be cycled, from 3 to −3.
+In Munich, too, these ratings come from the whole community. MunichWays uses them and shows them in the colours of the Happy Bike Level.
+Where an OSM rating level is mapped, it comes before the formula.</p>
+<table>
+  <tr><th><code>class:bicycle</code></th><th>Colour</th></tr>
+  <tr><td>3, 2</td><td><span class="c green">green</span></td></tr>
+  <tr><td>1</td><td><span class="c yellow">yellow</span></td></tr>
+  <tr><td>−1</td><td><span class="c red">red</span></td></tr>
+  <tr><td>−2, −3</td><td><span class="c black">black</span></td></tr>
+</table>
+<p>The value 0 (no statement) does not count; then the formula decides.</p>
+
+<h2 id="formel">3. The MunichWays formula</h2>
+<p>For all ways in Bavaria without an OSM rating level, RadlNavi computes the colour from OpenStreetMap data.
+The formula starts with a <strong>starting point</strong> that depends on the type of way and then moves it by
+<strong>steps</strong> along the scale</p>
+<div class="scale"><span class="c green">green</span> – <span class="c yellow">yellow</span> – <span class="c red">red</span> – <span class="c black">black</span></div>
+<p>Steps add up; the result stays between green and black.</p>
+
+<h3>Starting point</h3>
+<table>
+  <tr><th>Type of way</th><th>Starting point</th></tr>
+  <tr><td>Way without motor traffic: cycleway, path, farm and forest track; footway, pedestrian zone and bridleway only where cycling is allowed</td><td><span class="c green">green</span></td></tr>
+  <tr><td>Minor street without motor traffic</td><td><span class="c green">green</span></td></tr>
+  <tr><td>Cycle track next to a minor street</td><td><span class="c yellow">yellow</span></td></tr>
+  <tr><td>Minor street: residential street, unclassified road, living street, service road</td><td><span class="c yellow">yellow</span></td></tr>
+  <tr><td>Cycle track next to a main road (sidepath)</td><td><span class="c red">red</span></td></tr>
+  <tr><td>Main road with a cycle lane or a cycle track on its side of the road</td><td><span class="c red">red</span></td></tr>
+  <tr><td>Main road without its own space for bikes – <strong>also with an advisory lane</strong></td><td><span class="c black">black</span></td></tr>
+</table>
+<p class="gap"><strong>Black means: a gap in the cycling network – an advisory lane is not enough.</strong>
+An advisory lane is only a narrow dashed line at the edge of the carriageway that cars may drive over,
+often squeezed between parked cars and fast traffic. That is not pleasant cycling infrastructure.
+That is why the MunichWays formula counts a main road with an advisory lane like a main road with no space for bikes at all.</p>
+<p>On main roads the worse side of the road counts, on one-way streets the better equipped one.
+A cycle lane 2.2 m wide or more counts one step better, one under 1.0 m one step worse.</p>
+
+<h3>Steps</h3>
+<table>
+  <tr><th>Feature</th><th>Steps</th></tr>
+  <tr><td colspan="2"><strong>Surface</strong>: only the first available item of this list counts</td></tr>
+  <tr><td>Smoothness (<a href="https://wiki.openstreetmap.org/wiki/Key:smoothness" target="_blank" rel="noopener noreferrer"><code>smoothness</code></a>): excellent / good / intermediate / bad / very bad and worse</td><td>+1 (on cycleways only) / 0 / −1 / −2 / −3</td></tr>
+  <tr><td>otherwise track type (<a href="https://wiki.openstreetmap.org/wiki/Key:tracktype" target="_blank" rel="noopener noreferrer"><code>tracktype</code></a>): grade1 solid / grade2 mostly solid / grade3 mixed, grade4 mostly soft / grade5 soft</td><td>0 / −1 / −2 / −3</td></tr>
+  <tr><td>otherwise surface (<a href="https://wiki.openstreetmap.org/wiki/Key:surface" target="_blank" rel="noopener noreferrer"><code>surface</code></a>): asphalt, concrete, paving stones, compacted, fine gravel and other paved surfaces / sett, cobblestone, grass paver, gravel, pebblestone, dirt, grass, sand and other unpaved surfaces</td><td>0 / −1</td></tr>
+  <tr><td>otherwise, for a farm or forest track without any of these</td><td>−1</td></tr>
+  <tr><td colspan="2"><strong>Width</strong> of cycleways and paths</td></tr>
+  <tr><td>used in one direction: 2.2 m or more / under 1.0 m</td><td>+1 / −1</td></tr>
+  <tr><td>used in both directions or shared with pedestrians: 4.0 m or more / up to 2.2 m</td><td>+1 / −1</td></tr>
+  <tr><td colspan="2"><strong>Surroundings</strong></td></tr>
+  <tr><td>Tram tracks on the carriageway</td><td>−1</td></tr>
+  <tr><td>Minor street with a speed limit of 50 km/h or more and a bus route</td><td>−1</td></tr>
+</table>
+<p>So depending on its track type, a farm track becomes green (grade1), yellow (grade2), red (grade3, grade4) or black (grade5);
+without any information, yellow.</p>
+
+<h3>Special rules</h3>
+<ul>
+  <li>A cycle track next to a road never becomes black, at most red.</li>
+  <li>If a main road has its own cycle track next to it, that cycle track carries the colour; the carriageway stays without colour.</li>
+  <li>No colour for motorways and expressways, steps, ways where cycling is prohibited or where you have to dismount,
+      private ways without permission for bikes, impassable ways, driveways and parking aisles.</li>
+</ul>
+
+<h3>Examples</h3>
+<table>
+  <tr><th>Way</th><th>Calculation</th><th>Colour</th></tr>
+  <tr><td>Shared foot and cycle path, asphalt, smoothness excellent<br><a href="https://www.openstreetmap.org/way/85796606" target="_blank" rel="noopener noreferrer">OSM way 85796606</a></td><td>green, smoothness excellent +1 (stays green)</td><td><span class="c green">green</span></td></tr>
+  <tr><td>Cycle track next to a main road, 2.5 m wide, one direction<br><a href="https://www.openstreetmap.org/way/128129661" target="_blank" rel="noopener noreferrer">OSM way 128129661</a></td><td>red, width +1</td><td><span class="c yellow">yellow</span></td></tr>
+  <tr><td>Residential street with sett paving, Munich<br><a href="https://www.openstreetmap.org/way/992517649" target="_blank" rel="noopener noreferrer">OSM way 992517649</a></td><td>yellow, surface −1</td><td><span class="c red">red</span></td></tr>
+  <tr><td>Farm track with track type grade5, Röckersberg<br><a href="https://www.openstreetmap.org/way/902776918" target="_blank" rel="noopener noreferrer">OSM way 902776918</a></td><td>green, track type −3</td><td><span class="c black">black</span></td></tr>
+  <tr><td>Main road with advisory lanes on both sides, Gautinger Straße<br><a href="https://www.openstreetmap.org/way/373667284" target="_blank" rel="noopener noreferrer">OSM way 373667284</a></td><td>black: advisory lanes do not count as space for bikes</td><td><span class="c black">black</span></td></tr>
+</table>
+<p>The examples show the OSM data of December 2026; whoever changes the data there also changes the colour.</p>
+
+<h2 id="ausserhalb">4. Outside Bavaria: coarse colouring</h2>
+<p>Outside Bavaria there is no formula data. There the bike map colours coarsely by type of way, with the same rules as the MunichWays app:</p>
+<table>
+  <tr><td><span class="c green">green</span></td><td>paved cycleways, paths open to bikes, farm and forest tracks</td></tr>
+  <tr><td><span class="c yellow">yellow</span></td><td>residential, minor and service streets (from zoom level 13)</td></tr>
+  <tr><td><span class="c red">red</span></td><td>main and through roads (from zoom level 14)</td></tr>
+</table>
+<p>Unpaved counts one step worse. One-way paths (mostly cycle tracks next to roads) stay without colour; the road next to them carries it.</p>
+
+<h2 id="daten">Data and errors</h2>
+<p class="note">The colours follow the OpenStreetMap data and are recalculated every week.
+If a colour is wrong, it is usually due to missing or wrong information in OpenStreetMap, such as the track type or the surface.
+Whoever corrects it there will see the change after the next weekly update.
+Please send hints to <a href="mailto:mail@munichways.de?subject=RadlNavi%20Formel">mail@munichways.de</a>.</p>
+
+<footer>MunichWays formula, rule version 3 (December 2026). <a href="/">Back to RadlNavi</a></footer>
+</main>
+<script>
+// Opened from RadlNavi (rel="opener"): back closes this tab, so RadlNavi is
+// shown again with its route. Otherwise, or if the browser keeps the tab
+// open, the link loads RadlNavi.
+document.querySelectorAll('a[href="/"]').forEach(function (link) {
+  link.addEventListener('click', function (event) {
+    var radlnavi = null;
+    try {
+      if (window.opener && !window.opener.closed && window.opener.location.origin === location.origin) radlnavi = window.opener;
+    } catch (e) { /* other origin */ }
+    if (!radlnavi) return;
+    event.preventDefault();
+    radlnavi.focus();
+    window.close();
+    setTimeout(function () { location.href = '/'; }, 300);
+  });
+});
+</script>
+</body>
+</html>

@@ -56,7 +56,13 @@ class SchwabingWestTests(unittest.TestCase):
         # Later app activations may replace a junction in place (e.g. K105 in batch 18).
         replaced = {i for path in batch.checks.ROOT.glob('review-batch-*-app-activation.json')
                     for i in batch.checks.review.read(path).get('replaced', [])}
+        # Whole-junction replacements remove the split halves (K35/K37 by K146 in batch 24).
+        superseded = {s['id'] for path in batch.checks.ROOT.glob('review-batch-*-app-activation.json')
+                      for s in batch.checks.review.read(path).get('superseded', [])}
         for junction in self.proposal['junctions']:
+            if junction['id'] in superseded:
+                self.assertNotIn(junction['id'], runtime)
+                continue
             if junction['id'] in replaced:
                 self.assertIn(junction['id'], runtime)
                 continue

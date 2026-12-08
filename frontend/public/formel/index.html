@@ -6,7 +6,9 @@
 <title>So bewertet RadlNavi die Wege – MunichWays Formel</title>
 <link rel="icon" href="/favicon.svg">
 <meta name="description" content="Wie RadlNavi die Farbe eines Wegs bestimmt: Happy-Bike-Level, OSM-Bewertungs-Level (class:bicycle) und die MunichWays Formel.">
-<!-- Keep in step with routing/cycling_rating.lua (rules) and
+<link rel="alternate" hreflang="de" href="/formel/">
+<link rel="alternate" hreflang="en" href="/formel/en/">
+<!-- English version: en/index.html, same sections and ids. Keep in step with routing/cycling_rating.lua (rules) and
      frontend/src/coarseRatingStyle.ts (coarse colouring outside Bayern).
      Colours always from green to black. Examples: OSM data of 01.12.2026. -->
 <style>
@@ -28,7 +30,8 @@
   .scale { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
   .note { background: #EAF8FD; padding: 12px 14px; border-radius: 6px; }
   .gap { border-left: 6px solid var(--black); background: #f4f4f4; padding: 12px 14px; border-radius: 0 6px 6px 0; }
-  .back { display: inline-block; margin-top: 8px; }
+  .back, .lang { display: inline-block; margin-top: 8px; }
+  .lang { margin-left: 16px; }
   footer { margin-top: 40px; color: #5f6368; font-size: 0.9rem; }
 </style>
 </head>
@@ -38,6 +41,7 @@
   <a href="/"><img src="/logo-munichways.svg" alt="MunichWays"></a>
   <h1>So bewertet RadlNavi die Wege</h1>
   <a class="back" href="/">← zurück zu RadlNavi</a>
+  <a class="lang" href="/formel/en/" hreflang="en" lang="en">English</a>
 </header>
 
 <p>RadlNavi färbt Straßen und Wege danach, wie angenehm oder stressig sie sich mit dem Rad fahren lassen.

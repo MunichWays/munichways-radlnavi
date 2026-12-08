@@ -1,0 +1,46 @@
+{
+  "backendVersion": "2.8.1",
+  "catalogVersion": "munich-big-junctions-v32",
+  "status": "branch-ready",
+  "authorization": "Thomas 2026-12-07: BA08 P1 Landsberger Straße / Trappentreustraße als gesamte Kreuzung geprüft ('vorher 2 geteilte Kreuzungen wieder zusammengeführt'), ersetzt K35/K37; 'P1 mit in 2.8.1, dann commit und deployment'",
+  "batch": "batch-24",
+  "activated": [
+    {
+      "id": "osm-junction-295156",
+      "projectId": "area-fd476e33049330c3",
+      "number": 146,
+      "movements": 8,
+      "appCheckFolder": "osm-junction-295156-v1-20261207T114948Z",
+      "reviewBinding": {
+        "geometryFingerprint": "c7d734bc56055586e113d477688c6b68c6c6e4806fab5f0772d60a3765103172",
+        "sourceFingerprint": "991823066198345baf129e61bce73df726cfa7d5f6ba96daabc9affa43bde5fd"
+      },
+      "geometryRevision": 1
+    }
+  ],
+  "assignedNumbers": {
+    "osm-junction-295156": 146
+  },
+  "replaced": [],
+  "superseded": [
+    {
+      "id": "landsberger-trappentreu",
+      "projectId": "munich",
+      "number": 35,
+      "supersededBy": "osm-junction-295156"
+    },
+    {
+      "id": "landsberger-trappentreu-ost",
+      "projectId": "munich",
+      "number": 37,
+      "supersededBy": "osm-junction-295156"
+    }
+  ],
+  "acceptedSpecialCases": [],
+  "replay": {
+    "positive": 8,
+    "others": 4
+  },
+  "activeJunctions": 115,
+  "activeMovements": 978
+}

@@ -41,7 +41,7 @@ import { useMapBackground } from './mapBackground';
 import { readMapView, rememberMapView } from './mapView';
 import { loadRoutingArea, RoutingArea } from './routingArea';
 import { appLink, mobilePlatform } from './appLink';
-import { FORMULA_LINK, FORMULA_PAGE } from './ratingReason';
+import { FORMULA_LINK, formulaPage } from './ratingReason';
 import { ComfortSources, comfortSourceParts } from './comfortSources';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
@@ -950,7 +950,7 @@ function App() {
           {i > 0 && " · "}
           {part.anchor == null
             ? part.text
-            : <Link href={`${FORMULA_PAGE}#${part.anchor}`} {...FORMULA_LINK}>{part.text}</Link>}
+            : <Link href={formulaPage(part.anchor)} {...FORMULA_LINK}>{part.text}</Link>}
         </React.Fragment>)}
       </small>}
     </div>;
@@ -1153,7 +1153,7 @@ function App() {
           >
             {contextMenuPosition && routingArea?.contains(contextMenuPosition.lat, contextMenuPosition.lng) === false ? <>
               <Typography variant="body2" sx={{ px: 1, py: 0.5 }}>{t('menu.outsideArea')}</Typography>
-              <Button color="primary" sx={{ textTransform: "none" }} href={`${FORMULA_PAGE}#ausserhalb`}
+              <Button color="primary" sx={{ textTransform: "none" }} href={formulaPage('ausserhalb')}
                 {...FORMULA_LINK} onClick={closeContextMenu}>
                 {t('why.formulaLink')}
               </Button>

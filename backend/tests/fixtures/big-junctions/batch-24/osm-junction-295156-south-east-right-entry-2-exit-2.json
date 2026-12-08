@@ -1,0 +1,348 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1038158461,
+              3883875889,
+              3758777557,
+              3883876267,
+              1038152038,
+              769270768,
+              1717584306
+            ],
+            "distance": [
+              35.80901954,
+              3.892458337,
+              12.89857425,
+              6.116054539,
+              6.995493175,
+              52.30761672
+            ]
+          },
+          "duration": 28.6,
+          "summary": "Trappentreustraße, Landsberger Straße",
+          "weight": 62.8,
+          "distance": 118,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    359
+                  ],
+                  "location": [
+                    11.534857,
+                    48.13928
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    180,
+                    270
+                  ],
+                  "location": [
+                    11.534849,
+                    48.139602
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    180,
+                    270
+                  ],
+                  "location": [
+                    11.534849,
+                    48.139753
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.534857,
+                    48.13928
+                  ],
+                  [
+                    11.534849,
+                    48.139602
+                  ],
+                  [
+                    11.534848,
+                    48.139637
+                  ],
+                  [
+                    11.534849,
+                    48.139753
+                  ],
+                  [
+                    11.53485,
+                    48.139808
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 359,
+                "bearing_before": 0,
+                "location": [
+                  11.534857,
+                  48.13928
+                ],
+                "type": "depart"
+              },
+              "name": "Trappentreustraße",
+              "mode": "cycling",
+              "weight": 32,
+              "duration": 14.7,
+              "distance": 58.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    60,
+                    180,
+                    270
+                  ],
+                  "location": [
+                    11.53485,
+                    48.139808
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.53485,
+                    48.139808
+                  ],
+                  [
+                    11.534926,
+                    48.139845
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 53,
+                "bearing_before": 0,
+                "location": [
+                  11.53485,
+                  48.139808
+                ],
+                "modifier": "right",
+                "type": "end of road"
+              },
+              "name": "Landsberger Straße",
+              "mode": "cycling",
+              "weight": 5,
+              "duration": 2.3,
+              "distance": 7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    240
+                  ],
+                  "location": [
+                    11.534926,
+                    48.139845
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.534926,
+                    48.139845
+                  ],
+                  [
+                    11.535628,
+                    48.139825
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 91,
+                "bearing_before": 53,
+                "location": [
+                  11.534926,
+                  48.139845
+                ],
+                "modifier": "slight right",
+                "type": "continue"
+              },
+              "name": "Landsberger Straße",
+              "mode": "cycling",
+              "weight": 25.8,
+              "duration": 11.6,
+              "distance": 52.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    272
+                  ],
+                  "location": [
+                    11.535628,
+                    48.139825
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.535628,
+                    48.139825
+                  ],
+                  [
+                    11.535628,
+                    48.139825
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 92,
+                "location": [
+                  11.535628,
+                  48.139825
+                ],
+                "type": "arrive"
+              },
+              "name": "Landsberger Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.534857,
+            48.13928
+          ],
+          [
+            11.534849,
+            48.139602
+          ],
+          [
+            11.534848,
+            48.139637
+          ],
+          [
+            11.534849,
+            48.139753
+          ],
+          [
+            11.53485,
+            48.139808
+          ],
+          [
+            11.534926,
+            48.139845
+          ],
+          [
+            11.535628,
+            48.139825
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 62.8,
+      "duration": 28.6,
+      "distance": 118
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "WNwLgP___38sAgAA3QIAABQAAAAAAAAAC07hQnA8D0KwjH9AAAAAAPoAAABKAQAACQAAAAAAAACoBgAACQKwABCM3gIIArAAEIzeAgIAfxaNVOwW",
+      "location": [
+        11.534857,
+        48.13928
+      ],
+      "name": "Trappentreustraße",
+      "distance": 0.07444490293
+    },
+    {
+      "hint": "UlRZgP___38CAQAAQQIAAAAAAAAAAAAAADtRQgY1gUIAAAAAAAAAAHQAAAAEAQAAAAAAAAAAAACoBgAADAWwADGO3gIMBbAAMY7eAgAAzwWNVOwW",
+      "location": [
+        11.535628,
+        48.139825
+      ],
+      "name": "Landsberger Straße",
+      "distance": 0
+    }
+  ]
+}

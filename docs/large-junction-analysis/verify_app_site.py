@@ -102,8 +102,27 @@ def accept_bypasses(report, site, fixtures):
     rights, covered = [], []
     for record in report['junctions']:
         enabled = {(m['entryLabel'], m['exitLabel']): m for m in record['movements'] if m.get('enabled')}
+        verified = {(m['entryLabel'], m['exitLabel']): m for m in record['movements'] if m.get('verified')}
         for move in record['movements']:
-            if move.get('verified') or move.get('enabled') or move.get('failureStage') != 'polygon-crossing':
+            if move.get('verified') or move.get('enabled'):
+                continue
+            if move.get('failureStage') == 'gate-matching':
+                partner = _equivalent_gate_partner(move, site, fixtures, enabled, verified)
+                if partner is not None:
+                    kind, actual = partner
+                    pair = dict(entryLabel=move['entryLabel'], exitLabel=move['exitLabel'])
+                    reason = (f"Standardroute quert die Kreuzung über den gleichwertigen Anschluss "
+                              f"{actual['entryLabel'] if kind == 'entry' else actual['exitLabel']}; ")
+                    if move['kind'] == 'right':
+                        move.update(verified=True, coveredByEquivalentMovement=actual['id'],
+                                    reason=reason + 'dessen Rechtsabbieger-Kontrolle ist bestanden.')
+                    else:
+                        move.update(coverageStatus=f'covered-equivalent-{kind}', coveredByEquivalentMovement=actual['id'],
+                                    reason=reason + 'diese Beziehung ist geprüft und erhält die Kreuzungsansage.')
+                    covered.append(dict(pair, partner=actual[f'{kind}Label']))
+                    move.pop('failureStage', None)
+                continue
+            if move.get('failureStage') != 'polygon-crossing':
                 continue
             path = fixtures / move['fixture']
             if not path.exists():
@@ -213,6 +232,43 @@ STAGES = {
     'response-continuity': 'Routenantwort mit versetztem Ankunftspunkt',
     'runtime-matching': 'Produktionsprüfung erkennt die Route nicht',
 }
+
+
+def _equivalent_gate_partner(move, site, fixtures, enabled, verified):
+    """('exit'|'entry', partner movement) when a 'wrong gate' route really uses the equivalent gate.
+
+    Road/cycleway variants (BA16 P18 Wilramstraße Exit-2/Exit-3): the Standard route for one
+    gate of a pair crosses the junction exactly through its partner gate. That is the
+    partner's movement; it is covered when the partner movement from the same entry
+    (or to the same exit) passed: enabled for left/straight, verified control for right.
+    """
+    path = fixtures / move['fixture']
+    if not path.exists():
+        return None
+    line = json.loads(path.read_text(encoding='utf-8'))['routes'][0]['geometry']['coordinates']
+    polygon = site['polygon']
+    hits = check.crossings(line, polygon)
+    if len(hits) != 2 or check.inside(line[0], polygon) or check.inside(line[-1], polygon):
+        return None
+    gates = {g['label']: g['location'] for g in site['gates']}
+
+    def at(hit, label):
+        return check.meters(hit['location'], gates[label]) <= 2.5
+
+    passed = verified if move['kind'] == 'right' else enabled
+    for kind, field, hit, other in (('exit', 'equivalentExitGroups', hits[1], ('entryLabel', hits[0])),
+                                    ('entry', 'equivalentEntryGroups', hits[0], ('exitLabel', hits[1]))):
+        label_key, other_hit = other
+        if not at(other_hit, move[label_key]):
+            continue
+        group = next((g for g in site.get(field, []) if move[f'{kind}Label'] in g), [])
+        for label in group:
+            if label == move[f'{kind}Label'] or not at(hit, label):
+                continue
+            key = (move['entryLabel'], label) if kind == 'exit' else (label, move['exitLabel'])
+            if key in passed:
+                return kind, passed[key]
+    return None
 
 
 def summarize(report, site_id, connectors, variants=None, bypasses=(), covered=()):

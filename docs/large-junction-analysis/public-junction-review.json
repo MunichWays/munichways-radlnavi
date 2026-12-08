@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "readOnly": true,
   "projectName": "München",
-  "publishedAt": "2026-12-03T23:25:40.954763+00:00",
+  "publishedAt": "2026-12-07T17:03:09.308811+00:00",
   "osmRetrievedAt": "2026-11-26T21:21:01Z",
   "sites": [
     {
@@ -7831,16 +7831,16 @@
           ]
         }
       ],
-      "status": "confirmed",
+      "status": "excluded",
       "geometryRevision": 3,
-      "note": "Westlicher Teil von K35 v1. Getrennte Flaeche; Verbindung zu K37 oben westwaerts (Entry-5), unten ostwaerts (Exit-5). Drei Entries und drei Exits. Aeussere Punktnamen bleiben erhalten. Geometrie freigegeben; technische Pruefung bestanden. Innere Grenze und Verbindungspunkte um etwa 12 m zur eigenen Teilkreuzung verschoben; Abstand der Flaechen jetzt etwa 36 m.",
+      "note": "Ersetzt durch K146 (osm-junction-295156, gesamte Kreuzung) mit Backend 2.8.1. Thomas 2026-12-07: BA08 P1 Landsberger Straße / Trappentreustraße als gesamte Kreuzung geprüft ('vorher 2 geteilte Kreuzungen wieder zusammengeführt'), ersetzt K35/K37; 'P1 mit in 2.8.1, dann commit und deployment'",
       "deferredUntil": null,
-      "technical": "5/5 Links-/Geradeausbeziehungen technisch bestanden",
-      "deploymentStatus": "live",
-      "deployment": "LIVE · v3 · 5 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
-      "branchMovements": 5,
-      "liveMovements": 5,
+      "technical": "Keine Aktivierung vorgesehen: ausgeschlossen",
+      "deploymentStatus": "superseded",
+      "deployment": "Ausgeschlossen · nicht aktiviert / deployed",
+      "backendVersion": "2.8.1",
+      "branchMovements": 0,
+      "liveMovements": 0,
       "movements": [
         {
           "entryLabel": "Entry-4",
@@ -8259,16 +8259,16 @@
           ]
         }
       ],
-      "status": "confirmed",
+      "status": "excluded",
       "geometryRevision": 2,
-      "note": "Oestlicher Teil von K35 v1, neue Nummer K37. Verbindung zu K35 oben westwaerts (Exit-5), unten ostwaerts (Entry-5). Drei Entries und drei Exits. Aeussere Punktnamen bleiben erhalten. Geometrie freigegeben; technische Pruefung bestanden. Innere Grenze und Verbindungspunkte um etwa 12 m zur eigenen Teilkreuzung verschoben; Abstand der Flaechen jetzt etwa 36 m.",
+      "note": "Ersetzt durch K146 (osm-junction-295156, gesamte Kreuzung) mit Backend 2.8.1. Thomas 2026-12-07: BA08 P1 Landsberger Straße / Trappentreustraße als gesamte Kreuzung geprüft ('vorher 2 geteilte Kreuzungen wieder zusammengeführt'), ersetzt K35/K37; 'P1 mit in 2.8.1, dann commit und deployment'",
       "deferredUntil": null,
-      "technical": "5/5 Links-/Geradeausbeziehungen technisch bestanden",
-      "deploymentStatus": "live",
-      "deployment": "LIVE · v2 · 5 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
-      "branchMovements": 5,
-      "liveMovements": 5,
+      "technical": "Keine Aktivierung vorgesehen: ausgeschlossen",
+      "deploymentStatus": "superseded",
+      "deployment": "Ausgeschlossen · nicht aktiviert / deployed",
+      "backendVersion": "2.8.1",
+      "branchMovements": 0,
+      "liveMovements": 0,
       "movements": [
         {
           "entryLabel": "Entry-1",
@@ -36255,6 +36255,1132 @@
         {
           "entryLabel": "Entry-6",
           "exitLabel": "Exit-5",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        }
+      ],
+      "rechecks": []
+    },
+    {
+      "id": "osm-junction-14785097",
+      "number": 143,
+      "name": "Hechtseestraße / Innsbrucker Ring / Kirchseeoner Straße",
+      "city": "München",
+      "district": {
+        "id": "BA16",
+        "name": "Ramersdorf - Perlach"
+      },
+      "origin": [
+        11.61773615,
+        48.115357450000005
+      ],
+      "polygon": [
+        [
+          11.61778165769221,
+          48.11563909727094
+        ],
+        [
+          11.617900920184596,
+          48.115623028018696
+        ],
+        [
+          11.618073412339571,
+          48.11553482582368
+        ],
+        [
+          11.618133940414326,
+          48.115467456017214
+        ],
+        [
+          11.61815889285593,
+          48.11540043629026
+        ],
+        [
+          11.618133940414326,
+          48.115247443982796
+        ],
+        [
+          11.618040605602232,
+          48.1151541853845
+        ],
+        [
+          11.617900920184596,
+          48.11509187198131
+        ],
+        [
+          11.617658642663462,
+          48.11506354019434
+        ],
+        [
+          11.617534153996537,
+          48.11509401113016
+        ],
+        [
+          11.617378964129491,
+          48.1151772695744
+        ],
+        [
+          11.617338359585675,
+          48.115247443982796
+        ],
+        [
+          11.617255546477336,
+          48.11533823547208
+        ],
+        [
+          11.617029703652799,
+          48.11543629475885
+        ],
+        [
+          11.617078186225996,
+          48.11553250374572
+        ],
+        [
+          11.617143352428648,
+          48.11561206115264
+        ],
+        [
+          11.617366372439871,
+          48.115614365322074
+        ],
+        [
+          11.617571379815406,
+          48.115623028018696
+        ],
+        [
+          11.61778165769221,
+          48.11563909727094
+        ]
+      ],
+      "gates": [
+        {
+          "label": "Exit-1",
+          "kind": "exit",
+          "location": [
+            11.617999385034604,
+            48.11557267897005
+          ],
+          "forward": [
+            0.22884584829994845,
+            0.973462674022932
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-1",
+          "kind": "entry",
+          "location": [
+            11.618149572980485,
+            48.115343292814195
+          ],
+          "forward": [
+            -0.9462020316270173,
+            0.32357644436037813
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-2",
+          "kind": "exit",
+          "location": [
+            11.618093217379123,
+            48.115206754200535
+          ],
+          "forward": [
+            0.954959925482251,
+            -0.29673479863833596
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-2",
+          "kind": "entry",
+          "location": [
+            11.617747217106825,
+            48.11507389803624
+          ],
+          "forward": [
+            0.373152177469521,
+            0.9277701506568073
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-3",
+          "kind": "exit",
+          "location": [
+            11.617435807631594,
+            48.115146773372295
+          ],
+          "forward": [
+            -0.3133726737929813,
+            -0.9496302266249941
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-3",
+          "kind": "entry",
+          "location": [
+            11.617054024047093,
+            48.11548455623387
+          ],
+          "forward": [
+            0.9677268643181021,
+            -0.2520014207837998
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-4",
+          "kind": "entry",
+          "location": [
+            11.617698703103818,
+            48.11563275795353
+          ],
+          "forward": [
+            -0.25212176646021955,
+            -0.9676955176484897
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-4",
+          "kind": "exit",
+          "location": [
+            11.617082381284256,
+            48.11553762523421
+          ],
+          "forward": [
+            -0.9654648619946208,
+            0.26053329970218386
+          ],
+          "shared": false
+        }
+      ],
+      "status": "confirmed",
+      "geometryRevision": 2,
+      "note": "Mindestens ein Straßenarm ohne vollständige Radverkehrsanschlüsse · Entry-3 auf Fahrbahn OSM 230359740 5 m vor Radweg-Abzweig gelegt",
+      "deferredUntil": null,
+      "technical": "8/8 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
+      "deploymentStatus": "live",
+      "deployment": "LIVE · Backend 2.8.1 · Commit 312a078 · 8 Fahrbeziehungen · abgeglichen 2026-12-07",
+      "backendVersion": "2.8.1",
+      "branchMovements": 8,
+      "liveMovements": 8,
+      "movements": [
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-2",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-3",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-4",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-3",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        }
+      ],
+      "rechecks": []
+    },
+    {
+      "id": "osm-junction-363132",
+      "number": 144,
+      "name": "Balanstraße / Sankt-Martin-Straße",
+      "city": "München",
+      "district": {
+        "id": "BA16",
+        "name": "Ramersdorf - Perlach"
+      },
+      "origin": [
+        11.6001304,
+        48.1195329
+      ],
+      "polygon": [
+        [
+          11.6001304,
+          48.119820359576
+        ],
+        [
+          11.600295183576122,
+          48.119798478018694
+        ],
+        [
+          11.600434880346548,
+          48.11973616461551
+        ],
+        [
+          11.600528222744332,
+          48.11964290601721
+        ],
+        [
+          11.600561000235565,
+          48.1195329
+        ],
+        [
+          11.600528222744332,
+          48.119422893982794
+        ],
+        [
+          11.600434880346548,
+          48.119329635384496
+        ],
+        [
+          11.600295183576122,
+          48.11926732198131
+        ],
+        [
+          11.6001304,
+          48.119245440424
+        ],
+        [
+          11.599965616423876,
+          48.11926732198131
+        ],
+        [
+          11.599825919653451,
+          48.119329635384496
+        ],
+        [
+          11.599732577255667,
+          48.119422893982794
+        ],
+        [
+          11.599699799764434,
+          48.1195329
+        ],
+        [
+          11.599732577255667,
+          48.11964290601721
+        ],
+        [
+          11.599825919653451,
+          48.11973616461551
+        ],
+        [
+          11.599965616423876,
+          48.119798478018694
+        ],
+        [
+          11.6001304,
+          48.119820359576
+        ]
+      ],
+      "gates": [
+        {
+          "label": "Entry-1",
+          "kind": "entry",
+          "location": [
+            11.600482891523695,
+            48.11968819654109
+          ],
+          "forward": [
+            -0.947465253201441,
+            -0.31985870939514743
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-1",
+          "kind": "exit",
+          "location": [
+            11.600547288215273,
+            48.11948688047003
+          ],
+          "forward": [
+            0.9505841352995918,
+            0.31046707026144854
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-2",
+          "kind": "entry",
+          "location": [
+            11.600410096525001,
+            48.119318580266615
+          ],
+          "forward": [
+            -0.33430265434992834,
+            0.9424657740706516
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-2",
+          "kind": "exit",
+          "location": [
+            11.600111165255486,
+            48.11924799459945
+          ],
+          "forward": [
+            0.3331294833674665,
+            -0.9428810886380768
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-3",
+          "kind": "entry",
+          "location": [
+            11.599770785265003,
+            48.11938472027525
+          ],
+          "forward": [
+            0.9473134283674293,
+            0.32030808362379426
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-3",
+          "kind": "exit",
+          "location": [
+            11.599706351272726,
+            48.119554887812576
+          ],
+          "forward": [
+            -0.9517229985537592,
+            -0.3069581958896702
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-4",
+          "kind": "entry",
+          "location": [
+            11.599877257910158,
+            48.119759064654495
+          ],
+          "forward": [
+            0.38253310884573627,
+            -0.9239417842249673
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-4",
+          "kind": "exit",
+          "location": [
+            11.600082003271966,
+            48.119813932990276
+          ],
+          "forward": [
+            -0.3704371206990256,
+            0.9288575453793846
+          ],
+          "shared": false
+        }
+      ],
+      "status": "confirmed",
+      "geometryRevision": 1,
+      "note": "normale Kreuzung",
+      "deferredUntil": null,
+      "technical": "8/8 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
+      "deploymentStatus": "live",
+      "deployment": "LIVE · Backend 2.8.1 · Commit 312a078 · 8 Fahrbeziehungen · abgeglichen 2026-12-07",
+      "backendVersion": "2.8.1",
+      "branchMovements": 8,
+      "liveMovements": 8,
+      "movements": [
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-3",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-2",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-3",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        }
+      ],
+      "rechecks": []
+    },
+    {
+      "id": "osm-junction-633552775",
+      "number": 145,
+      "name": "Kirchseeoner Straße / Rosenheimer Straße",
+      "city": "München",
+      "district": {
+        "id": "BA16",
+        "name": "Ramersdorf - Perlach"
+      },
+      "origin": [
+        11.613232366666667,
+        48.1156538
+      ],
+      "polygon": [
+        [
+          11.613232366666667,
+          48.116100690633694
+        ],
+        [
+          11.613488523298978,
+          48.11606667310974
+        ],
+        [
+          11.613705682406085,
+          48.11596979939753
+        ],
+        [
+          11.613850783482484,
+          48.115824817641595
+        ],
+        [
+          11.613901736204637,
+          48.1156538
+        ],
+        [
+          11.613850783482484,
+          48.1154827823584
+        ],
+        [
+          11.613705682406085,
+          48.11533780060246
+        ],
+        [
+          11.613488523298978,
+          48.11524092689025
+        ],
+        [
+          11.613232366666667,
+          48.1152069093663
+        ],
+        [
+          11.612976210034356,
+          48.11524092689025
+        ],
+        [
+          11.612759050927249,
+          48.11533780060246
+        ],
+        [
+          11.61261394985085,
+          48.1154827823584
+        ],
+        [
+          11.612562997128697,
+          48.1156538
+        ],
+        [
+          11.61261394985085,
+          48.115824817641595
+        ],
+        [
+          11.612759050927249,
+          48.11596979939753
+        ],
+        [
+          11.612976210034356,
+          48.11606667310974
+        ],
+        [
+          11.613232366666667,
+          48.116100690633694
+        ]
+      ],
+      "gates": [
+        {
+          "label": "Entry-1",
+          "kind": "entry",
+          "location": [
+            11.613851778364657,
+            48.115821478420536
+          ],
+          "forward": [
+            -0.9999065791365186,
+            -0.013668686824460043
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-2",
+          "kind": "entry",
+          "location": [
+            11.613760244065675,
+            48.11539231739455
+          ],
+          "forward": [
+            -0.5025266219981607,
+            0.864561735322075
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-1",
+          "kind": "exit",
+          "location": [
+            11.613014646254559,
+            48.115235822571734
+          ],
+          "forward": [
+            0.2467077065274467,
+            -0.9690899377972961
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-2",
+          "kind": "exit",
+          "location": [
+            11.61273148256293,
+            48.115365346296585
+          ],
+          "forward": [
+            -0.9999868785507122,
+            -0.005122765503415515
+          ],
+          "shared": true
+        },
+        {
+          "label": "Entry-3",
+          "kind": "entry",
+          "location": [
+            11.61273148256293,
+            48.115365346296585
+          ],
+          "forward": [
+            0.9999868785507122,
+            0.005122765503415515
+          ],
+          "shared": true
+        },
+        {
+          "label": "Exit-3",
+          "kind": "exit",
+          "location": [
+            11.612679706595388,
+            48.115417079687376
+          ],
+          "forward": [
+            -0.9946664989332643,
+            -0.10314337545301937
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-4",
+          "kind": "entry",
+          "location": [
+            11.61268212371458,
+            48.11589293544415
+          ],
+          "forward": [
+            0.5806793291886839,
+            -0.8141323704736104
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-4",
+          "kind": "exit",
+          "location": [
+            11.613046347812084,
+            48.11607598738559
+          ],
+          "forward": [
+            -0.6045317210758563,
+            0.796581068199002
+          ],
+          "shared": false
+        }
+      ],
+      "status": "confirmed",
+      "geometryRevision": 4,
+      "note": "Exit-2 (Wilramstraße) und Exit-3 (Radweg) gleichwertig",
+      "deferredUntil": null,
+      "technical": "6/8 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
+      "deploymentStatus": "live",
+      "deployment": "LIVE · Backend 2.8.1 · Commit 312a078 · 6 Fahrbeziehungen · abgeglichen 2026-12-07",
+      "backendVersion": "2.8.1",
+      "branchMovements": 6,
+      "liveMovements": 6,
+      "movements": [
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-3",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "reason": "Standardroute quert die Kreuzung über den gleichwertigen Anschluss Exit-3; dessen Rechtsabbieger-Kontrolle ist bestanden."
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-3",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": false,
+          "reason": "Standardroute quert die Kreuzung über den gleichwertigen Anschluss Exit-3; diese Beziehung ist geprüft und erhält die Kreuzungsansage."
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-2",
+          "kind": "left",
+          "enabled": false,
+          "reason": "Standardroute quert die Kreuzung über den gleichwertigen Anschluss Exit-3; diese Beziehung ist geprüft und erhält die Kreuzungsansage."
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        }
+      ],
+      "rechecks": []
+    },
+    {
+      "id": "osm-junction-295156",
+      "number": 146,
+      "name": "Landsberger Straße / Trappentreustraße",
+      "city": "München",
+      "district": {
+        "id": "BA08",
+        "name": "Schwanthalerhöhe"
+      },
+      "origin": [
+        11.534381475,
+        48.140028125
+      ],
+      "polygon": [
+        [
+          11.534381475,
+          48.140495909614934
+        ],
+        [
+          11.534649735296279,
+          48.140460301631364
+        ],
+        [
+          11.534877155394236,
+          48.140358898673355
+        ],
+        [
+          11.535029112645523,
+          48.14020713842205
+        ],
+        [
+          11.53508247293613,
+          48.140028125
+        ],
+        [
+          11.535029112645523,
+          48.13984911157795
+        ],
+        [
+          11.534877155394236,
+          48.139697351326646
+        ],
+        [
+          11.534649735296279,
+          48.13959594836864
+        ],
+        [
+          11.534381475,
+          48.13956034038507
+        ],
+        [
+          11.534113214703721,
+          48.13959594836864
+        ],
+        [
+          11.533885794605764,
+          48.139697351326646
+        ],
+        [
+          11.533733837354477,
+          48.13984911157795
+        ],
+        [
+          11.53368047706387,
+          48.140028125
+        ],
+        [
+          11.533733837354477,
+          48.14020713842205
+        ],
+        [
+          11.533885794605764,
+          48.140358898673355
+        ],
+        [
+          11.534113214703721,
+          48.140460301631364
+        ],
+        [
+          11.534381475,
+          48.140495909614934
+        ]
+      ],
+      "gates": [
+        {
+          "label": "Exit-1",
+          "kind": "exit",
+          "location": [
+            11.534782034439367,
+            48.14040131157476
+          ],
+          "forward": [
+            -0.03457097593595278,
+            0.9994022451559912
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-1",
+          "kind": "entry",
+          "location": [
+            11.53505053529126,
+            48.14013526960201
+          ],
+          "forward": [
+            -0.9821156498668929,
+            0.18827865063923377
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-2",
+          "kind": "exit",
+          "location": [
+            11.535021795085502,
+            48.13984180350454
+          ],
+          "forward": [
+            0.9991096691291703,
+            -0.04218849431538954
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-2",
+          "kind": "entry",
+          "location": [
+            11.534848440820745,
+            48.13968454796091
+          ],
+          "forward": [
+            0.0005777595637336289,
+            0.9999998330969293
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-3",
+          "kind": "exit",
+          "location": [
+            11.533970080562213,
+            48.13965976957649
+          ],
+          "forward": [
+            -0.03914630959649087,
+            -0.9992334894532788
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-3",
+          "kind": "entry",
+          "location": [
+            11.533717703999907,
+            48.13990323585235
+          ],
+          "forward": [
+            0.9924574435819911,
+            -0.12258965159710228
+          ],
+          "shared": false
+        },
+        {
+          "label": "Exit-4",
+          "kind": "exit",
+          "location": [
+            11.533737833008479,
+            48.14021112889601
+          ],
+          "forward": [
+            -0.9978306238944564,
+            0.06583347186955645
+          ],
+          "shared": false
+        },
+        {
+          "label": "Entry-4",
+          "kind": "entry",
+          "location": [
+            11.533905340729438,
+            48.140367613975016
+          ],
+          "forward": [
+            -0.10114718158923772,
+            -0.9948714729333401
+          ],
+          "shared": false
+        }
+      ],
+      "status": "confirmed",
+      "geometryRevision": 1,
+      "note": "vorher 2 geteilte Kreuzungen wieder zusammengeführt",
+      "deferredUntil": null,
+      "technical": "8/8 Links-/Geradeausbeziehungen technisch bestanden · Standardfall, in der App fertig geprüft",
+      "deploymentStatus": "live",
+      "deployment": "LIVE · Backend 2.8.1 · Commit 312a078 · 8 Fahrbeziehungen · abgeglichen 2026-12-07",
+      "backendVersion": "2.8.1",
+      "branchMovements": 8,
+      "liveMovements": 8,
+      "movements": [
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-2",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-3",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-4",
+          "exitLabel": "Exit-4",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-1",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-3",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-1",
+          "exitLabel": "Exit-4",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-1",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-2",
+          "kind": "right",
+          "enabled": false,
+          "failureStage": "runtime-matching"
+        },
+        {
+          "entryLabel": "Entry-2",
+          "exitLabel": "Exit-4",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-1",
+          "kind": "left",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-2",
+          "kind": "straight",
+          "enabled": true
+        },
+        {
+          "entryLabel": "Entry-3",
+          "exitLabel": "Exit-3",
           "kind": "right",
           "enabled": false,
           "failureStage": "runtime-matching"

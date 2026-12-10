@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useState, useEffect, useCallback } from "react";
 import "./App.css";
-import { preferEntrances } from "./entrancePreference";
 import { coordinateSuggestion } from "./coordinateSuggestion";
 import { fetchRoute, fetchRouteAnalysis, normalizeRouteResponse } from "./routingRequests";
 import { routeDisplaySections, withoutPushing } from "./routeDisplay";
@@ -46,7 +45,11 @@ import { ComfortSources, comfortSourceParts } from './comfortSources';
 import { createTransfer, transferGpx, readTransferGpx, trackGpx, validateTransfer, gpxFilename, MAX_STOPS, MAX_TRANSFER_BYTES } from './routeTransfer';
 import { chooseLanguage, LANGUAGES, language, locale, t } from './i18n';
 import { useLanguage } from './useLanguage';
-import { searchViewbox, setVisibleSearchArea } from './searchArea';
+import { setVisibleSearchArea } from './searchArea';
+import { emptySearchText, insideRoutingArea, searchPlaces } from './placeSearch';
+import { placeOptionRenderer } from './PlaceOption';
+import { BRouterError, fetchBRouterRoute } from './brouterRoute';
+import { compactPlaceName } from './placeName';
 
 const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
@@ -72,14 +75,6 @@ function comfortCategoryForClass(bicycleClass: string): string {
   return COMFORT_CATEGORIES.find(category => category.classes.includes(bicycleClass))?.key || "unrated";
 }
 
-const SOUTH_WEST = {
-  lng: 8.5,
-  lat: 47,
-};
-
-const NORTH_EAST = { lat: 51, lng: 14 };
-
-const MAP_BOUNDS = new LatLngBounds(SOUTH_WEST, NORTH_EAST);
 
 const RADLNAVI_THEME = createTheme({
   palette: {
@@ -156,20 +151,8 @@ interface QueryItem {
   surface: string | undefined;
 }
 
-async function geocode(value: string): Promise<Array<NominatimItem>> {
-  if (value.trim().length > 0) {
-    // Prefer the visible map area (#55); keep only places on the routable map.
-    const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
-        value
-      )}&format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&viewbox=${searchViewbox()}&accept-language=${language()}`
-    );
-    const places: NominatimItem[] = await response.json();
-    return preferEntrances(places.filter(place => MAP_BOUNDS.contains([Number(place.lat), Number(place.lon)])), value);
-  } else {
-    return [];
-  }
-}
+// Worldwide; the visible map area first (#55). Outside Bayern BRouter routes (#66).
+const geocode = (value: string) => searchPlaces<NominatimItem>(value);
 
 function displayDistance(distance: number): string {
   if (distance > 1000) {
@@ -361,6 +344,9 @@ function App() {
     null
   );
   const [endPosition, setEndPosition] = useState<NominatimItem | null>(null);
+  // The query the shown suggestions belong to: "no results" only after a search.
+  const [startSearchedFor, setStartSearchedFor] = useState<string | null>(null);
+  const [endSearchedFor, setEndSearchedFor] = useState<string | null>(null);
   const [stops, setStops] = useState<any[]>([]);
   const [routeName, setRouteName] = useState('RadlNavi-Route');
   const [imported, setImported] = useState<any>(null);
@@ -508,7 +494,7 @@ function App() {
     setStartSuggestions(exact ? [exact] : []);
     const timer = window.setTimeout(() => {
       geocode(startValue).then(items => {
-        if (active) setStartSuggestions(exact ? [exact, ...items] : items);
+        if (active) { setStartSuggestions(exact ? [exact, ...items] : items); setStartSearchedFor(startValue.trim()); }
       }).catch(error => console.warn("Could not load start suggestions", error));
     }, 1000);
     return () => { active = false; window.clearTimeout(timer); };
@@ -520,7 +506,7 @@ function App() {
     setEndSuggestions(exact ? [exact] : []);
     const timer = window.setTimeout(() => {
       geocode(endValue).then(items => {
-        if (active) setEndSuggestions(exact ? [exact, ...items] : items);
+        if (active) { setEndSuggestions(exact ? [exact, ...items] : items); setEndSearchedFor(endValue.trim()); }
       }).catch(error => console.warn("Could not load destination suggestions", error));
     }, 1000);
     return () => { active = false; window.clearTimeout(timer); };
@@ -675,11 +661,19 @@ function App() {
 
   const calculateRoute = useCallback(async (startPosition, endPosition, stops, signal: AbortSignal) => {
     try {
-      // Outside the extract OSRM snaps to the nearest border road, far away.
+      // Outside the extract OSRM snaps to the nearest border road, far away:
+      // with any point outside Bayern BRouter calculates the whole route (#66).
       const area = await loadRoutingArea();
       if (signal.aborted) return;
-      if (area && [startPosition, ...stops, endPosition].some(p => !area.contains(Number(p.lat), Number(p.lon)))) {
-        setRoutingError(t('error.outsideArea'));
+      const plan = [startPosition, ...stops, endPosition];
+      if (plan.some(p => !insideRoutingArea(area, p))) {
+        const outside = await fetchBRouterRoute(plan, routingVariant, signal);
+        if (signal.aborted) return;
+        setRoute(outside);
+        setRouteMetadata({ distance: outside.distance, duration: outside.duration });
+        // No MunichWays analysis: coarse comfort only, no surface or lighting.
+        setComfortInfo(outside.comfort);
+        setBicycleClassesPaths(new Map());
         return;
       }
       const nextRoute = await fetchRoute(
@@ -692,9 +686,11 @@ function App() {
     } catch (error) {
       if (!signal.aborted) {
         console.warn("Route unavailable", error);
-        setRoutingError(routingVariant === "direct"
-          ? t('error.direct')
-          : t('error.route'));
+        setRoutingError(error instanceof BRouterError
+          ? t(error.busy ? 'error.brouterBusy' : 'error.brouter')
+          : routingVariant === "direct"
+            ? t('error.direct')
+            : t('error.route'));
       }
     } finally {
       if (!signal.aborted) setRoutingLoading(false);
@@ -708,7 +704,10 @@ function App() {
   }, [route, startPosition, endPosition, stops, routeName, imported]);
   const exportGpx = () => {
     try {
-      if (transfer) download(gpxFilename(transfer.name), transferGpx(transfer)); else if (imported?.version === 0) download(gpxFilename(routeName), trackGpx(routeName, route.geometry.coordinates, imported.plan));
+      if (transfer) download(gpxFilename(transfer.name), transferGpx(transfer));
+      else if (imported?.version === 0) download(gpxFilename(routeName), trackGpx(routeName, route.geometry.coordinates, imported.plan));
+      else if (route?.provider === 'brouter') download(gpxFilename(routeName), trackGpx(routeName, route.geometry.coordinates,
+        [startPosition, ...stops, endPosition].map(p => ({ name: compactPlaceName(p), coordinates: [Number(p.lon), Number(p.lat)] }))));
     } catch (err) { setImportError(err.message); }
   };
   const applyImport = () => {
@@ -927,6 +926,7 @@ function App() {
           ? `${comfortInfo.index}/100`
           : t('comfort.insufficient')}</strong>
       </div>
+      {comfortInfo.estimated && <small>{t('comfort.estimated')}</small>}
       <div className="comfort-bar" aria-label={t('comfort.aria', { value: comfortInfo.index == null ? t('comfort.insufficient') : t('comfort.outOf', { index: comfortInfo.index }) })}>
         {categoryPercentages
           .filter(category => category.percentage > 0)
@@ -1015,6 +1015,7 @@ function App() {
       <div id="route-header" className="route-meta-heading">
         {t('route.calculated')}
       </div>
+      {route?.provider === 'brouter' && <div className="route-meta-note" role="note">{t('route.brouter')}</div>}
       <div id="route-duration" className="route-meta">
         <div id="route-duration-key">{t('route.duration')}</div>
         <div id="route-duration-value">
@@ -1041,7 +1042,7 @@ function App() {
     return <React.Fragment>
       {sections.map((section, i) => <Polyline key={`route-${i}-${section.pushing}`}
         dashArray={section.pushing ? "6 5" : undefined}
-        weight={section.pushing || hightlightLit !== null || hightlightSurface !== null || highlightComfort !== null ? 3 : 8}
+        weight={section.pushing || hightlightLit !== null || hightlightSurface !== null || (highlightComfort !== null && route?.provider !== 'brouter') ? 3 : 8}
         positions={section.coordinates.map(([lng, lat]) => ({ lat, lng }))} color={ROUTE_BLUE} />)}
       {ratings == null ? sections.filter(section => !section.pushing).map((section, i) =>
         <Polyline key={`pending-${i}`} dashArray="2 4" color={ROUTE_BLUE} weight={2}
@@ -1162,6 +1163,16 @@ function App() {
           >
             {contextMenuPosition && routingArea?.contains(contextMenuPosition.lat, contextMenuPosition.lng) === false ? <>
               <Typography variant="body2" sx={{ px: 1, py: 0.5 }}>{t('menu.outsideArea')}</Typography>
+              <Button color="primary" sx={{ textTransform: "none" }} onClick={() => routeFromHere(contextMenuPosition)}>
+                {t('route.from')}
+              </Button>
+              <Button color="primary" sx={{ textTransform: "none" }} onClick={() => routeToHere(contextMenuPosition)}>
+                {t('route.to')}
+              </Button>
+              <Button color="primary" sx={{ textTransform: "none" }} disabled={stops.length >= MAX_STOPS}
+                onClick={() => stopHere(contextMenuPosition)}>
+                {t('route.addStop')}
+              </Button>
               <Button color="primary" sx={{ textTransform: "none" }} href={formulaPage('ausserhalb')}
                 {...FORMULA_LINK} onClick={closeContextMenu}>
                 {t('why.formulaLink')}
@@ -1319,12 +1330,13 @@ function App() {
                     }
                   }}
                   options={startSuggestions}
+                  renderOption={placeOptionRenderer(routingArea)}
                   getOptionLabel={(option: NominatimItem | null) =>
                       !option ? "" : option.display_name
                   }
                   size="small"
                   sx={{ flex: 1, minWidth: 0 }}
-                  noOptionsText={t('place.searchHint')}
+                  noOptionsText={emptySearchText(startValue, startSearchedFor, t('place.searchHint'))}
                   renderInput={(params) => (
                       <TextField
                           {...params}
@@ -1339,7 +1351,7 @@ function App() {
                             onClick={() => navigator.geolocation.getCurrentPosition(setCurrentPositionAsStart)}><LocationSearching/></IconButton>
               </Tooltip>
             </div>
-            <RouteStops stops={stops} onChange={setStops} />
+            <RouteStops stops={stops} onChange={setStops} routingArea={routingArea} />
             <div className="planner-place">
               <Autocomplete
                   id="end"
@@ -1362,12 +1374,13 @@ function App() {
                     }
                   }}
                   options={endSuggestions}
+                  renderOption={placeOptionRenderer(routingArea)}
                   getOptionLabel={(option: NominatimItem | null) =>
                       !option ? "" : option.display_name
                   }
                   size="small"
                   sx={{ flex: 1, minWidth: 0 }}
-                  noOptionsText={t('place.searchHint')}
+                  noOptionsText={emptySearchText(endValue, endSearchedFor, t('place.searchHint'))}
                   renderInput={(params) => (
                       <TextField
                           {...params}
@@ -1388,7 +1401,7 @@ function App() {
             </div>
             {routingError && <Typography role="alert" color="error" sx={{m: 2}}>{routingError}</Typography>}
             {analysisError && <Typography role="status" sx={{m: 2}}>{analysisError}</Typography>}
-            {routingError && routingError !== t('error.outsideArea') && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
+            {routingError && <Button onClick={() => setEndPosition({...endPosition})}>{t('common.retry')}</Button>}
             <TextField label={t('route.name')} value={routeName} onChange={e => setRouteName(e.target.value)} inputProps={{ maxLength: 200 }} size="small" />
             {routeMetaElement}
             {route && map ? <Button variant="contained" startIcon={<CenterFocusWeak/>}
@@ -1397,10 +1410,11 @@ function App() {
             {comfortElement}
             <div className="planner-actions">
               {route != null ? <Button variant="outlined" onClick={exportGpx}
-                  disabled={!transfer && imported?.version !== 0} startIcon={<Download/>}>
+                  disabled={!transfer && imported?.version !== 0 && route?.provider !== 'brouter'} startIcon={<Download/>}>
                 {t('gpx.download')}
               </Button> : null}
-              <RouteShare transfer={transfer} />
+              {/* BRouter routes are not shared or handed to the app (#66). */}
+              {route?.provider !== 'brouter' && <RouteShare transfer={transfer} />}
             </div>
             <details className="planner-more">
               <summary>{t('menu.more')}</summary>

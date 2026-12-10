@@ -65,8 +65,8 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
         <p><strong>Happy Bike Level (MunichWays)</strong><br />The Happy Bike Level describes how pleasant or stressful a street section is to ride by bike: green comfortable, yellow average, red stressful, black very stressful – a gap in the cycling network. These colours apply to all three levels.</p>
         <Box component="img" loading="lazy" src="https://www.munichways.de/img/legende/Legende_RadlVorrang-Netz.png"
           alt="Colour legend of the Happy Bike Level (German)" sx={{ display: 'block', width: '100%', height: 'auto', my: 1.5 }} />
-        <p><ExternalLink href="https://www.munichways.de/berwertungskriterien-radwege/">Detailed rating criteria (German)</ExternalLink></p>
         <p><strong>1. Level 1: OSM rating level (class:bicycle) – Bavaria</strong><br />The OSM rating level is a standard in OpenStreetMap: in the key <code>class:bicycle</code> the OSM community rates how well a way can be cycled. In Munich, too, these ratings come from the whole community; MunichWays uses them and shows them in the colours of the Happy Bike Level. Where a rating level is mapped, it comes first.</p>
+        <p><ExternalLink href="https://www.munichways.de/berwertungskriterien-radwege/">Detailed rating criteria (German)</ExternalLink></p>
         <p><strong>2. Level 2: MunichWays formula – Bavaria</strong><br />For all other ways in Bavaria, RadlNavi computes the colour from OpenStreetMap data: type of way, surface, width and surroundings.</p>
         <p><strong>3. Level 3: map colouring – worldwide</strong><br />Where levels 1 and 2 are missing, i.e. outside Bavaria, the bike map colours coarsely by type of way.</p>
         <p><Link href={formulaPage()} {...FORMULA_LINK}>How RadlNavi rates ways</Link></p>
@@ -79,6 +79,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <details>
         <summary>Data &amp; updates</summary>
         <p>The information comes from OpenStreetMap and the MunichWays master list. We regularly add reports and changes to these data sets. Ratings and descriptions from the master list are in German.</p>
+        <p>Inside Bavaria RadlNavi calculates routes itself. Routes with a point outside Bavaria are calculated by <ExternalLink href="https://brouter.de/brouter/">BRouter</ExternalLink>, without MunichWays ratings.</p>
         <p><ExternalLink href="https://docs.google.com/document/d/1qp7hu_GjmsNlzEa-FbmM8N1cUy9PFemExsIySHt3-zg/edit?usp=sharing">Change log (German)</ExternalLink> · <ExternalLink href="https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing">Download data</ExternalLink></p>
       </details>
       <Typography component="p" variant="body2" color="text.secondary" sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.5 }}>
@@ -100,8 +101,8 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
         <p><strong>Happy-Bike-Level (MunichWays)</strong><br />Das Happy-Bike-Level beschreibt, wie angenehm oder stressig sich ein Straßenabschnitt mit dem Rad fahren lässt: grün gemütlich, gelb durchschnittlich, rot stressig, schwarz sehr stressig – eine Lücke im Radnetz. Diese Farben gelten für alle drei Level.</p>
         <Box component="img" loading="lazy" src="https://www.munichways.de/img/legende/Legende_RadlVorrang-Netz.png"
           alt="Farblegende des Happy-Bike-Levels" sx={{ display: 'block', width: '100%', height: 'auto', my: 1.5 }} />
-        <p><ExternalLink href="https://www.munichways.de/berwertungskriterien-radwege/">Ausführliche Bewertungskriterien</ExternalLink></p>
         <p><strong>1. Level 1: OSM-Bewertungs-Level (class:bicycle) – Bayern</strong><br />Das OSM-Bewertungs-Level ist ein Standard in OpenStreetMap: Im Schlüssel <code>class:bicycle</code> bewertet die OSM-Gemeinschaft, wie gut sich ein Weg mit dem Rad fahren lässt. Auch in München stammen diese Angaben aus der ganzen Community; MunichWays nutzt sie und zeigt sie in den Farben des Happy-Bike-Levels. Wo ein OSM-Bewertungs-Level eingetragen ist, hat es Vorrang.</p>
+        <p><ExternalLink href="https://www.munichways.de/berwertungskriterien-radwege/">Ausführliche Bewertungskriterien</ExternalLink></p>
         <p><strong>2. Level 2: MunichWays Formel – Bayern</strong><br />Für alle anderen Wege in Bayern berechnet RadlNavi die Farbe aus OpenStreetMap-Daten: Wegart, Oberfläche, Breite und Umfeld.</p>
         <p><strong>3. Level 3: Kartenfärbung – weltweit</strong><br />Wo Level 1 und 2 fehlen, also außerhalb Bayerns, färbt die Radkarte grob nach der Wegart.</p>
         <p><Link href={formulaPage()} {...FORMULA_LINK}>So bewertet RadlNavi die Wege</Link></p>
@@ -114,6 +115,7 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       <details>
         <summary>Daten &amp; Aktualisierungen</summary>
         <p>Die Informationen stammen aus OpenStreetMap und der MunichWays-Masterliste. Hinweise und Änderungen übernehmen wir regelmäßig in diese Datenbestände.</p>
+        <p>Innerhalb Bayerns berechnet RadlNavi die Routen selbst. Routen mit einem Punkt außerhalb Bayerns berechnet <ExternalLink href="https://brouter.de/brouter/">BRouter</ExternalLink>, ohne MunichWays-Bewertung.</p>
         <p><ExternalLink href="https://docs.google.com/document/d/1qp7hu_GjmsNlzEa-FbmM8N1cUy9PFemExsIySHt3-zg/edit?usp=sharing">Änderungsprotokoll</ExternalLink> · <ExternalLink href="https://drive.google.com/drive/folders/1u4Q1dyMuB1n0j2_YgQxiK_xfLVC1VYE9?usp=sharing">Daten herunterladen</ExternalLink></p>
       </details>
       <Typography component="p" variant="body2" color="text.secondary" sx={{ borderTop: '1px solid', borderColor: 'divider', pt: 1.5 }}>

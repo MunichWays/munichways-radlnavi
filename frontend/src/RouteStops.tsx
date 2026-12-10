@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Autocomplete, Button, TextField } from '@mui/material';
 import { coordinateSuggestion } from './coordinateSuggestion';
-import { preferEntrances } from './entrancePreference';
 import { MAX_STOPS } from './routeTransfer';
-import { language, t } from './i18n';
+import { t } from './i18n';
 import { useLanguage } from './useLanguage';
-import { searchViewbox } from './searchArea';
+import { emptySearchText, searchPlaces } from './placeSearch';
+import { placeOptionRenderer } from './PlaceOption';
+import { RoutingArea } from './routingArea';
 
-function Stop({ value, onChange, index }: any) {
+function Stop({ value, onChange, index, area }: any) {
   useLanguage();
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<any[]>(value ? [value] : []);
+  const [searchedFor, setSearchedFor] = useState<string | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const coordinate = coordinateSuggestion(query);
@@ -18,10 +20,8 @@ function Stop({ value, onChange, index }: any) {
     const timer = setTimeout(async () => {
       if (!query.trim() || coordinate) return;
       try {
-        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&entrances=1&dedupe=0&q=${encodeURIComponent(query)}&limit=5&viewbox=${searchViewbox()}&accept-language=${language()}`, { signal: controller.signal });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (!controller.signal.aborted && Array.isArray(data)) setOptions(preferEntrances(data, query));
+        const places = await searchPlaces(query, { limit: 5, signal: controller.signal });
+        if (!controller.signal.aborted) { setOptions(places); setSearchedFor(query.trim()); }
       } catch (_) { /* Keep coordinate input available after lookup errors. */ }
     }, 700);
     return () => { clearTimeout(timer); controller.abort(); };
@@ -30,18 +30,19 @@ function Stop({ value, onChange, index }: any) {
   return <Autocomplete size="small" value={value} options={choices} filterOptions={x => x}
     getOptionLabel={(p: any) => p.display_name || ''} isOptionEqualToValue={(a, b) => a.lat === b.lat && a.lon === b.lon}
     onChange={(_, p) => onChange(p)} onInputChange={(_, text, reason) => { if (reason === 'input') setQuery(text); }}
-    noOptionsText={t('stops.searchHint')}
+    noOptionsText={emptySearchText(query, searchedFor, t('stops.searchHint'))}
+    renderOption={placeOptionRenderer(area)}
     renderInput={params => <TextField {...params} label={t('stops.label', { n: index + 1 })} />} />;
 }
 
-export default function RouteStops({ stops, onChange }: { stops: any[]; onChange: (stops: any[]) => void }) {
+export default function RouteStops({ stops, onChange, routingArea = null }: { stops: any[]; onChange: (stops: any[]) => void; routingArea?: RoutingArea | null }) {
   useLanguage();
   const move = (i: number, delta: number) => {
     const next = [...stops]; [next[i], next[i + delta]] = [next[i + delta], next[i]]; onChange(next);
   };
   return <div className="route-stops">
     {stops.map((stop, i) => <div key={i}>
-      <Stop value={stop} index={i} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))} />
+      <Stop value={stop} index={i} area={routingArea} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))} />
       <div className="stop-actions">
         <Button size="small" sx={{ px: 0, minWidth: 0 }} onClick={() => onChange(stops.filter((_, j) => j !== i))}>{t('stops.remove')}</Button>
         <span>

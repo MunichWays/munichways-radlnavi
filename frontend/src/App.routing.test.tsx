@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import "@testing-library/jest-dom";
 import { TextEncoder, TextDecoder } from 'util';
 import fixture from './fixtures/route-transfer.json';
+import parisRoute from './fixtures/brouter-paris.json';
 import { transferGpx } from './routeTransfer';
 Object.assign(globalThis, { TextEncoder, TextDecoder });
 
@@ -416,7 +417,7 @@ test('language switch translates the planner, keeps the route plan and is rememb
   }
 });
 
-test('outside the routing area: no route, context menu only explains the colouring', async () => {
+test('outside the routing area: BRouter calculates the whole route, search marks such places', async () => {
   const { resetRoutingAreaForTest } = require('./routingArea');
   resetRoutingAreaForTest();
   const originalFetch = global.fetch;
@@ -424,12 +425,17 @@ test('outside the routing area: no route, context menu only explains the colouri
   const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
   const requests: string[] = [];
   const munich = [[11.4, 48.0], [11.8, 48.0], [11.8, 48.3], [11.4, 48.3], [11.4, 48.0]];
+  const places = [
+    { place_id: 1, lat: '48.8433715', lon: '2.3744318', display_name: 'Rue de Bercy, Paris', address: { road: 'Rue de Bercy', postcode: '75012', city: 'Paris' } },
+    { place_id: 2, lat: '48.137', lon: '11.575', display_name: 'Marienplatz, München', address: { road: 'Marienplatz', city: 'München' } },
+  ];
   global.fetch = jest.fn(async (url: any) => {
     requests.push(String(url));
     const body = url === '/region.json'
       ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [munich] } }] }
-      : String(url).includes('nominatim') ? [] : {};
-    return { ok: true, status: 200, json: async () => body } as Response;
+      : String(url).includes('nominatim') ? places
+      : String(url).startsWith('https://brouter.de/') ? parisRoute : {};
+    return { ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) } as Response;
   });
   try {
     const { unmount } = await renderApp();
@@ -438,20 +444,33 @@ test('outside the routing area: no route, context menu only explains the colouri
     });
     await waitFor(() => expect(requests).toContain('/region.json'));
     open(52.52, 13.405);
-    expect(await screen.findByText('Außerhalb Bayerns: keine Route und keine Wegdetails.')).toBeInTheDocument();
+    expect(await screen.findByText('Außerhalb Bayerns: Route mit BRouter, keine Wegdetails.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('href', '/formel/#ausserhalb');
     // Same site with opener: the page's back link returns to this tab and its route.
     expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('rel', 'opener');
-    expect(screen.queryByText('Route von hier')).not.toBeInTheDocument();
+    expect(screen.getByText('Route von hier')).toBeInTheDocument();
+    expect(screen.queryByText('Details anzeigen')).not.toBeInTheDocument();
     expect(screen.queryByText('Zur App wechseln')).not.toBeInTheDocument(); // desktop
+
+    // Worldwide search: a place outside Bayern is offered and marked.
+    const end = screen.getByRole('combobox', { name: 'Ziel' });
+    fireEvent.change(end, { target: { value: 'Rue de Bercy' } });
+    const paris = await screen.findByRole('option', { name: /Rue de Bercy, 75012 Paris/ }, { timeout: 3000 });
+    expect(paris).toHaveTextContent('außerhalb Bayerns – Route mit BRouter');
+    expect(screen.getByRole('option', { name: /Marienplatz/ })).not.toHaveTextContent('außerhalb Bayerns');
+
     open(48.137, 11.575);
     fireEvent.click(screen.getByText('Route von hier'));
-    const end = screen.getByRole('combobox', { name: 'Ziel' });
-    fireEvent.change(end, { target: { value: '52.52, 13.405' } });
-    fireEvent.click(await screen.findByRole('option', { name: '52.52, 13.405' }));
-    expect(await screen.findByText(/Dieser Punkt liegt außerhalb Bayerns/, {}, { timeout: 5000 })).toHaveAttribute('role', 'alert');
-    expect(screen.queryByText('Erneut versuchen')).not.toBeInTheDocument();
-    expect(requests.some(url => url.includes('/route/v1/bike/'))).toBe(false);
+    fireEvent.click(screen.getByRole('option', { name: /Rue de Bercy, 75012 Paris/ }));
+    expect(await screen.findByText(/Außerhalb Bayerns berechnet mit BRouter/, {}, { timeout: 5000 })).toBeInTheDocument();
+    const brouter = decodeURIComponent(requests.find(url => url.startsWith('https://brouter.de/'))!);
+    expect(brouter).toContain('lonlats=11.575,48.137|2.3744318,48.8433715');
+    // The test page runs the Direkt variant: BRouter's fastbike, as in the app.
+    expect(brouter).toContain('profile=fastbike');
+    expect(requests.some(url => url.includes('/route/v1/bike/') || url.includes('/tag_distribution'))).toBe(false);
+    expect(screen.getByText('grob geschätzt aus der Art der Wege')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'GPX herunterladen' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'In App öffnen / teilen' })).not.toBeInTheDocument();
     unmount();
   } finally {
     global.fetch = originalFetch; log.mockRestore(); warn.mockRestore(); resetRoutingAreaForTest();

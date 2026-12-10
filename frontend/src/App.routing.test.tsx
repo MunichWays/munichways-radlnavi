@@ -312,22 +312,23 @@ test('background choice preserves the map and camera, persists, and restores Sta
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'OSM' }));
     expect(screen.getByTestId('map').closest('.App')).not.toHaveClass('radlnavi-basemap--reduced');
     expect(screen.getByTestId('base-tiles').getAttribute('data-url')).toContain('tile.openstreetmap.org');
-    fireEvent.click(screen.getByText('Mehr'));
-    const districts = screen.getByRole('checkbox', { name: 'München' });
+    // The boundaries moved from "Mehr" to the map view menu.
+    expect(screen.queryByRole('checkbox', { name: 'München' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
+    const districts = () => screen.getByRole('menuitemcheckbox', { name: 'München' });
     // Both boundaries are shown from the start.
-    expect(districts).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: 'Bayern' })).toBeChecked();
+    expect(districts()).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Bayern' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]].sort()).toEqual(['formel', 'munichways']);
-    fireEvent.click(districts);
-    expect(districts).not.toBeChecked();
-    fireEvent.click(districts);
-    fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
+    fireEvent.click(districts());
+    expect(districts()).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(districts());
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Keine Bewertungen' }));
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
     expect(mockRatingsLayer.removeFrom).toHaveBeenLastCalledWith(mockMap);
-    expect(districts).toBeChecked();
+    expect(districts()).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'OSM-Bewertungs-Level' }));
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]]).toEqual(['munichways']);
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
@@ -336,7 +337,8 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Luftbild Bayern' }));
     expect(screen.getByTestId('v20-ratings')).toBeInTheDocument();
-    expect(districts).toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
+    expect(districts()).toHaveAttribute('aria-checked', 'true');
     second.unmount();
   } finally {
     global.fetch = originalFetch;

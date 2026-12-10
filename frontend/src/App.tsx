@@ -15,7 +15,7 @@ import {
 } from "react-leaflet";
 import { LatLngBounds, LeafletEvent, LeafletMouseEvent, Map as LMap, Icon as LeafletIcon } from "leaflet";
 import { throttle } from "lodash";
-import { ToggleButtonGroup, ToggleButton, TextField, IconButton, LinearProgress, Button, createTheme, ThemeProvider, Autocomplete, Tooltip, Checkbox, FormControlLabel, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Link, Typography, Drawer, Fab } from "@mui/material";
+import { ToggleButtonGroup, ToggleButton, TextField, IconButton, LinearProgress, Button, createTheme, ThemeProvider, Autocomplete, Tooltip, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Link, Typography, Drawer, Fab } from "@mui/material";
 import { CenterFocusWeak, Directions, Download, FitScreen, GpsFixed, GpsNotFixed, GpsOff, LocationSearching, MenuOpen, PlayArrow, SwapVert } from "@mui/icons-material";
 import lineSlice from "@turf/line-slice";
 import { point, lineString } from "@turf/helpers";
@@ -33,7 +33,7 @@ import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
 import DistrictLayer from './DistrictLayer';
 import RegionLayer from './RegionLayer';
-import MapBackgroundControl, { ALL_RATING_LAYERS, RatingLayer } from './MapBackgroundControl';
+import MapBackgroundControl, { ALL_BOUNDARY_LAYERS, ALL_RATING_LAYERS, BoundaryLayer, RatingLayer } from './MapBackgroundControl';
 import { createCyclingRatingLayer, RatingSource } from './cyclingRatingLayer';
 import RadkarteBackground from './RadkarteBackground';
 import { useMapBackground } from './mapBackground';
@@ -397,8 +397,8 @@ function App() {
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
   const [showAbout, setShowAbout] = useState(true);
-  const [showDistricts, setShowDistricts] = useState(true);
-  const [showRegions, setShowRegions] = useState(true);
+  // Both boundaries are shown from the start; switched in the map view menu.
+  const [boundaryLayers, setBoundaryLayers] = useState<ReadonlySet<BoundaryLayer>>(ALL_BOUNDARY_LAYERS);
   const [routingArea, setRoutingArea] = useState<RoutingArea | null>(null);
   const [mobileApp] = useState(() => mobilePlatform());
   useEffect(() => { void loadRoutingArea().then(setRoutingArea); }, []);
@@ -1208,7 +1208,10 @@ function App() {
         {mapBackground === 'radkarte' && !radkarteFailed &&
           <RadkarteBackground map={map} onFailure={onRadkarteFailure} coarseRatings={ratingLayers.has('formel')} />}
         <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
-          ratings={ratingLayers} onRatingsChange={setRatingLayers} />
+          ratings={ratingLayers} onRatingsChange={setRatingLayers}
+          boundaries={boundaryLayers} onBoundariesChange={setBoundaryLayers} />
+        <DistrictLayer map={map} visible={boundaryLayers.has('districts')} streetSelection={contextMenuPosition || highlightedStreet} />
+        <RegionLayer map={map} visible={boundaryLayers.has('regions')} />
 
         <Tooltip title={t('legend.title')}>
           <IconButton
@@ -1430,18 +1433,6 @@ function App() {
                   {illuminatedElement}
                 </section>}
                 <PriorityNetworkLayer map={map} visible={ratingLayers.has('priority')} source="priority" />
-                <FormControlLabel sx={{ m: 0, mt: 1, pt: 1, borderTop: '1px solid', borderColor: 'divider' }} control={<Checkbox size="small" checked={showDistricts}
-                  onChange={(_, checked) => setShowDistricts(checked)} />} label={t('menu.districts')} />
-                {showDistricts && <Typography variant="caption" color="text.secondary">
-                  {t('menu.districtsHint')}
-                </Typography>}
-                <DistrictLayer map={map} visible={showDistricts} streetSelection={contextMenuPosition || highlightedStreet} />
-                <FormControlLabel sx={{ m: 0 }} control={<Checkbox size="small" checked={showRegions}
-                  onChange={(_, checked) => setShowRegions(checked)} />} label={t('menu.regions')} />
-                {showRegions && <Typography variant="caption" color="text.secondary">
-                  {t('menu.regionsHint')}
-                </Typography>}
-                <RegionLayer map={map} visible={showRegions} />
                 <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>{t('menu.checkInstructions')}</Button>
                 <Link component="button" underline="hover" onClick={() => setShowAbout(true)}>
                   {t('menu.about')}

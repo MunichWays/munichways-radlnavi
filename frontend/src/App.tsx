@@ -17,7 +17,7 @@ import {
 import { LatLngBounds, LeafletEvent, LeafletMouseEvent, Map as LMap, Icon as LeafletIcon } from "leaflet";
 import { throttle } from "lodash";
 import { ToggleButtonGroup, ToggleButton, TextField, IconButton, LinearProgress, Button, createTheme, ThemeProvider, Autocomplete, Tooltip, Checkbox, FormControlLabel, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Link, Typography, Drawer, Fab } from "@mui/material";
-import { CenterFocusWeak, Directions, Download, FitScreen, GpsFixed, GpsNotFixed, GpsOff, LegendToggle, LocationSearching, MenuOpen, PlayArrow, SwapVert } from "@mui/icons-material";
+import { CenterFocusWeak, Directions, Download, FitScreen, GpsFixed, GpsNotFixed, GpsOff, LocationSearching, MenuOpen, PlayArrow, SwapVert } from "@mui/icons-material";
 import lineSlice from "@turf/line-slice";
 import { point, lineString } from "@turf/helpers";
 import length from "@turf/length";
@@ -231,6 +231,15 @@ const RATING_LEGEND = [
   { color: RATING_COLORS.red, labelKey: "comfort.stressful", dashed: true },
   { color: RATING_COLORS.black, labelKey: "comfort.veryStressful", dashed: true },
 ];
+
+// Legend button: the four rating lines as the map draws them, green to black.
+function LegendColorsIcon() {
+  return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    {RATING_LEGEND.map(({ color, dashed }, i) =>
+      <line key={color} x1="3" x2="21" y1={4.5 + i * 5} y2={4.5 + i * 5} stroke={color} strokeWidth="2.6"
+        strokeDasharray={dashed ? "4 3" : undefined} />)}
+  </svg>;
+}
 
 function appRatingColor(color: string): string {
   switch (color.toLowerCase()) {
@@ -1206,7 +1215,7 @@ function App() {
               "&:hover": { backgroundColor: "#f5f5f5" },
             }}
           >
-            <LegendToggle />
+            <LegendColorsIcon />
           </IconButton>
         </Tooltip>
 
@@ -1645,7 +1654,7 @@ function App() {
       <AboutDialog open={showAbout} onClose={() => setShowAbout(false)} />
 
       <Dialog open={showLegend} onClose={() => setShowLegend(false)}>
-        <DialogTitle>{t('menu.ratings')}</DialogTitle>
+        <DialogTitle>{t('legend.title')}</DialogTitle>
         <DialogContent>
           {RATING_LEGEND.map(({color, labelKey, dashed}) => (
             <div key={labelKey} style={{display: "flex", alignItems: "center", gap: 12, margin: "12px 0"}}>
@@ -1660,6 +1669,9 @@ function App() {
               <Typography>{t(labelKey)}</Typography>
             </div>
           ))}
+          <Typography sx={{ mt: 2 }}>
+            <Link href={formulaPage()} {...FORMULA_LINK}>{t('legend.formulaLink')}</Link>
+          </Typography>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setShowLegend(false)}>{t('common.close')}</Button>

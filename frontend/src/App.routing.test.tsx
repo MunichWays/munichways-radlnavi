@@ -365,6 +365,24 @@ test('opening the app warms up routing for the page variant', async () => {
   }
 });
 
+test('the legend links to the formula page', async () => {
+  const originalFetch = global.fetch;
+  global.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({}) })) as any;
+  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    await renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Legende öffnen' }));
+    const link = await screen.findByRole('link', { name: 'So bewertet RadlNavi die Wege' });
+    expect(link).toHaveAttribute('href', '/formel/');
+    expect(link).toHaveAttribute('rel', 'opener');
+  } finally {
+    global.fetch = originalFetch;
+    log.mockRestore();
+    warn.mockRestore();
+  }
+});
+
 test('language switch translates the planner, keeps the route plan and is remembered', async () => {
   const originalFetch = global.fetch;
   const requests: string[] = [];

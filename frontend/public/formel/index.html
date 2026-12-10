@@ -45,17 +45,17 @@
 </header>
 
 <p>RadlNavi färbt Straßen und Wege danach, wie angenehm oder stressig sie sich mit dem Rad fahren lassen.
-Die Farbe kommt aus einer von drei Quellen, in dieser Reihenfolge:</p>
+Die <a href="#happy-bike-level">Farben</a> sind immer dieselben. Woher die Farbe eines Wegs kommt, bestimmen drei Level, in dieser Reihenfolge:</p>
 <ol>
-  <li><a href="#osm-bewertungs-level">OSM-Bewertungs-Level</a>: von der OSM-Gemeinschaft in OpenStreetMap eingetragen,</li>
-  <li><a href="#formel">MunichWays Formel</a>: aus OpenStreetMap-Daten berechnet, für alle anderen Wege in Bayern,</li>
-  <li><a href="#ausserhalb">grobe Einfärbung</a> außerhalb Bayerns.</li>
+  <li><a href="#osm-bewertungs-level">Level 1: OSM-Bewertungs-Level</a> (Bayern): von der OSM-Gemeinschaft in OpenStreetMap eingetragen,</li>
+  <li><a href="#formel">Level 2: MunichWays Formel</a> (Bayern): aus OpenStreetMap-Daten berechnet, für alle anderen Wege in Bayern,</li>
+  <li><a href="#ausserhalb">Level 3: Kartenfärbung</a> (weltweit): grob nach der Art des Wegs, wo Level 1 und 2 fehlen, also außerhalb Bayerns.</li>
 </ol>
-<p>Im Menü <em>Kartenansicht</em> lassen sich die Quellen einzeln ein- und ausblenden. Ein Rechtsklick (am Handy: lange drücken)
+<p>Im Menü <em>Kartenansicht</em> lassen sich OSM-Bewertungs-Level und MunichWays Formel einzeln ein- und ausblenden; die Kartenfärbung gehört zur Formel. Ein Rechtsklick (am Handy: lange drücken)
 auf einen Weg und „Details anzeigen“ zeigt, woher seine Farbe kommt und warum.</p>
 
-<h2 id="happy-bike-level">1. Die Farben: Happy-Bike-Level</h2>
-<p>Das Happy-Bike-Level von MunichWays beschreibt, wie sich ein Abschnitt mit dem Rad anfühlt:</p>
+<h2 id="happy-bike-level">Die Farben: Happy-Bike-Level</h2>
+<p>Das Happy-Bike-Level von MunichWays beschreibt, wie sich ein Abschnitt mit dem Rad anfühlt. Seine Farben gelten für alle drei Level:</p>
 <div class="scale">
   <span class="c green">grün</span> gemütlich
   <span class="c yellow">gelb</span> durchschnittlich
@@ -65,7 +65,7 @@ auf einen Weg und „Details anzeigen“ zeigt, woher seine Farbe kommt und waru
 <p>Rot und Schwarz zeichnet die Karte gestrichelt.
 <a href="https://www.munichways.de/berwertungskriterien-radwege/" target="_blank" rel="noopener noreferrer">Ausführliche Bewertungskriterien von MunichWays</a></p>
 
-<h2 id="osm-bewertungs-level">2. OSM-Bewertungs-Level (class:bicycle)</h2>
+<h2 id="osm-bewertungs-level">1. Level 1: OSM-Bewertungs-Level (class:bicycle) – Bayern</h2>
 <p>Das OSM-Bewertungs-Level ist ein Standard in OpenStreetMap: Im Schlüssel
 <a href="https://wiki.openstreetmap.org/wiki/DE:Key:class:bicycle" target="_blank" rel="noopener noreferrer"><code>class:bicycle</code></a>
 bewertet die OSM-Gemeinschaft, wie gut sich ein Weg mit dem Rad fahren lässt, von 3 bis −3.
@@ -80,7 +80,7 @@ Wo ein OSM-Bewertungs-Level eingetragen ist, hat es Vorrang vor der Formel.</p>
 </table>
 <p>Der Wert 0 (keine Aussage) zählt nicht; dann rechnet die Formel.</p>
 
-<h2 id="formel">3. Die MunichWays Formel</h2>
+<h2 id="formel">2. Level 2: MunichWays Formel – Bayern</h2>
 <p>Für alle Wege in Bayern ohne OSM-Bewertungs-Level berechnet RadlNavi die Farbe aus den OpenStreetMap-Daten.
 Die Formel beginnt mit einem <strong>Ausgangswert</strong> je nach Art des Wegs und verschiebt ihn dann um
 <strong>Stufen</strong> auf der Skala</p>
@@ -142,8 +142,8 @@ ohne jede Angabe gelb.</p>
 </table>
 <p>Die Beispiele zeigen den OSM-Stand vom Dezember 2026; wer die Daten dort ändert, ändert auch die Farbe.</p>
 
-<h2 id="ausserhalb">4. Außerhalb Bayerns: grobe Einfärbung</h2>
-<p>Außerhalb Bayerns gibt es keine Formel-Daten. Die Radkarte färbt dort grob nach der Art des Wegs, mit denselben Regeln wie die MunichWays-App:</p>
+<h2 id="ausserhalb">3. Level 3: Kartenfärbung – weltweit</h2>
+<p>Wo Level 1 und 2 fehlen, also außerhalb Bayerns, färbt die Radkarte grob nach der Art des Wegs, mit denselben Regeln wie die MunichWays-App:</p>
 <table>
   <tr><td><span class="c green">grün</span></td><td>befestigte Radwege, für Räder freigegebene Wege, Feld- und Waldwege</td></tr>
   <tr><td><span class="c yellow">gelb</span></td><td>Wohn-, Neben- und Erschließungsstraßen (ab Zoomstufe 13)</td></tr>

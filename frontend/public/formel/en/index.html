@@ -45,17 +45,17 @@
 </header>
 
 <p>RadlNavi colours streets and paths by how pleasant or stressful they are to ride by bike.
-The colour comes from one of three sources, in this order:</p>
+The <a href="#happy-bike-level">colours</a> are always the same. Where a way's colour comes from is decided by three levels, in this order:</p>
 <ol>
-  <li><a href="#osm-bewertungs-level">OSM rating level</a>: mapped in OpenStreetMap by the OSM community,</li>
-  <li><a href="#formel">MunichWays formula</a>: computed from OpenStreetMap data, for all other ways in Bavaria,</li>
-  <li><a href="#ausserhalb">coarse colouring</a> outside Bavaria.</li>
+  <li><a href="#osm-bewertungs-level">Level 1: OSM rating level</a> (Bavaria): mapped in OpenStreetMap by the OSM community,</li>
+  <li><a href="#formel">Level 2: MunichWays formula</a> (Bavaria): computed from OpenStreetMap data, for all other ways in Bavaria,</li>
+  <li><a href="#ausserhalb">Level 3: map colouring</a> (worldwide): coarse, by type of way, where levels 1 and 2 are missing, i.e. outside Bavaria.</li>
 </ol>
-<p>In the <em>Map view</em> menu you can show and hide each source. Right-click a way (on a phone: long-press)
+<p>In the <em>Map view</em> menu you can show and hide the OSM rating level and the MunichWays formula separately; the map colouring belongs to the formula. Right-click a way (on a phone: long-press)
 and choose “Show details” to see where its colour comes from and why.</p>
 
-<h2 id="happy-bike-level">1. The colours: Happy Bike Level</h2>
-<p>The MunichWays Happy Bike Level describes how a section feels by bike:</p>
+<h2 id="happy-bike-level">The colours: Happy Bike Level</h2>
+<p>The MunichWays Happy Bike Level describes how a section feels by bike. Its colours apply to all three levels:</p>
 <div class="scale">
   <span class="c green">green</span> comfortable
   <span class="c yellow">yellow</span> average
@@ -65,7 +65,7 @@ and choose “Show details” to see where its colour comes from and why.</p>
 <p>The map draws red and black as dashed lines.
 <a href="https://www.munichways.de/berwertungskriterien-radwege/" target="_blank" rel="noopener noreferrer">Detailed MunichWays rating criteria (German)</a></p>
 
-<h2 id="osm-bewertungs-level">2. OSM rating level (class:bicycle)</h2>
+<h2 id="osm-bewertungs-level">1. Level 1: OSM rating level (class:bicycle) – Bavaria</h2>
 <p>The OSM rating level is a standard in OpenStreetMap: in the key
 <a href="https://wiki.openstreetmap.org/wiki/Key:class:bicycle" target="_blank" rel="noopener noreferrer"><code>class:bicycle</code></a>
 the OSM community rates how well a way can be cycled, from 3 to −3.
@@ -80,7 +80,7 @@ Where an OSM rating level is mapped, it comes before the formula.</p>
 </table>
 <p>The value 0 (no statement) does not count; then the formula decides.</p>
 
-<h2 id="formel">3. The MunichWays formula</h2>
+<h2 id="formel">2. Level 2: MunichWays formula – Bavaria</h2>
 <p>For all ways in Bavaria without an OSM rating level, RadlNavi computes the colour from OpenStreetMap data.
 The formula starts with a <strong>starting point</strong> that depends on the type of way and then moves it by
 <strong>steps</strong> along the scale</p>
@@ -142,8 +142,8 @@ without any information, yellow.</p>
 </table>
 <p>The examples show the OSM data of December 2026; whoever changes the data there also changes the colour.</p>
 
-<h2 id="ausserhalb">4. Outside Bavaria: coarse colouring</h2>
-<p>Outside Bavaria there is no formula data. There the bike map colours coarsely by type of way, with the same rules as the MunichWays app:</p>
+<h2 id="ausserhalb">3. Level 3: map colouring – worldwide</h2>
+<p>Where levels 1 and 2 are missing, i.e. outside Bavaria, the bike map colours coarsely by type of way, with the same rules as the MunichWays app:</p>
 <table>
   <tr><td><span class="c green">green</span></td><td>paved cycleways, paths open to bikes, farm and forest tracks</td></tr>
   <tr><td><span class="c yellow">yellow</span></td><td>residential, minor and service streets (from zoom level 13)</td></tr>

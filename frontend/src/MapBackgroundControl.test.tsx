@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import MapBackgroundControl, { ALL_RATING_LAYERS, MapBackground, RatingLayer } from './MapBackgroundControl';
+import MapBackgroundControl, { ALL_BOUNDARY_LAYERS, ALL_RATING_LAYERS, BoundaryLayer, MapBackground, RatingLayer } from './MapBackgroundControl';
 
 function Example({ onChange = () => {} }: { onChange?: (value: MapBackground) => void }) {
   const [background, setBackground] = useState<MapBackground>('radkarte');
@@ -58,6 +58,32 @@ test('ratings are a multiple choice that keeps the menu open, with all and none 
   expect(screen.getByTestId('ratings')).toHaveTextContent(/^priority$/);
   fireEvent.click(item('Alle Bewertungen'));
   expect(screen.getByTestId('ratings')).toHaveTextContent(/^formel,munichways,priority$/);
+});
+
+test('boundaries are a third section below the ratings, with explanations behind an i icon', async () => {
+  function Boundaries() {
+    const [boundaries, setBoundaries] = useState<ReadonlySet<BoundaryLayer>>(ALL_BOUNDARY_LAYERS);
+    return <>
+      <MapBackgroundControl value="radkarte" onChange={() => {}} boundaries={boundaries} onBoundariesChange={setBoundaries} />
+      <output data-testid="boundaries">{[...boundaries].sort().join(',')}</output>
+    </>;
+  }
+  render(<Boundaries />);
+  fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
+  expect(screen.getAllByRole('menuitemcheckbox').map(item => item.getAttribute('aria-label')).slice(-2))
+    .toEqual(['München', 'Bayern']);
+  expect(screen.getByText('Grenzen')).toBeInTheDocument();
+  expect(screen.queryByText(/Stadtbezirke/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Bayern' }));
+  expect(screen.getByTestId('boundaries')).toHaveTextContent(/^districts$/);
+  expect(screen.getByRole('menu')).toBeInTheDocument();
+  // Tapping the i icon shows the explanation and leaves the layer as it is.
+  fireEvent.click(screen.getByRole('button', { name: 'Info zu München' }));
+  expect(await screen.findByRole('tooltip')).toHaveTextContent(/Stadtbezirke: BA-Nummern ab Zoom 12/);
+  expect(screen.getByTestId('boundaries')).toHaveTextContent(/^districts$/);
+  fireEvent.click(screen.getByRole('button', { name: 'Info zu Bayern' }));
+  expect(await screen.findByRole('tooltip')).toHaveTextContent(/außerhalb mit BRouter/);
+  expect(screen.getByRole('menuitemcheckbox', { name: 'Bayern' })).toHaveAttribute('aria-checked', 'false');
 });
 
 test('Escape dismisses the menu without changing the background and restores focus', async () => {

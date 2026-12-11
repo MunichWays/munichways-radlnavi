@@ -51,6 +51,12 @@ import { placeOptionRenderer } from './PlaceOption';
 import { BRouterError, fetchBRouterRoute } from './brouterRoute';
 import { compactPlaceName } from './placeName';
 
+// Closest zoom for every background. Without a limit the Radkarte could be
+// zoomed in without end: MapLibre stops at its maximum while the overlays go
+// on, so the picture no longer matches and street names break. 21 is MapLibre
+// zoom 20 there, well below its maximum of 22.
+const MAP_MAX_ZOOM = 21;
+
 const RADLNAVI_BLUE = "#00BCF2";
 const ROUTE_BLUE = "#0057D9";
 
@@ -1207,6 +1213,10 @@ function App() {
 
         {mapBackground === 'radkarte' && !radkarteFailed &&
           <RadkarteBackground map={map} onFailure={onRadkarteFailure} coarseRatings={ratingLayers.has('formel')} />}
+        {/* Street names and house numbers over the aerial images, as in the BayernAtlas.
+            Without WebGL the aerial images stay without labels. */}
+        {mapBackground === 'bavaria-aerial' && !radkarteFailed &&
+          <RadkarteBackground key="aerial-labels" map={map} onFailure={onRadkarteFailure} labelsOnly />}
         <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
           ratings={ratingLayers} onRatingsChange={setRatingLayers}
           boundaries={boundaryLayers} onBoundariesChange={setBoundaryLayers} />
@@ -1533,6 +1543,7 @@ function App() {
           zoom={initialView.zoom}
           zoomSnap={0.5}
           zoomDelta={0.5}
+          maxZoom={MAP_MAX_ZOOM}
           zoomAnimation={true}
           zoomControl={false}
           ref={setMap}
@@ -1549,7 +1560,10 @@ function App() {
             url={mapBackground === 'bavaria-aerial'
               ? 'https://wmtsod1.bayernwolke.de/wmts/by_dop/smerc/{z}/{x}/{y}'
               : 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
+            // OSM and the aerial images have tiles up to 19; closer up Leaflet
+            // enlarges them (as the BayernAtlas does), e.g. for screenshots.
             maxNativeZoom={19}
+            maxZoom={MAP_MAX_ZOOM}
           />}
           {inspectedStep?.maneuver?.location && <Marker icon={endMarkerIcon}
             position={[inspectedStep.maneuver.location[1], inspectedStep.maneuver.location[0]]}>

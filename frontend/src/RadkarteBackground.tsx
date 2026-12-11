@@ -5,9 +5,10 @@ type Background = { addTo: (map: BackgroundMap) => unknown; setCoarseRatings: (v
 
 // Loads MapLibre only for the Radkarte (own chunk) and adds it as the map
 // background; onFailure lets the app fall back to the OSM raster map.
-// coarseRatings shows the app's coarse colouring outside Bayern.
-export default function RadkarteBackground({ map, onFailure, coarseRatings = true }: {
-  map: BackgroundMap | null; onFailure: () => void; coarseRatings?: boolean;
+// coarseRatings shows the app's coarse colouring outside Bayern. labelsOnly
+// draws only the labels, over the aerial images.
+export default function RadkarteBackground({ map, onFailure, coarseRatings = true, labelsOnly = false }: {
+  map: BackgroundMap | null; onFailure: () => void; coarseRatings?: boolean; labelsOnly?: boolean;
 }) {
   const [layer, setLayer] = useState<Background>();
   const coarse = useRef(coarseRatings);
@@ -18,7 +19,7 @@ export default function RadkarteBackground({ map, onFailure, coarseRatings = tru
     let added: Background | undefined;
     import('./glBackgroundLayer').then(({ createGlBackgroundLayer }) => {
       if (disposed) return;
-      const background: Background = createGlBackgroundLayer();
+      const background: Background = createGlBackgroundLayer(undefined, { labelsOnly });
       background.setCoarseRatings(coarse.current);
       background.addTo(map);
       added = background;
@@ -32,7 +33,7 @@ export default function RadkarteBackground({ map, onFailure, coarseRatings = tru
       if (added) map.removeLayer(added);
       setLayer(undefined);
     };
-  }, [map, onFailure]);
+  }, [map, onFailure, labelsOnly]);
   useEffect(() => { layer?.setCoarseRatings(coarseRatings); }, [layer, coarseRatings]);
   return null;
 }

@@ -12,7 +12,7 @@ test('weekly V20 check compares content with the deployed processor snapshot', a
   const current = prepareSnapshot(raw, {}).manifest;
   for (const [snapshot, expected] of [[current.snapshot, false], ['0'.repeat(64), true]]) {
     const calls = [];
-    const changed = await hasStreetDetailsUpdate({ fetchImpl: async (url, options) => {
+    const changed = await hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async (url, options) => {
       calls.push({ url, options });
       return new Response(calls.length === 1 ? raw : JSON.stringify({ schemaVersion: 1, snapshot }));
     } });
@@ -25,12 +25,27 @@ test('weekly V20 check compares content with the deployed processor snapshot', a
 });
 
 test('weekly V20 check fails on unavailable or invalid data instead of deploying', async () => {
-  await assert.rejects(hasStreetDetailsUpdate({ fetchImpl: async () => new Response('', { status: 503 }) }), /HTTP 503/);
-  await assert.rejects(hasStreetDetailsUpdate({ fetchImpl: async () => new Response('{"type":"FeatureCollection","features":[]}') }), /nonempty FeatureCollection/);
+  await assert.rejects(hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async () => new Response('', { status: 503 }) }), /HTTP 503/);
+  await assert.rejects(hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async () => new Response('{"type":"FeatureCollection","features":[]}') }), /nonempty FeatureCollection/);
   const raw = JSON.stringify({ type: 'FeatureCollection', features: [feature()] });
   let calls = 0;
-  await assert.rejects(hasStreetDetailsUpdate({ fetchImpl: async () =>
+  await assert.rejects(hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async () =>
     new Response(++calls === 1 ? raw : '{"snapshot":"invalid"}') }), /Invalid deployed V20 manifest/);
+});
+
+test('an HTML page instead of V20 is retried once, then reported clearly (13.12.2026)', async t => {
+  t.mock.method(console, 'warn', () => {});
+  const html = () => new Response('<!DOCTYPE html><html>Wartung</html>', { headers: { 'content-type': 'text/html' } });
+  let calls = 0;
+  await assert.rejects(hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async () => { calls++; return html(); } }),
+    /no GeoJSON but "<!DOCTYPE html><html>Wartung<\/html>" \(content-type text\/html\), probably a maintenance/);
+  assert.equal(calls, 2);
+  // A passing hiccup is bridged: the second download is valid.
+  const raw = JSON.stringify({ type: 'FeatureCollection', features: [feature()] });
+  const snapshot = prepareSnapshot(Buffer.from(raw), {}).manifest.snapshot;
+  const answers = [html(), new Response(raw), new Response(JSON.stringify({ schemaVersion: 1, snapshot }))];
+  assert.equal(await hasStreetDetailsUpdate({ retryDelayMs: 0, fetchImpl: async () => answers.shift() }), false);
+  assert.equal(answers.length, 0);
 });
 
 const feature = (id = '123', properties = {}) => ({ type: 'Feature', properties: { osm_id: id,
@@ -114,7 +129,7 @@ test('weekly content changes get fresh content hashes without a pinned approval'
 test('valid weekly downloads publish matching artifacts; failure preserves the old manifest and retry recovers', async t => {
   const output = await mkdtemp(path.join(tmpdir(), 'v20-build-test-'));
   t.after(() => rm(output, { recursive: true, force: true }));
-  const publish = (features, status = 200) => buildSnapshot({ output, fetchImpl: async (url, options) => {
+  const publish = (features, status = 200) => buildSnapshot({ output, retryDelayMs: 0, fetchImpl: async (url, options) => {
     assert.match(url, /Oberbayern_V20/);
     assert.equal(options.cache, 'no-store');
     return new Response(JSON.stringify({type:'FeatureCollection',features}), {
@@ -128,7 +143,7 @@ test('valid weekly downloads publish matching artifacts; failure preserves the o
   assert.equal(await readManifest(), original);
   await assert.rejects(publish([], 503), /HTTP 503/);
   assert.equal(await readManifest(), original);
-  await assert.rejects(buildSnapshot({output, fetchImpl: async () => { throw new Error('offline'); }}), /offline/);
+  await assert.rejects(buildSnapshot({output, retryDelayMs: 0, fetchImpl: async () => { throw new Error('offline'); }}), /offline/);
   assert.equal(await readManifest(), original);
   await publish([feature('2')]);
   const manifest = JSON.parse(await readManifest());

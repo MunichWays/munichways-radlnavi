@@ -1,8 +1,8 @@
 import { readFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { prepareSnapshot } from './build_street_details.mjs';
+import { downloadV20, prepareSnapshot } from './build_street_details.mjs';
 
-export async function hasStreetDetailsUpdate({ fetchImpl = fetch,
+export async function hasStreetDetailsUpdate({ fetchImpl = fetch, retryDelayMs,
   manifestUrl = 'https://radlnavi.munichways.de/street-details/manifest.json' } = {}) {
   const config = JSON.parse(await readFile(new URL('./street-details-source.json', import.meta.url), 'utf8'));
   async function download(url) {
@@ -10,8 +10,7 @@ export async function hasStreetDetailsUpdate({ fetchImpl = fetch,
     if (!response.ok) throw new Error(`V20 update check failed: HTTP ${response.status} (${url})`);
     return response;
   }
-  const source = await download(config.url);
-  const raw = Buffer.from(await source.arrayBuffer());
+  const { raw } = await downloadV20(config.url, { fetchImpl, retryDelayMs });
   // Use the build's validation and processor version, not Last-Modified alone.
   const { manifest } = prepareSnapshot(raw, config);
   const deployed = await (await download(manifestUrl)).json();

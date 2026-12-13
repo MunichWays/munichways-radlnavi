@@ -80,16 +80,38 @@ export function prepareSnapshot(raw, config, retrievedAt = new Date().toISOStrin
   };
 }
 
-export async function buildSnapshot({ source, output = path.join(root, 'public/street-details'), fetchImpl = fetch } = {}) {
+// Downloads V20 for the daily check and the build. munichways.de sometimes answers
+// with an HTML page and HTTP 200 (maintenance or error page, 13.12.2026): that and
+// any other failure is retried once after a pause, then reported clearly.
+export async function downloadV20(url, { fetchImpl = fetch, retryDelayMs = 60000 } = {}) {
+  const attempt = async () => {
+    const response = await fetchImpl(url, { cache: 'no-store', signal: AbortSignal.timeout(120000) });
+    if (!response.ok) throw new Error(`V20 download failed: HTTP ${response.status} (${url})`);
+    const raw = Buffer.from(await response.arrayBuffer());
+    const start = raw.subarray(0, 200).toString('utf8').trimStart();
+    if (!start.startsWith('{')) {
+      throw new Error(`V20 source returned no GeoJSON but ${JSON.stringify(start.slice(0, 40))}`
+        + ` (content-type ${response.headers.get('content-type') || 'unknown'}), probably a maintenance or error page (${url})`);
+    }
+    return { raw, lastModified: response.headers.get('last-modified') };
+  };
+  try {
+    return await attempt();
+  } catch (error) {
+    console.warn(`${error.message}; retrying in ${retryDelayMs / 1000} s`);
+    await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+    return attempt();
+  }
+}
+
+export async function buildSnapshot({ source, output = path.join(root, 'public/street-details'), fetchImpl = fetch,
+  retryDelayMs } = {}) {
   const config = JSON.parse(await readFile(path.join(root, 'street-details-source.json'), 'utf8'));
   let raw;
   let lastModified;
   if (source) raw = await readFile(source);
   else {
-    const response = await fetchImpl(config.url, { cache: 'no-store', signal: AbortSignal.timeout(120000) });
-    if (!response.ok) throw new Error(`V20 download failed: HTTP ${response.status}`);
-    lastModified = response.headers.get('last-modified');
-    raw = Buffer.from(await response.arrayBuffer());
+    ({ raw, lastModified } = await downloadV20(config.url, { fetchImpl, retryDelayMs }));
   }
   const { manifest, geometry, priorityNetwork, munichWaysOnly, groups } = prepareSnapshot(raw, { url: config.url, lastModified });
   const versionDir = path.join(output, manifest.snapshot);

@@ -446,7 +446,7 @@ test('outside the routing area: BRouter calculates the whole route, search marks
     });
     await waitFor(() => expect(requests).toContain('/region.json'));
     open(52.52, 13.405);
-    expect(await screen.findByText('Außerhalb Bayerns: Route mit BRouter, keine Wegdetails.')).toBeInTheDocument();
+    expect(await screen.findByText('Weltweit: Route mit BRouter, Radkarte nach Art des Wegs. Wegdetails gibt es in Bayern.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('href', '/formel/#ausserhalb');
     // Same site with opener: the page's back link returns to this tab and its route.
     expect(screen.getByRole('link', { name: 'So rechnet die MunichWays Formel' })).toHaveAttribute('rel', 'opener');
@@ -464,13 +464,13 @@ test('outside the routing area: BRouter calculates the whole route, search marks
     open(48.137, 11.575);
     fireEvent.click(screen.getByText('Route von hier'));
     fireEvent.click(screen.getByRole('option', { name: /Rue de Bercy, 75012 Paris/ }));
-    expect(await screen.findByText(/Außerhalb Bayerns berechnet mit BRouter/, {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByText(/Weltweit berechnet mit BRouter/, {}, { timeout: 5000 })).toBeInTheDocument();
     const brouter = decodeURIComponent(requests.find(url => url.startsWith('https://brouter.de/'))!);
     expect(brouter).toContain('lonlats=11.575,48.137|2.3744318,48.8433715');
     // The test page runs the Direkt variant: BRouter's fastbike, as in the app.
     expect(brouter).toContain('profile=fastbike');
     expect(requests.some(url => url.includes('/route/v1/bike/') || url.includes('/tag_distribution'))).toBe(false);
-    expect(screen.getByText('grob geschätzt aus der Art der Wege')).toBeInTheDocument();
+    expect(screen.getByText('nach Art der Wege')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'GPX herunterladen' })).toBeEnabled();
     expect(screen.queryByRole('button', { name: 'In App öffnen / teilen' })).not.toBeInTheDocument();
     unmount();

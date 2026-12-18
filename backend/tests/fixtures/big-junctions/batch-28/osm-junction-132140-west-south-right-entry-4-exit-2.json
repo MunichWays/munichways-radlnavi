@@ -1,0 +1,352 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              705526050,
+              4748985168,
+              1248741846,
+              4748985169,
+              3487532478,
+              705526038,
+              3487532475,
+              1061821080
+            ],
+            "distance": [
+              49.85065565,
+              5.255668582,
+              11.17882233,
+              6.259441525,
+              4.262761268,
+              10.48442537,
+              57.30360507
+            ]
+          },
+          "duration": 50.1,
+          "summary": "Brunhamstraße",
+          "weight": 128.2,
+          "distance": 144.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    78
+                  ],
+                  "location": [
+                    11.422825,
+                    48.14264
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255
+                  ],
+                  "location": [
+                    11.423481,
+                    48.14273
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255
+                  ],
+                  "location": [
+                    11.42355,
+                    48.14274
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255
+                  ],
+                  "location": [
+                    11.423698,
+                    48.142757
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    225,
+                    255
+                  ],
+                  "location": [
+                    11.423781,
+                    48.142766
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.422825,
+                    48.14264
+                  ],
+                  [
+                    11.423481,
+                    48.14273
+                  ],
+                  [
+                    11.42355,
+                    48.14274
+                  ],
+                  [
+                    11.423698,
+                    48.142757
+                  ],
+                  [
+                    11.423781,
+                    48.142766
+                  ],
+                  [
+                    11.423837,
+                    48.142774
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 78,
+                "bearing_before": 0,
+                "location": [
+                  11.422825,
+                  48.14264
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 45.3,
+              "duration": 20.9,
+              "distance": 76.8
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.423837,
+                    48.142774
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.423837,
+                    48.142774
+                  ],
+                  [
+                    11.423879,
+                    48.142684
+                  ],
+                  [
+                    11.424122,
+                    48.142195
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 161,
+                "bearing_before": 77,
+                "location": [
+                  11.423837,
+                  48.142774
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Brunhamstraße",
+              "mode": "cycling",
+              "weight": 82.9,
+              "duration": 29.2,
+              "distance": 67.8
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    342
+                  ],
+                  "location": [
+                    11.424122,
+                    48.142195
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.424122,
+                    48.142195
+                  ],
+                  [
+                    11.424122,
+                    48.142195
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 162,
+                "location": [
+                  11.424122,
+                  48.142195
+                ],
+                "type": "arrive"
+              },
+              "name": "Brunhamstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.422825,
+            48.14264
+          ],
+          [
+            11.423481,
+            48.14273
+          ],
+          [
+            11.42355,
+            48.14274
+          ],
+          [
+            11.423698,
+            48.142757
+          ],
+          [
+            11.423781,
+            48.142766
+          ],
+          [
+            11.423837,
+            48.142774
+          ],
+          [
+            11.423879,
+            48.142684
+          ],
+          [
+            11.424122,
+            48.142195
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 128.2,
+      "duration": 50.1,
+      "distance": 144.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "YCxVgP___3-SAAAAiAEAAAAAAAAAAAAALwHtQRJnR0IAAAAAAAAAAEEAAACxAAAAAAAAAAAAAACrBgAAaUyuADCZ3gJpTK4AMJneAgAA7wTczweM",
+      "location": [
+        11.422825,
+        48.14264
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "Ik8LgPk2AoCcAQAAGQAAAKEBAAAAAAAA5DZlQrfiWEA1wCdBAAAAAGYAAAAHAAAAvgAAAAAAAACrBgAAelGuAHOX3gJ5Ua4Ac5feAgIAHwrczweM",
+      "location": [
+        11.424122,
+        48.142195
+      ],
+      "name": "Brunhamstraße",
+      "distance": 0.07444490293
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "standard": true,
+  "passed": 14,
+  "attempted": 15,
+  "rightVerified": 7,
+  "rightAttempted": 7,
+  "excluded": [],
+  "connectors": [
+    1467313340
+  ],
+  "issues": [],
+  "variants": {
+    "exit": [
+      [
+        "Exit-3",
+        "Exit-4"
+      ]
+    ],
+    "entry": [
+      [
+        "Entry-3",
+        "Entry-4"
+      ]
+    ]
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [
+    {
+      "entryLabel": "Entry-5",
+      "exitLabel": "Exit-3",
+      "partner": "Exit-4"
+    },
+    {
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-3",
+      "partner": "Exit-4"
+    }
+  ],
+  "twoWayGuidance": [
+    {
+      "movementId": "south-north-straight-entry-2-exit-5",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-5",
+      "kind": "straight",
+      "template": "two-way-straight-opposite",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 4799159,
+        "roadDistanceMeters": 7.8,
+        "roadTraffic": "both",
+        "osmWayId": 307130673
+      }
+    },
+    {
+      "movementId": "west-north-left-entry-4-exit-5",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-5",
+      "kind": "left",
+      "template": "two-way-left-near",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 4799159,
+        "roadDistanceMeters": 7.8,
+        "roadTraffic": "both",
+        "osmWayId": 307130673
+      }
+    },
+    {
+      "movementId": "west-north-left-entry-3-exit-5",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-5",
+      "kind": "left",
+      "template": "two-way-left-near",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 4799159,
+        "roadDistanceMeters": 7.8,
+        "roadTraffic": "both",
+        "osmWayId": 307130673
+      }
+    }
+  ]
+}

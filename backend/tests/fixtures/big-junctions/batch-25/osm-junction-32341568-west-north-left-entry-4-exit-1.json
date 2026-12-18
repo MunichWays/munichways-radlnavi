@@ -1,0 +1,787 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              8623667370,
+              445795419,
+              8623666961,
+              4255052326,
+              445819424,
+              12033912132,
+              455924741,
+              445786673,
+              10732319951,
+              775503101,
+              10732319952,
+              1670410502,
+              10732319953,
+              1793551439,
+              1793551442,
+              10732319954,
+              1670410504,
+              10732319955,
+              775503107,
+              10732319956,
+              1495724880,
+              33528989,
+              13742072363,
+              1495724892,
+              13742072364,
+              1495724894,
+              787175229,
+              445017803,
+              2611762840,
+              445018142
+            ],
+            "distance": [
+              6.973664901,
+              4.667982564,
+              9.232805848,
+              34.21524157,
+              6.244175332,
+              10.2539154,
+              15.75473301,
+              5.160882529,
+              4.0377275,
+              5.235126356,
+              0.7534214091,
+              1.643143273,
+              0.9010921767,
+              2.840369808,
+              1.568805064,
+              1.494484674,
+              1.87615451,
+              3.8892222,
+              5.829328059,
+              4.784880198,
+              0.8926499792,
+              4.400038002,
+              3.336585651,
+              3.356496844,
+              3.16992923,
+              4.29049371,
+              6.152349238,
+              25.04365305,
+              8.614825905
+            ]
+          },
+          "duration": 67.2,
+          "summary": "Karolingerallee, Grünwalder Straße",
+          "weight": 132,
+          "distance": 186.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    84
+                  ],
+                  "location": [
+                    11.562509,
+                    48.095576
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    180,
+                    255
+                  ],
+                  "location": [
+                    11.562664,
+                    48.095589
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    270
+                  ],
+                  "location": [
+                    11.562787,
+                    48.095599
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.562509,
+                    48.095576
+                  ],
+                  [
+                    11.562602,
+                    48.095583
+                  ],
+                  [
+                    11.562664,
+                    48.095589
+                  ],
+                  [
+                    11.562787,
+                    48.095599
+                  ],
+                  [
+                    11.563241,
+                    48.095645
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 84,
+                "bearing_before": 0,
+                "location": [
+                  11.562509,
+                  48.095576
+                ],
+                "type": "depart"
+              },
+              "name": "Karolingerallee",
+              "mode": "cycling",
+              "weight": 23.2,
+              "duration": 15.5,
+              "distance": 55.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    210,
+                    255
+                  ],
+                  "location": [
+                    11.563241,
+                    48.095645
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    75,
+                    195,
+                    255
+                  ],
+                  "location": [
+                    11.563294,
+                    48.095789
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563241,
+                    48.095645
+                  ],
+                  [
+                    11.563264,
+                    48.095699
+                  ],
+                  [
+                    11.563294,
+                    48.095789
+                  ],
+                  [
+                    11.563335,
+                    48.095928
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 14,
+                "bearing_before": 80,
+                "location": [
+                  11.563241,
+                  48.095645
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Grünwalder Straße",
+              "mode": "cycling",
+              "weight": 32.1,
+              "duration": 15.3,
+              "distance": 32.3
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    false,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    90,
+                    195,
+                    255
+                  ],
+                  "location": [
+                    11.563335,
+                    48.095928
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.563458,
+                    48.095935
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    270
+                  ],
+                  "location": [
+                    11.563538,
+                    48.09594
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    270
+                  ],
+                  "location": [
+                    11.563651,
+                    48.095946
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    195,
+                    270
+                  ],
+                  "location": [
+                    11.563728,
+                    48.095951
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    45,
+                    105,
+                    270
+                  ],
+                  "location": [
+                    11.563806,
+                    48.095955
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563335,
+                    48.095928
+                  ],
+                  [
+                    11.563404,
+                    48.095932
+                  ],
+                  [
+                    11.563458,
+                    48.095935
+                  ],
+                  [
+                    11.563528,
+                    48.095939
+                  ],
+                  [
+                    11.563538,
+                    48.09594
+                  ],
+                  [
+                    11.56356,
+                    48.095941
+                  ],
+                  [
+                    11.563572,
+                    48.095942
+                  ],
+                  [
+                    11.56361,
+                    48.095944
+                  ],
+                  [
+                    11.563631,
+                    48.095945
+                  ],
+                  [
+                    11.563651,
+                    48.095946
+                  ],
+                  [
+                    11.563676,
+                    48.095948
+                  ],
+                  [
+                    11.563728,
+                    48.095951
+                  ],
+                  [
+                    11.563806,
+                    48.095955
+                  ],
+                  [
+                    11.563856,
+                    48.095982
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 84,
+                "bearing_before": 9,
+                "location": [
+                  11.563335,
+                  48.095928
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 50.5,
+              "duration": 24.5,
+              "distance": 40
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    180,
+                    225
+                  ],
+                  "location": [
+                    11.563856,
+                    48.095982
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    30,
+                    180
+                  ],
+                  "location": [
+                    11.563855,
+                    48.09599
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563856,
+                    48.095982
+                  ],
+                  [
+                    11.563855,
+                    48.09599
+                  ],
+                  [
+                    11.563845,
+                    48.096029
+                  ],
+                  [
+                    11.563846,
+                    48.096059
+                  ],
+                  [
+                    11.563851,
+                    48.096089
+                  ],
+                  [
+                    11.563859,
+                    48.096117
+                  ],
+                  [
+                    11.563869,
+                    48.096155
+                  ],
+                  [
+                    11.563887,
+                    48.096209
+                  ],
+                  [
+                    11.563959,
+                    48.096429
+                  ],
+                  [
+                    11.563988,
+                    48.096504
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 354,
+                "bearing_before": 50,
+                "location": [
+                  11.563856,
+                  48.095982
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Grünwalder Straße",
+              "mode": "cycling",
+              "weight": 26.2,
+              "duration": 11.9,
+              "distance": 59.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    195
+                  ],
+                  "location": [
+                    11.563988,
+                    48.096504
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563988,
+                    48.096504
+                  ],
+                  [
+                    11.563988,
+                    48.096504
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 15,
+                "location": [
+                  11.563988,
+                  48.096504
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.562509,
+            48.095576
+          ],
+          [
+            11.562602,
+            48.095583
+          ],
+          [
+            11.562664,
+            48.095589
+          ],
+          [
+            11.562787,
+            48.095599
+          ],
+          [
+            11.563241,
+            48.095645
+          ],
+          [
+            11.563264,
+            48.095699
+          ],
+          [
+            11.563294,
+            48.095789
+          ],
+          [
+            11.563335,
+            48.095928
+          ],
+          [
+            11.563404,
+            48.095932
+          ],
+          [
+            11.563458,
+            48.095935
+          ],
+          [
+            11.563528,
+            48.095939
+          ],
+          [
+            11.563538,
+            48.09594
+          ],
+          [
+            11.56356,
+            48.095941
+          ],
+          [
+            11.563572,
+            48.095942
+          ],
+          [
+            11.56361,
+            48.095944
+          ],
+          [
+            11.563631,
+            48.095945
+          ],
+          [
+            11.563651,
+            48.095946
+          ],
+          [
+            11.563676,
+            48.095948
+          ],
+          [
+            11.563728,
+            48.095951
+          ],
+          [
+            11.563806,
+            48.095955
+          ],
+          [
+            11.563856,
+            48.095982
+          ],
+          [
+            11.563855,
+            48.09599
+          ],
+          [
+            11.563845,
+            48.096029
+          ],
+          [
+            11.563846,
+            48.096059
+          ],
+          [
+            11.563851,
+            48.096089
+          ],
+          [
+            11.563859,
+            48.096117
+          ],
+          [
+            11.563869,
+            48.096155
+          ],
+          [
+            11.563887,
+            48.096209
+          ],
+          [
+            11.563959,
+            48.096429
+          ],
+          [
+            11.563988,
+            48.096504
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 132,
+      "duration": 67.2,
+      "distance": 186.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "-78pgP___38QAAAAIgAAAAAAAAAMAAAAKKvXQEMo30AAAAAAHWCVQA0AAAAbAAAAAAAAAAkAAACrBgAADW6wAFjh3QINbrAAWeHdAgAAPwXczweM",
+      "location": [
+        11.562509,
+        48.095576
+      ],
+      "name": "Karolingerallee",
+      "distance": 0.111191781
+    },
+    {
+      "hint": "V6oFgP___38mAAAAzgAAAN0AAAAuAAAAVNYJQf2QFkKJ_0ZCCl0lQREAAABdAAAAZAAAABUAAACrBgAA1HOwAPjk3QLUc7AA-OTdAg4A7wDczweM",
+      "location": [
+        11.563988,
+        48.096504
+      ],
+      "name": "",
+      "distance": 0
+    }
+  ]
+}

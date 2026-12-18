@@ -1,0 +1,71 @@
+{
+  "standard": true,
+  "passed": 13,
+  "attempted": 18,
+  "rightVerified": 8,
+  "rightAttempted": 8,
+  "excluded": [],
+  "connectors": [],
+  "issues": [],
+  "variants": {
+    "exit": [
+      [
+        "Exit-2",
+        "Exit-3"
+      ],
+      [
+        "Exit-5",
+        "Exit-6"
+      ]
+    ],
+    "entry": [
+      [
+        "Entry-1",
+        "Entry-2"
+      ],
+      [
+        "Entry-4",
+        "Entry-5"
+      ]
+    ]
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [
+    {
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-6"
+    },
+    {
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-1",
+      "partner": "Entry-1"
+    },
+    {
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-4",
+      "partner": "Entry-1"
+    },
+    {
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-5",
+      "partner": "Entry-1 → Exit-6"
+    },
+    {
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-6",
+      "partner": "Entry-1"
+    },
+    {
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-6"
+    },
+    {
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-6"
+    }
+  ],
+  "twoWayGuidance": []
+}

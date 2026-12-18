@@ -18,7 +18,7 @@ ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-b
                'review-batch-18-k105-app', 'review-batch-19-two-way-app',
                'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
                'review-batch-22-ba14-p3-app', 'review-batch-23-ba16-app',
-               'review-batch-24-ba08-p1-app')
+               'review-batch-24-ba08-p1-app', 'review-batch-25-ba17-ba20-app')
 
 
 def read(path):
@@ -284,6 +284,43 @@ class Batch24Tests(AppActivation, unittest.TestCase):
         self.assertEqual(superseded, {('landsberger-trappentreu', 35, 'osm-junction-295156'),
                                       ('landsberger-trappentreu-ost', 37, 'osm-junction-295156')})
         self.assertFalse({'landsberger-trappentreu', 'landsberger-trappentreu-ost'} & {j['id'] for j in catalog()['junctions']})
+
+
+
+class Batch25Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-25-ba17-ba20-app', 'batch-25'
+    NUMBERS, VERSION = set(range(147, 157)), '2.10.0'
+    REPLAY = (82, 55)
+
+    def test_numbers_and_exact_approval_binding(self):
+        # K147 (BA17 P4) is the released special case; BA19 P7/P8 (same crossing twice) held back.
+        special = {'osm-junction-102765626'}
+        self.assertEqual(self.manifest['acceptedSpecialCases'], sorted(special))
+        self.assertEqual(self.manifest['skipped'], ['osm-junction-290507567', 'osm-junction-290511239'])
+        self.assertFalse(set(self.manifest['skipped']) & {j['id'] for j in catalog()['junctions']})
+        self.assertEqual({a['number'] for a in self.manifest['activated']}, self.NUMBERS)
+        for item in self.manifest['activated']:
+            source = self.sources[item['id']]
+            self.assertEqual(geometry_fingerprint(source), item['reviewBinding']['geometryFingerprint'])
+            result = read(app.ROOT / self.PREFIX / item['appCheckFolder'] / 'result.json')
+            self.assertEqual(result['standard'], item['id'] not in special)
+
+    def test_k147_failures_stay_on_normal_guidance(self):
+        record = next(r for r in self.records if r['id'] == 'osm-junction-102765626')
+        moves = {(m['entryLabel'], m['exitLabel']): m for m in record['movements']}
+        for pair in (('Entry-6', 'Exit-3'), ('Entry-6', 'Exit-2'), ('Entry-4', 'Exit-3')):
+            self.assertFalse(moves[pair].get('enabled'), pair)
+        self.assertEqual(sum(bool(m.get('enabled')) for m in record['movements']), 3)
+
+    def test_k152_road_to_road_route_through_both_cycleway_gates_is_covered(self):
+        # BA19 P2 Kistlerhofstrasse: Entry-2 -> Exit-5 (road) crosses as Entry-1 -> Exit-6 (cycleway).
+        record = next(r for r in self.records if r['id'] == 'osm-junction-290490209')
+        moves = {(m['entryLabel'], m['exitLabel']): m for m in record['movements']}
+        move = moves[('Entry-2', 'Exit-5')]
+        self.assertEqual(move['coverageStatus'], 'covered-equivalent-entry-exit')
+        self.assertEqual(move['coveredByEquivalentMovement'], moves[('Entry-1', 'Exit-6')]['id'])
+        self.assertTrue(moves[('Entry-1', 'Exit-6')]['enabled'])
+        self.assertFalse(move.get('enabled'))
 
 
 if __name__ == '__main__':

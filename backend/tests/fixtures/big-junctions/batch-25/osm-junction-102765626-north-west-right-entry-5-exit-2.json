@@ -1,0 +1,336 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              260234917,
+              260234918,
+              9521174650,
+              3490010622,
+              3490010619,
+              771468637,
+              3490010617,
+              9521174842,
+              5878383313,
+              9521174843
+            ],
+            "distance": [
+              16.70098184,
+              19.62951966,
+              20.39478851,
+              3.492406872,
+              8.651195908,
+              8.780665833,
+              18.24413841,
+              20.20180937,
+              18.49876921
+            ]
+          },
+          "duration": 52.6,
+          "summary": "Tegernseer Landstraße, Peter-Auzinger-Straße",
+          "weight": 106,
+          "distance": 134.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    158
+                  ],
+                  "location": [
+                    11.584662,
+                    48.100284
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 4,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    210,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.584747,
+                    48.100145
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584662,
+                    48.100284
+                  ],
+                  [
+                    11.584747,
+                    48.100145
+                  ],
+                  [
+                    11.584828,
+                    48.099977
+                  ],
+                  [
+                    11.584927,
+                    48.099806
+                  ],
+                  [
+                    11.584945,
+                    48.099777
+                  ],
+                  [
+                    11.584989,
+                    48.099705
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 158,
+                "bearing_before": 0,
+                "location": [
+                  11.584662,
+                  48.100284
+                ],
+                "type": "depart"
+              },
+              "name": "Tegernseer Landstraße",
+              "mode": "cycling",
+              "weight": 77.2,
+              "duration": 39.8,
+              "distance": 68.9
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    60,
+                    150,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.584989,
+                    48.099705
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    75,
+                    150,
+                    240
+                  ],
+                  "location": [
+                    11.58488,
+                    48.099675
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584989,
+                    48.099705
+                  ],
+                  [
+                    11.58488,
+                    48.099675
+                  ],
+                  [
+                    11.58466,
+                    48.099603
+                  ],
+                  [
+                    11.584422,
+                    48.099516
+                  ],
+                  [
+                    11.584206,
+                    48.099434
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 247,
+                "bearing_before": 157,
+                "location": [
+                  11.584989,
+                  48.099705
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 28.8,
+              "duration": 12.8,
+              "distance": 65.7
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    60
+                  ],
+                  "location": [
+                    11.584206,
+                    48.099434
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584206,
+                    48.099434
+                  ],
+                  [
+                    11.584206,
+                    48.099434
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 240,
+                "location": [
+                  11.584206,
+                  48.099434
+                ],
+                "type": "arrive"
+              },
+              "name": "Peter-Auzinger-Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.584662,
+            48.100284
+          ],
+          [
+            11.584747,
+            48.100145
+          ],
+          [
+            11.584828,
+            48.099977
+          ],
+          [
+            11.584927,
+            48.099806
+          ],
+          [
+            11.584945,
+            48.099777
+          ],
+          [
+            11.584989,
+            48.099705
+          ],
+          [
+            11.58488,
+            48.099675
+          ],
+          [
+            11.58466,
+            48.099603
+          ],
+          [
+            11.584422,
+            48.099516
+          ],
+          [
+            11.584206,
+            48.099434
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 106,
+      "duration": 52.6,
+      "distance": 134.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "6QYqgP___3-bAQAA0gEAAAAAAAAAAAAAEjr7QpybhUEAAAAAAAAAAOEAAAAAAQAAAAAAAAAAAACrBgAAlsSwALzz3QKVxLAAvPPdAgAA3wnczweM",
+      "location": [
+        11.584662,
+        48.100284
+      ],
+      "name": "Tegernseer Landstraße",
+      "distance": 0.0744449028
+    },
+    {
+      "hint": "niEqgP___39SAAAAjQAAAKsAAACuAQAAe_2TQdx-U0GmyBlC-6XBQiQAAAA_AAAATAAAAMIAAACrBgAAzsKwAGrw3QLOwrAAafDdAgQADw_czweM",
+      "location": [
+        11.584206,
+        48.099434
+      ],
+      "name": "Peter-Auzinger-Straße",
+      "distance": 0.1111917818
+    }
+  ]
+}

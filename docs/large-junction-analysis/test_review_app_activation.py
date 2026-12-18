@@ -18,7 +18,8 @@ ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-b
                'review-batch-18-k105-app', 'review-batch-19-two-way-app',
                'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
                'review-batch-22-ba14-p3-app', 'review-batch-23-ba16-app',
-               'review-batch-24-ba08-p1-app', 'review-batch-25-ba17-ba20-app')
+               'review-batch-24-ba08-p1-app', 'review-batch-25-ba17-ba20-app',
+               'review-batch-26-ba19-p7-app')
 
 
 def read(path):
@@ -297,7 +298,8 @@ class Batch25Tests(AppActivation, unittest.TestCase):
         special = {'osm-junction-102765626'}
         self.assertEqual(self.manifest['acceptedSpecialCases'], sorted(special))
         self.assertEqual(self.manifest['skipped'], ['osm-junction-290507567', 'osm-junction-290511239'])
-        self.assertFalse(set(self.manifest['skipped']) & {j['id'] for j in catalog()['junctions']})
+        # Thomas kept P7 (K157, batch 26); P8 is excluded as its duplicate and never active.
+        self.assertNotIn('osm-junction-290511239', {j['id'] for j in catalog()['junctions']})
         self.assertEqual({a['number'] for a in self.manifest['activated']}, self.NUMBERS)
         for item in self.manifest['activated']:
             source = self.sources[item['id']]
@@ -321,6 +323,20 @@ class Batch25Tests(AppActivation, unittest.TestCase):
         self.assertEqual(move['coveredByEquivalentMovement'], moves[('Entry-1', 'Exit-6')]['id'])
         self.assertTrue(moves[('Entry-1', 'Exit-6')]['enabled'])
         self.assertFalse(move.get('enabled'))
+
+
+
+class Batch26Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-26-ba19-p7-app', 'batch-26'
+    NUMBERS, VERSION = {157}, '2.10.0'
+    REPLAY = (8, 4)
+
+    def test_p7_kept_and_its_duplicate_p8_held_back(self):
+        self.assertEqual(self.manifest['skipped'], ['osm-junction-290511239'])
+        self.assertEqual(self.manifest['catalogVersion'], 'munich-big-junctions-v34')
+        ids = {j['id'] for j in catalog()['junctions']}
+        self.assertIn('osm-junction-290507567', ids)
+        self.assertNotIn('osm-junction-290511239', ids)
 
 
 if __name__ == '__main__':

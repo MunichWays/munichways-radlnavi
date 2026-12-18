@@ -1,0 +1,344 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1364767407,
+              3967121935,
+              4695333447,
+              1364767409,
+              1364767410,
+              1364767411,
+              3499890229,
+              2773764674,
+              9525200914,
+              6450523871,
+              6578764
+            ],
+            "distance": [
+              21.60033594,
+              3.660935043,
+              17.94222764,
+              22.76567669,
+              8.112545709,
+              8.811786395,
+              17.99371853,
+              9.831320883,
+              25.79006379,
+              6.148554717
+            ]
+          },
+          "duration": 60.3,
+          "summary": "Weinbergerstraße",
+          "weight": 121.8,
+          "distance": 143.6,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    317
+                  ],
+                  "location": [
+                    11.457579,
+                    48.139612
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    135,
+                    315
+                  ],
+                  "location": [
+                    11.457349,
+                    48.139779
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    150,
+                    240,
+                    330
+                  ],
+                  "location": [
+                    11.457006,
+                    48.140064
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.457579,
+                    48.139612
+                  ],
+                  [
+                    11.457381,
+                    48.139754
+                  ],
+                  [
+                    11.457349,
+                    48.139779
+                  ],
+                  [
+                    11.457193,
+                    48.139902
+                  ],
+                  [
+                    11.457006,
+                    48.140064
+                  ],
+                  [
+                    11.456944,
+                    48.140124
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 317,
+                "bearing_before": 0,
+                "location": [
+                  11.457579,
+                  48.139612
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 64.5,
+              "duration": 30.8,
+              "distance": 74.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    150,
+                    225,
+                    330
+                  ],
+                  "location": [
+                    11.456944,
+                    48.140124
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "maneuver": {
+                "bearing_after": 227,
+                "bearing_before": 324,
+                "location": [
+                  11.456944,
+                  48.140124
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.456944,
+                    48.140124
+                  ],
+                  [
+                    11.456856,
+                    48.140071
+                  ],
+                  [
+                    11.456676,
+                    48.139963
+                  ],
+                  [
+                    11.456579,
+                    48.139903
+                  ],
+                  [
+                    11.456324,
+                    48.139746
+                  ],
+                  [
+                    11.456264,
+                    48.139708
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "ref": "St 2063",
+              "name": "Weinbergerstraße",
+              "mode": "cycling",
+              "weight": 56.7,
+              "duration": 29.5,
+              "distance": 68.6
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    47
+                  ],
+                  "location": [
+                    11.456264,
+                    48.139708
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 227,
+                "location": [
+                  11.456264,
+                  48.139708
+                ],
+                "type": "arrive"
+              },
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.456264,
+                    48.139708
+                  ],
+                  [
+                    11.456264,
+                    48.139708
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "ref": "St 2063",
+              "name": "Weinbergerstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.457579,
+            48.139612
+          ],
+          [
+            11.457381,
+            48.139754
+          ],
+          [
+            11.457349,
+            48.139779
+          ],
+          [
+            11.457193,
+            48.139902
+          ],
+          [
+            11.457006,
+            48.140064
+          ],
+          [
+            11.456944,
+            48.140124
+          ],
+          [
+            11.456856,
+            48.140071
+          ],
+          [
+            11.456676,
+            48.139963
+          ],
+          [
+            11.456579,
+            48.139903
+          ],
+          [
+            11.456324,
+            48.139746
+          ],
+          [
+            11.456264,
+            48.139708
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 121.8,
+      "duration": 60.3,
+      "distance": 143.6
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "0_BLgNnwS4BQAAAABQAAAAAAAAAAAAAACAKRQdZifT8AAAAAAAAAACQAAAACAAAAAAAAAAAAAACrBgAANtSuAFeN3gI21K4AV43eAgAADxPczweM",
+      "location": [
+        11.45759,
+        48.139607
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "LfkBgDrxS4BeAAAAFQAAAAAAAABUAAAAEgvoQfbAxEAAAAAADVLOQTMAAAAMAAAAAAAAAC4AAACrBgAACM-uALyN3gIIz64AvI3eAgAA7wLczweM",
+      "location": [
+        11.456264,
+        48.139708
+      ],
+      "name": "Weinbergerstraße",
+      "distance": 0
+    }
+  ]
+}

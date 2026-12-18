@@ -222,7 +222,7 @@ class ProjectStore:
                 edit['technicalReportFingerprint'] = report_hash
                 if record.get('guidanceReview'):
                     edit['technicalEvidence']['guidanceReview'] = deepcopy(record['guidanceReview'])
-                covered = sum(m.get('coverageStatus') == 'covered-equivalent-entry' for m in moves)
+                covered = sum(m.get('coverageStatus') in ('covered-equivalent-entry', 'covered-equivalent-entry-exit') for m in moves)
                 if covered:
                     edit['technicalEvidence']['technical'] += f'; {covered} weitere Routen über gleichwertige Zufahrt abgedeckt'
                 edit['version'] = site['editVersion'] + 1

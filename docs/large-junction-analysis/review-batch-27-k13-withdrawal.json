@@ -1,0 +1,240 @@
+{
+  "junctionId": "arnulf-landshuter",
+  "number": 13,
+  "backendVersion": "2.10.0",
+  "catalogVersion": "munich-big-junctions-v35",
+  "status": "branch-ready",
+  "date": "2026-12-18",
+  "authorization": "Thomas 2026-12-18: 'K13 nochmal prüfen ... Entry-1 -> Exit-5: geradeaus ist falsch, müsste ausgeschlossen werden ... nur eindeutig richtige Fahrbeziehungen behalten'",
+  "reason": "K13 nachgeprüft: Der Südwestweg (Entry-4/Exit-5) ist ein eigener Arm neben der Arnulfstraße West (Entry-5/Exit-6); die alte Vierarm-Zuordnung legte beide zusammen. Diese Beziehungen knicken um 31-42 Grad (halb links/halb rechts) und sind weder eindeutig geradeaus noch links (z. B. Entry-1 -> Exit-5 als geradeaus angesagt). Normale Ansagen.",
+  "batch": "batch-27",
+  "withdrawn": [
+    "east-west-straight-entry-1-exit-5",
+    "west-east-straight-entry-4-exit-2",
+    "west-east-straight-entry-4-exit-3",
+    "west-north-left-entry-4-exit-1"
+  ],
+  "keptMovements": 12,
+  "cases": [
+    {
+      "id": "north-east-left-entry-6-exit-2",
+      "fixture": "arnulf-landshuter-north-east-left-entry-6-exit-2.json",
+      "kind": "left",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-2",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.536121181,48.147030085;11.537057796,48.146337934?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "north-east-left-entry-6-exit-3",
+      "fixture": "arnulf-landshuter-north-east-left-entry-6-exit-3.json",
+      "kind": "left",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-3",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.536121181,48.147030085;11.536911384,48.146009049?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "north-south-straight-entry-6-exit-4",
+      "fixture": "arnulf-landshuter-north-south-straight-entry-6-exit-4.json",
+      "kind": "straight",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-4",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.536121181,48.147030085;11.535599118,48.145659394?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "north-west-right-entry-6-exit-5",
+      "fixture": "arnulf-landshuter-north-west-right-entry-6-exit-5.json",
+      "kind": "right",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-5",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.536121181,48.147030085;11.535125232,48.146072566?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "north-west-right-entry-6-exit-6",
+      "fixture": "arnulf-landshuter-north-west-right-entry-6-exit-6.json",
+      "kind": "right",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-6",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.536121181,48.147030085;11.534839113,48.146468314?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "east-north-right-entry-1-exit-1",
+      "fixture": "arnulf-landshuter-east-north-right-entry-1-exit-1.json",
+      "kind": "right",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-1",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.537174742,48.146293421;11.536737003,48.146894325?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "east-south-left-entry-1-exit-4",
+      "fixture": "arnulf-landshuter-east-south-left-entry-1-exit-4.json",
+      "kind": "left",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-4",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.537174742,48.146293421;11.535599118,48.145659394?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "east-west-straight-entry-1-exit-5",
+      "fixture": "arnulf-landshuter-east-west-straight-entry-1-exit-5.json",
+      "kind": "straight",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-5",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.537174742,48.146293421;11.535125232,48.146072566?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "east-west-straight-entry-1-exit-6",
+      "fixture": "arnulf-landshuter-east-west-straight-entry-1-exit-6.json",
+      "kind": "straight",
+      "entryLabel": "Entry-1",
+      "exitLabel": "Exit-6",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.537174742,48.146293421;11.534839113,48.146468314?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-north-straight-entry-2-exit-1",
+      "fixture": "arnulf-landshuter-south-north-straight-entry-2-exit-1.json",
+      "kind": "straight",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-1",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535748215,48.145654882;11.536737003,48.146894325?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-north-straight-entry-3-exit-1",
+      "fixture": "arnulf-landshuter-south-north-straight-entry-3-exit-1.json",
+      "kind": "straight",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-1",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535599118,48.145659394;11.536737003,48.146894325?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-east-right-entry-2-exit-2",
+      "fixture": "arnulf-landshuter-south-east-right-entry-2-exit-2.json",
+      "kind": "right",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-2",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535748215,48.145654882;11.537057796,48.146337934?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-east-right-entry-2-exit-3",
+      "fixture": "arnulf-landshuter-south-east-right-entry-2-exit-3.json",
+      "kind": "right",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-3",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535748215,48.145654882;11.536911384,48.146009049?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-east-right-entry-3-exit-2",
+      "fixture": "arnulf-landshuter-south-east-right-entry-3-exit-2.json",
+      "kind": "right",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-2",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535599118,48.145659394;11.537057796,48.146337934?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-east-right-entry-3-exit-3",
+      "fixture": "arnulf-landshuter-south-east-right-entry-3-exit-3.json",
+      "kind": "right",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-3",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535599118,48.145659394;11.536911384,48.146009049?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-west-left-entry-2-exit-5",
+      "fixture": "arnulf-landshuter-south-west-left-entry-2-exit-5.json",
+      "kind": "left",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-5",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535748215,48.145654882;11.535125232,48.146072566?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-west-left-entry-2-exit-6",
+      "fixture": "arnulf-landshuter-south-west-left-entry-2-exit-6.json",
+      "kind": "left",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-6",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535748215,48.145654882;11.534839113,48.146468314?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-west-left-entry-3-exit-5",
+      "fixture": "arnulf-landshuter-south-west-left-entry-3-exit-5.json",
+      "kind": "left",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-5",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535599118,48.145659394;11.535125232,48.146072566?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "south-west-left-entry-3-exit-6",
+      "fixture": "arnulf-landshuter-south-west-left-entry-3-exit-6.json",
+      "kind": "left",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-6",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535599118,48.145659394;11.534839113,48.146468314?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-north-left-entry-4-exit-1",
+      "fixture": "arnulf-landshuter-west-north-left-entry-4-exit-1.json",
+      "kind": "left",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-1",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535125232,48.146072566;11.536737003,48.146894325?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-north-left-entry-5-exit-1",
+      "fixture": "arnulf-landshuter-west-north-left-entry-5-exit-1.json",
+      "kind": "left",
+      "entryLabel": "Entry-5",
+      "exitLabel": "Exit-1",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.534839113,48.146468314;11.536737003,48.146894325?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-east-straight-entry-4-exit-2",
+      "fixture": "arnulf-landshuter-west-east-straight-entry-4-exit-2.json",
+      "kind": "straight",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-2",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535125232,48.146072566;11.537057796,48.146337934?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-east-straight-entry-4-exit-3",
+      "fixture": "arnulf-landshuter-west-east-straight-entry-4-exit-3.json",
+      "kind": "straight",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-3",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535125232,48.146072566;11.536911384,48.146009049?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-east-straight-entry-5-exit-2",
+      "fixture": "arnulf-landshuter-west-east-straight-entry-5-exit-2.json",
+      "kind": "straight",
+      "entryLabel": "Entry-5",
+      "exitLabel": "Exit-2",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.534839113,48.146468314;11.537057796,48.146337934?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-east-straight-entry-5-exit-3",
+      "fixture": "arnulf-landshuter-west-east-straight-entry-5-exit-3.json",
+      "kind": "straight",
+      "entryLabel": "Entry-5",
+      "exitLabel": "Exit-3",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.534839113,48.146468314;11.536911384,48.146009049?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-south-right-entry-4-exit-4",
+      "fixture": "arnulf-landshuter-west-south-right-entry-4-exit-4.json",
+      "kind": "right",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-4",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.535125232,48.146072566;11.535599118,48.145659394?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    },
+    {
+      "id": "west-south-right-entry-5-exit-4",
+      "fixture": "arnulf-landshuter-west-south-right-entry-5-exit-4.json",
+      "kind": "right",
+      "entryLabel": "Entry-5",
+      "exitLabel": "Exit-4",
+      "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.534839113,48.146468314;11.535599118,48.145659394?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard"
+    }
+  ],
+  "replay": {
+    "kept": 12,
+    "others": 15
+  }
+}

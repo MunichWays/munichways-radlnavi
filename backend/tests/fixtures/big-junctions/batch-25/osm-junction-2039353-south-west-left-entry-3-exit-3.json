@@ -1,0 +1,368 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1573045617,
+              5696598670,
+              3489049876,
+              14120582006,
+              805025062,
+              1506099454,
+              3489049882,
+              1506099455
+            ],
+            "distance": [
+              64.96957512,
+              2.462720581,
+              8.255496965,
+              10.45450461,
+              6.843394783,
+              4.130813916,
+              64.63854537
+            ]
+          },
+          "duration": 43.6,
+          "summary": "Pilgersheimer Straße, Humboldtstraße",
+          "weight": 124.1,
+          "distance": 161.8,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    26
+                  ],
+                  "location": [
+                    11.574986,
+                    48.118848
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.574986,
+                    48.118848
+                  ],
+                  [
+                    11.575366,
+                    48.119374
+                  ],
+                  [
+                    11.575383,
+                    48.119393
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 26,
+                "bearing_before": 0,
+                "location": [
+                  11.574986,
+                  48.118848
+                ],
+                "type": "depart"
+              },
+              "name": "Pilgersheimer Straße",
+              "mode": "cycling",
+              "weight": 31,
+              "duration": 14.1,
+              "distance": 67.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    45,
+                    120,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.575383,
+                    48.119393
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    120,
+                    180,
+                    300
+                  ],
+                  "location": [
+                    11.575392,
+                    48.119467
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.575383,
+                    48.119393
+                  ],
+                  [
+                    11.575392,
+                    48.119467
+                  ],
+                  [
+                    11.575395,
+                    48.119561
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 4,
+                "bearing_before": 26,
+                "location": [
+                  11.575383,
+                  48.119393
+                ],
+                "modifier": "slight left",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 59.5,
+              "duration": 14.4,
+              "distance": 18.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 4,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    120,
+                    180,
+                    210,
+                    285
+                  ],
+                  "location": [
+                    11.575395,
+                    48.119561
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    105,
+                    210,
+                    300
+                  ],
+                  "location": [
+                    11.575258,
+                    48.119597
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.575395,
+                    48.119561
+                  ],
+                  [
+                    11.575311,
+                    48.119586
+                  ],
+                  [
+                    11.575258,
+                    48.119597
+                  ],
+                  [
+                    11.574517,
+                    48.1199
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 291,
+                "bearing_before": 0,
+                "location": [
+                  11.575395,
+                  48.119561
+                ],
+                "modifier": "left",
+                "type": "turn"
+              },
+              "name": "Humboldtstraße",
+              "mode": "cycling",
+              "weight": 33.6,
+              "duration": 15.1,
+              "distance": 75.6
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    121
+                  ],
+                  "location": [
+                    11.574517,
+                    48.1199
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.574517,
+                    48.1199
+                  ],
+                  [
+                    11.574517,
+                    48.1199
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 301,
+                "location": [
+                  11.574517,
+                  48.1199
+                ],
+                "type": "arrive"
+              },
+              "name": "Humboldtstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.574986,
+            48.118848
+          ],
+          [
+            11.575366,
+            48.119374
+          ],
+          [
+            11.575383,
+            48.119393
+          ],
+          [
+            11.575392,
+            48.119467
+          ],
+          [
+            11.575395,
+            48.119561
+          ],
+          [
+            11.575311,
+            48.119586
+          ],
+          [
+            11.575258,
+            48.119597
+          ],
+          [
+            11.574517,
+            48.1199
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 124.1,
+      "duration": 43.6,
+      "distance": 161.8
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "X7EFgP___3-qAAAAywEAAAAAAAALAAAAiCoZQmzwgUIAAAAAN50dQEwAAADPAAAAAAAAAAUAAACrBgAAyp6wAEA83gLKnrAAQDzeAgAAnwHczweM",
+      "location": [
+        11.574986,
+        48.118848
+      ],
+      "name": "Pilgersheimer Straße",
+      "distance": 0
+    },
+    {
+      "hint": "1u8pgP___38fAQAAzAEAAAAAAAAAAAAA70aBQsgGG0IAAAAAAAAAAIEAAADPAAAAAAAAAAAAAACrBgAA9ZywAFxA3gL1nLAAXUDeAgAA3xLczweM",
+      "location": [
+        11.574517,
+        48.1199
+      ],
+      "name": "Humboldtstraße",
+      "distance": 0.1111927533
+    }
+  ]
+}

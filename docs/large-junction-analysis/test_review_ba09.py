@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import verify_ba09_movements as review
+from withdraw_live_movements import released
 
 
 class BA09MovementTests(unittest.TestCase):
@@ -42,6 +43,10 @@ class BA09MovementTests(unittest.TestCase):
                 self.assertEqual(actual[junction['id']]['polygon'], junction['polygon'])
                 self.assertEqual(sum(bool(m.get('enabled')) for m in actual[junction['id']]['movements']), 8)
                 continue
+            if junction['id'] == 'arnulf-landshuter':
+                # K13 re-review 2026-12-18: four half-turn movements withdrawn, the rest unchanged.
+                self.assertEqual(actual[junction['id']], released(junction))
+                continue
             if junction['id'] == 'romanplatz-nord':
                 from verify_review_updates import ROOT
                 approved = json.loads((ROOT / 'review-updates-2026-11-14-proposed-catalog.json').read_text(encoding='utf-8'))
@@ -57,10 +62,10 @@ class BA09MovementTests(unittest.TestCase):
                 self.assertTrue(all(m.get('enabled') for m in sequences))
                 continue
             self.assertEqual(actual[junction["id"]], junction)
-        self.assertEqual(len(review.catalog()['junctions']), 115)
-        self.assertEqual(sum(m.get('enabled', False) for j in review.catalog()['junctions'] for m in j['movements']), 978)
+        self.assertEqual(len(review.catalog()['junctions']), 129)
+        self.assertEqual(sum(m.get('enabled', False) for j in review.catalog()['junctions'] for m in j['movements']), 1097)
         junction = next(j for j in review.catalog()['junctions'] if j['id'] == 'arnulf-landshuter')
-        disabled = [m for m in junction['movements'] if not m.get('enabled')]
+        disabled = [m for m in junction['movements'] if not m.get('enabled') and m.get('review', {}).get('status') != 'withdrawn']
         self.assertEqual({(m['entryLabel'], m['exitLabel']) for m in disabled},
                          {('Entry-2', 'Exit-5'), ('Entry-3', 'Exit-5')})
         self.assertTrue(all(m['disabledReason'] for m in disabled))
@@ -69,12 +74,14 @@ class BA09MovementTests(unittest.TestCase):
     def test_post_deployment_check_includes_all_positive_and_negative_cases(self):
         from check_review_batch_live import review_cases
         cases = review_cases()
-        self.assertEqual((len(cases), sum(c['expectGuidance'] for c in cases)), (271, 170))
+        self.assertEqual((len(cases), sum(c['expectGuidance'] for c in cases)), (271, 166))
         k21 = [c for c in cases if c.get('junctionId') == 'schwere-reiter-ackermann']
         self.assertEqual(len(k21), 18)
         self.assertEqual(sum(c['expectGuidance'] for c in k21), 10)
         k13 = [c for c in cases if c.get('junctionId') == 'arnulf-landshuter' and not c['expectGuidance'] and c['kind'] != 'right']
-        self.assertEqual({(c['entryLabel'], c['exitLabel']) for c in k13}, {('Entry-2', 'Exit-5'), ('Entry-3', 'Exit-5')})
+        # Two never-enabled lefts plus the four movements withdrawn on 2026-12-18.
+        self.assertEqual({(c['entryLabel'], c['exitLabel']) for c in k13}, {('Entry-2', 'Exit-5'), ('Entry-3', 'Exit-5'),
+            ('Entry-1', 'Exit-5'), ('Entry-4', 'Exit-2'), ('Entry-4', 'Exit-3'), ('Entry-4', 'Exit-1')})
 
     def test_all_real_routes_against_whole_catalog(self):
         positives = controls = rejected = 0

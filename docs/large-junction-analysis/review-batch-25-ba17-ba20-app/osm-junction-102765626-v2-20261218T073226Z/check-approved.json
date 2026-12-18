@@ -1,0 +1,3685 @@
+{
+  "project": {
+    "id": "ba01-ba03-technical",
+    "city": "München"
+  },
+  "source": {
+    "frozenAt": "2026-12-18T07:32:27.573010+00:00",
+    "note": "Report-only numbers >=101; original project numbering unchanged."
+  },
+  "sites": [
+    {
+      "id": "osm-junction-102765626",
+      "number": 900,
+      "name": "Peter-Auzinger-Straße / Stadelheimer Straße / Tegernseer Landstraße",
+      "origin": [
+        11.585246433333333,
+        48.09968493333333
+      ],
+      "geometryRevision": 2,
+      "polygon": [
+        [
+          11.585246433333333,
+          48.100036585401824
+        ],
+        [
+          11.585447936831075,
+          48.10000981748198
+        ],
+        [
+          11.58554228589273,
+          48.099972762724846
+        ],
+        [
+          11.585908313101559,
+          48.09990922867985
+        ],
+        [
+          11.585999923938767,
+          48.099648032350515
+        ],
+        [
+          11.585732905810447,
+          48.099550361912755
+        ],
+        [
+          11.585807151979397,
+          48.09918560688937
+        ],
+        [
+          11.58571193020142,
+          48.099142137099456
+        ],
+        [
+          11.585598924113114,
+          48.09910921324153
+        ],
+        [
+          11.585379639070672,
+          48.09913592856485
+        ],
+        [
+          11.585044929835592,
+          48.099360049184675
+        ],
+        [
+          11.584851679533196,
+          48.099469194451956
+        ],
+        [
+          11.58475996085622,
+          48.099550361912755
+        ],
+        [
+          11.584719879318449,
+          48.09968493333333
+        ],
+        [
+          11.58475996085622,
+          48.0998195047539
+        ],
+        [
+          11.584939766983238,
+          48.099958644056876
+        ],
+        [
+          11.585044929835592,
+          48.10000981748198
+        ],
+        [
+          11.585246433333333,
+          48.100036585401824
+        ]
+      ],
+      "gates": [
+        {
+          "kind": "entry",
+          "location": [
+            11.585711615062781,
+            48.09994337101065
+          ],
+          "osmWayId": 1244833913,
+          "forward": [
+            -0.9107321020453981,
+            -0.4129976250585113
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Entry-1",
+          "id": "entry-1"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.585962087193906,
+            48.09975591062314
+          ],
+          "osmWayId": 380171587,
+          "forward": [
+            0.9231928491542362,
+            0.3843370438436604
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Exit-1",
+          "id": "exit-1"
+        },
+        {
+          "kind": "entry",
+          "location": [
+            11.584938051771646,
+            48.09942041253061
+          ],
+          "osmWayId": 380171583,
+          "forward": [
+            0.8740376901067096,
+            0.48585812360495473
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Entry-4",
+          "id": "entry-4"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.584736850842324,
+            48.099627952433785
+          ],
+          "osmWayId": 341943372,
+          "forward": [
+            -0.8961149199606588,
+            -0.44382209298760916
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Exit-2",
+          "id": "exit-2"
+        },
+        {
+          "kind": "entry",
+          "location": [
+            11.584869731496388,
+            48.09990444852425
+          ],
+          "osmWayId": 37882745,
+          "forward": [
+            0.36363113195934005,
+            -0.931543020944266
+          ],
+          "shared": false,
+          "onRoad": true,
+          "lane": false,
+          "label": "Entry-5",
+          "id": "entry-5"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.585147358850726,
+            48.10002342425158
+          ],
+          "osmWayId": 154916180,
+          "forward": [
+            -0.3830714111563084,
+            0.9237187309753518
+          ],
+          "shared": false,
+          "onRoad": true,
+          "lane": false,
+          "label": "Exit-3",
+          "id": "exit-3"
+        },
+        {
+          "id": "manual-entry-6",
+          "label": "Entry-6",
+          "kind": "entry",
+          "location": [
+            11.58571193020142,
+            48.099142137099456
+          ],
+          "osmWayId": 11536962,
+          "forward": [
+            -0.37892629566293096,
+            0.9254268541895512
+          ],
+          "onRoad": true,
+          "lane": false,
+          "shared": false
+        }
+      ],
+      "geometryMode": "editable",
+      "logicalArms": {
+        "Arm-1": [
+          "Entry-1",
+          "Exit-1",
+          "Exit-3",
+          "Entry-6"
+        ],
+        "Arm-2": [],
+        "Arm-3": [],
+        "Arm-4": [
+          "Entry-4",
+          "Exit-2",
+          "Entry-5"
+        ]
+      },
+      "ways": [
+        {
+          "id": 4933081,
+          "tags": {
+            "cycleway:both": "no",
+            "highway": "residential",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Weyarner Straße",
+            "oneway": "no",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "lane",
+            "parking:right:fee": "no",
+            "parking:right:orientation": "parallel",
+            "sidewalk": "both",
+            "smoothness": "good",
+            "source:maxspeed": "zone",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5839121,
+              "lat": 48.0990927
+            },
+            {
+              "lon": 11.5839735,
+              "lat": 48.0990207
+            },
+            {
+              "lon": 11.5840396,
+              "lat": 48.0989447
+            },
+            {
+              "lon": 11.5844915,
+              "lat": 48.0984253
+            }
+          ]
+        },
+        {
+          "id": 4973888,
+          "tags": {
+            "highway": "residential",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Warthofstraße",
+            "sidewalk": "both",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5859571,
+              "lat": 48.1022035
+            },
+            {
+              "lon": 11.5859938,
+              "lat": 48.1021402
+            },
+            {
+              "lon": 11.5867847,
+              "lat": 48.1007782
+            },
+            {
+              "lon": 11.58704,
+              "lat": 48.100335
+            },
+            {
+              "lon": 11.5870579,
+              "lat": 48.1003027
+            },
+            {
+              "lon": 11.587093,
+              "lat": 48.1002399
+            }
+          ]
+        },
+        {
+          "id": 4973896,
+          "tags": {
+            "highway": "residential",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Waginger Straße",
+            "sidewalk": "both",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5886956,
+              "lat": 48.1012683
+            },
+            {
+              "lon": 11.5877654,
+              "lat": 48.1010298
+            },
+            {
+              "lon": 11.5867847,
+              "lat": 48.1007782
+            }
+          ]
+        },
+        {
+          "id": 11285146,
+          "tags": {
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "layer": "-1",
+            "lit": "yes",
+            "maxheight": "none",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:46574/35408",
+            "tunnel": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.585005,
+              "lat": 48.0998696
+            },
+            {
+              "lon": 11.5852919,
+              "lat": 48.0994045
+            }
+          ]
+        },
+        {
+          "id": 11285150,
+          "tags": {
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "layer": "-1",
+            "lit": "yes",
+            "maxheight": "none",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:46574/35408",
+            "tunnel": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.5854004,
+              "lat": 48.0994312
+            },
+            {
+              "lon": 11.5851149,
+              "lat": 48.0999
+            }
+          ]
+        },
+        {
+          "id": 11285151,
+          "tags": {
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "layer": "-1",
+            "lit": "yes",
+            "maxheight": "default",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575",
+            "tunnel": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.584972,
+              "lat": 48.1001375
+            },
+            {
+              "lon": 11.5849054,
+              "lat": 48.1002466
+            }
+          ]
+        },
+        {
+          "id": 11528533,
+          "tags": {
+            "cycleway:both": "no",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850202,
+              "lat": 48.099655
+            },
+            {
+              "lon": 11.5850841,
+              "lat": 48.0995513
+            }
+          ]
+        },
+        {
+          "id": 11536962,
+          "tags": {
+            "class:bicycle": "-3",
+            "cycleway:both": "no",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|left;through",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5857656,
+              "lat": 48.0990546
+            },
+            {
+              "lon": 11.5854775,
+              "lat": 48.0995245
+            },
+            {
+              "lon": 11.5854566,
+              "lat": 48.0995553
+            },
+            {
+              "lon": 11.5854271,
+              "lat": 48.0995992
+            },
+            {
+              "lon": 11.5853934,
+              "lat": 48.0996493
+            }
+          ]
+        },
+        {
+          "id": 11671110,
+          "tags": {
+            "cycleway:both": "no",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|none",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853934,
+              "lat": 48.0996493
+            },
+            {
+              "lon": 11.5853257,
+              "lat": 48.0997505
+            }
+          ]
+        },
+        {
+          "id": 24000325,
+          "tags": {
+            "cutting": "yes",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575"
+          },
+          "geometry": [
+            {
+              "lon": 11.5841183,
+              "lat": 48.1012985
+            },
+            {
+              "lon": 11.5847945,
+              "lat": 48.100216
+            }
+          ]
+        },
+        {
+          "id": 24000425,
+          "tags": {
+            "highway": "service",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "note": "Straße hat kein Schild mit Straßennamen",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5854205,
+              "lat": 48.1003262
+            },
+            {
+              "lon": 11.585057,
+              "lat": 48.1009116
+            },
+            {
+              "lon": 11.5848762,
+              "lat": 48.1012161
+            },
+            {
+              "lon": 11.5846981,
+              "lat": 48.101516
+            }
+          ]
+        },
+        {
+          "id": 27869153,
+          "tags": {
+            "access": "yes",
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.5873931,
+              "lat": 48.0982717
+            },
+            {
+              "lon": 11.587287,
+              "lat": 48.0985005
+            },
+            {
+              "lon": 11.5871685,
+              "lat": 48.0985717
+            },
+            {
+              "lon": 11.5869743,
+              "lat": 48.0985886
+            },
+            {
+              "lon": 11.5863809,
+              "lat": 48.0985282
+            }
+          ]
+        },
+        {
+          "id": 37882745,
+          "tags": {
+            "check_date:cycleway": "2025-08-22",
+            "cycleway:both": "no",
+            "highway": "residential",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed:type": "DE:urban",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "lane",
+            "parking:right:fee": "no",
+            "parking:right:orientation": "parallel",
+            "sidewalk": "right",
+            "sidewalk:right:surface": "paving_stones",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5847469,
+              "lat": 48.1001446
+            },
+            {
+              "lon": 11.5848275,
+              "lat": 48.0999767
+            },
+            {
+              "lon": 11.5849271,
+              "lat": 48.0998063
+            },
+            {
+              "lon": 11.5849453,
+              "lat": 48.0997767
+            },
+            {
+              "lon": 11.5849894,
+              "lat": 48.0997052
+            },
+            {
+              "lon": 11.5850202,
+              "lat": 48.099655
+            }
+          ]
+        },
+        {
+          "id": 43331013,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-03-02",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:36026/36027",
+            "turn:lanes": "left|through|through|right"
+          },
+          "geometry": [
+            {
+              "lon": 11.584398,
+              "lat": 48.0992949
+            },
+            {
+              "lon": 11.5849163,
+              "lat": 48.0994969
+            },
+            {
+              "lon": 11.5849806,
+              "lat": 48.0995177
+            },
+            {
+              "lon": 11.5850841,
+              "lat": 48.0995513
+            }
+          ]
+        },
+        {
+          "id": 43331014,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-03-02",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|left|none|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853257,
+              "lat": 48.0997505
+            },
+            {
+              "lon": 11.5850202,
+              "lat": 48.099655
+            }
+          ]
+        },
+        {
+          "id": 52475481,
+          "tags": {
+            "class:bicycle": "-3",
+            "cycleway:both": "no",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk": "right",
+            "smoothness": "good",
+            "source": "survey",
+            "surface": "asphalt",
+            "turn:lanes": "left|left;through|right",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5868468,
+              "lat": 48.0973096
+            },
+            {
+              "lon": 11.5867788,
+              "lat": 48.0974292
+            },
+            {
+              "lon": 11.5863831,
+              "lat": 48.0980792
+            },
+            {
+              "lon": 11.5860999,
+              "lat": 48.0985236
+            },
+            {
+              "lon": 11.5859221,
+              "lat": 48.0988027
+            },
+            {
+              "lon": 11.5857656,
+              "lat": 48.0990546
+            }
+          ]
+        },
+        {
+          "id": 119661121,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "path",
+            "lit": "yes",
+            "maxweight": "30",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "surface": "fine_gravel"
+          },
+          "geometry": [
+            {
+              "lon": 11.5826933,
+              "lat": 48.099486
+            },
+            {
+              "lon": 11.5827874,
+              "lat": 48.0995193
+            },
+            {
+              "lon": 11.5829322,
+              "lat": 48.0995703
+            },
+            {
+              "lon": 11.5830908,
+              "lat": 48.0996078
+            },
+            {
+              "lon": 11.5832384,
+              "lat": 48.0996429
+            },
+            {
+              "lon": 11.5833963,
+              "lat": 48.09969
+            },
+            {
+              "lon": 11.5835703,
+              "lat": 48.0997509
+            },
+            {
+              "lon": 11.5836823,
+              "lat": 48.0997777
+            },
+            {
+              "lon": 11.5837764,
+              "lat": 48.0998006
+            },
+            {
+              "lon": 11.5839581,
+              "lat": 48.0998503
+            },
+            {
+              "lon": 11.5840018,
+              "lat": 48.0998669
+            },
+            {
+              "lon": 11.584114,
+              "lat": 48.0999095
+            },
+            {
+              "lon": 11.5842796,
+              "lat": 48.0999601
+            },
+            {
+              "lon": 11.5844702,
+              "lat": 48.1000182
+            },
+            {
+              "lon": 11.5846777,
+              "lat": 48.1000758
+            }
+          ]
+        },
+        {
+          "id": 119661122,
+          "tags": {
+            "access": "private",
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.5842861,
+              "lat": 48.1000365
+            },
+            {
+              "lon": 11.5834335,
+              "lat": 48.0997863
+            },
+            {
+              "lon": 11.582488,
+              "lat": 48.0995269
+            },
+            {
+              "lon": 11.5825072,
+              "lat": 48.0996969
+            },
+            {
+              "lon": 11.5825257,
+              "lat": 48.0998603
+            },
+            {
+              "lon": 11.5825429,
+              "lat": 48.1000124
+            },
+            {
+              "lon": 11.5825593,
+              "lat": 48.1001572
+            },
+            {
+              "lon": 11.5825773,
+              "lat": 48.1003163
+            },
+            {
+              "lon": 11.5825938,
+              "lat": 48.1004623
+            },
+            {
+              "lon": 11.5826111,
+              "lat": 48.1006153
+            },
+            {
+              "lon": 11.5826568,
+              "lat": 48.1010194
+            },
+            {
+              "lon": 11.5823821,
+              "lat": 48.1014766
+            },
+            {
+              "lon": 11.5822655,
+              "lat": 48.101678
+            }
+          ]
+        },
+        {
+          "id": 119661130,
+          "tags": {
+            "access": "private",
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.5834335,
+              "lat": 48.0997863
+            },
+            {
+              "lon": 11.5832654,
+              "lat": 48.1000671
+            },
+            {
+              "lon": 11.5831999,
+              "lat": 48.1001766
+            },
+            {
+              "lon": 11.583121,
+              "lat": 48.1003085
+            },
+            {
+              "lon": 11.5830488,
+              "lat": 48.1004292
+            },
+            {
+              "lon": 11.5829673,
+              "lat": 48.1005654
+            },
+            {
+              "lon": 11.5828943,
+              "lat": 48.1006873
+            },
+            {
+              "lon": 11.5827244,
+              "lat": 48.1009712
+            },
+            {
+              "lon": 11.5826568,
+              "lat": 48.1010194
+            }
+          ]
+        },
+        {
+          "id": 120457559,
+          "tags": {
+            "access": "no",
+            "bicycle": "no",
+            "foot": "no",
+            "highway": "service",
+            "lit": "yes",
+            "service": "driveway",
+            "sidewalk": "right",
+            "smoothness": "bad",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5843464,
+              "lat": 48.1001031
+            },
+            {
+              "lon": 11.5837618,
+              "lat": 48.1010789
+            }
+          ]
+        },
+        {
+          "id": 121455801,
+          "tags": {
+            "foot": "yes",
+            "highway": "path",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5847469,
+              "lat": 48.1001446
+            },
+            {
+              "lon": 11.5845692,
+              "lat": 48.1001159
+            }
+          ]
+        },
+        {
+          "id": 121455802,
+          "tags": {
+            "highway": "path",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5845841,
+              "lat": 48.0998184
+            },
+            {
+              "lon": 11.5844702,
+              "lat": 48.1000182
+            },
+            {
+              "lon": 11.5844242,
+              "lat": 48.100078
+            }
+          ]
+        },
+        {
+          "id": 121455809,
+          "tags": {
+            "foot": "yes",
+            "highway": "path",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5845692,
+              "lat": 48.1001159
+            },
+            {
+              "lon": 11.5844242,
+              "lat": 48.100078
+            },
+            {
+              "lon": 11.5842859,
+              "lat": 48.1000368
+            }
+          ]
+        },
+        {
+          "id": 143417125,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|through|none|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850841,
+              "lat": 48.0995513
+            },
+            {
+              "lon": 11.5853934,
+              "lat": 48.0996493
+            }
+          ]
+        },
+        {
+          "id": 143420582,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-03-02",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:36026/36027"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850202,
+              "lat": 48.099655
+            },
+            {
+              "lon": 11.5849178,
+              "lat": 48.0996164
+            },
+            {
+              "lon": 11.5845127,
+              "lat": 48.099463
+            },
+            {
+              "lon": 11.5840102,
+              "lat": 48.0992632
+            },
+            {
+              "lon": 11.5835141,
+              "lat": 48.0990515
+            },
+            {
+              "lon": 11.5830208,
+              "lat": 48.098841
+            }
+          ]
+        },
+        {
+          "id": 143420584,
+          "tags": {
+            "cycleway": "no",
+            "foot": "use_sidepath",
+            "highway": "secondary_link",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5857656,
+              "lat": 48.0990546
+            },
+            {
+              "lon": 11.5856458,
+              "lat": 48.0993611
+            },
+            {
+              "lon": 11.5856296,
+              "lat": 48.0994322
+            },
+            {
+              "lon": 11.5856354,
+              "lat": 48.0995088
+            },
+            {
+              "lon": 11.5856561,
+              "lat": 48.0995648
+            },
+            {
+              "lon": 11.5857154,
+              "lat": 48.0996424
+            },
+            {
+              "lon": 11.5857948,
+              "lat": 48.0997094
+            },
+            {
+              "lon": 11.5858373,
+              "lat": 48.0997462
+            },
+            {
+              "lon": 11.5859057,
+              "lat": 48.0998011
+            }
+          ]
+        },
+        {
+          "id": 154916170,
+          "tags": {
+            "cutting": "yes",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "ref": "B 13",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:46574/35408"
+          },
+          "geometry": [
+            {
+              "lon": 11.5852919,
+              "lat": 48.0994045
+            },
+            {
+              "lon": 11.5859515,
+              "lat": 48.0983334
+            }
+          ]
+        },
+        {
+          "id": 154916175,
+          "tags": {
+            "highway": "residential",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Schwarzenbergstraße",
+            "sidewalk": "both",
+            "sidewalk:both:surface": "paving_stones",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5859221,
+              "lat": 48.0988027
+            },
+            {
+              "lon": 11.5860106,
+              "lat": 48.0988266
+            },
+            {
+              "lon": 11.5873883,
+              "lat": 48.0991991
+            }
+          ]
+        },
+        {
+          "id": 154916180,
+          "tags": {
+            "class:bicycle": "-1",
+            "cycleway:both": "no",
+            "highway": "residential",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed:type": "DE:urban",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk": "right",
+            "sidewalk:right:surface": "paving_stones",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853257,
+              "lat": 48.0997505
+            },
+            {
+              "lon": 11.5852886,
+              "lat": 48.0998055
+            },
+            {
+              "lon": 11.5852429,
+              "lat": 48.0998737
+            },
+            {
+              "lon": 11.5852083,
+              "lat": 48.0999252
+            },
+            {
+              "lon": 11.5851819,
+              "lat": 48.0999678
+            },
+            {
+              "lon": 11.5850836,
+              "lat": 48.1001261
+            },
+            {
+              "lon": 11.5850277,
+              "lat": 48.1002162
+            }
+          ]
+        },
+        {
+          "id": 231855934,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:36026/36027",
+            "turn:lanes": "left|through|none|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5840924,
+              "lat": 48.0991678
+            },
+            {
+              "lon": 11.584398,
+              "lat": 48.0992949
+            }
+          ]
+        },
+        {
+          "id": 231855935,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-03-02",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:36026/36027",
+            "turn:lanes": "left;through|none|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5839121,
+              "lat": 48.0990927
+            },
+            {
+              "lon": 11.5840924,
+              "lat": 48.0991678
+            }
+          ]
+        },
+        {
+          "id": 231855937,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|left|through|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5868238,
+              "lat": 48.1001738
+            },
+            {
+              "lon": 11.5859291,
+              "lat": 48.0999305
+            },
+            {
+              "lon": 11.5858329,
+              "lat": 48.0999016
+            },
+            {
+              "lon": 11.5855178,
+              "lat": 48.0998069
+            },
+            {
+              "lon": 11.5854513,
+              "lat": 48.0997897
+            },
+            {
+              "lon": 11.5853257,
+              "lat": 48.0997505
+            }
+          ]
+        },
+        {
+          "id": 231855939,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853934,
+              "lat": 48.0996493
+            },
+            {
+              "lon": 11.5855178,
+              "lat": 48.0996868
+            },
+            {
+              "lon": 11.5859057,
+              "lat": 48.0998011
+            }
+          ]
+        },
+        {
+          "id": 231855941,
+          "tags": {
+            "cycleway:both": "no",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxheight": "default",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "street_side",
+            "parking:right:fee": "no",
+            "parking:right:orientation": "parallel",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "source": "survey",
+            "surface": "asphalt",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853567,
+              "lat": 48.0990953
+            },
+            {
+              "lon": 11.5863962,
+              "lat": 48.0974313
+            }
+          ]
+        },
+        {
+          "id": 264478234,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "through|none"
+          },
+          "geometry": [
+            {
+              "lon": 11.5859057,
+              "lat": 48.0998011
+            },
+            {
+              "lon": 11.5865445,
+              "lat": 48.0999816
+            },
+            {
+              "lon": 11.5867992,
+              "lat": 48.1000527
+            },
+            {
+              "lon": 11.5882457,
+              "lat": 48.1004247
+            },
+            {
+              "lon": 11.5883144,
+              "lat": 48.1004429
+            },
+            {
+              "lon": 11.588456,
+              "lat": 48.1004794
+            }
+          ]
+        },
+        {
+          "id": 282550701,
+          "tags": {
+            "access": "private",
+            "highway": "footway"
+          },
+          "geometry": [
+            {
+              "lon": 11.5870464,
+              "lat": 48.0995724
+            },
+            {
+              "lon": 11.5871822,
+              "lat": 48.0996085
+            },
+            {
+              "lon": 11.5871659,
+              "lat": 48.0996358
+            }
+          ]
+        },
+        {
+          "id": 282550707,
+          "tags": {
+            "highway": "service",
+            "service": "driveway",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.587053,
+              "lat": 48.0996102
+            },
+            {
+              "lon": 11.5868365,
+              "lat": 48.0999873
+            },
+            {
+              "lon": 11.5867992,
+              "lat": 48.1000527
+            }
+          ]
+        },
+        {
+          "id": 290258256,
+          "tags": {
+            "highway": "residential",
+            "lane_markings": "no",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk": "both",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5847469,
+              "lat": 48.1001446
+            },
+            {
+              "lon": 11.5850277,
+              "lat": 48.1002162
+            }
+          ]
+        },
+        {
+          "id": 292771014,
+          "tags": {
+            "class:bicycle": "-2",
+            "cycleway:both": "no",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:both": "no",
+            "parking:both:restriction": "no_stopping",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "wikidata": "Q1425249"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850841,
+              "lat": 48.0995513
+            },
+            {
+              "lon": 11.5851189,
+              "lat": 48.0994931
+            },
+            {
+              "lon": 11.58514,
+              "lat": 48.0994577
+            },
+            {
+              "lon": 11.5853567,
+              "lat": 48.0990953
+            }
+          ]
+        },
+        {
+          "id": 338844528,
+          "tags": {
+            "highway": "footway",
+            "lit": "no",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5860999,
+              "lat": 48.0985236
+            },
+            {
+              "lon": 11.5861907,
+              "lat": 48.098533
+            },
+            {
+              "lon": 11.5862537,
+              "lat": 48.0985393
+            },
+            {
+              "lon": 11.586297,
+              "lat": 48.0985437
+            },
+            {
+              "lon": 11.586304,
+              "lat": 48.0985205
+            },
+            {
+              "lon": 11.5863809,
+              "lat": 48.0985282
+            }
+          ]
+        },
+        {
+          "id": 341943372,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "cycleway:width": "2",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5848803,
+              "lat": 48.0996754
+            },
+            {
+              "lon": 11.5846599,
+              "lat": 48.0996025
+            },
+            {
+              "lon": 11.5844218,
+              "lat": 48.0995156
+            },
+            {
+              "lon": 11.5840517,
+              "lat": 48.0993746
+            },
+            {
+              "lon": 11.5836802,
+              "lat": 48.0992152
+            },
+            {
+              "lon": 11.5829634,
+              "lat": 48.0988997
+            },
+            {
+              "lon": 11.5829014,
+              "lat": 48.0988732
+            },
+            {
+              "lon": 11.5827474,
+              "lat": 48.0988057
+            },
+            {
+              "lon": 11.5821555,
+              "lat": 48.0985484
+            },
+            {
+              "lon": 11.5820783,
+              "lat": 48.09853
+            },
+            {
+              "lon": 11.5820144,
+              "lat": 48.0985215
+            }
+          ]
+        },
+        {
+          "id": 341943377,
+          "tags": {
+            "class:bicycle": "-1",
+            "crossing": "traffic_signals",
+            "crossing:markings": "dots",
+            "crossing:signals": "yes",
+            "cycleway": "crossing",
+            "highway": "cycleway",
+            "lit": "yes",
+            "oneway": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850226,
+              "lat": 48.0994518
+            },
+            {
+              "lon": 11.5851189,
+              "lat": 48.0994931
+            },
+            {
+              "lon": 11.5852235,
+              "lat": 48.0995324
+            },
+            {
+              "lon": 11.5854271,
+              "lat": 48.0995992
+            },
+            {
+              "lon": 11.5855523,
+              "lat": 48.0996374
+            }
+          ]
+        },
+        {
+          "id": 341943378,
+          "tags": {
+            "footway": "crossing",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5848803,
+              "lat": 48.0996754
+            },
+            {
+              "lon": 11.5849178,
+              "lat": 48.0996164
+            },
+            {
+              "lon": 11.5849806,
+              "lat": 48.0995177
+            },
+            {
+              "lon": 11.5850226,
+              "lat": 48.0994518
+            }
+          ]
+        },
+        {
+          "id": 341943379,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5854109,
+              "lat": 48.0998523
+            },
+            {
+              "lon": 11.5854,
+              "lat": 48.0998654
+            },
+            {
+              "lon": 11.5853531,
+              "lat": 48.0998623
+            },
+            {
+              "lon": 11.5853141,
+              "lat": 48.099874
+            },
+            {
+              "lon": 11.5852961,
+              "lat": 48.099891
+            },
+            {
+              "lon": 11.5852429,
+              "lat": 48.0998737
+            },
+            {
+              "lon": 11.5851842,
+              "lat": 48.0998546
+            },
+            {
+              "lon": 11.5850142,
+              "lat": 48.0997993
+            },
+            {
+              "lon": 11.5849453,
+              "lat": 48.0997767
+            },
+            {
+              "lon": 11.5848595,
+              "lat": 48.099749
+            },
+            {
+              "lon": 11.5848803,
+              "lat": 48.0996754
+            }
+          ]
+        },
+        {
+          "id": 341943380,
+          "tags": {
+            "footway": "crossing",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5854109,
+              "lat": 48.0998523
+            },
+            {
+              "lon": 11.5854513,
+              "lat": 48.0997897
+            },
+            {
+              "lon": 11.5855178,
+              "lat": 48.0996868
+            },
+            {
+              "lon": 11.5855523,
+              "lat": 48.0996374
+            }
+          ]
+        },
+        {
+          "id": 341943381,
+          "tags": {
+            "class:bicycle": "-1",
+            "crossing": "traffic_signals",
+            "crossing:markings": "dots",
+            "crossing:signals": "yes",
+            "cycleway": "crossing",
+            "highway": "cycleway",
+            "lit": "yes",
+            "oneway": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5854109,
+              "lat": 48.0998523
+            },
+            {
+              "lon": 11.5853553,
+              "lat": 48.0998267
+            },
+            {
+              "lon": 11.5852886,
+              "lat": 48.0998055
+            },
+            {
+              "lon": 11.5851722,
+              "lat": 48.0997659
+            },
+            {
+              "lon": 11.5851125,
+              "lat": 48.0997459
+            },
+            {
+              "lon": 11.5849894,
+              "lat": 48.0997052
+            },
+            {
+              "lon": 11.5848803,
+              "lat": 48.0996754
+            }
+          ]
+        },
+        {
+          "id": 341943382,
+          "tags": {
+            "check_date:smoothness": "2026-01-10",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850393,
+              "lat": 48.0994266
+            },
+            {
+              "lon": 11.5850568,
+              "lat": 48.099432
+            },
+            {
+              "lon": 11.58514,
+              "lat": 48.0994577
+            },
+            {
+              "lon": 11.5852131,
+              "lat": 48.0994802
+            },
+            {
+              "lon": 11.585377,
+              "lat": 48.0995307
+            },
+            {
+              "lon": 11.5854566,
+              "lat": 48.0995553
+            },
+            {
+              "lon": 11.5854907,
+              "lat": 48.0995658
+            },
+            {
+              "lon": 11.5855772,
+              "lat": 48.0995946
+            }
+          ]
+        },
+        {
+          "id": 380171582,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5822178,
+              "lat": 48.0982909
+            },
+            {
+              "lon": 11.5826076,
+              "lat": 48.0984581
+            },
+            {
+              "lon": 11.5828116,
+              "lat": 48.0985456
+            },
+            {
+              "lon": 11.5830201,
+              "lat": 48.098635
+            },
+            {
+              "lon": 11.5835333,
+              "lat": 48.0988535
+            },
+            {
+              "lon": 11.5838647,
+              "lat": 48.0989908
+            },
+            {
+              "lon": 11.5839735,
+              "lat": 48.0990207
+            },
+            {
+              "lon": 11.5840908,
+              "lat": 48.0990641
+            },
+            {
+              "lon": 11.5845798,
+              "lat": 48.0992622
+            }
+          ]
+        },
+        {
+          "id": 380171583,
+          "tags": {
+            "class:bicycle": "-1",
+            "foot": "no",
+            "highway": "cycleway",
+            "lit": "yes",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5845798,
+              "lat": 48.0992622
+            },
+            {
+              "lon": 11.5848731,
+              "lat": 48.0993963
+            },
+            {
+              "lon": 11.5850226,
+              "lat": 48.0994518
+            }
+          ]
+        },
+        {
+          "id": 380171587,
+          "tags": {
+            "class:bicycle": "-1",
+            "foot": "no",
+            "highway": "cycleway",
+            "lit": "yes",
+            "oneway": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5855523,
+              "lat": 48.0996374
+            },
+            {
+              "lon": 11.5856497,
+              "lat": 48.0996657
+            },
+            {
+              "lon": 11.5857948,
+              "lat": 48.0997094
+            },
+            {
+              "lon": 11.5860606,
+              "lat": 48.0997833
+            }
+          ]
+        },
+        {
+          "id": 380171590,
+          "tags": {
+            "class:bicycle": "-2",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5855523,
+              "lat": 48.0996374
+            },
+            {
+              "lon": 11.5855579,
+              "lat": 48.0996296
+            },
+            {
+              "lon": 11.5855772,
+              "lat": 48.0995946
+            },
+            {
+              "lon": 11.5856114,
+              "lat": 48.0995764
+            },
+            {
+              "lon": 11.5856561,
+              "lat": 48.0995648
+            },
+            {
+              "lon": 11.585719,
+              "lat": 48.0995484
+            }
+          ]
+        },
+        {
+          "id": 380171594,
+          "tags": {
+            "check_date:smoothness": "2026-01-10",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5845798,
+              "lat": 48.0992622
+            },
+            {
+              "lon": 11.5846448,
+              "lat": 48.0992725
+            },
+            {
+              "lon": 11.5847618,
+              "lat": 48.0993075
+            },
+            {
+              "lon": 11.5848617,
+              "lat": 48.0993105
+            },
+            {
+              "lon": 11.5849296,
+              "lat": 48.0993082
+            }
+          ]
+        },
+        {
+          "id": 391474800,
+          "tags": {
+            "area": "yes",
+            "bench": "yes",
+            "bin": "yes",
+            "bus": "yes",
+            "highway": "bus_stop",
+            "kerb": "raised",
+            "kerb:height": "0.10",
+            "lit": "yes",
+            "mvv:zone": "M",
+            "name": "Stadelheimer Straße",
+            "network": "Münchner Verkehrs- und Tarifverbund",
+            "network:guid": "DE-BY-MVV",
+            "network:short": "MVV",
+            "network:wikidata": "Q259000",
+            "public_transport": "platform",
+            "ref:IFOPT": "de:09162:1177:1:1",
+            "shelter": "no",
+            "tactile_paving": "no"
+          },
+          "geometry": [
+            {
+              "lon": 11.5858643,
+              "lat": 48.1000124
+            },
+            {
+              "lon": 11.5858775,
+              "lat": 48.0999907
+            },
+            {
+              "lon": 11.5860947,
+              "lat": 48.10005
+            },
+            {
+              "lon": 11.5860815,
+              "lat": 48.1000716
+            },
+            {
+              "lon": 11.5858643,
+              "lat": 48.1000124
+            }
+          ]
+        },
+        {
+          "id": 391474801,
+          "tags": {
+            "area": "yes",
+            "bench": "yes",
+            "bin": "yes",
+            "bus": "yes",
+            "highway": "bus_stop",
+            "kerb": "raised",
+            "kerb:height": "0.08",
+            "lit": "yes",
+            "mvv:zone": "M",
+            "name": "Stadelheimer Straße",
+            "network": "Münchner Verkehrs- und Tarifverbund",
+            "network:guid": "DE-BY-MVV",
+            "network:short": "MVV",
+            "network:wikidata": "Q259000",
+            "public_transport": "platform",
+            "ref:IFOPT": "de:09162:1177:2:2",
+            "shelter": "yes",
+            "tactile_paving": "no"
+          },
+          "geometry": [
+            {
+              "lon": 11.586385,
+              "lat": 48.0998666
+            },
+            {
+              "lon": 11.5864004,
+              "lat": 48.0998413
+            },
+            {
+              "lon": 11.5864966,
+              "lat": 48.0998673
+            },
+            {
+              "lon": 11.5865647,
+              "lat": 48.0998858
+            },
+            {
+              "lon": 11.5866173,
+              "lat": 48.0999001
+            },
+            {
+              "lon": 11.5866019,
+              "lat": 48.0999254
+            },
+            {
+              "lon": 11.586385,
+              "lat": 48.0998666
+            }
+          ]
+        },
+        {
+          "id": 392573216,
+          "tags": {
+            "class:bicycle": "-2",
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.585719,
+              "lat": 48.0995484
+            },
+            {
+              "lon": 11.5856804,
+              "lat": 48.0994679
+            },
+            {
+              "lon": 11.5856777,
+              "lat": 48.0994124
+            },
+            {
+              "lon": 11.5856872,
+              "lat": 48.0993587
+            },
+            {
+              "lon": 11.5860106,
+              "lat": 48.0988266
+            },
+            {
+              "lon": 11.5861907,
+              "lat": 48.098533
+            },
+            {
+              "lon": 11.5864605,
+              "lat": 48.0980933
+            },
+            {
+              "lon": 11.5868414,
+              "lat": 48.0974609
+            },
+            {
+              "lon": 11.5869104,
+              "lat": 48.0973517
+            }
+          ]
+        },
+        {
+          "id": 392573218,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5863161,
+              "lat": 48.0967425
+            },
+            {
+              "lon": 11.5862892,
+              "lat": 48.0967901
+            },
+            {
+              "lon": 11.5865888,
+              "lat": 48.0968782
+            },
+            {
+              "lon": 11.5865985,
+              "lat": 48.0969008
+            },
+            {
+              "lon": 11.5864129,
+              "lat": 48.0972057
+            },
+            {
+              "lon": 11.585276,
+              "lat": 48.099073
+            },
+            {
+              "lon": 11.5852166,
+              "lat": 48.0991706
+            },
+            {
+              "lon": 11.5851608,
+              "lat": 48.0992247
+            },
+            {
+              "lon": 11.5850903,
+              "lat": 48.0992695
+            },
+            {
+              "lon": 11.585004,
+              "lat": 48.0992983
+            },
+            {
+              "lon": 11.5849296,
+              "lat": 48.0993082
+            }
+          ]
+        },
+        {
+          "id": 490950634,
+          "tags": {
+            "highway": "service",
+            "service": "parking_aisle",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850751,
+              "lat": 48.0990188
+            },
+            {
+              "lon": 11.5850102,
+              "lat": 48.0990013
+            },
+            {
+              "lon": 11.5860449,
+              "lat": 48.0972748
+            }
+          ]
+        },
+        {
+          "id": 491118339,
+          "tags": {
+            "highway": "service",
+            "service": "parking_aisle",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5853567,
+              "lat": 48.0990953
+            },
+            {
+              "lon": 11.585276,
+              "lat": 48.099073
+            },
+            {
+              "lon": 11.5852385,
+              "lat": 48.0990629
+            }
+          ]
+        },
+        {
+          "id": 491118340,
+          "tags": {
+            "covered": "yes",
+            "highway": "service",
+            "maxheight": "below_default",
+            "service": "parking_aisle",
+            "surface": "concrete"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850751,
+              "lat": 48.0990188
+            },
+            {
+              "lon": 11.5852385,
+              "lat": 48.0990629
+            }
+          ]
+        },
+        {
+          "id": 839244202,
+          "tags": {
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "layer": "-1",
+            "lit": "yes",
+            "maxheight": "default",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575",
+            "tunnel": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.5847945,
+              "lat": 48.100216
+            },
+            {
+              "lon": 11.5848587,
+              "lat": 48.1001091
+            }
+          ]
+        },
+        {
+          "id": 839244203,
+          "tags": {
+            "cutting": "yes",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575"
+          },
+          "geometry": [
+            {
+              "lon": 11.5849054,
+              "lat": 48.1002466
+            },
+            {
+              "lon": 11.5842237,
+              "lat": 48.1013273
+            }
+          ]
+        },
+        {
+          "id": 839244204,
+          "tags": {
+            "cutting": "yes",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575"
+          },
+          "geometry": [
+            {
+              "lon": 11.5851149,
+              "lat": 48.0999
+            },
+            {
+              "lon": 11.584972,
+              "lat": 48.1001375
+            }
+          ]
+        },
+        {
+          "id": 839244205,
+          "tags": {
+            "cutting": "yes",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35408/46575"
+          },
+          "geometry": [
+            {
+              "lon": 11.5848587,
+              "lat": 48.1001091
+            },
+            {
+              "lon": 11.585005,
+              "lat": 48.0998696
+            }
+          ]
+        },
+        {
+          "id": 919164144,
+          "tags": {
+            "check_date:smoothness": "2026-01-10",
+            "highway": "footway",
+            "lit": "no",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5871659,
+              "lat": 48.0996358
+            },
+            {
+              "lon": 11.5869301,
+              "lat": 48.1000111
+            }
+          ]
+        },
+        {
+          "id": 972333529,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5883544,
+              "lat": 48.1005612
+            },
+            {
+              "lon": 11.5883251,
+              "lat": 48.1005537
+            },
+            {
+              "lon": 11.588259,
+              "lat": 48.100537
+            },
+            {
+              "lon": 11.5875826,
+              "lat": 48.1003602
+            },
+            {
+              "lon": 11.587093,
+              "lat": 48.1002399
+            },
+            {
+              "lon": 11.5868238,
+              "lat": 48.1001738
+            }
+          ]
+        },
+        {
+          "id": 1029675173,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "excellent",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.585719,
+              "lat": 48.0995484
+            },
+            {
+              "lon": 11.585783,
+              "lat": 48.0996263
+            },
+            {
+              "lon": 11.5858439,
+              "lat": 48.0996829
+            },
+            {
+              "lon": 11.5859361,
+              "lat": 48.0997324
+            },
+            {
+              "lon": 11.5860606,
+              "lat": 48.0997833
+            }
+          ]
+        },
+        {
+          "id": 1033419836,
+          "tags": {
+            "class:bicycle": "1",
+            "highway": "residential",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "separate",
+            "sidewalk": "right",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850277,
+              "lat": 48.1002162
+            },
+            {
+              "lon": 11.5842822,
+              "lat": 48.1014038
+            },
+            {
+              "lon": 11.5836557,
+              "lat": 48.1024459
+            }
+          ]
+        },
+        {
+          "id": 1033419839,
+          "tags": {
+            "highway": "residential",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "oneway": "yes",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "separate",
+            "sidewalk": "right",
+            "sidewalk:right:surface": "paving_stones",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5829473,
+              "lat": 48.1030985
+            },
+            {
+              "lon": 11.5833772,
+              "lat": 48.1023703
+            },
+            {
+              "lon": 11.5840212,
+              "lat": 48.1013286
+            },
+            {
+              "lon": 11.5847469,
+              "lat": 48.1001446
+            }
+          ]
+        },
+        {
+          "id": 1091914560,
+          "tags": {
+            "check_date:smoothness": "2026-01-10",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850393,
+              "lat": 48.0994266
+            },
+            {
+              "lon": 11.5850287,
+              "lat": 48.0994426
+            },
+            {
+              "lon": 11.5850226,
+              "lat": 48.0994518
+            }
+          ]
+        },
+        {
+          "id": 1118663276,
+          "tags": {
+            "cutting": "yes",
+            "destination": "Stuttgart;Lindau;Garmisch-Partenkirchen",
+            "destination:ref": "A 96;A 95",
+            "highway": "trunk",
+            "int_ref": "E 54",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "yes",
+            "name": "McGraw-Graben",
+            "name:etymology:wikidata": "Q5482874",
+            "oneway": "yes",
+            "ref": "B 13",
+            "shoulder": "yes",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:46574/35408"
+          },
+          "geometry": [
+            {
+              "lon": 11.5860532,
+              "lat": 48.098374
+            },
+            {
+              "lon": 11.5854004,
+              "lat": 48.0994312
+            }
+          ]
+        },
+        {
+          "id": 1118671939,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "excellent",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5852166,
+              "lat": 48.0991706
+            },
+            {
+              "lon": 11.5850568,
+              "lat": 48.099432
+            }
+          ]
+        },
+        {
+          "id": 1118671940,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5846448,
+              "lat": 48.0992725
+            },
+            {
+              "lon": 11.5850287,
+              "lat": 48.0994426
+            }
+          ]
+        },
+        {
+          "id": 1244833913,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "cycleway:width": "2.5",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5889814,
+              "lat": 48.1007925
+            },
+            {
+              "lon": 11.5883139,
+              "lat": 48.1006251
+            },
+            {
+              "lon": 11.5882206,
+              "lat": 48.1006022
+            },
+            {
+              "lon": 11.5875405,
+              "lat": 48.1004273
+            },
+            {
+              "lon": 11.5870579,
+              "lat": 48.1003027
+            },
+            {
+              "lon": 11.586215,
+              "lat": 48.1000818
+            },
+            {
+              "lon": 11.5860947,
+              "lat": 48.10005
+            },
+            {
+              "lon": 11.5858775,
+              "lat": 48.0999907
+            },
+            {
+              "lon": 11.5858078,
+              "lat": 48.0999725
+            },
+            {
+              "lon": 11.5857936,
+              "lat": 48.0999682
+            },
+            {
+              "lon": 11.5854109,
+              "lat": 48.0998523
+            }
+          ]
+        },
+        {
+          "id": 1244833915,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Stadelheimer Straße",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5860606,
+              "lat": 48.0997833
+            },
+            {
+              "lon": 11.586385,
+              "lat": 48.0998666
+            },
+            {
+              "lon": 11.5866019,
+              "lat": 48.0999254
+            },
+            {
+              "lon": 11.5868365,
+              "lat": 48.0999873
+            },
+            {
+              "lon": 11.5869301,
+              "lat": 48.1000111
+            },
+            {
+              "lon": 11.5872316,
+              "lat": 48.100088
+            },
+            {
+              "lon": 11.5877956,
+              "lat": 48.1002317
+            },
+            {
+              "lon": 11.5879474,
+              "lat": 48.1002702
+            },
+            {
+              "lon": 11.5881126,
+              "lat": 48.1003122
+            },
+            {
+              "lon": 11.5883551,
+              "lat": 48.1003737
+            }
+          ]
+        },
+        {
+          "id": 1435331405,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2025-08-22",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Peter-Auzinger-Straße",
+            "oneway": "yes",
+            "parking:left": "no",
+            "parking:left:restriction": "no_stopping",
+            "parking:right": "lane",
+            "parking:right:fee": "no",
+            "parking:right:orientation": "parallel",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:36026/36027"
+          },
+          "geometry": [
+            {
+              "lon": 11.5833213,
+              "lat": 48.0988414
+            },
+            {
+              "lon": 11.5839121,
+              "lat": 48.0990927
+            }
+          ]
+        },
+        {
+          "id": 1508865031,
+          "tags": {
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Tegernseer Landstraße",
+            "name:etymology:wikidata": "Q260130",
+            "parking:both": "separate",
+            "sidewalk": "both",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5850277,
+              "lat": 48.1002162
+            },
+            {
+              "lon": 11.5854205,
+              "lat": 48.1003262
+            }
+          ]
+        },
+        {
+          "id": 1564936569,
+          "tags": {
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "surface": "stepping_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5844531,
+              "lat": 48.0998223
+            },
+            {
+              "lon": 11.5844222,
+              "lat": 48.0998093
+            },
+            {
+              "lon": 11.5843889,
+              "lat": 48.0997966
+            },
+            {
+              "lon": 11.5843394,
+              "lat": 48.0997744
+            }
+          ]
+        },
+        {
+          "id": 1564936570,
+          "tags": {
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "surface": "stepping_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5842556,
+              "lat": 48.0997313
+            },
+            {
+              "lon": 11.5841699,
+              "lat": 48.0996942
+            },
+            {
+              "lon": 11.5841429,
+              "lat": 48.0996824
+            }
+          ]
+        },
+        {
+          "id": 1564936571,
+          "tags": {
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "surface": "stepping_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5839134,
+              "lat": 48.0995896
+            },
+            {
+              "lon": 11.5838816,
+              "lat": 48.0995756
+            },
+            {
+              "lon": 11.5838011,
+              "lat": 48.0995402
+            }
+          ]
+        },
+        {
+          "id": 1564936572,
+          "tags": {
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "surface": "stepping_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.5837038,
+              "lat": 48.0995
+            },
+            {
+              "lon": 11.5836247,
+              "lat": 48.0994643
+            },
+            {
+              "lon": 11.5835924,
+              "lat": 48.0994497
+            }
+          ]
+        },
+        {
+          "id": 1564936575,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "segregated": "no",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5842796,
+              "lat": 48.0999601
+            },
+            {
+              "lon": 11.5844222,
+              "lat": 48.0998093
+            },
+            {
+              "lon": 11.5844776,
+              "lat": 48.0997508
+            }
+          ]
+        },
+        {
+          "id": 1564936576,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "segregated": "no",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5840018,
+              "lat": 48.0998669
+            },
+            {
+              "lon": 11.5841699,
+              "lat": 48.0996942
+            },
+            {
+              "lon": 11.5842114,
+              "lat": 48.0996515
+            }
+          ]
+        },
+        {
+          "id": 1564936577,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "segregated": "no",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5836823,
+              "lat": 48.0997777
+            },
+            {
+              "lon": 11.5838816,
+              "lat": 48.0995756
+            },
+            {
+              "lon": 11.5839184,
+              "lat": 48.0995382
+            }
+          ]
+        },
+        {
+          "id": 1564936578,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "segregated": "no",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5833963,
+              "lat": 48.09969
+            },
+            {
+              "lon": 11.5836247,
+              "lat": 48.0994643
+            },
+            {
+              "lon": 11.5836624,
+              "lat": 48.0994269
+            }
+          ]
+        },
+        {
+          "id": 1564936579,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "footway",
+            "lit": "no",
+            "segregated": "no",
+            "surface": "grass_paver"
+          },
+          "geometry": [
+            {
+              "lon": 11.5830908,
+              "lat": 48.0996078
+            },
+            {
+              "lon": 11.5833474,
+              "lat": 48.0993476
+            },
+            {
+              "lon": 11.5833896,
+              "lat": 48.0993048
+            }
+          ]
+        },
+        {
+          "id": 1565266350,
+          "tags": {
+            "bicycle": "yes",
+            "emergency": "designated",
+            "foot": "yes",
+            "highway": "path",
+            "lit": "yes",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.5846777,
+              "lat": 48.1000758
+            },
+            {
+              "lon": 11.5847469,
+              "lat": 48.1001446
+            }
+          ]
+        }
+      ],
+      "outgoingLanes": null,
+      "note": "Fahren auf Straße / Radfahrstreifen: Lage schematisch auf Straßenmitte prüfen · Mindestens ein Straßenarm ohne vollständige Radverkehrsanschlüsse · Ausgehende Fahrspuren teilweise unbekannt; keine erfundene Spurzahl",
+      "preparation": {
+        "algorithm": "osm-four-arm-v2",
+        "warnings": [
+          "Fahren auf Straße / Radfahrstreifen: Lage schematisch auf Straßenmitte prüfen",
+          "Mindestens ein Straßenarm ohne vollständige Radverkehrsanschlüsse",
+          "Ausgehende Fahrspuren teilweise unbekannt; keine erfundene Spurzahl"
+        ],
+        "complexity": 3,
+        "laneEvidence": [
+          {
+            "wayId": 264478234,
+            "direction": 1,
+            "lanes": 2,
+            "sample": [
+              11.5865445,
+              48.0999816
+            ],
+            "boundaryWayId": 231855939,
+            "boundaryDirection": 1
+          },
+          {
+            "wayId": 264478234,
+            "direction": 1,
+            "lanes": 2,
+            "sample": [
+              11.5865445,
+              48.0999816
+            ],
+            "boundaryWayId": 143420584,
+            "boundaryDirection": 1
+          }
+        ],
+        "candidateNodes": [
+          102765626,
+          104374298,
+          4416313522
+        ],
+        "candidatePoints": [
+          [
+            11.5850202,
+            48.099655
+          ],
+          [
+            11.5853257,
+            48.0997505
+          ],
+          [
+            11.5853934,
+            48.0996493
+          ]
+        ]
+      },
+      "provenance": {
+        "adapter": "osm-four-arm-v2"
+      },
+      "sourceFingerprint": "57c5d5ade1484e885ea9f7e68880825a28a435cfbd37cc1d72e589f453a1a34a",
+      "priorityRank": 4,
+      "movementExclusions": [],
+      "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+      "editVersion": 2,
+      "decision": {
+        "status": "confirmed",
+        "note": "",
+        "deferredUntil": null,
+        "at": "2026-12-18T07:32:25.580278+00:00",
+        "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+        "sourceFingerprint": "57c5d5ade1484e885ea9f7e68880825a28a435cfbd37cc1d72e589f453a1a34a"
+      },
+      "decisionCurrent": true,
+      "status": "confirmed",
+      "technicalStatus": "not-run",
+      "deploymentStatus": "unknown",
+      "evidenceCurrent": false,
+      "history": [
+        {
+          "at": "2026-12-18T07:32:04.843840+00:00",
+          "action": "geometry",
+          "previousGeometryFingerprint": "18a9c6cf300475d51824555f7c81ee28ca1a33b3a267d2802b0f960929188529",
+          "previousDecision": null,
+          "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+          "previousGeometry": {
+            "polygon": [
+              [
+                11.585246433333333,
+                48.100036585401824
+              ],
+              [
+                11.585447936831075,
+                48.10000981748198
+              ],
+              [
+                11.58561876324792,
+                48.09993358889558
+              ],
+              [
+                11.585732905810447,
+                48.0998195047539
+              ],
+              [
+                11.585772987348218,
+                48.09968493333333
+              ],
+              [
+                11.585732905810447,
+                48.099550361912755
+              ],
+              [
+                11.58561876324792,
+                48.099436277771076
+              ],
+              [
+                11.585447936831075,
+                48.099360049184675
+              ],
+              [
+                11.585246433333333,
+                48.09933328126483
+              ],
+              [
+                11.585044929835592,
+                48.099360049184675
+              ],
+              [
+                11.584874103418747,
+                48.099436277771076
+              ],
+              [
+                11.58475996085622,
+                48.099550361912755
+              ],
+              [
+                11.584719879318449,
+                48.09968493333333
+              ],
+              [
+                11.58475996085622,
+                48.0998195047539
+              ],
+              [
+                11.584874103418747,
+                48.09993358889558
+              ],
+              [
+                11.585044929835592,
+                48.10000981748198
+              ],
+              [
+                11.585246433333333,
+                48.100036585401824
+              ]
+            ],
+            "gates": [
+              {
+                "kind": "entry",
+                "location": [
+                  11.585632844009998,
+                  48.09991951534037
+                ],
+                "osmWayId": 1244833913,
+                "forward": [
+                  -0.9107328829566161,
+                  -0.41299590300816585
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Entry-1",
+                "id": "entry-1"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.585768095517759,
+                  48.099701357368204
+                ],
+                "osmWayId": 380171587,
+                "forward": [
+                  0.9115916818801642,
+                  0.4110968322997558
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-1",
+                "id": "exit-1"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.585630821305637,
+                  48.09944832965719
+                ],
+                "osmWayId": 143420584,
+                "forward": [
+                  0.050502738044084394,
+                  0.9987239225381811
+                ],
+                "shared": false,
+                "onRoad": true,
+                "lane": false,
+                "label": "Entry-2",
+                "id": "entry-2"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.585550316281708,
+                  48.09940573439509
+                ],
+                "osmWayId": 11536962,
+                "forward": [
+                  -0.3789228693260978,
+                  0.9254282571337861
+                ],
+                "shared": false,
+                "onRoad": true,
+                "lane": false,
+                "label": "Entry-3",
+                "id": "entry-3"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.58492255190613,
+                  48.09941465839994
+                ],
+                "osmWayId": 380171583,
+                "forward": [
+                  0.8740366284891599,
+                  0.48586003340396544
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Entry-4",
+                "id": "entry-4"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.584736850842324,
+                  48.099627952433785
+                ],
+                "osmWayId": 341943372,
+                "forward": [
+                  -0.8961147243148804,
+                  -0.4438224880130184
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-2",
+                "id": "exit-2"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.584860592139757,
+                  48.09992008453198
+                ],
+                "osmWayId": 37882745,
+                "forward": [
+                  0.3636324793497028,
+                  -0.9315424949845219
+                ],
+                "shared": false,
+                "onRoad": true,
+                "lane": false,
+                "label": "Entry-5",
+                "id": "entry-5"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.585147358850726,
+                  48.10002342425158
+                ],
+                "osmWayId": 154916180,
+                "forward": [
+                  -0.3830735632906483,
+                  0.9237178384700632
+                ],
+                "shared": false,
+                "onRoad": true,
+                "lane": false,
+                "label": "Exit-3",
+                "id": "exit-3"
+              }
+            ],
+            "logicalArms": {
+              "Arm-1": [
+                "Entry-1",
+                "Exit-1",
+                "Exit-3"
+              ],
+              "Arm-2": [
+                "Entry-2",
+                "Entry-3"
+              ],
+              "Arm-3": [],
+              "Arm-4": [
+                "Entry-4",
+                "Exit-2",
+                "Entry-5"
+              ]
+            },
+            "geometryRevision": 1
+          },
+          "gateChanges": {
+            "added": [
+              "Entry-6"
+            ],
+            "removed": [
+              "Entry-2",
+              "Entry-3"
+            ],
+            "moved": [
+              "Entry-1",
+              "Exit-1",
+              "Entry-4",
+              "Entry-5"
+            ]
+          },
+          "decision": null
+        },
+        {
+          "at": "2026-12-18T07:32:25.580278+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+          "previousDecision": null,
+          "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-18T07:32:25.580278+00:00",
+            "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+            "sourceFingerprint": "57c5d5ade1484e885ea9f7e68880825a28a435cfbd37cc1d72e589f453a1a34a"
+          }
+        }
+      ],
+      "armDescriptions": {
+        "Arm-1": {
+          "bearing": 59.648613416908894,
+          "names": [
+            "Stadelheimer Straße"
+          ],
+          "wayIds": [
+            143420584,
+            231855937,
+            231855939
+          ]
+        },
+        "Arm-2": {
+          "bearing": 132.6662291525199,
+          "names": [
+            "Stadelheimer Straße",
+            "Tegernseer Landstraße"
+          ],
+          "wayIds": [
+            11536962,
+            143420584
+          ]
+        },
+        "Arm-3": {
+          "bearing": 183.831456898118,
+          "names": [
+            "Tegernseer Landstraße"
+          ],
+          "wayIds": [
+            292771014
+          ]
+        },
+        "Arm-4": {
+          "bearing": 231.216359871894,
+          "names": [
+            "Peter-Auzinger-Straße"
+          ],
+          "wayIds": [
+            43331013,
+            143420582
+          ]
+        }
+      },
+      "reportNumberOnly": true,
+      "reviewProjectId": "area-abb987095163333c",
+      "version": 2,
+      "polygonApproved": true,
+      "reviewBinding": {
+        "geometryFingerprint": "6480781bb4c80a02016d78a6d7c6a9c6ad132bb80c98da251448775d2cc4614d",
+        "sourceFingerprint": "57c5d5ade1484e885ea9f7e68880825a28a435cfbd37cc1d72e589f453a1a34a"
+      },
+      "onRoadWayIds": [
+        11536962,
+        37882745,
+        154916180
+      ],
+      "normalGuidanceGates": [],
+      "proposedLogicalArms": {
+        "north": [
+          "Exit-3",
+          "Entry-5"
+        ],
+        "east": [
+          "Entry-1",
+          "Exit-1"
+        ],
+        "south": [
+          "Entry-6"
+        ],
+        "west": [
+          "Entry-4",
+          "Exit-2"
+        ]
+      },
+      "excludedMovements": []
+    }
+  ],
+  "blocked": []
+}

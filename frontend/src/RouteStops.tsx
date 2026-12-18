@@ -6,9 +6,8 @@ import { t } from './i18n';
 import { useLanguage } from './useLanguage';
 import { emptySearchText, searchPlaces } from './placeSearch';
 import { placeOptionRenderer } from './PlaceOption';
-import { RoutingArea } from './routingArea';
 
-function Stop({ value, onChange, index, area }: any) {
+function Stop({ value, onChange, index }: any) {
   useLanguage();
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<any[]>(value ? [value] : []);
@@ -31,18 +30,18 @@ function Stop({ value, onChange, index, area }: any) {
     getOptionLabel={(p: any) => p.display_name || ''} isOptionEqualToValue={(a, b) => a.lat === b.lat && a.lon === b.lon}
     onChange={(_, p) => onChange(p)} onInputChange={(_, text, reason) => { if (reason === 'input') setQuery(text); }}
     noOptionsText={emptySearchText(query, searchedFor, t('stops.searchHint'))}
-    renderOption={placeOptionRenderer(area)}
+    renderOption={placeOptionRenderer()}
     renderInput={params => <TextField {...params} label={t('stops.label', { n: index + 1 })} />} />;
 }
 
-export default function RouteStops({ stops, onChange, routingArea = null }: { stops: any[]; onChange: (stops: any[]) => void; routingArea?: RoutingArea | null }) {
+export default function RouteStops({ stops, onChange }: { stops: any[]; onChange: (stops: any[]) => void }) {
   useLanguage();
   const move = (i: number, delta: number) => {
     const next = [...stops]; [next[i], next[i + delta]] = [next[i + delta], next[i]]; onChange(next);
   };
   return <div className="route-stops">
     {stops.map((stop, i) => <div key={i}>
-      <Stop value={stop} index={i} area={routingArea} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))} />
+      <Stop value={stop} index={i} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))} />
       <div className="stop-actions">
         <Button size="small" sx={{ px: 0, minWidth: 0 }} onClick={() => onChange(stops.filter((_, j) => j !== i))}>{t('stops.remove')}</Button>
         <span>

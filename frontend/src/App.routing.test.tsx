@@ -454,12 +454,11 @@ test('outside the routing area: BRouter calculates the whole route, search marks
     expect(screen.queryByText('Details anzeigen')).not.toBeInTheDocument();
     expect(screen.queryByText('Zur App wechseln')).not.toBeInTheDocument(); // desktop
 
-    // Worldwide search: a place outside Bayern is offered and marked.
+    // Worldwide search: a place outside Bayern is offered without an extra note.
     const end = screen.getByRole('combobox', { name: 'Ziel' });
     fireEvent.change(end, { target: { value: 'Rue de Bercy' } });
     const paris = await screen.findByRole('option', { name: /Rue de Bercy, 75012 Paris/ }, { timeout: 3000 });
-    expect(paris).toHaveTextContent('außerhalb Bayerns – Route mit BRouter');
-    expect(screen.getByRole('option', { name: /Marienplatz/ })).not.toHaveTextContent('außerhalb Bayerns');
+    expect(paris).not.toHaveTextContent(/BRouter|außerhalb Bayerns/);
 
     open(48.137, 11.575);
     fireEvent.click(screen.getByText('Route von hier'));

@@ -111,15 +111,18 @@ def accept_bypasses(report, site, fixtures):
                 if partner is not None:
                     kind, actual = partner
                     pair = dict(entryLabel=move['entryLabel'], exitLabel=move['exitLabel'])
-                    reason = (f"Standardroute quert die Kreuzung über den gleichwertigen Anschluss "
-                              f"{actual['entryLabel'] if kind == 'entry' else actual['exitLabel']}; ")
+                    label = (f"{actual['entryLabel']} → {actual['exitLabel']}" if kind == 'entry-exit'
+                             else actual[f'{kind}Label'])
+                    reason = (f"Standardroute quert die Kreuzung über "
+                              f"{'die gleichwertigen Anschlüsse' if kind == 'entry-exit' else 'den gleichwertigen Anschluss'} "
+                              f"{label}; ")
                     if move['kind'] == 'right':
                         move.update(verified=True, coveredByEquivalentMovement=actual['id'],
                                     reason=reason + 'dessen Rechtsabbieger-Kontrolle ist bestanden.')
                     else:
                         move.update(coverageStatus=f'covered-equivalent-{kind}', coveredByEquivalentMovement=actual['id'],
                                     reason=reason + 'diese Beziehung ist geprüft und erhält die Kreuzungsansage.')
-                    covered.append(dict(pair, partner=actual[f'{kind}Label']))
+                    covered.append(dict(pair, partner=label))
                     move.pop('failureStage', None)
                 continue
             if move.get('failureStage') != 'polygon-crossing':
@@ -268,6 +271,16 @@ def _equivalent_gate_partner(move, site, fixtures, enabled, verified):
             key = (move['entryLabel'], label) if kind == 'exit' else (label, move['exitLabel'])
             if key in passed:
                 return kind, passed[key]
+    # Both gates swapped (BA19 P2 Kistlerhofstraße): the route from road Entry-2 to road
+    # Exit-5 changes to the cycleway before the junction and crosses exactly through the
+    # cycleway pair Entry-1 → Exit-6. That is the partner movement; covered when it passed.
+    def partners(field, label, hit):
+        group = next((g for g in site.get(field, []) if label in g), [])
+        return [other for other in group if other != label and at(hit, other)]
+    for entry in partners('equivalentEntryGroups', move['entryLabel'], hits[0]):
+        for exit in partners('equivalentExitGroups', move['exitLabel'], hits[1]):
+            if (entry, exit) in passed:
+                return 'entry-exit', passed[(entry, exit)]
     return None
 
 

@@ -1,0 +1,53 @@
+{
+  "standard": false,
+  "passed": 3,
+  "attempted": 6,
+  "rightVerified": 2,
+  "rightAttempted": 3,
+  "excluded": [],
+  "connectors": [
+    11528533,
+    292771014
+  ],
+  "issues": [
+    {
+      "stage": "gate-matching",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-3",
+      "kind": "straight",
+      "text": "Route trifft einen anderen Anschluss",
+      "reason": "ValueError: Wrong entry gate"
+    },
+    {
+      "stage": "gate-matching",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-1",
+      "kind": "right",
+      "text": "Route trifft einen anderen Anschluss",
+      "reason": "ValueError: Wrong entry gate"
+    },
+    {
+      "stage": "gate-matching",
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-2",
+      "kind": "left",
+      "text": "Route trifft einen anderen Anschluss",
+      "reason": "ValueError: Wrong entry gate"
+    },
+    {
+      "stage": "directed-corridor",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-3",
+      "kind": "left",
+      "text": "Innerer Weg ohne legale gerichtete OSM-Unterstützung",
+      "reason": "ValueError: Inner route lacks legal directed OSM support within 1.25m"
+    }
+  ],
+  "variants": {
+    "exit": [],
+    "entry": []
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [],
+  "twoWayGuidance": []
+}

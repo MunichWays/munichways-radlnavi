@@ -1,0 +1,392 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              364333468,
+              295787905,
+              771169124,
+              1698309566,
+              295283276,
+              31518178,
+              2976471249,
+              1851814581,
+              3801430257
+            ],
+            "distance": [
+              17.36249037,
+              12.07884242,
+              4.442268052,
+              37.03005272,
+              7.023614958,
+              25.90006775,
+              7.678867309,
+              4.769318479
+            ]
+          },
+          "duration": 34.4,
+          "summary": "Albert-Bayerle-Platz, Hofmannstraße",
+          "weight": 69.2,
+          "distance": 116.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    270
+                  ],
+                  "location": [
+                    11.530073,
+                    48.099949
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.530073,
+                    48.099949
+                  ],
+                  [
+                    11.52984,
+                    48.099949
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 270,
+                "bearing_before": 0,
+                "location": [
+                  11.530073,
+                  48.099949
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 14.6,
+              "duration": 6.9,
+              "distance": 17.4
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    180,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.52984,
+                    48.099949
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.52984,
+                    48.099949
+                  ],
+                  [
+                    11.529812,
+                    48.100056
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 348,
+                "bearing_before": 268,
+                "location": [
+                  11.52984,
+                  48.099949
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Albert-Bayerle-Platz",
+              "mode": "cycling",
+              "weight": 12.6,
+              "duration": 6.5,
+              "distance": 12.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    60,
+                    165,
+                    285
+                  ],
+                  "location": [
+                    11.529812,
+                    48.100056
+                  ]
+                },
+                {
+                  "out": 3,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.529269,
+                    48.100134
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.529812,
+                    48.100056
+                  ],
+                  [
+                    11.529758,
+                    48.100073
+                  ],
+                  [
+                    11.529269,
+                    48.100134
+                  ],
+                  [
+                    11.529177,
+                    48.100148
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 286,
+                "bearing_before": 348,
+                "location": [
+                  11.529812,
+                  48.100056
+                ],
+                "modifier": "left",
+                "type": "continue"
+              },
+              "name": "Albert-Bayerle-Platz",
+              "mode": "cycling",
+              "weight": 26.3,
+              "duration": 14,
+              "distance": 48.5
+            },
+            {
+              "intersections": [
+                {
+                  "out": 0,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    105,
+                    195
+                  ],
+                  "location": [
+                    11.529177,
+                    48.100148
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.529177,
+                    48.100148
+                  ],
+                  [
+                    11.529255,
+                    48.100375
+                  ],
+                  [
+                    11.52928,
+                    48.100442
+                  ],
+                  [
+                    11.529293,
+                    48.100484
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 12,
+                "bearing_before": 282,
+                "location": [
+                  11.529177,
+                  48.100148
+                ],
+                "modifier": "right",
+                "type": "end of road"
+              },
+              "name": "Hofmannstraße",
+              "mode": "cycling",
+              "weight": 15.7,
+              "duration": 7,
+              "distance": 38.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    192
+                  ],
+                  "location": [
+                    11.529293,
+                    48.100484
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.529293,
+                    48.100484
+                  ],
+                  [
+                    11.529293,
+                    48.100484
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 12,
+                "location": [
+                  11.529293,
+                  48.100484
+                ],
+                "type": "arrive"
+              },
+              "name": "Hofmannstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.530073,
+            48.099949
+          ],
+          [
+            11.52984,
+            48.099949
+          ],
+          [
+            11.529812,
+            48.100056
+          ],
+          [
+            11.529758,
+            48.100073
+          ],
+          [
+            11.529269,
+            48.100134
+          ],
+          [
+            11.529177,
+            48.100148
+          ],
+          [
+            11.529255,
+            48.100375
+          ],
+          [
+            11.52928,
+            48.100442
+          ],
+          [
+            11.529293,
+            48.100484
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 69.2,
+      "duration": 34.4,
+      "distance": 116.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "z8QKgP___392AAAAxAAAAAAAAAAAAAAA2QPWQWHmikEAAAAAAAAAADUAAABYAAAAAAAAAAAAAACrBgAAWe-vAG3y3QJZ768AbfLdAgAA3xDczweM",
+      "location": [
+        11.530073,
+        48.099949
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "e9ZQgKLWUIAlAAAAFAAAAFcAAAAfAAAAUisRQUKemEB0ValBSLn1QBAAAAAJAAAAJgAAAA4AAACrBgAATeyvAIT03QJM7K8AhPTdAgIA_wvczweM",
+      "location": [
+        11.529293,
+        48.100484
+      ],
+      "name": "Hofmannstraße",
+      "distance": 0.0744449028
+    }
+  ]
+}

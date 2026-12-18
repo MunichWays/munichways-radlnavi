@@ -1,0 +1,393 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              8623667370,
+              445795419,
+              8623666961,
+              4255052326,
+              445819424,
+              4255052327,
+              4255052318,
+              787175150,
+              445819417
+            ],
+            "distance": [
+              6.973664901,
+              4.667982564,
+              9.232805848,
+              34.21524157,
+              4.087582616,
+              18.3906983,
+              29.80309978,
+              3.586117651
+            ]
+          },
+          "duration": 31.2,
+          "summary": "Karolingerallee, Grünwalder Straße",
+          "weight": 46.2,
+          "distance": 111,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    84
+                  ],
+                  "location": [
+                    11.562509,
+                    48.095576
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    180,
+                    255
+                  ],
+                  "location": [
+                    11.562664,
+                    48.095589
+                  ]
+                },
+                {
+                  "out": 0,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    270
+                  ],
+                  "location": [
+                    11.562787,
+                    48.095599
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.562509,
+                    48.095576
+                  ],
+                  [
+                    11.562602,
+                    48.095583
+                  ],
+                  [
+                    11.562664,
+                    48.095589
+                  ],
+                  [
+                    11.562787,
+                    48.095599
+                  ],
+                  [
+                    11.563241,
+                    48.095645
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 84,
+                "bearing_before": 0,
+                "location": [
+                  11.562509,
+                  48.095576
+                ],
+                "type": "depart"
+              },
+              "name": "Karolingerallee",
+              "mode": "cycling",
+              "weight": 31.2,
+              "duration": 19.5,
+              "distance": 55.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    210,
+                    255
+                  ],
+                  "location": [
+                    11.563241,
+                    48.095645
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563241,
+                    48.095645
+                  ],
+                  [
+                    11.563214,
+                    48.095613
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 208,
+                "bearing_before": 80,
+                "location": [
+                  11.563241,
+                  48.095645
+                ],
+                "modifier": "sharp right",
+                "type": "turn"
+              },
+              "name": "Grünwalder Straße",
+              "mode": "cycling",
+              "weight": 2,
+              "duration": 1.3,
+              "distance": 4.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    30,
+                    180,
+                    240
+                  ],
+                  "location": [
+                    11.563214,
+                    48.095613
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    195,
+                    285
+                  ],
+                  "location": [
+                    11.563182,
+                    48.095449
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563214,
+                    48.095613
+                  ],
+                  [
+                    11.563182,
+                    48.095449
+                  ],
+                  [
+                    11.563122,
+                    48.095184
+                  ],
+                  [
+                    11.563116,
+                    48.095152
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 187,
+                "bearing_before": 208,
+                "location": [
+                  11.563214,
+                  48.095613
+                ],
+                "modifier": "slight left",
+                "type": "continue"
+              },
+              "name": "Grünwalder Straße",
+              "mode": "cycling",
+              "weight": 13,
+              "duration": 10.4,
+              "distance": 51.8
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    7
+                  ],
+                  "location": [
+                    11.563116,
+                    48.095152
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.563116,
+                    48.095152
+                  ],
+                  [
+                    11.563116,
+                    48.095152
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 187,
+                "location": [
+                  11.563116,
+                  48.095152
+                ],
+                "type": "arrive"
+              },
+              "name": "Grünwalder Straße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.562509,
+            48.095576
+          ],
+          [
+            11.562602,
+            48.095583
+          ],
+          [
+            11.562664,
+            48.095589
+          ],
+          [
+            11.562787,
+            48.095599
+          ],
+          [
+            11.563241,
+            48.095645
+          ],
+          [
+            11.563214,
+            48.095613
+          ],
+          [
+            11.563182,
+            48.095449
+          ],
+          [
+            11.563122,
+            48.095184
+          ],
+          [
+            11.563116,
+            48.095152
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 46.2,
+      "duration": 31.2,
+      "distance": 111
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "-78pgP___38QAAAAIgAAAAAAAAAMAAAAKKvXQEMo30AAAAAAHWCVQA0AAAAbAAAAAAAAAAkAAACrBgAADW6wAFjh3QINbrAAWeHdAgAAPwXczweM",
+      "location": [
+        11.562509,
+        48.095576
+      ],
+      "name": "Karolingerallee",
+      "distance": 0.111191781
+    },
+    {
+      "hint": "zb8pgP___38JAAAA0AAAAEsAAAAAAAAA9IJlQDfpnkLAbO5BAAAAAAcAAACmAAAAPAAAAAAAAACrBgAAbHCwALDf3QJrcLAAsN_dAgIAvwvczweM",
+      "location": [
+        11.563116,
+        48.095152
+      ],
+      "name": "Grünwalder Straße",
+      "distance": 0.07451712613
+    }
+  ]
+}

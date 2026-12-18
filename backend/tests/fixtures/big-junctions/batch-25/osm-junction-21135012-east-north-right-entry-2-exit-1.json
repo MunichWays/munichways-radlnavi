@@ -1,0 +1,366 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              1573109610,
+              3819170723,
+              1573126239,
+              524581366,
+              5657137254,
+              14472531380,
+              5657089060,
+              410309396,
+              3707386263
+            ],
+            "distance": [
+              5.264436169,
+              12.14249489,
+              14.65741626,
+              25.62877136,
+              26.16938064,
+              5.081083641,
+              26.3388212,
+              1.747404228
+            ]
+          },
+          "duration": 26.9,
+          "summary": "Pilgersheimer Straße, Candidstraße",
+          "weight": 59.2,
+          "distance": 117,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    249
+                  ],
+                  "location": [
+                    11.570698,
+                    48.111842
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    90,
+                    255
+                  ],
+                  "location": [
+                    11.570632,
+                    48.111825
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.570477,
+                    48.111791
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.570698,
+                    48.111842
+                  ],
+                  [
+                    11.570632,
+                    48.111825
+                  ],
+                  [
+                    11.570477,
+                    48.111791
+                  ],
+                  [
+                    11.570286,
+                    48.111759
+                  ],
+                  [
+                    11.569966,
+                    48.111674
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 249,
+                "bearing_before": 0,
+                "location": [
+                  11.570698,
+                  48.111842
+                ],
+                "type": "depart"
+              },
+              "name": "Pilgersheimer Straße",
+              "mode": "cycling",
+              "weight": 32.9,
+              "duration": 15.1,
+              "distance": 57.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    150,
+                    255,
+                    330
+                  ],
+                  "location": [
+                    11.569966,
+                    48.111674
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    150,
+                    240,
+                    330
+                  ],
+                  "location": [
+                    11.569796,
+                    48.11188
+                  ]
+                },
+                {
+                  "out": 3,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    150,
+                    240,
+                    330
+                  ],
+                  "location": [
+                    11.569763,
+                    48.11192
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.569966,
+                    48.111674
+                  ],
+                  [
+                    11.569796,
+                    48.11188
+                  ],
+                  [
+                    11.569763,
+                    48.11192
+                  ],
+                  [
+                    11.569591,
+                    48.112127
+                  ],
+                  [
+                    11.569584,
+                    48.112142
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 330,
+                "bearing_before": 247,
+                "location": [
+                  11.569966,
+                  48.111674
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Candidstraße",
+              "mode": "cycling",
+              "weight": 26.3,
+              "duration": 11.8,
+              "distance": 59.3
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    163
+                  ],
+                  "location": [
+                    11.569584,
+                    48.112142
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.569584,
+                    48.112142
+                  ],
+                  [
+                    11.569584,
+                    48.112142
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 343,
+                "location": [
+                  11.569584,
+                  48.112142
+                ],
+                "type": "arrive"
+              },
+              "name": "Candidstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.570698,
+            48.111842
+          ],
+          [
+            11.570632,
+            48.111825
+          ],
+          [
+            11.570477,
+            48.111791
+          ],
+          [
+            11.570286,
+            48.111759
+          ],
+          [
+            11.569966,
+            48.111674
+          ],
+          [
+            11.569796,
+            48.11188
+          ],
+          [
+            11.569763,
+            48.11192
+          ],
+          [
+            11.569591,
+            48.112127
+          ],
+          [
+            11.569584,
+            48.112142
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 59.2,
+      "duration": 26.9,
+      "distance": 117
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "gbEpgP___38nAAAAPwAAACIAAAAAAAAAAmcOQUN2qEClsfFAAAAAABEAAAAcAAAADwAAAAAAAACrBgAACo6wAOIg3gIKjrAA4iDeAgIAnw_czweM",
+      "location": [
+        11.570698,
+        48.111842
+      ],
+      "name": "Pilgersheimer Straße",
+      "distance": 0
+    },
+    {
+      "hint": "dQMBgP___38HAAAAEAAAAHUAAACSAgAA8arfP25K7T_otdJBDN0TQwMAAAAHAAAANQAAACkBAACrBgAAsImwAA4i3gKwibAADiLeAgIAfxXczweM",
+      "location": [
+        11.569584,
+        48.112142
+      ],
+      "name": "Candidstraße",
+      "distance": 0
+    }
+  ]
+}

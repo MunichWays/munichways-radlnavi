@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
+import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, IconButton, Link, Typography } from '@mui/material';
 import { useLanguage } from './useLanguage';
 import { FORMULA_LINK, formulaPage } from './ratingReason';
 import { appLink, mobilePlatform } from './appLink';
 import { t } from './i18n';
+import { ABOUT_HIDE_DAYS, aboutHidden, setAboutHidden } from './aboutPreference';
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <Link href={href} target="_blank" rel="noopener noreferrer">{children}</Link>;
@@ -19,6 +20,9 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
     top: window.visualViewport?.offsetTop || 0,
   });
   const [viewport, setViewport] = useState(readViewport);
+  const [hidden, setHidden] = useState(aboutHidden);
+  useEffect(() => { if (open) setHidden(aboutHidden()); }, [open]);
+  const toggleHidden = (value: boolean) => { setHidden(value); setAboutHidden(value); };
   useEffect(() => {
     const fit = () => setViewport(readViewport());
     fit();
@@ -126,8 +130,11 @@ export default function AboutDialog({ open, onClose }: { open: boolean; onClose:
       </Typography>
       </>}
     </DialogContent>
-    <DialogActions sx={{ px: 3, py: 2 }}>
-      <Button variant="contained" onClick={onClose}>{en ? 'Explore the map' : 'Karte entdecken'}</Button>
+    <DialogActions sx={{ px: 3, py: 2, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+      <FormControlLabel sx={{ m: 0 }}
+        control={<Checkbox size="small" checked={hidden} onChange={e => toggleHidden(e.target.checked)} />}
+        label={<Typography variant="body2">{en ? `Don’t show at start (${ABOUT_HIDE_DAYS} days)` : `Beim Start nicht mehr anzeigen (${ABOUT_HIDE_DAYS} Tage)`}</Typography>} />
+      <Button variant="contained" onClick={onClose} sx={{ ml: 'auto' }}>{en ? 'Explore the map' : 'Karte entdecken'}</Button>
     </DialogActions>
   </Dialog>;
 }

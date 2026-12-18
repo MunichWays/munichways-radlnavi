@@ -111,8 +111,8 @@ const de = {
 
   'place.searchHint': 'Für Vorschläge Adresse eingeben ...',
   'place.searching': 'Suche …',
+  'sources.open': 'Quellenangaben',
   'place.noResults': 'Keine Treffer',
-  'place.outsideArea': 'außerhalb Bayerns – Route mit BRouter',
   'place.start': 'Startposition',
   'place.destination': 'Ziel',
   'place.useCurrent': 'Aktuelle Position ermitteln und als Start setzen',
@@ -460,8 +460,8 @@ const en: Record<MessageKey, string> = {
 
   'place.searchHint': 'Enter an address for suggestions ...',
   'place.searching': 'Searching …',
+  'sources.open': 'Sources',
   'place.noResults': 'No results',
-  'place.outsideArea': 'outside Bavaria – route with BRouter',
   'place.start': 'Start',
   'place.destination': 'Destination',
   'place.useCurrent': 'Use my current location as start',

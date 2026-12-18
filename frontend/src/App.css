@@ -148,10 +148,6 @@
   margin-bottom: 4px;
 }
 
-.place-outside {
-  color: #5f6368;
-}
-
 .loading {
   margin: 10px;
   text-align: center;
@@ -223,4 +219,11 @@
 .App.radlnavi-basemap--reduced .radlnavi-basemap {
   filter: grayscale(1) contrast(0.65) brightness(0.75);
   opacity: 1;
+}
+
+/* The © in the attribution line opens all sources: a little larger to tap. */
+.leaflet-control-attribution .radlnavi-sources {
+  display: inline-block;
+  padding: 0 4px;
+  font-weight: 700;
 }

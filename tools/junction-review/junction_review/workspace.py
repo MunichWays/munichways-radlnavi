@@ -1,6 +1,7 @@
 """Project addressing and bounded background preparation, without a global active project."""
 from copy import deepcopy
 from pathlib import Path
+import re
 from threading import Lock, Thread
 import uuid
 
@@ -10,6 +11,12 @@ from .store import Conflict, ProjectStore, atomic_write
 from .osm_client import cancel_when
 from .duplicates import duplicate_of
 from . import technical
+
+
+def _project_order(project):
+    """Munich districts by number (BA01 … BA25, also "BA 4"), then all other projects by name."""
+    match = re.match(r'\s*BA\s*0*(\d+)\b', project['name'], re.IGNORECASE)
+    return (0, int(match.group(1)), project['name'].casefold()) if match else (1, 0, project['name'].casefold())
 
 
 class Workspace:
@@ -46,7 +53,8 @@ class Workspace:
                                    count=len(data['sites']), active=store.directory == current.directory))
             except (ValueError, KeyError, OSError):
                 continue
-        return result
+        # Folder names are hashes: list the districts BA01–BA25 in order, other projects after them.
+        return sorted(result, key=_project_order)
 
     def site_index(self):
         """Light search index of every site in every project; re-read only after a project change."""

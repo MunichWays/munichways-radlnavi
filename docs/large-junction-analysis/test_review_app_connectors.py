@@ -105,6 +105,34 @@ class VariantTests(unittest.TestCase):
         # A gate outside the variant pair stays an open issue.
         self.assertEqual(moves[2]['failureStage'], 'gate-matching')
 
+    def test_route_through_both_equivalent_gates_is_covered_by_the_passed_cycleway_pair(self):
+        # BA19 P2 Kistlerhofstraße: the Standard route from road Entry-2 to road Exit-5 changes
+        # to the cycleway before the junction and crosses exactly through Entry-1 -> Exit-6.
+        ring = [[X - .0003, Y - .0002], [X + .0003, Y - .0002], [X + .0003, Y + .0002], [X - .0003, Y + .0002], [X - .0003, Y - .0002]]
+        site = dict(polygon=ring, equivalentEntryGroups=[['Entry-1', 'Entry-2']], equivalentExitGroups=[['Exit-5', 'Exit-6']],
+                    gates=[dict(label='Entry-1', location=[X + .0003, Y + .00005]), dict(label='Entry-2', location=[X + .0003, Y]),
+                           dict(label='Exit-5', location=[X - .0003, Y]), dict(label='Exit-6', location=[X - .0003, Y + .00005])])
+        failed = dict(entryLabel='Entry-2', exitLabel='Exit-5', kind='straight', fixture='cycleway.json',
+                      failureStage='gate-matching', reason='ValueError: Wrong entry gate')
+        line = [[X + .0006, Y], [X + .0004, Y + .00005], [X - .0004, Y + .00005], [X - .0006, Y]]
+
+        def run(*moves):
+            report = dict(junctions=[dict(id='site', movements=list(moves))])
+            with tempfile.TemporaryDirectory() as folder:
+                Path(folder, 'cycleway.json').write_text(json.dumps(dict(routes=[dict(geometry=dict(coordinates=line))])))
+                return app.accept_bypasses(report, site, Path(folder))
+
+        passed = dict(id='pair', entryLabel='Entry-1', exitLabel='Exit-6', kind='straight', enabled=True, verified=True)
+        move = dict(failed)
+        self.assertEqual(run(passed, move), ([], [dict(entryLabel='Entry-2', exitLabel='Exit-5', partner='Entry-1 → Exit-6')]))
+        self.assertEqual((move['coverageStatus'], move['coveredByEquivalentMovement']), ('covered-equivalent-entry-exit', 'pair'))
+        self.assertFalse(move.get('enabled'))
+        self.assertNotIn('failureStage', move)
+        # Without a passed Entry-1 -> Exit-6 the route stays an open issue.
+        alone = dict(failed)
+        self.assertEqual(run(dict(passed, enabled=False, verified=False), alone), ([], []))
+        self.assertEqual(alone['failureStage'], 'gate-matching')
+
 
 class BentFourArmTests(unittest.TestCase):
     ARMS = {'Arm-1': ['Exit-1', 'Entry-4'], 'Arm-2': ['Exit-2', 'Entry-1'], 'Arm-3': ['Exit-3', 'Entry-2'],

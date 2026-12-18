@@ -23,6 +23,9 @@ supersedes from the catalog. Their review sites are set to "ausgeschlossen" with
 the replacing K number; they stay documented as live until the deployment, when
 mark_deployed_live.py records them as replaced.
 
+--skip <site id> holds back a finished site (BA19 P7/P8: the same crossing reviewed
+twice, open decision which one stays).
+
 --accept-special <site id> activates a special case (standard=False) that Thomas
 released with its individual failures: every issue must concern a movement that
 stays disabled (normal guidance there); the enabled movements must all be
@@ -70,10 +73,12 @@ def _special_ok(record, issues):
                                 and not moves[(i['entryLabel'], i['exitLabel'])].get('enabled') for i in issues)
 
 
-def collect(store, snapshot, runtime_ids, replace=(), special=()):
+def collect(store, snapshot, runtime_ids, replace=(), special=(), skip=()):
     """(site, folder, record, candidate) for every activatable app-checked site."""
     found = []
     for site in snapshot['sites']:
+        if site['id'] in skip:
+            continue
         check = (site.get('evidence') or {}).get('appCheck') if site.get('evidenceCurrent') else None
         if site['id'] in replace and not (check and check.get('standard')):
             raise ValueError('Replacement needs a current standard app check: ' + site['id'])
@@ -199,7 +204,7 @@ def _record_superseded(supersede, numbers, version, authorization):
     return recorded
 
 
-def activate(project_ids, batch, prefix, version, catalog_version, authorization, replace=(), special=()):
+def activate(project_ids, batch, prefix, version, catalog_version, authorization, replace=(), special=(), skip=()):
     current = read(CATALOG)
     runtime_ids = {j['id'] for j in current['junctions']}
     replace = set(replace)
@@ -207,7 +212,7 @@ def activate(project_ids, batch, prefix, version, catalog_version, authorization
         raise ValueError('Not in the runtime catalog: ' + ', '.join(sorted(replace - runtime_ids)))
     stores = {pid: ProjectStore(PROJECTS / pid) for pid in project_ids}
     snapshots = {pid: store.snapshot() for pid, store in stores.items()}
-    found = [(pid, *item) for pid in project_ids for item in collect(stores[pid], snapshots[pid], runtime_ids, replace, set(special))]
+    found = [(pid, *item) for pid in project_ids for item in collect(stores[pid], snapshots[pid], runtime_ids, replace, set(special), set(skip))]
     if not found:
         raise ValueError('Nothing to activate')
     if replace - {site['id'] for _, site, *_ in found}:
@@ -282,7 +287,7 @@ def activate(project_ids, batch, prefix, version, catalog_version, authorization
     enabled = [m for j in result['junctions'] if j['enabled'] for m in j['movements'] if m.get('enabled')]
     atomic_write(ROOT / (prefix + '-activation.json'), dict(backendVersion=version, catalogVersion=catalog_version,
         status='branch-ready', authorization=authorization, batch=batch, activated=activated, assignedNumbers=assigned,
-        replaced=sorted(replace), superseded=superseded, acceptedSpecialCases=sorted(set(special)),
+        replaced=sorted(replace), superseded=superseded, acceptedSpecialCases=sorted(set(special)), skipped=sorted(set(skip)),
         replay=dict(positive=positive, others=others),
         activeJunctions=sum(j['enabled'] for j in result['junctions']), activeMovements=len(enabled)))
     print('Activated', len(candidates), 'cases;', sum(j['enabled'] for j in result['junctions']), 'junctions;',
@@ -299,5 +304,6 @@ if __name__ == '__main__':
     parser.add_argument('--authorization', required=True)
     parser.add_argument('--replace', action='append', default=[], help='site id already live, re-approved and re-checked')
     parser.add_argument('--accept-special', action='append', default=[], help='site id released by Thomas with its failed movements disabled')
+    parser.add_argument('--skip', action='append', default=[], help='finished site held back, e.g. an open duplicate decision')
     args = parser.parse_args()
-    activate(args.project, args.batch, args.prefix, args.version, args.catalog_version, args.authorization, args.replace, args.accept_special)
+    activate(args.project, args.batch, args.prefix, args.version, args.catalog_version, args.authorization, args.replace, args.accept_special, args.skip)

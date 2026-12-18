@@ -1,0 +1,249 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              2772746342,
+              3690889348,
+              340189183,
+              3487532491,
+              2506915108,
+              132140,
+              705526038,
+              3487532475,
+              1061821080
+            ],
+            "distance": [
+              5.1140189,
+              14.04205866,
+              37.97117106,
+              10.8032827,
+              8.033631799,
+              8.782573238,
+              10.48442537,
+              57.30360507
+            ]
+          },
+          "duration": 67.5,
+          "summary": "Limesstraße, Brunhamstraße",
+          "weight": 217.1,
+          "distance": 153.1,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    163
+                  ],
+                  "location": [
+                    11.423503,
+                    48.143508
+                  ]
+                },
+                {
+                  "out": 1,
+                  "classes": [
+                    "road"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    true,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    75,
+                    165,
+                    255,
+                    345
+                  ],
+                  "location": [
+                    11.4238,
+                    48.142849
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.423505,
+                    48.143503
+                  ],
+                  [
+                    11.423525,
+                    48.143459
+                  ],
+                  [
+                    11.423579,
+                    48.143338
+                  ],
+                  [
+                    11.423726,
+                    48.143011
+                  ],
+                  [
+                    11.423768,
+                    48.142918
+                  ],
+                  [
+                    11.4238,
+                    48.142849
+                  ],
+                  [
+                    11.423837,
+                    48.142774
+                  ],
+                  [
+                    11.423879,
+                    48.142684
+                  ],
+                  [
+                    11.424122,
+                    48.142195
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 163,
+                "bearing_before": 0,
+                "location": [
+                  11.423503,
+                  48.143508
+                ],
+                "type": "depart"
+              },
+              "name": "Limesstraße",
+              "mode": "cycling",
+              "weight": 217.1,
+              "duration": 67.5,
+              "distance": 153.1
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    342
+                  ],
+                  "location": [
+                    11.424122,
+                    48.142195
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.424122,
+                    48.142195
+                  ],
+                  [
+                    11.424122,
+                    48.142195
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 162,
+                "location": [
+                  11.424122,
+                  48.142195
+                ],
+                "type": "arrive"
+              },
+              "name": "Brunhamstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.423505,
+            48.143503
+          ],
+          [
+            11.423525,
+            48.143459
+          ],
+          [
+            11.423579,
+            48.143338
+          ],
+          [
+            11.423726,
+            48.143011
+          ],
+          [
+            11.423768,
+            48.142918
+          ],
+          [
+            11.4238,
+            48.142849
+          ],
+          [
+            11.423837,
+            48.142774
+          ],
+          [
+            11.423879,
+            48.142684
+          ],
+          [
+            11.424122,
+            48.142195
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 217.1,
+      "duration": 67.5,
+      "distance": 153.1
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "OU8LgCotVYAFAAAAgwAAAAAAAAA1AAAAl1cTPz7lkEEAAAAA0eDpQAEAAAAhAAAAAAAAAA0AAACrBgAAD0-uAJSc3gIPT64AlJzeAgAAfxXczweM",
+      "location": [
+        11.423503,
+        48.143508
+      ],
+      "name": "Limesstraße",
+      "distance": 0
+    },
+    {
+      "hint": "Ik8LgPk2AoCcAQAAGQAAAKEBAAAAAAAA5DZlQrfiWEA1wCdBAAAAAGYAAAAHAAAAvgAAAAAAAACrBgAAelGuAHOX3gJ5Ua4Ac5feAgIAHwrczweM",
+      "location": [
+        11.424122,
+        48.142195
+      ],
+      "name": "Brunhamstraße",
+      "distance": 0.07444490293
+    }
+  ]
+}

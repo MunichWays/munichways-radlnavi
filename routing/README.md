@@ -201,8 +201,9 @@ The bicycle profile observes recurring seasonal prohibitions such as
 `bicycle:conditional=no @ (Jul 01 - Oct 22)`. This example applies to the
 Theresienwiese, which is closed to bicycle traffic in connection with the
 Oktoberfest. The condition is evaluated when `osrm-extract` builds the static
-routing graph. The regular monthly RadlNavi build refreshes the evaluated
-restriction after a seasonal boundary.
+routing graph. After a seasonal boundary the weekly RadlNavi build refreshes
+the evaluated restriction in Standard, the monthly build in Direct and
+Discovery.
 
 Only `no @ (Mon DD - Mon DD)` month/day ranges are currently supported.
 Unsupported conditions (for example weekdays, times, explicit years, or

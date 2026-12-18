@@ -9,9 +9,10 @@ on:
         options: [produktion, bayern-test, formel-test]
         default: produktion
   schedule:
-    # After the Sunday/Monday V20 publication; daily checks also catch late runs.
-    # 09:23 CET / 10:23 CEST. Unchanged snapshots do not trigger a build.
-    - cron: "23 8 * * *"
+    # After the weekly V20 publication (masterliste, Sunday 20:00 Berlin,
+    # often hours late). Monday and Tuesday 10:23 UTC; the Tuesday check
+    # catches late publications. Unchanged snapshots do not trigger a build.
+    - cron: "23 10 * * 1,2"
 
 permissions:
   contents: read

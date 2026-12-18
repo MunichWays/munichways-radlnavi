@@ -6,12 +6,15 @@ name: Karten- und Routing-Build
 # and formel-test (#57 comparison services munichways-radlnavi-formel-*,
 # Oberbayern, routing by the Universalformel instead of class:bicycle).
 # Weekly: production map, geo database, Standard routing and rating map (#57).
+# Monthly: production Direct/Discovery (on the live Standard map).
 # Manual: any target/profile combination. The production API is not deployed
 # here; the next backend release picks up the new geo database.
 on:
   schedule:
     # Sunday 03:15 UTC (04:15 CET / 05:15 CEST)
     - cron: "15 3 * * 0"
+    # 1st of the month 01:15 UTC
+    - cron: "15 1 1 * *"
   workflow_dispatch:
     inputs:
       target:
@@ -54,6 +57,7 @@ jobs:
       - id: plan
         env:
           EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
           TARGET: ${{ inputs.target }}
           PROFILE: ${{ inputs.profile }}
           MAP: ${{ inputs.refresh_map }}
@@ -68,7 +72,9 @@ jobs:
             printf '{"target":"%s","map":%s,"geo":%s,"standard":%s,"api":%s,"direct":%s,"discovery":%s,"tiles":%s}' \
               "$1" "$2" "$3" "$4" "$api" "$5" "$6" "$7"
           }
-          if [ "$EVENT" = schedule ]; then
+          if [ "$EVENT" = schedule ] && [ "$SCHEDULE" = "15 1 1 * *" ]; then
+            matrix="[$(entry produktion false false false true true false)]"
+          elif [ "$EVENT" = schedule ]; then
             matrix="[$(entry produktion true true true false false true)]"
           else
             standard=false; direct=false; discovery=false

@@ -23,10 +23,12 @@ Releases are not tagged in Git. No workflow or build reads tags:
 
 - The builds take the module's `VERSION` file and the commit
   (`COMMIT_SHA`) and tag the Docker image with the commit.
-- The only automatic run is the weekly routing build
-  (`weekly-routing-build.yaml`, Sunday). It builds `main` on its schedule,
-  not by tags or versions. Frontend, backend and Direct/Discovery are
-  deployed manually.
+- Automatic runs decide by schedule and data, not by tags or versions.
+  The frontend deploy (`manual-frontend-deploy.yaml`) checks on Monday and
+  Tuesday after the weekly V20 publication and builds only when the
+  published V20 snapshot differs from the deployed one. The weekly and
+  monthly routing build (`weekly-routing-build.yaml`) runs on its schedule.
+  Both build `main`.
 
 Older tags (`frontend-v1`, `backend-v1`, `V13`, `V34`, `v2` to `v156`) remain
 only as history.

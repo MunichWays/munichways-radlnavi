@@ -8,6 +8,11 @@ on:
         type: choice
         options: [produktion, bayern-test, formel-test]
         default: produktion
+  schedule:
+    # After the weekly V20 publication (masterliste, Sunday 20:00 Berlin,
+    # often hours late). Monday and Tuesday 10:23 UTC; the Tuesday check
+    # catches late publications. Unchanged snapshots do not trigger a build.
+    - cron: "23 10 * * 1,2"
 
 permissions:
   contents: read
@@ -18,7 +23,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-data-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.v20.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Compare published V20 with deployed snapshot
+        id: v20
+        if: github.event_name == 'schedule'
+        run: node frontend/check_street_details_update.mjs
+
   build-and-deploy:
+    needs: check-data-update
+    if: github.event_name != 'schedule' || needs.check-data-update.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:

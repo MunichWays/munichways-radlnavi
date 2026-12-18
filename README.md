@@ -262,14 +262,10 @@ Bayern gets the Bayern test settings (see below). The workflow
   rating map.
   The production API is not deployed; the next backend release picks up the
   new geo database.
+- **monthly** (1st): production Direct and Discovery (if enabled).
 - **manual**: switches for target (`produktion`/`bayern-test`/`beide`),
   profiles (`standard`/`direkt`/`entdecken`/`alle`/`keine`), *Karte neu laden*
   *geo.db neu bauen* and *Bewertungskarte* (rating map, default off).
-  Production Direct and Discovery are built only manually (profile
-  `direkt`, `entdecken` or `alle`).
-
-The frontend deploy has no schedule: deploy it manually after a new V20
-publication or junction release.
 
 The backend and frontend deploys build production with its map region as
 well; the frontend deploy can also build the Bayern test frontend. The

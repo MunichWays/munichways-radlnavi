@@ -17,9 +17,33 @@ Before deploying a changed module, update its `VERSION` file:
 - `MINOR` for compatible new behavior
 - `MAJOR` for incompatible changes or a substantial migration
 
-After merging the release commit, create a matching Git tag when the module is
-released, for example `frontend-v1.0.1`, `backend-v1.1.0`, or
-`routing-v2.0.0`.
+## No Git tags
+
+Releases are not tagged in Git. No workflow or build reads tags:
+
+- The builds take the module's `VERSION` file and the commit
+  (`COMMIT_SHA`) and tag the Docker image with the commit.
+- Automatic runs decide by schedule and data, not by tags or versions.
+  The daily frontend deploy (`manual-frontend-deploy.yaml`) builds only when
+  the published V20 snapshot differs from the deployed one. The weekly and
+  monthly routing build (`weekly-routing-build.yaml`) runs on its schedule.
+  Both build `main`.
+
+Older tags (`frontend-v1`, `backend-v1`, `V13`, `V34`, `v2` to `v156`) remain
+only as history.
+
+## Release from the branch
+
+A release is deployed from its feature branch first, with the manual workflow
+and `--ref <branch>`, for example:
+
+```powershell
+gh workflow run manual-frontend-deploy.yaml -R MunichWays/munichways-radlnavi --ref <branch>
+```
+
+After the live test the branch is merged to `main`. Merge soon: the next
+automatic run builds `main` and would otherwise replace the deployed branch
+version.
 
 ## Releases
 

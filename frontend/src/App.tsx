@@ -31,6 +31,8 @@ import StreetDetailsControl from './StreetDetailsDialog';
 import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
 import AboutDialog from './AboutDialog';
+import SourcesDialog from './SourcesDialog';
+import { aboutHidden } from './aboutPreference';
 import DistrictLayer from './DistrictLayer';
 import RegionLayer from './RegionLayer';
 import MapBackgroundControl, { ALL_BOUNDARY_LAYERS, ALL_RATING_LAYERS, BoundaryLayer, RatingLayer } from './MapBackgroundControl';
@@ -398,11 +400,30 @@ function App() {
   // Start where the map was left last time (stored in the browser).
   const [initialView] = useState(readMapView);
   useEffect(() => map ? rememberMapView(map) : undefined, [map]);
+  // A © at the left of the attribution line opens all sources (SourcesDialog).
+  const [showSources, setShowSources] = useState(false);
+  useEffect(() => {
+    const control = map?.attributionControl;
+    if (!control) return;
+    const leaflet = typeof control.options.prefix === 'string' ? control.options.prefix : '';
+    const label = t('sources.open');
+    control.setPrefix(`<a href="#" class="radlnavi-sources" role="button" title="${label}" aria-label="${label}">©</a>`
+      + (leaflet ? ` | ${leaflet}` : ''));
+    const container = control.getContainer();
+    const open = (event: MouseEvent) => {
+      if (!(event.target as Element).closest?.('.radlnavi-sources')) return;
+      event.preventDefault();
+      setShowSources(true);
+    };
+    container?.addEventListener('click', open);
+    return () => { container?.removeEventListener('click', open); control.setPrefix(leaflet || false); };
+  }, [map, lang]);
   const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
   // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
-  const [showAbout, setShowAbout] = useState(true);
+  // The start window opens unless the visitor ticked "nicht mehr anzeigen" recently.
+  const [showAbout, setShowAbout] = useState(() => !aboutHidden());
   // Both boundaries are shown from the start; switched in the map view menu.
   const [boundaryLayers, setBoundaryLayers] = useState<ReadonlySet<BoundaryLayer>>(ALL_BOUNDARY_LAYERS);
   const [routingArea, setRoutingArea] = useState<RoutingArea | null>(null);
@@ -1343,7 +1364,7 @@ function App() {
                     }
                   }}
                   options={startSuggestions}
-                  renderOption={placeOptionRenderer(routingArea)}
+                  renderOption={placeOptionRenderer()}
                   getOptionLabel={(option: NominatimItem | null) =>
                       !option ? "" : option.display_name
                   }
@@ -1364,7 +1385,7 @@ function App() {
                             onClick={() => navigator.geolocation.getCurrentPosition(setCurrentPositionAsStart)}><LocationSearching/></IconButton>
               </Tooltip>
             </div>
-            <RouteStops stops={stops} onChange={setStops} routingArea={routingArea} />
+            <RouteStops stops={stops} onChange={setStops} />
             <div className="planner-place">
               <Autocomplete
                   id="end"
@@ -1387,7 +1408,7 @@ function App() {
                     }
                   }}
                   options={endSuggestions}
-                  renderOption={placeOptionRenderer(routingArea)}
+                  renderOption={placeOptionRenderer()}
                   getOptionLabel={(option: NominatimItem | null) =>
                       !option ? "" : option.display_name
                   }
@@ -1671,6 +1692,7 @@ function App() {
           map?.setView([step.maneuver.location[1], step.maneuver.location[0]], 19);
         }} />
       <AboutDialog open={showAbout} onClose={() => setShowAbout(false)} />
+      <SourcesDialog open={showSources} onClose={() => setShowSources(false)} />
 
       <Dialog open={showLegend} onClose={() => setShowLegend(false)}>
         <DialogTitle>{t('legend.title')}</DialogTitle>

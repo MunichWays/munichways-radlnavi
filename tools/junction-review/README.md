@@ -35,8 +35,23 @@ veröffentlicht. Lokale Bearbeitungen werden ausdrücklich als neuer Stand expor
 
 ```powershell
 $env:PYTHONPATH='tools/junction-review'
-python -m junction_review publish-map --name München --project .local/junction-review/munich --project .local/junction-review/area-603b6d7ec04db77e --project .local/junction-review/area-369e14ac688ef47e --project .local/junction-review/area-8c7276beba7eaf73 --project .local/junction-review/area-8192789c4e8926dd --project .local/junction-review/area-90800087a64697a8 --project .local/junction-review/area-756c41d1c3d06fce --project .local/junction-review/area-f5bdef90f8af4365 --output docs/large-junction-analysis/public-junction-review.json
+$projects = Get-ChildItem .local/junction-review -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'project.json') } | ForEach-Object { '--project'; $_.FullName }
+python -m junction_review publish-map --name München @projects --output docs/large-junction-analysis/public-junction-review.json
 ```
+
+### Kreuzungen den Stadtbezirken zuordnen
+
+Seit 18.12.2026 liegt jede Kreuzung im Projekt ihres Stadtbezirks (BA01–BA25, Mittelpunkt im
+Bezirk). Die ersten 100 Kreuzungen des früheren Gesamtprojekts „München Initial Teil 1“ wurden mit
+
+```powershell
+python -m junction_review regroup-districts --project .local/junction-review/munich --reason "…" --rename "München Initial Teil 1 (aufgelöst, Kreuzungen in BA01–BA25)"
+```
+
+verschoben: Basisdaten, Bearbeitungen, Entscheidungen, technische Evidenz und Prüfordner gehen ins
+Bezirksprojekt, das alte Projekt behält seinen eingefrorenen Import und vermerkt das Ziel. Jede
+verschobene Kreuzung muss im Ziel exakt gleich aussehen, sonst wird nichts übernommen. Das leere
+Projekt bleibt als Startprojekt der App erhalten.
 
 `--project` mehrfach angeben, um das Gesamtprojekt und die Bezirksprojekte gemeinsam zu
 veröffentlichen. Veröffentlicht werden nur Kreuzungen mit K-Nummer; lokale P-Nummern

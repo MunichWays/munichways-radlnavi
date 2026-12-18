@@ -57,6 +57,11 @@ def main():
         help='Mehrfach angeben, um mehrere Projekte gemeinsam zu veröffentlichen')
     publish.add_argument('--output', type=Path, required=True)
     publish.add_argument('--name', help='Angezeigter Titel der öffentlichen Karte')
+    regroup = commands.add_parser('regroup-districts',
+        help='Alle Kreuzungen eines Projekts in die Bezirksprojekte (BA01–BA25) verschieben')
+    regroup.add_argument('--project', type=Path, required=True, help='Aufzulösendes Projekt, z. B. .local/junction-review/munich')
+    regroup.add_argument('--reason', required=True)
+    regroup.add_argument('--rename', help='Neuer Name des danach leeren Projekts')
     osm = commands.add_parser('osm-import', help='OSM-Auszug (Geofabrik) herunterladen und lokal für die Vorbereitung einlesen')
     osm.add_argument('--file', type=Path, help='Vorhandene .osm.pbf-Datei statt Download verwenden')
     osm.add_argument('--url', default=None, help='Download-Adresse (Standard: Geofabrik Oberbayern)')
@@ -78,6 +83,15 @@ def main():
             public = public_snapshot(*(ProjectStore(path).snapshot() for path in args.project), name=args.name)
             atomic_write(args.output, public)
             print(f'{len(public["sites"])} Kreuzungen fuer die oeffentliche Nur-Lese-Karte exportiert.')
+        elif args.command == 'regroup-districts':
+            from .regroup import dissolve_into_districts
+            from .workspace import Workspace
+            plan = dissolve_into_districts(Workspace(store), store, store.directory.name, args.reason)
+            if args.rename:
+                store.rename(args.rename, store.snapshot()['project']['name'])
+            for district, site_ids in sorted(plan.items()):
+                print(f'{district}: {len(site_ids)} Kreuzungen verschoben')
+            print(f'{sum(map(len, plan.values()))} Kreuzungen in Bezirksprojekte verschoben.')
         elif args.command == 'prepare-open':
             from .prepare_open import prepare_missing
             result = prepare_missing(args.project)

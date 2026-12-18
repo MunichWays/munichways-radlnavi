@@ -37,3 +37,19 @@ class ProjectNameTests(unittest.TestCase):
             for name in ['', ' ', 'x'*121, 'two\nlines', None]:
                 with self.assertRaises(ValueError):
                     reopened.rename(name, 'My six cases')
+
+    def test_districts_are_listed_ba01_to_ba25_then_other_projects(self):
+        # Folder names are hashes (area-…); the list used to follow them, e.g. BA24 before BA14.
+        with tempfile.TemporaryDirectory() as directory:
+            stores = {}
+            for folder, name in [('area-06', 'BA24 Feldmoching-Hasenbergl'), ('area-0e', 'BA14 Berg am Laim'),
+                                 ('area-12', 'BA10 Moosach'), ('area-60', 'BA01 Altstadt-Lehel'),
+                                 ('area-7d', 'BA16 Ramersdorf - Perlach'), ('area-81', 'BA 4 Schwabing-West'),
+                                 ('munich', 'München Initial Teil 1'), ('area-00', 'Augsburg')]:
+                store = stores[folder] = ProjectStore(Path(directory) / folder)
+                store.import_dataset(dict(schemaVersion=1, project=dict(id=folder, city=name),
+                                          source=dict(adapter='test'), sites=prepare(crossing(), {})[0]))
+            listed = [p['name'] for p in Workspace(stores['munich']).projects(stores['munich'])]
+            self.assertEqual(listed, ['BA01 Altstadt-Lehel', 'BA 4 Schwabing-West', 'BA10 Moosach', 'BA14 Berg am Laim',
+                                      'BA16 Ramersdorf - Perlach', 'BA24 Feldmoching-Hasenbergl', 'Augsburg',
+                                      'München Initial Teil 1'])

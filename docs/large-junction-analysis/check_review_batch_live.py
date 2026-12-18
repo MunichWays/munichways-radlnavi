@@ -17,6 +17,8 @@ def review_cases():
     cases=[]
     catalog=json.loads((ROOT.parents[1]/'backend/src/big_junctions.json').read_text(encoding='utf-8'))
     active={j['id'] for j in catalog['junctions'] if j.get('enabled')}
+    # Movements withdrawn later (e.g. K13 2026-12-18) expect normal guidance again.
+    withdrawn={(j['id'],m['id']) for j in catalog['junctions'] for m in j['movements'] if (m.get('review') or {}).get('status')=='withdrawn'}
     updates=json.loads((ROOT/'review-updates-2026-11-14-routes.json').read_text(encoding='utf-8'))
     replaced={j['id'] for j in updates['junctions']}
     for name in ['full-movements-review.json','review-batch-01-routes.json','review-batch-02-ba09-routes.json','review-batch-03-ba09-routes.json']:
@@ -24,7 +26,7 @@ def review_cases():
         for junction in report['junctions']:
             if junction['id'] in replaced:continue
             for item in junction['movements']:
-                if 'url' in item:cases.append(dict(item,junctionId=junction['id'],expectGuidance=item['enabled'] and junction['id'] in active))
+                if 'url' in item:cases.append(dict(item,junctionId=junction['id'],expectGuidance=item['enabled'] and junction['id'] in active and (junction['id'],item['id']) not in withdrawn))
         for item in report.get('rightTurnChecks', []):
             if item.get('junctionId') in replaced:continue
             cases.append(dict(item,id=item.get('id',Path(item['fixture']).stem),expectGuidance=False))

@@ -6,6 +6,7 @@ from unittest.mock import patch
 import verify_ba04_project as ba04
 from junction_review.model import geometry_fingerprint
 from src.big_junctions import add_guidance, validate_catalog
+from withdraw_live_movements import released
 
 batch = ba04.batch
 
@@ -66,7 +67,8 @@ class SchwabingWestTests(unittest.TestCase):
             if junction['id'] in replaced:
                 self.assertIn(junction['id'], runtime)
                 continue
-            self.assertEqual(runtime[junction['id']], junction)
+            # Movements withdrawn later (K13, batch 27) are the only allowed difference.
+            self.assertEqual(runtime[junction['id']], released(junction))
         record = runtime['osm-junction-1955522']
         move = next(m for m in record['movements'] if m['id'] == 'north-east-left-entry-1-exit-2')
         self.assertFalse(move['enabled'])

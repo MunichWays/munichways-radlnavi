@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "readOnly": true,
   "projectName": "München",
-  "publishedAt": "2026-12-18T13:52:08.799518+00:00",
+  "publishedAt": "2026-12-18T17:39:00.011474+00:00",
   "osmRetrievedAt": "2026-11-26T21:21:01Z",
   "sites": [
     {
@@ -2720,10 +2720,10 @@
       "note": "Geometrie und technisch bestandene Beziehungen für Backend 2.4.6 freigegeben. Tatsächlicher Live-Stand siehe Prüfungsübersicht. GESPERRT: Entry-2 nach Exit-5 und Entry-3 nach Exit-5 (links); hier bleiben Standardhinweise.",
       "deferredUntil": null,
       "technical": "16/18 Links-/Geradeausbeziehungen technisch bestanden",
-      "deploymentStatus": "live",
-      "deployment": "LIVE · v2 · 16 Fahrbeziehungen",
-      "backendVersion": "2.4.17",
-      "branchMovements": 16,
+      "deploymentStatus": "branch-ready",
+      "deployment": "Im Branch geändert: 4 Fahrbeziehungen zurückgezogen, 12 bleiben; Backend 2.10.0; Deployment ausstehend",
+      "backendVersion": "2.10.0",
+      "branchMovements": 12,
       "liveMovements": 16,
       "movements": [
         {
@@ -2772,7 +2772,8 @@
           "entryLabel": "Entry-1",
           "exitLabel": "Exit-5",
           "kind": "straight",
-          "enabled": true
+          "enabled": false,
+          "reason": "K13 nachgeprüft: Der Südwestweg (Entry-4/Exit-5) ist ein eigener Arm neben der Arnulfstraße West (Entry-5/Exit-6); die alte Vierarm-Zuordnung legte beide zusammen. Diese Beziehungen knicken um 31-42 Grad (halb links/halb rechts) und sind weder eindeutig geradeaus noch links (z. B. Entry-1 -> Exit-5 als geradeaus angesagt). Normale Ansagen."
         },
         {
           "entryLabel": "Entry-1",
@@ -2846,7 +2847,8 @@
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-1",
           "kind": "left",
-          "enabled": true
+          "enabled": false,
+          "reason": "K13 nachgeprüft: Der Südwestweg (Entry-4/Exit-5) ist ein eigener Arm neben der Arnulfstraße West (Entry-5/Exit-6); die alte Vierarm-Zuordnung legte beide zusammen. Diese Beziehungen knicken um 31-42 Grad (halb links/halb rechts) und sind weder eindeutig geradeaus noch links (z. B. Entry-1 -> Exit-5 als geradeaus angesagt). Normale Ansagen."
         },
         {
           "entryLabel": "Entry-5",
@@ -2858,13 +2860,15 @@
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-2",
           "kind": "straight",
-          "enabled": true
+          "enabled": false,
+          "reason": "K13 nachgeprüft: Der Südwestweg (Entry-4/Exit-5) ist ein eigener Arm neben der Arnulfstraße West (Entry-5/Exit-6); die alte Vierarm-Zuordnung legte beide zusammen. Diese Beziehungen knicken um 31-42 Grad (halb links/halb rechts) und sind weder eindeutig geradeaus noch links (z. B. Entry-1 -> Exit-5 als geradeaus angesagt). Normale Ansagen."
         },
         {
           "entryLabel": "Entry-4",
           "exitLabel": "Exit-3",
           "kind": "straight",
-          "enabled": true
+          "enabled": false,
+          "reason": "K13 nachgeprüft: Der Südwestweg (Entry-4/Exit-5) ist ein eigener Arm neben der Arnulfstraße West (Entry-5/Exit-6); die alte Vierarm-Zuordnung legte beide zusammen. Diese Beziehungen knicken um 31-42 Grad (halb links/halb rechts) und sind weder eindeutig geradeaus noch links (z. B. Entry-1 -> Exit-5 als geradeaus angesagt). Normale Ansagen."
         },
         {
           "entryLabel": "Entry-5",

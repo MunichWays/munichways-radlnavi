@@ -1,25 +1,29 @@
 # RadlNavi (radlnavi.munichways.de)
 
-Routenplaner fürs Fahrrad in Bayern, mit Schwerpunkt München. RadlNavi
-bevorzugt gut bewertete Radwege und liefert die Routen für die Website
+Radkarte und Routenplaner fürs Fahrrad, beruhend auf OpenStreetMap. RadlNavi
+zeigt, wie angenehm sich Wege mit dem Rad fahren lassen, und plant Routen über
+angenehme Wege. Es liefert Karte und Routen für die Website
 [radlnavi.munichways.de](https://radlnavi.munichways.de) und für die
 [MunichWays App](https://github.com/MunichWays/munich-ways-app).
 Teil der [MunichWays-Übersicht](https://github.com/MunichWays).
 
-*English: bike route planner for Bavaria (focus Munich). OSRM-based routing
-that prefers well-rated cycleways, a FastAPI backend and a React frontend,
-running on Google Cloud Run. Quick start below.*
+*English: bike map and route planner based on OpenStreetMap. Worldwide basic
+map colouring and BRouter routes; in Bavaria its own rating (OSM `class:bicycle`,
+otherwise the MunichWays formula) and OSRM routing; in Munich extra details.
+FastAPI backend, React frontend, Google Cloud Run. Quick start below.*
 
 ## Worum geht es
 
-- **Routing**: Die Bewertung jedes Wegs kommt aus OpenStreetMap
-  (`class:bicycle`) oder, wo das fehlt, aus der MunichWays-Formel. RadlNavi
-  bietet drei Varianten: *Standard*, *Direkt* (schneller, für Alltagswege) und
-  *Entdecken* (ruhiger, mit Geheimtipps aus der Masterliste).
-- **Radl-Komfort**: Zu jeder Route gibt es eine Auswertung, wie viel davon grün,
-  gelb, rot oder schwarz bewertet ist.
-- **Bewertungskarte**: eine Karte aller Wege in Ampelfarben, wöchentlich neu
-  gebaut.
+| Gebiet | Radkarte | Routing |
+|---|---|---|
+| **Weltweit** | Basis-Färbung nach Art und Oberfläche des Wegs (im Browser aus den Daten der Hintergrundkarte, `frontend/src/coarseRatingStyle.ts`) | [BRouter](https://brouter.de/brouter/) |
+| **Bayern** | Level 1: OSM-Tag `class:bicycle`; Level 2: [MunichWays Formel](https://radlnavi.munichways.de/formel/) aus OSM-Daten. Wöchentlich als `cycling-rating.pmtiles` gebaut | eigenes OSRM-Routing in drei Varianten: *Standard*, *Direkt* (zügig, für Alltagswege), *Entdecken* (ruhiger) |
+| **München** | zusätzlich Straßendetails aus der Masterliste (V20) | Geheimtipps aus der Masterliste bevorzugt das *Entdecken*-Routing |
+
+Zu jeder Route gibt es den **Radl-Komfort**: wie viel der Strecke grün, gelb,
+rot oder schwarz bewertet ist. Die Farben und Regeln erklärt die Seite
+[So bewertet RadlNavi die Wege](https://radlnavi.munichways.de/formel/)
+(Quelle: `frontend/public/formel/`).
 
 ## Bausteine
 

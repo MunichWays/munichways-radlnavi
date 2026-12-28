@@ -4,7 +4,7 @@
 #   TARGET=produktion|bayern-test|formel-test  COMMIT_SHA=<sha>
 #   DO_MAP DO_GEO DO_STANDARD DO_TILES DO_API DO_DIRECT DO_DISCOVERY = true|false
 #
-# Order: map -> (geo || standard routing || rating map) -> API -> (direct || discovery).
+# Order: map -> ((rating map -> geo) || standard routing) -> API -> (direct || discovery).
 # The rating map (#57, cloudbuild-tiles.yaml) goes to gs://<project>-tiles as
 # cycling-rating<suffix>.pmtiles.
 # produktion builds the map region in ops/production-region into the
@@ -65,6 +65,16 @@ tiles() {
   submit rating-map cloudbuild-tiles.yaml "_MAP_REGION=$MAP_REGION,_TILES_NAME=cycling-rating$suffix" \
     "${tiles_machine[@]}"
 }
+# The project's Cloud Build quota in europe-west3 runs only one e2-highcpu-8
+# build at a time. Submitted together, the rating map (~20 min) sometimes
+# waited for geo (~70 min) and expired in the queue after 60 min. So one after
+# the other, the short one first; geo is built even if the rating map fails.
+tiles_then_geo() {
+  local failed=0
+  if [ "${DO_TILES:-false}" = true ]; then tiles || failed=1; fi
+  if [ "${DO_GEO:-false}" = true ]; then geo || failed=1; fi
+  return $failed
+}
 standard() {
   BUILD_REGION=$routing_region submit standard-routing routing/cloudbuild.yaml \
     "_MAP_REGION=$MAP_REGION,_ROUTING_SERVICE=$prefix-routing,_API_SERVICE=$prefix-api,$images,_ROUTING_MEMORY=$routing_memory,_ROUTING_CPU=$routing_cpu,_REQUEST_TIMEOUT=$request_timeout,_OSRM_MMAP=$osrm_mmap$rating" \
@@ -100,9 +110,8 @@ fi
 
 step=()
 [ "${DO_MAP:-false}" = true ] && map
-[ "${DO_GEO:-false}" = true ] && step+=(geo)
+if [ "${DO_TILES:-false}" = true ] || [ "${DO_GEO:-false}" = true ]; then step+=(tiles_then_geo); fi
 [ "${DO_STANDARD:-false}" = true ] && step+=(standard)
-[ "${DO_TILES:-false}" = true ] && step+=(tiles)
 [ ${#step[@]} -gt 0 ] && parallel "${step[@]}"
 [ "${DO_API:-false}" = true ] && api
 step=()

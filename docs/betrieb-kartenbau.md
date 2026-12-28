@@ -51,7 +51,7 @@ base itself. Changed Python dependencies (`poetry.lock`, `poetry.toml`,
 and build of the database.
 
 [ops/map_build.sh](../ops/map_build.sh) runs the builds for one target in order
-(map → geo ‖ Standard ‖ rating map → API → Direct ‖ Discovery). There are three targets,
+(map → (rating map → geo) ‖ Standard → API → Direct ‖ Discovery). There are three targets,
 set up in [ops/build_target.sh](../ops/build_target.sh):
 
 - `produktion`: the production services `munichways-radlnavi-*`. Their map

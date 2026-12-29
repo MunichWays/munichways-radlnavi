@@ -50,11 +50,12 @@ class CyclingRatingTest(unittest.TestCase):
     def test_context_flags_from_the_build(self):
         expected = {
             None: {},
-            "": {"tram": False, "bus_route": False},
-            "M": {"sidepath": "major", "tram": False, "bus_route": False},
-            "m": {"sidepath": "minor", "tram": False, "bus_route": False},
-            "Mm": {"sidepath": "major", "tram": False, "bus_route": False},
-            "TB": {"tram": True, "bus_route": True},
+            "": {"tram": False, "bus_route": False, "crossing_main_road": False},
+            "M": {"sidepath": "major", "tram": False, "bus_route": False, "crossing_main_road": False},
+            "m": {"sidepath": "minor", "tram": False, "bus_route": False, "crossing_main_road": False},
+            "Mm": {"sidepath": "major", "tram": False, "bus_route": False, "crossing_main_road": False},
+            "TB": {"tram": True, "bus_route": True, "crossing_main_road": False},
+            "X": {"tram": False, "bus_route": False, "crossing_main_road": True},
         }
         for flags, options in expected.items():
             with self.subTest(flags=flags):

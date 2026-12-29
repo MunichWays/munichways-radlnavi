@@ -13,7 +13,8 @@
 -- Version 2 (05.12.2026, Thomas' uMap review, checked against class:bicycle
 -- in Munich): base value by way type, then steps up or down. Version 3
 -- (06.12.2026, Thomas): one rule for the surface quality of every way, see
--- Steps; tracktype as OSM defines it. A step moves one
+-- Steps; tracktype as OSM defines it. Version 4 (29.12.2026, Thomas):
+-- crossings are no longer green. A step moves one
 -- colour on the scale black, red, yellow, green (there is no 0); the steps add
 -- up and the result stays within black..green. The reason lists the base and
 -- every step.
@@ -21,6 +22,9 @@
 -- Base value
 --   path without motor traffic (cycleway, path, track; footway, pedestrian,
 --   bridleway with bicycle permission)                              green
+--   crossing (footway/cycleway/path=crossing): it crosses a street
+--   or railway                                                      yellow
+--   crossing of a main road (trunk..tertiary)                       red
 --   sidepath beside a main road (trunk..tertiary)                   red
 --   sidepath beside a minor street (residential, unclassified, road) yellow
 --   minor street (residential, unclassified, living_street, road, service) yellow
@@ -44,7 +48,7 @@
 -- A sidepath is never black (MunichWays rates 1 % of them black); 1.0-1.5 m
 -- is the usual sidepath width and already part of its base value.
 -- Main roads: the worse side counts, on oneways the better mapped side.
-local M = {VERSION = '3'}
+local M = {VERSION = '4'}
 
 local EXCLUDED_HIGHWAYS = {
   motorway=true, motorway_link=true, trunk=true, trunk_link=true, steps=true,
@@ -123,7 +127,8 @@ end
 
 -- Build-time context of one way, found geometrically by rating_report.py:
 -- 'M' sidepath beside a main road, 'm' sidepath beside a minor street,
--- 'T' tram rails on the carriageway, 'B' part of a bus route.
+-- 'T' tram rails on the carriageway, 'B' part of a bus route,
+-- 'X' a crossing way that meets a main road.
 function M.context_options(flags, options)
   options = options or {}
   if flags then
@@ -134,6 +139,7 @@ function M.context_options(flags, options)
     end
     options.tram = flags:find('T', 1, true) ~= nil
     options.bus_route = flags:find('B', 1, true) ~= nil
+    options.crossing_main_road = flags:find('X', 1, true) ~= nil
   end
   return options
 end
@@ -257,7 +263,8 @@ end
 -- options.sidepath = 'major' | 'minor': the caller found this way beside a
 -- main road or a minor street (geometric detection; tags rarely say so).
 -- options.tram: tram rails on this carriageway. options.bus_route: this way
--- is part of a bus route. See M.context_options.
+-- is part of a bus route. options.crossing_main_road: this crossing way meets
+-- a main road. See M.context_options.
 function M.rate(way, options)
   options = options or {}
   local tag = getter(way)
@@ -289,6 +296,13 @@ function M.rate(way, options)
   if NO_CAR[highway] or NEEDS_BICYCLE[highway] then
     if NEEDS_BICYCLE[highway] and not BICYCLE_ALLOWED[bicycle] then
       return result(nil, nil, 'excluded', highway .. ' without bicycle permission')
+    end
+    if tag('footway') == 'crossing' or tag('cycleway') == 'crossing' or tag('path') == 'crossing' then
+      surface_steps(highway, tag, true, steps)
+      if options.crossing_main_road then
+        return rated('crossing', -1, 'crossing of main road', steps)
+      end
+      return rated('crossing', 1, 'crossing', steps)
     end
     local sidepath = options.sidepath
     if sidepath == nil then

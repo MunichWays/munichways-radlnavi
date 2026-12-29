@@ -72,7 +72,7 @@ see [fixture provenance](tests/fixtures/README.md#cycleway-attribute-examples).
 
 `cycling_rating.lua` rates one way as -2/-1/1/2 (black, red, yellow, green) or
 no colour. It uses `class:bicycle` when present, otherwise the MunichWays
-Universalformel. Version 3 starts from a base value per way type and moves it
+Universalformel. Version 4 starts from a base value per way type and moves it
 by steps on the scale black, red, yellow, green (there is no 0):
 
 | Base value | Colour |
@@ -80,6 +80,7 @@ by steps on the scale black, red, yellow, green (there is no 0):
 | path without motor traffic (cycleway, path, track; footway with bicycle permission) | green |
 | sidepath beside a main road (trunk..tertiary) | red |
 | sidepath beside a minor street (residential, unclassified, road) | yellow |
+| crossing (`footway`/`cycleway`/`path=crossing`); of a main road | yellow; red |
 | minor street; closed to motor vehicles | yellow; green |
 | main road with own cycling space (lane, track); without, or advisory lane | red; black |
 
@@ -95,7 +96,9 @@ by steps on the scale black, red, yellow, green (there is no 0):
 | tram rails on the carriageway | -1 |
 | minor street with `maxspeed` ≥ 50 on a bus route | -1 |
 
-Version 3 (06.12.2026) adds `tracktype` as OSM defines it, so a track is
+Version 4 (29.12.2026) rates crossings yellow, red where the crossing way
+shares a node with a main road (flag `X` of the tile build); crossings take
+only the surface steps. Version 3 (06.12.2026) adds `tracktype` as OSM defines it, so a track is
 green, yellow, red, red, black for grade1 to grade5 and yellow without any
 surface information; a wrongly mapped grade is fixed in OSM, not in the rule.
 A sidepath is never black: MunichWays rates 1 % of them black, and 1.0–1.5 m

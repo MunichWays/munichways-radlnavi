@@ -26,6 +26,12 @@
   {"id": "footway-without-bicycle-excluded", "tags": {"highway": "footway"}, "rating": null},
   {"id": "footway-designated-green", "tags": {"highway": "footway", "bicycle": "designated"}, "rating": 2, "source": "formel"},
   {"id": "sidewalk-with-bicycle-is-sidepath", "tags": {"highway": "footway", "footway": "sidewalk", "bicycle": "yes"}, "rating": -1, "source": "formel"},
+  {"id": "footway-crossing-yellow", "tags": {"highway": "footway", "footway": "crossing", "bicycle": "yes"}, "rating": 1, "source": "formel"},
+  {"id": "cycleway-crossing-yellow", "tags": {"highway": "cycleway", "cycleway": "crossing"}, "rating": 1, "source": "formel"},
+  {"id": "path-crossing-sett-red", "tags": {"highway": "path", "path": "crossing", "bicycle": "designated", "surface": "sett"}, "rating": -1, "source": "formel"},
+  {"id": "crossing-of-main-road-red", "tags": {"highway": "footway", "footway": "crossing", "bicycle": "yes"}, "options": {"crossing_main_road": true}, "rating": -1, "source": "formel"},
+  {"id": "crossing-is-no-sidepath", "tags": {"highway": "cycleway", "cycleway": "crossing"}, "options": {"sidepath": "major"}, "rating": 1, "source": "formel"},
+  {"id": "crossing-without-bicycle-excluded", "tags": {"highway": "footway", "footway": "crossing"}, "rating": null},
 
   {"id": "paving-stones-neutral", "tags": {"highway": "residential", "surface": "paving_stones"}, "rating": 1, "source": "formel"},
   {"id": "concrete-plates-neutral", "tags": {"highway": "cycleway", "surface": "concrete:plates"}, "rating": 2, "source": "formel"},

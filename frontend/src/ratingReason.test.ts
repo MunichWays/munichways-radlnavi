@@ -27,6 +27,8 @@ test('formula reasons become a starting point and steps', () => {
   ]);
   expect(lines('oneway main road -1')?.[0]).toBe('Ausgangswert: Hauptstraße mit Radfahrstreifen oder Radweg – Rot');
   expect(lines('service without motor vehicles 2')?.[0]).toContain('ohne Kfz-Verkehr – Grün');
+  expect(lines('crossing 1')?.[0]).toBe('Ausgangswert: Querung einer Straße oder Bahnlinie – Gelb');
+  expect(lines('crossing of main road -1')?.[0]).toBe('Ausgangswert: Querung einer Hauptstraße – Rot');
   expect(lines('path 2 | smoothness=bad -2')?.[1]).toMatch(/→ 2 Stufen schlechter$/);
   expect(lines('path 2 | something new +1')?.[1]).toBe('something new → eine Stufe besser');
   expect(lines('track 2 | tracktype=grade5 -3')).toEqual([

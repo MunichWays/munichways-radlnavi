@@ -24,6 +24,8 @@ surroundings show, as flags for cycling_rating.context_options:
          vehicles; is_sidepath is rarely tagged in Bavaria
   T      tram rails: a railway=tram line runs along the carriageway's centre line
   B      bus route: a minor street is a member of a route=bus/trolleybus relation
+  X      crossing of a main road: a crossing way (footway/cycleway/path=crossing)
+         shares a node with a main road (trunk..tertiary)
 
 The routing build uses cycling_context.lua for RADLNAVI_CLASS_BICYCLE=formula
 (--context-only, see Dockerfile). --v20 adds the Ist-Situation of the
@@ -38,6 +40,7 @@ Needs osmium==3.7.0 and lupa==2.6, as the routing tests.
 """
 
 import argparse
+from bisect import bisect_left
 from array import array
 from collections import Counter, defaultdict
 import json
@@ -63,6 +66,7 @@ ROADS = MAIN_ROADS | {"residential", "unclassified", "living_street", "road"}
 CARRIAGEWAYS = ROADS | {"service"}
 QUIET_STREETS = {"residential", "unclassified", "living_street"}
 PATHS = {"cycleway", "path", "footway", "pedestrian", "bridleway", "track"}
+CROSSING_KEYS = ("footway", "cycleway", "path")
 KEY_TAGS = ("highway", "name", "class:bicycle", "bicycle", "foot", "surface", "smoothness",
             "cycleway:surface", "cycleway:smoothness", "width", "cycleway:width",
             "is_sidepath", "is_sidepath:of", "footway", "segregated", "cycleway",
@@ -219,6 +223,18 @@ class Network(osmium.SimpleHandler):
         self.nodes = {}                  # node id -> [roads, service ways]
         self.street_m = Counter()        # street name -> m
         self.bus_ways = set()
+        self.main_road_nodes = array("q")  # node ids of main roads, sorted by finish()
+
+    def finish(self):
+        self.main_road_nodes = array("q", sorted(self.main_road_nodes))
+
+    def on_main_road(self, refs):
+        nodes = self.main_road_nodes
+        for ref in refs:
+            i = bisect_left(nodes, ref)
+            if i < len(nodes) and nodes[i] == ref:
+                return True
+        return False
 
     def way(self, w):
         highway = w.tags.get("highway")
@@ -234,6 +250,7 @@ class Network(osmium.SimpleHandler):
         road = (highway, w.tags.get("maxspeed"), w.tags.get("lanes"))
         if highway in MAIN_ROADS:
             self.major.add(pts, road)
+            self.main_road_nodes.extend(n.ref for n in w.nodes)
         elif highway in MINOR_STREETS and not car_free(w.tags):
             self.minor.add(pts, road)
         if not self.with_context:
@@ -315,11 +332,15 @@ class Report:
         # --tiles, per written way: id and 1 if the formula rated it (else class:bicycle)
         self.way_ratings = (array("q"), array("b"))
 
-    def context(self, way_id, tags, pts):
+    def context(self, way_id, tags, pts, refs):
         """Context flags of one way and the road beside a sidepath."""
         highway = tags.get("highway")
         flags, beside = "", None
-        if highway in PATHS:
+        if highway in PATHS and any(tags.get(key) == "crossing" for key in CROSSING_KEYS):
+            # A crossing is no sidepath; at a main road it is rated red.
+            if self.network.on_main_road(refs):
+                flags = "X"
+        elif highway in PATHS:
             beside = self.major.match(pts)
             if beside:
                 flags = "M"
@@ -335,8 +356,8 @@ class Report:
             self.flags[way_id] = flags
         return flags, beside
 
-    def context_only(self, way_id, tags, pts, _refs):
-        self.context(way_id, tags, pts)
+    def context_only(self, way_id, tags, pts, refs):
+        self.context(way_id, tags, pts, refs)
 
     def junctions(self, refs, meters):
         """Side streets and service ways (driveways, parking access) meeting the
@@ -364,7 +385,7 @@ class Report:
 
     def way(self, way_id, tags, pts, refs):
         meters = length_m(pts)
-        flags, beside = self.context(way_id, tags, pts)
+        flags, beside = self.context(way_id, tags, pts, refs)
         way = self.make_way(self.lua.table_from(tags))
         options = self.module.context_options(
             flags or None, self.lua.table_from({"ignore_class_bicycle": True}))
@@ -429,7 +450,7 @@ class Report:
     def tile_way(self, way_id, tags, pts, refs):
         """--tiles: one way of the map layer. Main roads wait for finish_tiles,
         which needs every sidepath of the area."""
-        flags, _ = self.context(way_id, tags, pts)
+        flags, _ = self.context(way_id, tags, pts, refs)
         if tags.get("highway") in MAIN_ROADS and "class:bicycle" not in tags:
             self.main_roads.append((way_id, tags, pts, refs, flags))
             return
@@ -683,6 +704,7 @@ def main():
                ParallelFinder(args.tram_distance, args.angle, args.tram_share))
     network = Network(road_bbox, finders, with_context=not (args.context_only or args.tiles))
     network.apply_file(str(args.pbf), locations=True, idx="flex_mem")
+    network.finish()
 
     only = args.context_only or args.tiles
     v20 = load_v20(args.v20) if args.v20 and not only else {}

@@ -35,6 +35,8 @@ function baseText(what: string, rating: number): string {
     case 'path': return t('why.path');
     case 'sidepath of main road': return t('why.sidepathMain');
     case 'sidepath of minor street': return t('why.sidepathMinor');
+    case 'crossing': return t('why.crossing');
+    case 'crossing of main road': return t('why.crossingMain');
     case 'oneway main road':
     case 'main road, worse side': {
       const text = t(rating <= -2 ? 'why.mainNoSpace' : 'why.mainSpace');

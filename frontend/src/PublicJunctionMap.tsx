@@ -2,7 +2,7 @@ import React, {ComponentProps, useEffect, useRef, useState} from 'react';
 import * as leaflet from 'leaflet';
 import type * as Leaflet from '../node_modules/@types/leaflet';
 import DistrictLayer from './DistrictLayer';
-import {Coordinate, PublicJunction, viewColors, viewLabels, viewStatus} from './publicJunctions';
+import {Coordinate, PublicJunction, ViewStatus, viewColors, viewLabels, viewStatus} from './publicJunctions';
 
 // The installed rotation wrapper recursively re-exports its own declarations.
 // Use the matching upstream declarations for this ordinary Leaflet map.
@@ -12,9 +12,10 @@ function text(value: string) { const span=document.createElement('span'); span.t
 
 type DistrictMap = ComponentProps<typeof DistrictLayer>['map'];
 
-export default function PublicJunctionMap({sites, selected, onSelect, position, showDistricts=true}: {
+export default function PublicJunctionMap({sites, selected, onSelect, position, showDistricts=true, statuses, wide, onWide, onClear}: {
   sites: PublicJunction[]; selected: PublicJunction | null; onSelect: (site: PublicJunction) => void;
   position: {point: Coordinate; accuracy: number} | null; showDistricts?: boolean;
+  statuses: {status: ViewStatus; count: number}[]; wide: boolean; onWide: (wide: boolean) => void; onClear: () => void;
 }) {
   const container=useRef<HTMLDivElement>(null), map=useRef<Leaflet.Map | null>(null);
   const [districtMap,setDistrictMap]=useState<DistrictMap>(null);
@@ -79,6 +80,12 @@ export default function PublicJunctionMap({sites, selected, onSelect, position, 
   },[position]);
   return <div className="junction-map-wrap">
     <div ref={container} className="junction-map" aria-label="Karte der Kreuzungen" />
+    <button type="button" className="junction-wide-button" aria-pressed={wide} onClick={()=>onWide(!wide)}>{wide ? 'Karte verkleinern' : 'Karte groß'}</button>
+    {wide && selected && <div className="junction-card"><strong>K{selected.number} · {selected.name}</strong>
+      <button type="button" onClick={()=>onWide(false)}>Details</button><button type="button" onClick={onClear}>Alle Kreuzungen</button></div>}
+    <ul className="junction-legend" aria-label="Legende">{selected
+      ? <><li><i className="area"/>Kreuzungsfläche</li><li><i style={{background:'#13764e'}}/>Entry: Einfahrt</li><li><i style={{background:'#185fbe'}}/>Exit: Ausfahrt</li></>
+      : statuses.map(s=><li key={s.status}><i style={{background:viewColors[s.status]}}/>{viewLabels[s.status]} <small>{s.count}</small></li>)}</ul>
     <div className="junction-map-status"><DistrictLayer map={districtMap} visible={showDistricts}/></div>
   </div>;
 }

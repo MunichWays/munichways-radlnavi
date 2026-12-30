@@ -76,6 +76,8 @@ def main() -> int:
 
     assert_routable(48.1000)
     assert_blocked(48.1100)
+    # A height limit for motor vehicles does not stop bicycles.
+    assert_routable(48.1150)
     for lat in (48.2000, 48.2100, 48.2200):
         assert_blocked(lat)
 

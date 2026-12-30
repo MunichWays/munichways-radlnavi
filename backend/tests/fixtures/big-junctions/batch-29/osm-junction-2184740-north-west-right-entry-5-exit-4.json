@@ -1,0 +1,358 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              10961342117,
+              1107501112,
+              3831997157,
+              13051375770,
+              2733485652,
+              14041350496,
+              12752954015,
+              12946508531,
+              1107501083,
+              1110178205,
+              3896600374,
+              3896600373,
+              3896600368
+            ],
+            "distance": [
+              2.353942284,
+              11.97840307,
+              17.3106115,
+              5.424163193,
+              18.19000152,
+              1.913559378,
+              4.478113942,
+              7.071610895,
+              10.56149775,
+              17.79730155,
+              19.84704966,
+              26.76864423
+            ]
+          },
+          "duration": 55.1,
+          "summary": "Feldmochinger Straße",
+          "weight": 120,
+          "distance": 143.7,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "road"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    173
+                  ],
+                  "location": [
+                    11.521112,
+                    48.18262
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.521112,
+                    48.18262
+                  ],
+                  [
+                    11.521116,
+                    48.182599
+                  ],
+                  [
+                    11.521152,
+                    48.182494
+                  ],
+                  [
+                    11.521195,
+                    48.182341
+                  ],
+                  [
+                    11.521208,
+                    48.182293
+                  ],
+                  [
+                    11.521242,
+                    48.182131
+                  ],
+                  [
+                    11.521246,
+                    48.182114
+                  ],
+                  [
+                    11.521253,
+                    48.182074
+                  ],
+                  [
+                    11.521266,
+                    48.182011
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 173,
+                "bearing_before": 0,
+                "location": [
+                  11.521112,
+                  48.18262
+                ],
+                "type": "depart"
+              },
+              "name": "Feldmochinger Straße",
+              "mode": "cycling",
+              "weight": 90.1,
+              "duration": 40.7,
+              "distance": 68.7
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 3,
+                  "entry": [
+                    false,
+                    true,
+                    true,
+                    false
+                  ],
+                  "bearings": [
+                    90,
+                    180,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.521266,
+                    48.182011
+                  ]
+                },
+                {
+                  "out": 4,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    180,
+                    210,
+                    270
+                  ],
+                  "location": [
+                    11.521124,
+                    48.182012
+                  ]
+                },
+                {
+                  "out": 2,
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    45,
+                    90,
+                    255
+                  ],
+                  "location": [
+                    11.520885,
+                    48.182004
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.521266,
+                    48.182011
+                  ],
+                  [
+                    11.521124,
+                    48.182012
+                  ],
+                  [
+                    11.520885,
+                    48.182004
+                  ],
+                  [
+                    11.520626,
+                    48.181961
+                  ],
+                  [
+                    11.520273,
+                    48.181914
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 270,
+                "bearing_before": 171,
+                "location": [
+                  11.521266,
+                  48.182011
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 29.9,
+              "duration": 14.4,
+              "distance": 75
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    79
+                  ],
+                  "location": [
+                    11.520273,
+                    48.181914
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.520273,
+                    48.181914
+                  ],
+                  [
+                    11.520273,
+                    48.181914
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 259,
+                "location": [
+                  11.520273,
+                  48.181914
+                ],
+                "type": "arrive"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.521112,
+            48.18262
+          ],
+          [
+            11.521116,
+            48.182599
+          ],
+          [
+            11.521152,
+            48.182494
+          ],
+          [
+            11.521195,
+            48.182341
+          ],
+          [
+            11.521208,
+            48.182293
+          ],
+          [
+            11.521242,
+            48.182131
+          ],
+          [
+            11.521246,
+            48.182114
+          ],
+          [
+            11.521253,
+            48.182074
+          ],
+          [
+            11.521266,
+            48.182011
+          ],
+          [
+            11.521124,
+            48.182012
+          ],
+          [
+            11.520885,
+            48.182004
+          ],
+          [
+            11.520626,
+            48.181961
+          ],
+          [
+            11.520273,
+            48.181914
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 120,
+      "duration": 55.1,
+      "distance": 143.7
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "4r9HgKnaAYAxAAAADAAAAAAAAAB_AgAAVC8eQf6mFkAAAAAA7i1tQhEAAAAFAAAAAAAAABYBAACnBgAAWMyvAFw13wJXzK8AXDXfAgAAvwoF3oCG",
+      "location": [
+        11.521112,
+        48.18262
+      ],
+      "name": "Feldmochinger Straße",
+      "distance": 0.07437262258
+    },
+    {
+      "hint": "h5UJgP___39wAAAAcgAAAFQAAABCAAAALybWQQN5ZD7Cxp5BNLd7QTIAAAAzAAAAJgAAAB4AAACnBgAAEcmvAJoy3wIRya8AmzLfAgIALxAF3oCG",
+      "location": [
+        11.520273,
+        48.181914
+      ],
+      "name": "",
+      "distance": 0.1111937254
+    }
+  ]
+}

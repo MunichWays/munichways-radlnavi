@@ -1,0 +1,96 @@
+{
+  "standard": true,
+  "passed": 10,
+  "attempted": 15,
+  "rightVerified": 7,
+  "rightAttempted": 7,
+  "excluded": [],
+  "connectors": [],
+  "issues": [],
+  "variants": {
+    "exit": [
+      [
+        "Exit-4",
+        "Exit-5"
+      ]
+    ],
+    "entry": [
+      [
+        "Entry-5",
+        "Entry-6"
+      ]
+    ]
+  },
+  "bypassingRights": [],
+  "coveredByVariant": [
+    {
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-1",
+      "partner": "Entry-5"
+    },
+    {
+      "entryLabel": "Entry-6",
+      "exitLabel": "Exit-2",
+      "partner": "Entry-5"
+    },
+    {
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-4"
+    },
+    {
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-4"
+    },
+    {
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-5",
+      "partner": "Exit-4"
+    }
+  ],
+  "twoWayGuidance": [
+    {
+      "movementId": "south-north-straight-entry-2-exit-4",
+      "entryLabel": "Entry-2",
+      "exitLabel": "Exit-4",
+      "kind": "straight",
+      "template": "two-way-straight-opposite",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 1425250950,
+        "roadDistanceMeters": 6.0,
+        "roadTraffic": "both",
+        "osmWayId": 61737310
+      }
+    },
+    {
+      "movementId": "west-north-left-entry-4-exit-4",
+      "entryLabel": "Entry-4",
+      "exitLabel": "Exit-4",
+      "kind": "left",
+      "template": "two-way-left-near",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 1425250950,
+        "roadDistanceMeters": 6.0,
+        "roadTraffic": "both",
+        "osmWayId": 61737310
+      }
+    },
+    {
+      "movementId": "west-north-left-entry-3-exit-4",
+      "entryLabel": "Entry-3",
+      "exitLabel": "Exit-4",
+      "kind": "left",
+      "template": "two-way-left-near",
+      "exitEvidence": {
+        "side": "left",
+        "roadWayId": 1425250950,
+        "roadDistanceMeters": 6.0,
+        "roadTraffic": "both",
+        "osmWayId": 61737310
+      }
+    }
+  ]
+}

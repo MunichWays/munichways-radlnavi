@@ -1,0 +1,248 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              238275681,
+              238275684,
+              576612197,
+              1015945946,
+              361053338,
+              361053340
+            ],
+            "distance": [
+              7.211753499,
+              36.0708933,
+              14.36467924,
+              4.854638215,
+              50.95053596
+            ]
+          },
+          "duration": 26.8,
+          "summary": "Leopoldstraße",
+          "weight": 46.2,
+          "distance": 113.5,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    102
+                  ],
+                  "location": [
+                    11.584053,
+                    48.177225
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584053,
+                    48.177225
+                  ],
+                  [
+                    11.584148,
+                    48.177212
+                  ],
+                  [
+                    11.584633,
+                    48.177211
+                  ],
+                  [
+                    11.584826,
+                    48.177216
+                  ],
+                  [
+                    11.584891,
+                    48.17722
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 102,
+                "bearing_before": 0,
+                "location": [
+                  11.584053,
+                  48.177225
+                ],
+                "type": "depart"
+              },
+              "name": "",
+              "mode": "cycling",
+              "weight": 23.6,
+              "duration": 16.6,
+              "distance": 62.5
+            },
+            {
+              "intersections": [
+                {
+                  "out": 1,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 2,
+                  "entry": [
+                    true,
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    90,
+                    180,
+                    270,
+                    345
+                  ],
+                  "location": [
+                    11.584891,
+                    48.17722
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584891,
+                    48.17722
+                  ],
+                  [
+                    11.584972,
+                    48.176765
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 172,
+                "bearing_before": 85,
+                "location": [
+                  11.584891,
+                  48.17722
+                ],
+                "modifier": "right",
+                "type": "turn"
+              },
+              "name": "Leopoldstraße",
+              "mode": "cycling",
+              "weight": 22.6,
+              "duration": 10.2,
+              "distance": 51
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    353
+                  ],
+                  "location": [
+                    11.584972,
+                    48.176765
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584972,
+                    48.176765
+                  ],
+                  [
+                    11.584972,
+                    48.176765
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 173,
+                "location": [
+                  11.584972,
+                  48.176765
+                ],
+                "type": "arrive"
+              },
+              "name": "Leopoldstraße",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.584053,
+            48.177225
+          ],
+          [
+            11.584148,
+            48.177212
+          ],
+          [
+            11.584633,
+            48.177211
+          ],
+          [
+            11.584826,
+            48.177216
+          ],
+          [
+            11.584891,
+            48.17722
+          ],
+          [
+            11.584972,
+            48.176765
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 46.2,
+      "duration": 26.8,
+      "distance": 113.5
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "zA0CgGdMAICVAAAAEgAAANwAAACKAAAA7MxuQq_G5kDP_69CLCldQncAAAAPAAAAsAAAAG8AAACnBgAANcKwAEkg3wI1wrAASSDfAgQAXwYF3oCG",
+      "location": [
+        11.584053,
+        48.177225
+      ],
+      "name": "",
+      "distance": 0
+    },
+    {
+      "hint": "ZUwAgOg_AIDiAAAAmQAAAAAAAAAAAAAAWc1LQtZ8CUIAAAAAAAAAAGYAAABFAAAAAAAAAAAAAACnBgAAzMWwAH0e3wLMxbAAfR7fAgAA3woF3oCG",
+      "location": [
+        11.584972,
+        48.176765
+      ],
+      "name": "Leopoldstraße",
+      "distance": 0
+    }
+  ]
+}

@@ -19,6 +19,24 @@ export function viewStatus(site) {
 export function specialCase(site) {
   return viewStatus(site) === 'checked' && (site.evidence?.appCheck ? !site.evidence.appCheck.standard : /zurückgestellt/i.test(site.technicalStatus));
 }
+// Cross-project overview: unfinished junctions per project plus counts for every project.
+// Keeps the server's project order (BA01–BA25 first). "today" is a local ISO date.
+export const TODO_STATUSES = ['open', 'confirmed', 'checked', 'deferred'];
+export function totalOverview(index, today) {
+  const projects = new Map();
+  for (const site of index) {
+    if (!projects.has(site.projectId)) projects.set(site.projectId, {id: site.projectId, name: site.projectName, total: 0, todo: [],
+      counts: {open: 0, confirmed: 0, checked: 0, live: 0, deferred: 0, excluded: 0}});
+    const project = projects.get(site.projectId), status = viewStatus(site);
+    project.total++; project.counts[status]++;
+    // A deferral without a date has nothing to wait for, so it is due.
+    if (TODO_STATUSES.includes(status)) project.todo.push({...site, view: status, waiting: status === 'deferred' && !!site.deferredUntil && site.deferredUntil > today});
+  }
+  const list = [...projects.values()].sort((a, b) => a.name.localeCompare(b.name, 'de', {numeric: true}));
+  for (const project of list) project.todo.sort((a, b) => a.waiting - b.waiting || TODO_STATUSES.indexOf(a.view) - TODO_STATUSES.indexOf(b.view) || a.name.localeCompare(b.name, 'de'));
+  const todo = list.flatMap(p => p.todo);
+  return {projects: list, due: todo.filter(s => !s.waiting).length, waiting: todo.filter(s => s.waiting).length};
+}
 const EARTH_RADIUS = 6378137;
 const WORLD = 2 * Math.PI * EARTH_RADIUS;
 const mercatorY = lat => EARTH_RADIUS * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
@@ -247,6 +265,7 @@ async function post(action, body) {
 }
 
 function navigation() {
+  renderTotal();
   const counts = {open: 0, confirmed: 0, checked: 0, live: 0, excluded: 0, deferred: 0};
   projectData.sites.forEach(s => counts[viewStatus(s)]++);
   $('counts').replaceChildren(...[[projectData.sites.length, 'Gesamt'], [counts.live, 'Live'], [counts.checked, 'Geprüft'], [counts.confirmed, 'Bestätigt'], [counts.open + counts.deferred, 'Offen'], [counts.excluded, 'Ausgeschl.']].map(([n, title]) => {
@@ -284,13 +303,52 @@ function navigation() {
 
 const OTHER_LIMIT = 50;
 const STATUS_TEXT = {open: 'Offen', confirmed: 'Bestätigt', checked: 'Geprüft', live: 'Live', excluded: 'Ausgeschlossen', deferred: 'Zurückgestellt'};
-let siteIndex = null, indexRequest = null;
+let siteIndex = null, indexRequest = null, indexGeneration = 0;
+
+function invalidateIndex() { siteIndex = null; indexGeneration++; }
 
 function loadIndex() {
   // One request for all projects; the server re-reads a project only after it changed.
-  indexRequest ||= apiRequest('/api/sites/index').then(list => { siteIndex = list; navigation(); })
-    .catch(error => message(error.message, true)).finally(() => { indexRequest = null; });
+  if (indexRequest) return indexRequest;
+  const generation = indexGeneration;
+  indexRequest = apiRequest('/api/sites/index').then(list => {
+    indexRequest = null;
+    if (generation === indexGeneration) siteIndex = list; // Otherwise saved meanwhile: navigation() reads again.
+    navigation();
+  }).catch(error => { indexRequest = null; message(error.message, true); });
   return indexRequest;
+}
+
+function localToday() {
+  const d = new Date(), two = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+function renderTotal() {
+  if (!siteIndex) { loadIndex(); return; } // The previous list stays visible while reading.
+  const total = totalOverview(siteIndex, localToday());
+  $('total-summary').textContent = `Gesamtübersicht · alle Bezirke · ${total.due} zu bearbeiten${total.waiting ? ` · ${total.waiting} wartet auf Termin` : ''}`;
+  const groups = total.projects.filter(p => p.todo.length).map(project => {
+    const group = html('div', {className: 'total-group'});
+    group.append(html('h3', {}, `${project.name} · ${project.todo.length}`));
+    for (const site of project.todo) {
+      const until = site.deferredUntil ? ` ${site.waiting ? 'bis' : 'fällig seit'} ${site.deferredUntil.split('-').reverse().join('.')}` : '';
+      const state = site.view === 'confirmed' ? 'Bestätigt, Technik ausstehend' : site.view === 'checked' ? 'Technisch geprüft, noch nicht live' : STATUS_TEXT[site.view] + until;
+      const a = html('a', {href: `#${encodeURIComponent(site.id)}`, className: `total-site${site.waiting ? ' waiting' : ''}`});
+      a.append(html('span', {className: `badge ${site.view}`}, state), document.createTextNode(`${siteLabel(site)} · ${site.name}`));
+      a.addEventListener('click', event => { event.preventDefault(); openElsewhere(site); });
+      group.append(a);
+    }
+    return group;
+  });
+  $('total-todo').replaceChildren(...(groups.length ? groups : [html('p', {className: 'muted'}, 'Alles erledigt: keine offenen Kreuzungen in den gespeicherten Projekten.')]));
+  const columns = [['open', 'Offen'], ['confirmed', 'Bestätigt'], ['checked', 'Geprüft'], ['deferred', 'Zurückgestellt'], ['live', 'Live'], ['excluded', 'Ausgeschl.']];
+  const row = (cell, values) => { const tr = html('tr'); tr.append(...values.map((v, i) => html(i ? cell : 'th', {}, v))); return tr; };
+  const sum = key => total.projects.reduce((n, p) => n + (key ? p.counts[key] : p.total), 0);
+  $('total-table').replaceChildren(row('th', ['Bezirk', ...columns.map(c => c[1]), 'Gesamt']),
+    ...total.projects.map(p => row('td', [p.name, ...columns.map(c => p.counts[c[0]] || '–'), p.total])),
+    row('th', ['Summe', ...columns.map(c => sum(c[0])), sum()]));
+  $('total-districts').hidden = false;
 }
 
 function otherProjectMatches(search) {
@@ -440,7 +498,7 @@ async function save(withDecision) {
     if (dirty) body.geometry = geometryOf(draft);
     if (withDecision) Object.assign(body, {status: $('decision').value, note: $('note').value, deferredUntil: $('deferred-until').value});
     const result = await post('save', body);
-    projectData.sites[projectData.sites.findIndex(s => s.id === result.id)] = result; siteIndex = null;
+    projectData.sites[projectData.sites.findIndex(s => s.id === result.id)] = result; invalidateIndex();
     selected = result; draft = structuredClone(result); dirty = false; formDirty = false;
     detail(); navigation(); message('Gespeichert. Die Entscheidung gilt für diesen Geometrie- und Datenstand.');
   } catch (error) { message(error.message, true); }
@@ -510,7 +568,7 @@ async function start() {
 }
 
 function replaceSite(site) {
-  siteIndex = null;
+  invalidateIndex();
   const index = projectData.sites.findIndex(s => s.id === site.id);
   if (index >= 0) projectData.sites[index] = site;
   if (selected?.id === site.id) { selected = site; draft = structuredClone(site); dirty = false; formDirty = false; detail(); }
@@ -518,7 +576,7 @@ function replaceSite(site) {
 }
 
 function acceptProject(data) {
-  projectData = data; selected = null; draft = null; dirty = formDirty = false; siteIndex = null;
+  projectData = data; selected = null; draft = null; dirty = formDirty = false; invalidateIndex();
   history.replaceState(null, '', location.pathname);
   $('project-name').textContent = data.project.name || [data.project.city, data.project.district].filter(Boolean).join(' \u00b7 ');
   $('source').textContent = `${data.source.attribution} \u00b7 OSM bis ${data.source.osmRetrievedAt?.slice(0, 10) || 'Datum unbekannt'} \u00b7 Lokal gespeichert`;

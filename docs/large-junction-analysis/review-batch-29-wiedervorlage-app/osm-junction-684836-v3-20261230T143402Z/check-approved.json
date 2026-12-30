@@ -1,0 +1,5866 @@
+{
+  "project": {
+    "id": "ba01-ba03-technical",
+    "city": "München"
+  },
+  "source": {
+    "frozenAt": "2026-12-30T14:34:02.451798+00:00",
+    "note": "Report-only numbers >=101; original project numbering unchanged."
+  },
+  "sites": [
+    {
+      "id": "osm-junction-684836",
+      "number": 900,
+      "name": "Innsbrucker Ring / Ottobrunner Straße",
+      "origin": [
+        11.6162363,
+        48.11314415
+      ],
+      "geometryRevision": 3,
+      "polygon": [
+        [
+          11.616148549501691,
+          48.113367897180474
+        ],
+        [
+          11.616335772404993,
+          48.113337654963246
+        ],
+        [
+          11.616438443319124,
+          48.113293299663134
+        ],
+        [
+          11.616604528234756,
+          48.11319854049283
+        ],
+        [
+          11.616656059886372,
+          48.11310625884232
+        ],
+        [
+          11.616658883501955,
+          48.112998940821875
+        ],
+        [
+          11.616722736021263,
+          48.11288754352036
+        ],
+        [
+          11.616695859472706,
+          48.112809108216716
+        ],
+        [
+          11.616661886114873,
+          48.11276708171495
+        ],
+        [
+          11.61660923497793,
+          48.112757973757205
+        ],
+        [
+          11.61649677040244,
+          48.11273994940168
+        ],
+        [
+          11.61625532544381,
+          48.11273263600231
+        ],
+        [
+          11.616173391218371,
+          48.112776447642204
+        ],
+        [
+          11.616081724856755,
+          48.11282173527711
+        ],
+        [
+          11.616044038206258,
+          48.11290883437026
+        ],
+        [
+          11.61598315999391,
+          48.11297851373724
+        ],
+        [
+          11.615928079550127,
+          48.11317206683255
+        ],
+        [
+          11.615928419298616,
+          48.11326497208826
+        ],
+        [
+          11.616040766250471,
+          48.11336051871014
+        ],
+        [
+          11.616148549501691,
+          48.113367897180474
+        ]
+      ],
+      "gates": [
+        {
+          "kind": "entry",
+          "location": [
+            11.616210244149922,
+            48.113357931610444
+          ],
+          "osmWayId": 1026809942,
+          "forward": [
+            -0.5049023928091981,
+            -0.8631764441500626
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Entry-1",
+          "id": "entry-1"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.616527577479417,
+            48.113242444478345
+          ],
+          "osmWayId": 66461924,
+          "forward": [
+            0.46070228058529045,
+            0.8875547355873397
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Exit-1",
+          "id": "exit-1"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.615957308861436,
+            48.11306935481193
+          ],
+          "osmWayId": 1026806276,
+          "forward": [
+            -0.5120953907935086,
+            -0.8589285830195917
+          ],
+          "shared": false,
+          "onRoad": false,
+          "lane": false,
+          "label": "Exit-4",
+          "id": "exit-4"
+        },
+        {
+          "kind": "exit",
+          "location": [
+            11.615987862492526,
+            48.11331552616452
+          ],
+          "osmWayId": 32256067,
+          "forward": [
+            -0.8157498114117651,
+            0.5784049145552531
+          ],
+          "shared": true,
+          "onRoad": true,
+          "lane": false,
+          "label": "Exit-5",
+          "id": "exit-5"
+        },
+        {
+          "kind": "entry",
+          "location": [
+            11.615987862492526,
+            48.11331552616452
+          ],
+          "osmWayId": 32256067,
+          "forward": [
+            0.8157498114117651,
+            -0.5784049145552531
+          ],
+          "shared": true,
+          "onRoad": true,
+          "lane": false,
+          "label": "Entry-4",
+          "id": "entry-4"
+        },
+        {
+          "id": "manual-entry-5",
+          "label": "Entry-5",
+          "kind": "entry",
+          "location": [
+            11.616695859472706,
+            48.112809108216716
+          ],
+          "osmWayId": 106412904,
+          "forward": [
+            -0.6851777331644622,
+            0.7283759152907302
+          ],
+          "onRoad": true,
+          "lane": true,
+          "shared": false
+        },
+        {
+          "id": "manual-exit-6",
+          "label": "Exit-6",
+          "kind": "exit",
+          "location": [
+            11.61660923497793,
+            48.112757973757205
+          ],
+          "osmWayId": 63617182,
+          "forward": [
+            0.668266540030099,
+            -0.7439219256590037
+          ],
+          "onRoad": false,
+          "lane": false,
+          "shared": false
+        },
+        {
+          "id": "manual-entry-6",
+          "label": "Entry-6",
+          "kind": "entry",
+          "location": [
+            11.616173391218371,
+            48.112776447642204
+          ],
+          "osmWayId": 75560294,
+          "forward": [
+            0.5491358664181961,
+            0.8357330914910198
+          ],
+          "onRoad": false,
+          "lane": false,
+          "shared": false
+        }
+      ],
+      "geometryMode": "editable",
+      "logicalArms": {
+        "Arm-1": [
+          "Entry-1",
+          "Exit-1",
+          "Exit-5",
+          "Entry-4",
+          "Entry-5",
+          "Exit-6",
+          "Entry-6"
+        ],
+        "Arm-2": [],
+        "Arm-3": [],
+        "Arm-4": [
+          "Exit-4"
+        ]
+      },
+      "ways": [
+        {
+          "id": 4890985,
+          "tags": {
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Ramersdorfer Straße",
+            "sidewalk": "both",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6146893,
+              "lat": 48.1144865
+            },
+            {
+              "lon": 11.6148511,
+              "lat": 48.1144532
+            },
+            {
+              "lon": 11.6152568,
+              "lat": 48.1143984
+            },
+            {
+              "lon": 11.6153783,
+              "lat": 48.1143794
+            },
+            {
+              "lon": 11.6154102,
+              "lat": 48.1143726
+            },
+            {
+              "lon": 11.6156406,
+              "lat": 48.1143173
+            },
+            {
+              "lon": 11.6157547,
+              "lat": 48.1142903
+            },
+            {
+              "lon": 11.6158631,
+              "lat": 48.1142729
+            },
+            {
+              "lon": 11.6159925,
+              "lat": 48.1142633
+            },
+            {
+              "lon": 11.6162909,
+              "lat": 48.1142522
+            },
+            {
+              "lon": 11.616495,
+              "lat": 48.1142447
+            },
+            {
+              "lon": 11.6169036,
+              "lat": 48.1142286
+            },
+            {
+              "lon": 11.6170068,
+              "lat": 48.1142
+            }
+          ]
+        },
+        {
+          "id": 5832610,
+          "tags": {
+            "bicycle:lanes:forward": "no|yes|designated",
+            "class:bicycle": "-1",
+            "cycleway:lanes:forward": "none|none|lane",
+            "cycleway:left": "no",
+            "cycleway:right": "lane",
+            "cycleway:right:lane": "exclusive",
+            "highway": "secondary",
+            "lanes": "4",
+            "lanes:backward": "2",
+            "lanes:forward": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "turn:lanes:forward": "left|left;through|through",
+            "vehicle:lanes:forward": "yes|yes|no"
+          },
+          "geometry": [
+            {
+              "lon": 11.6162911,
+              "lat": 48.1130963
+            },
+            {
+              "lon": 11.6162385,
+              "lat": 48.1131461
+            },
+            {
+              "lon": 11.6161815,
+              "lat": 48.113192
+            }
+          ]
+        },
+        {
+          "id": 25506442,
+          "tags": {
+            "destination": "Nürnberg;Messe;Mittlerer Ring-Ost",
+            "highway": "motorway_link",
+            "lanes": "3",
+            "lit": "no",
+            "maxspeed": "60",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "slight_right|slight_right|slight_right"
+          },
+          "geometry": [
+            {
+              "lon": 11.6154256,
+              "lat": 48.1113391
+            },
+            {
+              "lon": 11.6155016,
+              "lat": 48.1114925
+            },
+            {
+              "lon": 11.6155053,
+              "lat": 48.1116137
+            },
+            {
+              "lon": 11.6155283,
+              "lat": 48.1119595
+            },
+            {
+              "lon": 11.6155504,
+              "lat": 48.1121323
+            },
+            {
+              "lon": 11.6155551,
+              "lat": 48.1121821
+            },
+            {
+              "lon": 11.6156045,
+              "lat": 48.1123854
+            }
+          ]
+        },
+        {
+          "id": 32256065,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:cycleway": "2022-12-06",
+            "check_date:smoothness": "2026-08-20",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "turn:lanes": "none|none|none|none",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6161815,
+              "lat": 48.113192
+            },
+            {
+              "lon": 11.6160632,
+              "lat": 48.11305
+            },
+            {
+              "lon": 11.6159197,
+              "lat": 48.1128915
+            },
+            {
+              "lon": 11.6156239,
+              "lat": 48.1125952
+            }
+          ]
+        },
+        {
+          "id": 32256066,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:smoothness": "2026-08-20",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "turn:lanes": "through|through|through|through",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6156239,
+              "lat": 48.1125952
+            },
+            {
+              "lon": 11.6152239,
+              "lat": 48.1122606
+            },
+            {
+              "lon": 11.6151438,
+              "lat": 48.1121891
+            },
+            {
+              "lon": 11.6150821,
+              "lat": 48.1121453
+            }
+          ]
+        },
+        {
+          "id": 32256067,
+          "tags": {
+            "class:bicycle": "1",
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "motor_vehicle": "destination",
+            "name": "Aribonenstraße",
+            "sidewalk": "both",
+            "sidewalk:both:surface": "paving_stones",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6149063,
+              "lat": 48.1138598
+            },
+            {
+              "lon": 11.6149792,
+              "lat": 48.1138207
+            },
+            {
+              "lon": 11.6151871,
+              "lat": 48.1137092
+            },
+            {
+              "lon": 11.6155665,
+              "lat": 48.113515
+            },
+            {
+              "lon": 11.6160327,
+              "lat": 48.1132943
+            },
+            {
+              "lon": 11.6160641,
+              "lat": 48.1132794
+            },
+            {
+              "lon": 11.6161173,
+              "lat": 48.113249
+            }
+          ]
+        },
+        {
+          "id": 35078622,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "shoulder": "no",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22681/22682",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163831,
+              "lat": 48.1132067
+            },
+            {
+              "lon": 11.6166656,
+              "lat": 48.1135393
+            },
+            {
+              "lon": 11.6169695,
+              "lat": 48.1139252
+            },
+            {
+              "lon": 11.617027,
+              "lat": 48.1139985
+            }
+          ]
+        },
+        {
+          "id": 37666014,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:cycleway": "2022-12-06",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "turn:lanes": "through|through|through|right",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6156045,
+              "lat": 48.1123854
+            },
+            {
+              "lon": 11.6160579,
+              "lat": 48.1128344
+            }
+          ]
+        },
+        {
+          "id": 37666015,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "shoulder": "no",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6151732,
+              "lat": 48.1120092
+            },
+            {
+              "lon": 11.6152305,
+              "lat": 48.1120529
+            },
+            {
+              "lon": 11.6156045,
+              "lat": 48.1123854
+            }
+          ]
+        },
+        {
+          "id": 37666016,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "turn:lanes": "through|through|through",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6161927,
+              "lat": 48.1129813
+            },
+            {
+              "lon": 11.6162911,
+              "lat": 48.1130963
+            }
+          ]
+        },
+        {
+          "id": 37666017,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:cycleway": "2024-10-01",
+            "cycleway:right": "separate",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "shoulder": "no",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22681/22682",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.617027,
+              "lat": 48.1139985
+            },
+            {
+              "lon": 11.6171423,
+              "lat": 48.1141634
+            },
+            {
+              "lon": 11.61758,
+              "lat": 48.1149092
+            },
+            {
+              "lon": 11.6176443,
+              "lat": 48.1150256
+            }
+          ]
+        },
+        {
+          "id": 37690203,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:both": "separate",
+            "destination:lanes": "Salzburg;Nürnberg;Flughafen|Salzburg;Nürnberg;Flughafen||",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22683",
+            "turn:lanes": "left|left|through|through",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150821,
+              "lat": 48.1121453
+            },
+            {
+              "lon": 11.6148831,
+              "lat": 48.1119859
+            }
+          ]
+        },
+        {
+          "id": 37922273,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-2",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6153683,
+              "lat": 48.112498
+            },
+            {
+              "lon": 11.6152887,
+              "lat": 48.1124432
+            },
+            {
+              "lon": 11.6150894,
+              "lat": 48.112277
+            },
+            {
+              "lon": 11.6150296,
+              "lat": 48.1122264
+            },
+            {
+              "lon": 11.6149563,
+              "lat": 48.1121687
+            },
+            {
+              "lon": 11.6143942,
+              "lat": 48.1117366
+            },
+            {
+              "lon": 11.6142865,
+              "lat": 48.1116638
+            }
+          ]
+        },
+        {
+          "id": 49863572,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:35403/27993"
+          },
+          "geometry": [
+            {
+              "lon": 11.614684,
+              "lat": 48.1128754
+            },
+            {
+              "lon": 11.6146689,
+              "lat": 48.1129028
+            },
+            {
+              "lon": 11.6145497,
+              "lat": 48.1131481
+            },
+            {
+              "lon": 11.6144745,
+              "lat": 48.1133419
+            },
+            {
+              "lon": 11.6144081,
+              "lat": 48.1135534
+            },
+            {
+              "lon": 11.6142756,
+              "lat": 48.1140659
+            },
+            {
+              "lon": 11.6142085,
+              "lat": 48.114305
+            }
+          ]
+        },
+        {
+          "id": 53221217,
+          "tags": {
+            "bicycle": "no",
+            "highway": "footway",
+            "lit": "yes",
+            "paving_stones:material": "concrete",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6145845,
+              "lat": 48.1143277
+            },
+            {
+              "lon": 11.6143773,
+              "lat": 48.1143721
+            },
+            {
+              "lon": 11.6143045,
+              "lat": 48.1143816
+            }
+          ]
+        },
+        {
+          "id": 53298708,
+          "tags": {
+            "bicycle:lanes:backward": "yes|yes|designated|yes",
+            "class:bicycle": "-2",
+            "cycleway:lanes:backward": "none|none|lane|none",
+            "cycleway:left": "lane",
+            "cycleway:left:lane": "exclusive",
+            "cycleway:right": "separate",
+            "destination:forward": "Perlach",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lanes:backward": "3",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left|left;through|through|right",
+            "vehicle:lanes:backward": "yes|yes|no|yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163749,
+              "lat": 48.113029
+            },
+            {
+              "lon": 11.6164532,
+              "lat": 48.112979
+            },
+            {
+              "lon": 11.6165745,
+              "lat": 48.1128954
+            }
+          ]
+        },
+        {
+          "id": 54630020,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6169995,
+              "lat": 48.1125813
+            },
+            {
+              "lon": 11.6169051,
+              "lat": 48.1125296
+            },
+            {
+              "lon": 11.6168024,
+              "lat": 48.1124727
+            }
+          ]
+        },
+        {
+          "id": 54630021,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6167248,
+              "lat": 48.1124293
+            },
+            {
+              "lon": 11.6165559,
+              "lat": 48.1123459
+            },
+            {
+              "lon": 11.6164887,
+              "lat": 48.1123262
+            },
+            {
+              "lon": 11.6160756,
+              "lat": 48.1122876
+            },
+            {
+              "lon": 11.616317,
+              "lat": 48.1120141
+            },
+            {
+              "lon": 11.616373,
+              "lat": 48.1119766
+            },
+            {
+              "lon": 11.6164448,
+              "lat": 48.1119766
+            }
+          ]
+        },
+        {
+          "id": 54630022,
+          "tags": {
+            "highway": "service",
+            "maxheight": "3",
+            "oneway": "yes",
+            "service": "driveway",
+            "tunnel": "building_passage"
+          },
+          "geometry": [
+            {
+              "lon": 11.6168024,
+              "lat": 48.1124727
+            },
+            {
+              "lon": 11.6167248,
+              "lat": 48.1124293
+            }
+          ]
+        },
+        {
+          "id": 63617182,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "cycleway:width": "2.3",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "asphalt",
+            "highway": "path",
+            "lit": "yes",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163204,
+              "lat": 48.1128609
+            },
+            {
+              "lon": 11.6163965,
+              "lat": 48.1128581
+            },
+            {
+              "lon": 11.6164689,
+              "lat": 48.1128366
+            },
+            {
+              "lon": 11.6165233,
+              "lat": 48.112808
+            },
+            {
+              "lon": 11.616587,
+              "lat": 48.1127745
+            },
+            {
+              "lon": 11.6167093,
+              "lat": 48.1126836
+            },
+            {
+              "lon": 11.6169051,
+              "lat": 48.1125296
+            },
+            {
+              "lon": 11.6172834,
+              "lat": 48.1121805
+            },
+            {
+              "lon": 11.6173591,
+              "lat": 48.1120912
+            },
+            {
+              "lon": 11.6174275,
+              "lat": 48.1119906
+            },
+            {
+              "lon": 11.6174502,
+              "lat": 48.1119548
+            },
+            {
+              "lon": 11.6174549,
+              "lat": 48.1119446
+            },
+            {
+              "lon": 11.6175387,
+              "lat": 48.1117487
+            },
+            {
+              "lon": 11.6175583,
+              "lat": 48.1116278
+            },
+            {
+              "lon": 11.6176519,
+              "lat": 48.1114371
+            },
+            {
+              "lon": 11.617669,
+              "lat": 48.1114022
+            },
+            {
+              "lon": 11.6177127,
+              "lat": 48.1113406
+            },
+            {
+              "lon": 11.6178169,
+              "lat": 48.1110506
+            },
+            {
+              "lon": 11.6178648,
+              "lat": 48.1109171
+            },
+            {
+              "lon": 11.6179178,
+              "lat": 48.1107707
+            },
+            {
+              "lon": 11.6181033,
+              "lat": 48.1102558
+            },
+            {
+              "lon": 11.6181237,
+              "lat": 48.1101992
+            },
+            {
+              "lon": 11.6181265,
+              "lat": 48.1101915
+            },
+            {
+              "lon": 11.6183483,
+              "lat": 48.1096158
+            },
+            {
+              "lon": 11.6183685,
+              "lat": 48.1095633
+            },
+            {
+              "lon": 11.6184481,
+              "lat": 48.1093568
+            },
+            {
+              "lon": 11.6184638,
+              "lat": 48.109316
+            },
+            {
+              "lon": 11.6186265,
+              "lat": 48.1088935
+            },
+            {
+              "lon": 11.6186609,
+              "lat": 48.1088116
+            },
+            {
+              "lon": 11.6187167,
+              "lat": 48.1086727
+            },
+            {
+              "lon": 11.6187423,
+              "lat": 48.108609
+            },
+            {
+              "lon": 11.6187751,
+              "lat": 48.1085276
+            },
+            {
+              "lon": 11.6188759,
+              "lat": 48.108299
+            },
+            {
+              "lon": 11.6188815,
+              "lat": 48.1082868
+            },
+            {
+              "lon": 11.6189048,
+              "lat": 48.1082361
+            },
+            {
+              "lon": 11.6189172,
+              "lat": 48.108209
+            },
+            {
+              "lon": 11.61902,
+              "lat": 48.1080409
+            },
+            {
+              "lon": 11.6190333,
+              "lat": 48.1080192
+            },
+            {
+              "lon": 11.6191471,
+              "lat": 48.1078781
+            },
+            {
+              "lon": 11.6191778,
+              "lat": 48.1078401
+            },
+            {
+              "lon": 11.6193232,
+              "lat": 48.1076918
+            },
+            {
+              "lon": 11.6194875,
+              "lat": 48.1075384
+            },
+            {
+              "lon": 11.6197478,
+              "lat": 48.1073143
+            },
+            {
+              "lon": 11.620093,
+              "lat": 48.1070322
+            },
+            {
+              "lon": 11.6201265,
+              "lat": 48.1070061
+            },
+            {
+              "lon": 11.6204824,
+              "lat": 48.1067286
+            },
+            {
+              "lon": 11.6206878,
+              "lat": 48.1065687
+            },
+            {
+              "lon": 11.6209179,
+              "lat": 48.1064025
+            },
+            {
+              "lon": 11.6209809,
+              "lat": 48.1063569
+            },
+            {
+              "lon": 11.6210723,
+              "lat": 48.1062908
+            },
+            {
+              "lon": 11.6220549,
+              "lat": 48.1055634
+            },
+            {
+              "lon": 11.6224916,
+              "lat": 48.1052499
+            },
+            {
+              "lon": 11.6227279,
+              "lat": 48.1050883
+            },
+            {
+              "lon": 11.6231243,
+              "lat": 48.1048068
+            },
+            {
+              "lon": 11.6233603,
+              "lat": 48.1046348
+            },
+            {
+              "lon": 11.6234713,
+              "lat": 48.1045539
+            },
+            {
+              "lon": 11.6236344,
+              "lat": 48.1044405
+            },
+            {
+              "lon": 11.6237091,
+              "lat": 48.1043885
+            },
+            {
+              "lon": 11.624097,
+              "lat": 48.1041063
+            },
+            {
+              "lon": 11.6241663,
+              "lat": 48.1040556
+            }
+          ]
+        },
+        {
+          "id": 63617191,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "cycleway:width": "1.5",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "asphalt",
+            "highway": "path",
+            "lit": "yes",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "source:cycleway:width": "ARCore",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6243276,
+              "lat": 48.1041898
+            },
+            {
+              "lon": 11.6242914,
+              "lat": 48.104218
+            },
+            {
+              "lon": 11.6242163,
+              "lat": 48.1042775
+            },
+            {
+              "lon": 11.6241856,
+              "lat": 48.1042998
+            },
+            {
+              "lon": 11.6239203,
+              "lat": 48.1044902
+            },
+            {
+              "lon": 11.6236591,
+              "lat": 48.1046776
+            },
+            {
+              "lon": 11.6234275,
+              "lat": 48.104842
+            },
+            {
+              "lon": 11.6231695,
+              "lat": 48.1050121
+            },
+            {
+              "lon": 11.6226778,
+              "lat": 48.1053526
+            },
+            {
+              "lon": 11.6222554,
+              "lat": 48.1056619
+            },
+            {
+              "lon": 11.6216796,
+              "lat": 48.1060649
+            },
+            {
+              "lon": 11.6215169,
+              "lat": 48.1061778
+            },
+            {
+              "lon": 11.621243,
+              "lat": 48.1063822
+            },
+            {
+              "lon": 11.6211086,
+              "lat": 48.1064826
+            },
+            {
+              "lon": 11.6208094,
+              "lat": 48.1066916
+            },
+            {
+              "lon": 11.6206353,
+              "lat": 48.1068132
+            },
+            {
+              "lon": 11.6203684,
+              "lat": 48.1070322
+            },
+            {
+              "lon": 11.6202701,
+              "lat": 48.1071129
+            },
+            {
+              "lon": 11.6202389,
+              "lat": 48.1071389
+            },
+            {
+              "lon": 11.6196619,
+              "lat": 48.1076203
+            },
+            {
+              "lon": 11.6196572,
+              "lat": 48.1076249
+            },
+            {
+              "lon": 11.619343,
+              "lat": 48.1079337
+            },
+            {
+              "lon": 11.6193276,
+              "lat": 48.1079693
+            },
+            {
+              "lon": 11.6193129,
+              "lat": 48.1080423
+            },
+            {
+              "lon": 11.6191625,
+              "lat": 48.1082789
+            },
+            {
+              "lon": 11.6191286,
+              "lat": 48.1083496
+            },
+            {
+              "lon": 11.6190445,
+              "lat": 48.108525
+            },
+            {
+              "lon": 11.6190259,
+              "lat": 48.1085732
+            },
+            {
+              "lon": 11.6190153,
+              "lat": 48.1085947
+            },
+            {
+              "lon": 11.6189325,
+              "lat": 48.1086774
+            },
+            {
+              "lon": 11.6188419,
+              "lat": 48.108903
+            },
+            {
+              "lon": 11.6188148,
+              "lat": 48.1089641
+            },
+            {
+              "lon": 11.6187943,
+              "lat": 48.1090215
+            },
+            {
+              "lon": 11.6185675,
+              "lat": 48.1095864
+            },
+            {
+              "lon": 11.6185015,
+              "lat": 48.1097525
+            },
+            {
+              "lon": 11.6183341,
+              "lat": 48.1101736
+            },
+            {
+              "lon": 11.6183138,
+              "lat": 48.1102247
+            },
+            {
+              "lon": 11.6180947,
+              "lat": 48.1108374
+            },
+            {
+              "lon": 11.6180801,
+              "lat": 48.1109314
+            },
+            {
+              "lon": 11.6180908,
+              "lat": 48.110995
+            },
+            {
+              "lon": 11.6180923,
+              "lat": 48.11103
+            },
+            {
+              "lon": 11.6180012,
+              "lat": 48.111273
+            },
+            {
+              "lon": 11.6178945,
+              "lat": 48.1113637
+            },
+            {
+              "lon": 11.6178795,
+              "lat": 48.1114016
+            },
+            {
+              "lon": 11.6178766,
+              "lat": 48.111409
+            },
+            {
+              "lon": 11.6178182,
+              "lat": 48.1115562
+            },
+            {
+              "lon": 11.6177786,
+              "lat": 48.1116561
+            },
+            {
+              "lon": 11.6176945,
+              "lat": 48.1118465
+            },
+            {
+              "lon": 11.6176893,
+              "lat": 48.1118759
+            },
+            {
+              "lon": 11.6176726,
+              "lat": 48.1119032
+            },
+            {
+              "lon": 11.6176343,
+              "lat": 48.1119944
+            },
+            {
+              "lon": 11.6176211,
+              "lat": 48.1120524
+            },
+            {
+              "lon": 11.617599,
+              "lat": 48.112097
+            },
+            {
+              "lon": 11.6174961,
+              "lat": 48.1122405
+            },
+            {
+              "lon": 11.617488,
+              "lat": 48.1122517
+            },
+            {
+              "lon": 11.6174797,
+              "lat": 48.1122615
+            },
+            {
+              "lon": 11.6174434,
+              "lat": 48.1122987
+            },
+            {
+              "lon": 11.6173517,
+              "lat": 48.1124007
+            },
+            {
+              "lon": 11.6172731,
+              "lat": 48.1124923
+            },
+            {
+              "lon": 11.6171574,
+              "lat": 48.1125955
+            }
+          ]
+        },
+        {
+          "id": 66461923,
+          "tags": {
+            "bicycle": "designated",
+            "check_date:surface": "2026-07-21",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "no",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "segregated": "yes",
+            "surface": "paved"
+          },
+          "geometry": [
+            {
+              "lon": 11.6155114,
+              "lat": 48.1126198
+            },
+            {
+              "lon": 11.6154402,
+              "lat": 48.1125837
+            },
+            {
+              "lon": 11.6153643,
+              "lat": 48.1125624
+            },
+            {
+              "lon": 11.6152432,
+              "lat": 48.1125506
+            },
+            {
+              "lon": 11.6151107,
+              "lat": 48.1125773
+            },
+            {
+              "lon": 11.6150681,
+              "lat": 48.1126005
+            },
+            {
+              "lon": 11.61501,
+              "lat": 48.1126322
+            },
+            {
+              "lon": 11.6149399,
+              "lat": 48.112702
+            },
+            {
+              "lon": 11.6148705,
+              "lat": 48.112806
+            },
+            {
+              "lon": 11.6146775,
+              "lat": 48.1131538
+            },
+            {
+              "lon": 11.6145979,
+              "lat": 48.1133389
+            },
+            {
+              "lon": 11.6144841,
+              "lat": 48.1137381
+            },
+            {
+              "lon": 11.6144748,
+              "lat": 48.1137757
+            },
+            {
+              "lon": 11.6143853,
+              "lat": 48.1141392
+            },
+            {
+              "lon": 11.6143637,
+              "lat": 48.11422
+            }
+          ]
+        },
+        {
+          "id": 66461924,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway:surface": "asphalt",
+            "cycleway:width": "1.4",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "source:cycleway:width": "ARCore",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164803,
+              "lat": 48.1131604
+            },
+            {
+              "lon": 11.616498,
+              "lat": 48.1132044
+            },
+            {
+              "lon": 11.6167055,
+              "lat": 48.1134713
+            },
+            {
+              "lon": 11.61674,
+              "lat": 48.1135153
+            },
+            {
+              "lon": 11.6167506,
+              "lat": 48.1135291
+            },
+            {
+              "lon": 11.6170392,
+              "lat": 48.113907
+            },
+            {
+              "lon": 11.6170968,
+              "lat": 48.113987
+            },
+            {
+              "lon": 11.6172427,
+              "lat": 48.1141825
+            },
+            {
+              "lon": 11.6176236,
+              "lat": 48.1148687
+            },
+            {
+              "lon": 11.6178568,
+              "lat": 48.1152558
+            }
+          ]
+        },
+        {
+          "id": 75560283,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "crossing",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "crossing",
+            "footway:surface": "asphalt",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "excellent",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163233,
+              "lat": 48.112972
+            },
+            {
+              "lon": 11.6163749,
+              "lat": 48.113029
+            },
+            {
+              "lon": 11.6164803,
+              "lat": 48.1131604
+            }
+          ]
+        },
+        {
+          "id": 75560294,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-2",
+            "cycleway": "sidepath",
+            "cycleway:surface": "paving_stones",
+            "cycleway:width": "2.4",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "oneway": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "source:cycleway:width": "ARCore",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6145681,
+              "lat": 48.111453
+            },
+            {
+              "lon": 11.6151452,
+              "lat": 48.1118882
+            },
+            {
+              "lon": 11.6152182,
+              "lat": 48.1119487
+            },
+            {
+              "lon": 11.6152719,
+              "lat": 48.1119944
+            },
+            {
+              "lon": 11.6154664,
+              "lat": 48.1121626
+            },
+            {
+              "lon": 11.6155551,
+              "lat": 48.1121821
+            },
+            {
+              "lon": 11.6156721,
+              "lat": 48.1122085
+            },
+            {
+              "lon": 11.6157296,
+              "lat": 48.1123255
+            },
+            {
+              "lon": 11.6162071,
+              "lat": 48.1128107
+            },
+            {
+              "lon": 11.6162653,
+              "lat": 48.1128453
+            },
+            {
+              "lon": 11.6163204,
+              "lat": 48.1128609
+            }
+          ]
+        },
+        {
+          "id": 106251557,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-2",
+            "cycleway": "sidepath",
+            "foot": "designated",
+            "highway": "path",
+            "lit": "no",
+            "moped": "yes",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "excellent",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6152719,
+              "lat": 48.1119944
+            },
+            {
+              "lon": 11.6152305,
+              "lat": 48.1120529
+            },
+            {
+              "lon": 11.6151438,
+              "lat": 48.1121891
+            },
+            {
+              "lon": 11.6150894,
+              "lat": 48.112277
+            }
+          ]
+        },
+        {
+          "id": 106252752,
+          "tags": {
+            "footway": "sidewalk",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6171574,
+              "lat": 48.1125955
+            },
+            {
+              "lon": 11.6170009,
+              "lat": 48.1127411
+            },
+            {
+              "lon": 11.6167982,
+              "lat": 48.1128876
+            },
+            {
+              "lon": 11.6167169,
+              "lat": 48.1129476
+            },
+            {
+              "lon": 11.616517,
+              "lat": 48.1130952
+            },
+            {
+              "lon": 11.6164803,
+              "lat": 48.1131604
+            }
+          ]
+        },
+        {
+          "id": 106252753,
+          "tags": {
+            "class:bicycle": "-2",
+            "foot": "no",
+            "highway": "cycleway",
+            "lit": "yes",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6171574,
+              "lat": 48.1125955
+            },
+            {
+              "lon": 11.6170837,
+              "lat": 48.1126148
+            },
+            {
+              "lon": 11.6170499,
+              "lat": 48.1126417
+            },
+            {
+              "lon": 11.6169136,
+              "lat": 48.1126489
+            }
+          ]
+        },
+        {
+          "id": 106412904,
+          "tags": {
+            "bicycle:lanes:backward": "yes|yes|designated|yes",
+            "class:bicycle": "-2",
+            "cycleway:lanes:backward": "none|none|lane|none",
+            "cycleway:left": "lane",
+            "cycleway:left:lane": "exclusive",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "4",
+            "lanes:backward": "3",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left|left;through|through|right",
+            "vehicle:lanes:backward": "yes|yes|no|yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165745,
+              "lat": 48.1128954
+            },
+            {
+              "lon": 11.6166052,
+              "lat": 48.1128729
+            },
+            {
+              "lon": 11.6166815,
+              "lat": 48.1128193
+            },
+            {
+              "lon": 11.6167983,
+              "lat": 48.1127364
+            }
+          ]
+        },
+        {
+          "id": 116453793,
+          "tags": {
+            "highway": "service",
+            "oneway": "yes",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6171423,
+              "lat": 48.1141634
+            },
+            {
+              "lon": 11.6172427,
+              "lat": 48.1141825
+            },
+            {
+              "lon": 11.6173781,
+              "lat": 48.114216
+            },
+            {
+              "lon": 11.6174757,
+              "lat": 48.1143547
+            }
+          ]
+        },
+        {
+          "id": 125136377,
+          "tags": {
+            "check_date:cycleway": "2024-12-02",
+            "cycleway:right": "no",
+            "foot": "no",
+            "highway": "primary_link",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "left|left"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150799,
+              "lat": 48.111931
+            },
+            {
+              "lon": 11.6150095,
+              "lat": 48.1119591
+            },
+            {
+              "lon": 11.6149488,
+              "lat": 48.1119767
+            },
+            {
+              "lon": 11.6148831,
+              "lat": 48.1119859
+            }
+          ]
+        },
+        {
+          "id": 126244253,
+          "tags": {
+            "highway": "footway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6154784,
+              "lat": 48.11425
+            },
+            {
+              "lon": 11.6154636,
+              "lat": 48.114165
+            },
+            {
+              "lon": 11.6153852,
+              "lat": 48.1140742
+            },
+            {
+              "lon": 11.6152139,
+              "lat": 48.114064
+            },
+            {
+              "lon": 11.6151562,
+              "lat": 48.1140818
+            },
+            {
+              "lon": 11.6150352,
+              "lat": 48.1140767
+            },
+            {
+              "lon": 11.6149132,
+              "lat": 48.1140721
+            },
+            {
+              "lon": 11.614789,
+              "lat": 48.114111
+            },
+            {
+              "lon": 11.6147915,
+              "lat": 48.1141973
+            },
+            {
+              "lon": 11.6148917,
+              "lat": 48.1142514
+            }
+          ]
+        },
+        {
+          "id": 126244255,
+          "tags": {
+            "covered": "yes",
+            "highway": "footway",
+            "tunnel": "building_passage"
+          },
+          "geometry": [
+            {
+              "lon": 11.6147533,
+              "lat": 48.1143287
+            },
+            {
+              "lon": 11.6148398,
+              "lat": 48.1142777
+            }
+          ]
+        },
+        {
+          "id": 126244256,
+          "tags": {
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6146064,
+              "lat": 48.1143686
+            },
+            {
+              "lon": 11.6147533,
+              "lat": 48.1143287
+            }
+          ]
+        },
+        {
+          "id": 126244257,
+          "tags": {
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150655,
+              "lat": 48.1139284
+            },
+            {
+              "lon": 11.6150336,
+              "lat": 48.1139604
+            },
+            {
+              "lon": 11.6150347,
+              "lat": 48.1140439
+            },
+            {
+              "lon": 11.6150352,
+              "lat": 48.1140767
+            }
+          ]
+        },
+        {
+          "id": 126244259,
+          "tags": {
+            "highway": "footway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6148398,
+              "lat": 48.1142777
+            },
+            {
+              "lon": 11.6148917,
+              "lat": 48.1142514
+            },
+            {
+              "lon": 11.615247,
+              "lat": 48.1142645
+            },
+            {
+              "lon": 11.6154784,
+              "lat": 48.11425
+            },
+            {
+              "lon": 11.6155235,
+              "lat": 48.1142471
+            },
+            {
+              "lon": 11.6156064,
+              "lat": 48.1142458
+            },
+            {
+              "lon": 11.6156406,
+              "lat": 48.1143173
+            }
+          ]
+        },
+        {
+          "id": 141161388,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "secondary_link",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6156239,
+              "lat": 48.1125952
+            },
+            {
+              "lon": 11.6154331,
+              "lat": 48.1125429
+            },
+            {
+              "lon": 11.6153537,
+              "lat": 48.1125237
+            },
+            {
+              "lon": 11.6152657,
+              "lat": 48.1125151
+            },
+            {
+              "lon": 11.6151932,
+              "lat": 48.1125197
+            },
+            {
+              "lon": 11.6151257,
+              "lat": 48.1125307
+            },
+            {
+              "lon": 11.6150317,
+              "lat": 48.1125629
+            },
+            {
+              "lon": 11.6149813,
+              "lat": 48.1125898
+            },
+            {
+              "lon": 11.6149446,
+              "lat": 48.1126108
+            },
+            {
+              "lon": 11.6149075,
+              "lat": 48.1126446
+            },
+            {
+              "lon": 11.6148325,
+              "lat": 48.1127295
+            },
+            {
+              "lon": 11.6147777,
+              "lat": 48.1128129
+            },
+            {
+              "lon": 11.614684,
+              "lat": 48.1128754
+            }
+          ]
+        },
+        {
+          "id": 142771970,
+          "tags": {
+            "destination": "Stadtmitte",
+            "highway": "motorway",
+            "lanes": "2",
+            "lit": "no",
+            "maxspeed": "60",
+            "oneway": "yes",
+            "ref": "A 8",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "through|through"
+          },
+          "geometry": [
+            {
+              "lon": 11.6154256,
+              "lat": 48.1113391
+            },
+            {
+              "lon": 11.6153986,
+              "lat": 48.1115305
+            },
+            {
+              "lon": 11.6153768,
+              "lat": 48.1116218
+            },
+            {
+              "lon": 11.6153428,
+              "lat": 48.1117311
+            },
+            {
+              "lon": 11.6153115,
+              "lat": 48.111804
+            },
+            {
+              "lon": 11.6152638,
+              "lat": 48.1118863
+            },
+            {
+              "lon": 11.6152512,
+              "lat": 48.1119081
+            },
+            {
+              "lon": 11.6152182,
+              "lat": 48.1119487
+            },
+            {
+              "lon": 11.6151732,
+              "lat": 48.1120092
+            }
+          ]
+        },
+        {
+          "id": 143291220,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "bus:lanes": "designated|yes|yes",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motor_vehicle:lanes": "no|designated|designated",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "shoulder": "no",
+            "sidewalk": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes": "through|through|through"
+          },
+          "geometry": [
+            {
+              "lon": 11.6151732,
+              "lat": 48.1120092
+            },
+            {
+              "lon": 11.6150821,
+              "lat": 48.1121453
+            }
+          ]
+        },
+        {
+          "id": 146390389,
+          "tags": {
+            "class:bicycle": "1",
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "name": "Uppenbornstraße",
+            "smoothness": "good",
+            "source:maxspeed": "DE:zone:30",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.617027,
+              "lat": 48.1139985
+            },
+            {
+              "lon": 11.6170968,
+              "lat": 48.113987
+            },
+            {
+              "lon": 11.6172853,
+              "lat": 48.113948
+            },
+            {
+              "lon": 11.6178793,
+              "lat": 48.1138589
+            },
+            {
+              "lon": 11.6183445,
+              "lat": 48.1137979
+            },
+            {
+              "lon": 11.6190762,
+              "lat": 48.1137446
+            },
+            {
+              "lon": 11.6199443,
+              "lat": 48.1136498
+            },
+            {
+              "lon": 11.6211708,
+              "lat": 48.113532
+            },
+            {
+              "lon": 11.6226608,
+              "lat": 48.1133827
+            }
+          ]
+        },
+        {
+          "id": 147579225,
+          "tags": {
+            "class:bicycle": "1",
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "motor_vehicle": "destination",
+            "name": "Aribonenstraße",
+            "sidewalk": "both",
+            "sidewalk:both:surface": "paving_stones",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6146893,
+              "lat": 48.1144865
+            },
+            {
+              "lon": 11.6146064,
+              "lat": 48.1143686
+            },
+            {
+              "lon": 11.6145845,
+              "lat": 48.1143277
+            },
+            {
+              "lon": 11.614566,
+              "lat": 48.1142823
+            },
+            {
+              "lon": 11.6145627,
+              "lat": 48.1142326
+            },
+            {
+              "lon": 11.6145753,
+              "lat": 48.1141944
+            },
+            {
+              "lon": 11.6146041,
+              "lat": 48.114129
+            },
+            {
+              "lon": 11.6147,
+              "lat": 48.114017
+            },
+            {
+              "lon": 11.6148271,
+              "lat": 48.1139155
+            },
+            {
+              "lon": 11.6149063,
+              "lat": 48.1138598
+            }
+          ]
+        },
+        {
+          "id": 148350387,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "bus:lanes": "designated|yes|yes",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motor_vehicle:lanes": "no|designated|designated",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35403/27993",
+            "turn:lanes": "merge_to_right|through|through"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150296,
+              "lat": 48.1122264
+            },
+            {
+              "lon": 11.6148621,
+              "lat": 48.1125145
+            }
+          ]
+        },
+        {
+          "id": 148614376,
+          "tags": {
+            "check_date:surface": "2025-02-01",
+            "hgv": "no",
+            "highway": "service",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6137498,
+              "lat": 48.1127097
+            },
+            {
+              "lon": 11.6146689,
+              "lat": 48.1129028
+            }
+          ]
+        },
+        {
+          "id": 151406643,
+          "tags": {
+            "check_date:smoothness": "2025-02-01",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139"
+          },
+          "geometry": [
+            {
+              "lon": 11.6175081,
+              "lat": 48.1120049
+            },
+            {
+              "lon": 11.6175256,
+              "lat": 48.1119747
+            },
+            {
+              "lon": 11.6175304,
+              "lat": 48.1119658
+            },
+            {
+              "lon": 11.6175644,
+              "lat": 48.1118976
+            },
+            {
+              "lon": 11.6175913,
+              "lat": 48.1118444
+            },
+            {
+              "lon": 11.617624,
+              "lat": 48.1117718
+            },
+            {
+              "lon": 11.6176933,
+              "lat": 48.1116179
+            },
+            {
+              "lon": 11.6177664,
+              "lat": 48.1114554
+            },
+            {
+              "lon": 11.6177809,
+              "lat": 48.1114233
+            },
+            {
+              "lon": 11.6177966,
+              "lat": 48.1113868
+            },
+            {
+              "lon": 11.6178151,
+              "lat": 48.1113437
+            },
+            {
+              "lon": 11.6179326,
+              "lat": 48.1110712
+            },
+            {
+              "lon": 11.6179858,
+              "lat": 48.1109192
+            },
+            {
+              "lon": 11.6180294,
+              "lat": 48.1107912
+            },
+            {
+              "lon": 11.6182065,
+              "lat": 48.1102727
+            },
+            {
+              "lon": 11.6182259,
+              "lat": 48.1102178
+            },
+            {
+              "lon": 11.6182285,
+              "lat": 48.1102105
+            },
+            {
+              "lon": 11.6182479,
+              "lat": 48.1101616
+            },
+            {
+              "lon": 11.6184612,
+              "lat": 48.1096237
+            },
+            {
+              "lon": 11.6184791,
+              "lat": 48.1095788
+            },
+            {
+              "lon": 11.6184848,
+              "lat": 48.1095644
+            },
+            {
+              "lon": 11.6185562,
+              "lat": 48.1093758
+            },
+            {
+              "lon": 11.6185718,
+              "lat": 48.1093347
+            },
+            {
+              "lon": 11.6187156,
+              "lat": 48.1089552
+            },
+            {
+              "lon": 11.6187346,
+              "lat": 48.1089052
+            },
+            {
+              "lon": 11.6188164,
+              "lat": 48.1087049
+            },
+            {
+              "lon": 11.6188521,
+              "lat": 48.1086175
+            },
+            {
+              "lon": 11.6188806,
+              "lat": 48.1085479
+            },
+            {
+              "lon": 11.6189084,
+              "lat": 48.1084837
+            },
+            {
+              "lon": 11.6189835,
+              "lat": 48.1083394
+            },
+            {
+              "lon": 11.6190039,
+              "lat": 48.1082954
+            },
+            {
+              "lon": 11.6190385,
+              "lat": 48.1082273
+            },
+            {
+              "lon": 11.6191147,
+              "lat": 48.1080938
+            },
+            {
+              "lon": 11.6191421,
+              "lat": 48.1080457
+            },
+            {
+              "lon": 11.6192176,
+              "lat": 48.1079327
+            },
+            {
+              "lon": 11.6192263,
+              "lat": 48.1079218
+            },
+            {
+              "lon": 11.6192851,
+              "lat": 48.107848
+            }
+          ]
+        },
+        {
+          "id": 156356253,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "check_date:cycleway": "2022-12-06",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22682/22683",
+            "turn:lanes": "through|through|through",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6160579,
+              "lat": 48.1128344
+            },
+            {
+              "lon": 11.6161927,
+              "lat": 48.1129813
+            }
+          ]
+        },
+        {
+          "id": 156356254,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "destination": "Perlach",
+            "highway": "secondary_link",
+            "lanes": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "oneway": "yes",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6160579,
+              "lat": 48.1128344
+            },
+            {
+              "lon": 11.6161854,
+              "lat": 48.1128675
+            },
+            {
+              "lon": 11.6163139,
+              "lat": 48.1128943
+            },
+            {
+              "lon": 11.6164049,
+              "lat": 48.1129017
+            },
+            {
+              "lon": 11.6164906,
+              "lat": 48.1129041
+            },
+            {
+              "lon": 11.6165745,
+              "lat": 48.1128954
+            }
+          ]
+        },
+        {
+          "id": 156638760,
+          "tags": {
+            "bicycle": "yes",
+            "class:bicycle": "2",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6173645,
+              "lat": 48.1122155
+            },
+            {
+              "lon": 11.6174797,
+              "lat": 48.1122615
+            },
+            {
+              "lon": 11.6177335,
+              "lat": 48.1122769
+            },
+            {
+              "lon": 11.6180323,
+              "lat": 48.1122911
+            },
+            {
+              "lon": 11.6183705,
+              "lat": 48.1122968
+            },
+            {
+              "lon": 11.6191383,
+              "lat": 48.1122837
+            },
+            {
+              "lon": 11.6198606,
+              "lat": 48.1122496
+            },
+            {
+              "lon": 11.6203061,
+              "lat": 48.1122609
+            },
+            {
+              "lon": 11.6206216,
+              "lat": 48.1122631
+            },
+            {
+              "lon": 11.6210312,
+              "lat": 48.1122634
+            },
+            {
+              "lon": 11.6212741,
+              "lat": 48.1122677
+            },
+            {
+              "lon": 11.6217248,
+              "lat": 48.1122757
+            }
+          ]
+        },
+        {
+          "id": 163227247,
+          "tags": {
+            "covered": "yes",
+            "highway": "service",
+            "maxheight": "default",
+            "service": "driveway",
+            "surface": "concrete"
+          },
+          "geometry": [
+            {
+              "lon": 11.6169732,
+              "lat": 48.1136087
+            },
+            {
+              "lon": 11.6171844,
+              "lat": 48.1138793
+            }
+          ]
+        },
+        {
+          "id": 163227288,
+          "tags": {
+            "highway": "service",
+            "service": "driveway",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6171844,
+              "lat": 48.1138793
+            },
+            {
+              "lon": 11.6172522,
+              "lat": 48.1139045
+            },
+            {
+              "lon": 11.6172853,
+              "lat": 48.113948
+            }
+          ]
+        },
+        {
+          "id": 163227301,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.61674,
+              "lat": 48.1135153
+            },
+            {
+              "lon": 11.6170973,
+              "lat": 48.1134451
+            },
+            {
+              "lon": 11.6171139,
+              "lat": 48.1134477
+            }
+          ]
+        },
+        {
+          "id": 163227302,
+          "tags": {
+            "highway": "service",
+            "service": "driveway",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6166656,
+              "lat": 48.1135393
+            },
+            {
+              "lon": 11.61674,
+              "lat": 48.1135153
+            },
+            {
+              "lon": 11.6167745,
+              "lat": 48.1135247
+            },
+            {
+              "lon": 11.6168571,
+              "lat": 48.1135472
+            },
+            {
+              "lon": 11.6169732,
+              "lat": 48.1136087
+            }
+          ]
+        },
+        {
+          "id": 179606416,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "bus:lanes": "designated|yes|yes",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motor_vehicle:lanes": "no|designated|designated",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35403/27993",
+            "turn:lanes": "through|through|through"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150821,
+              "lat": 48.1121453
+            },
+            {
+              "lon": 11.6150296,
+              "lat": 48.1122264
+            }
+          ]
+        },
+        {
+          "id": 230359739,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "destination:lanes": "Rosenheim;Perlach|Rosenheim;Perlach|Salzburg;Mittlerer Ring|Salzburg;Mittlerer Ring",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "jams": "16:00-19:00",
+            "lanes": "4",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22681/22682",
+            "turn:lanes": "left|left|through|through;right",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6175055,
+              "lat": 48.1150753
+            },
+            {
+              "lon": 11.617483,
+              "lat": 48.1150334
+            },
+            {
+              "lon": 11.6173157,
+              "lat": 48.1147216
+            },
+            {
+              "lon": 11.6173085,
+              "lat": 48.1147088
+            },
+            {
+              "lon": 11.6171744,
+              "lat": 48.1144699
+            },
+            {
+              "lon": 11.6171697,
+              "lat": 48.1144623
+            },
+            {
+              "lon": 11.6170068,
+              "lat": 48.1142
+            },
+            {
+              "lon": 11.6166536,
+              "lat": 48.1137269
+            },
+            {
+              "lon": 11.6162931,
+              "lat": 48.1133202
+            },
+            {
+              "lon": 11.6162515,
+              "lat": 48.1132728
+            },
+            {
+              "lon": 11.6161815,
+              "lat": 48.113192
+            }
+          ]
+        },
+        {
+          "id": 260152723,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164228,
+              "lat": 48.1117413
+            },
+            {
+              "lon": 11.6169588,
+              "lat": 48.1118535
+            },
+            {
+              "lon": 11.6174502,
+              "lat": 48.1119548
+            },
+            {
+              "lon": 11.6175256,
+              "lat": 48.1119747
+            }
+          ]
+        },
+        {
+          "id": 260152724,
+          "tags": {
+            "highway": "footway",
+            "lit": "no",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174275,
+              "lat": 48.1119906
+            },
+            {
+              "lon": 11.6169404,
+              "lat": 48.111887
+            },
+            {
+              "lon": 11.6165271,
+              "lat": 48.1118046
+            },
+            {
+              "lon": 11.6164448,
+              "lat": 48.1119766
+            }
+          ]
+        },
+        {
+          "id": 285810137,
+          "tags": {
+            "highway": "service",
+            "oneway": "yes",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6173781,
+              "lat": 48.114216
+            },
+            {
+              "lon": 11.61749,
+              "lat": 48.1142381
+            },
+            {
+              "lon": 11.617549,
+              "lat": 48.1143351
+            }
+          ]
+        },
+        {
+          "id": 285810140,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.61761,
+              "lat": 48.1133179
+            },
+            {
+              "lon": 11.6171126,
+              "lat": 48.1133765
+            },
+            {
+              "lon": 11.6170902,
+              "lat": 48.1133572
+            },
+            {
+              "lon": 11.6169101,
+              "lat": 48.1134119
+            }
+          ]
+        },
+        {
+          "id": 285811790,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.616248,
+              "lat": 48.113965
+            },
+            {
+              "lon": 11.6164593,
+              "lat": 48.1139639
+            }
+          ]
+        },
+        {
+          "id": 285811791,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163665,
+              "lat": 48.1147211
+            },
+            {
+              "lon": 11.6163279,
+              "lat": 48.1145517
+            },
+            {
+              "lon": 11.6163011,
+              "lat": 48.1143619
+            },
+            {
+              "lon": 11.6162909,
+              "lat": 48.1142522
+            }
+          ]
+        },
+        {
+          "id": 285811792,
+          "tags": {
+            "access": "private",
+            "highway": "service",
+            "incline": "down",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165131,
+              "lat": 48.1139093
+            },
+            {
+              "lon": 11.6165418,
+              "lat": 48.1138922
+            },
+            {
+              "lon": 11.6165629,
+              "lat": 48.1138659
+            },
+            {
+              "lon": 11.6165647,
+              "lat": 48.1138437
+            },
+            {
+              "lon": 11.6165605,
+              "lat": 48.1138255
+            },
+            {
+              "lon": 11.6165459,
+              "lat": 48.1138101
+            },
+            {
+              "lon": 11.6165315,
+              "lat": 48.1137973
+            },
+            {
+              "lon": 11.6165112,
+              "lat": 48.113789
+            },
+            {
+              "lon": 11.6164887,
+              "lat": 48.1137849
+            },
+            {
+              "lon": 11.6164577,
+              "lat": 48.1137814
+            },
+            {
+              "lon": 11.6164302,
+              "lat": 48.1137881
+            }
+          ]
+        },
+        {
+          "id": 285811793,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163435,
+              "lat": 48.113826
+            },
+            {
+              "lon": 11.6164511,
+              "lat": 48.1139352
+            },
+            {
+              "lon": 11.6164567,
+              "lat": 48.1139429
+            }
+          ]
+        },
+        {
+          "id": 285811794,
+          "tags": {
+            "highway": "service"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164567,
+              "lat": 48.1139429
+            },
+            {
+              "lon": 11.6164593,
+              "lat": 48.1139639
+            },
+            {
+              "lon": 11.616495,
+              "lat": 48.1142447
+            }
+          ]
+        },
+        {
+          "id": 286123217,
+          "tags": {
+            "check_date:smoothness": "2024-03-25",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6167399,
+              "lat": 48.1134613
+            },
+            {
+              "lon": 11.6167055,
+              "lat": 48.1134713
+            }
+          ]
+        },
+        {
+          "id": 286123218,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones",
+            "tunnel": "building_passage"
+          },
+          "geometry": [
+            {
+              "lon": 11.6169101,
+              "lat": 48.1134119
+            },
+            {
+              "lon": 11.6167399,
+              "lat": 48.1134613
+            }
+          ]
+        },
+        {
+          "id": 288976543,
+          "tags": {
+            "highway": "path",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6184255,
+              "lat": 48.1120123
+            },
+            {
+              "lon": 11.6184631,
+              "lat": 48.1119622
+            },
+            {
+              "lon": 11.6184577,
+              "lat": 48.1119228
+            },
+            {
+              "lon": 11.6184201,
+              "lat": 48.1118888
+            },
+            {
+              "lon": 11.6183697,
+              "lat": 48.1118756
+            },
+            {
+              "lon": 11.6182994,
+              "lat": 48.1118726
+            },
+            {
+              "lon": 11.618099,
+              "lat": 48.1118735
+            },
+            {
+              "lon": 11.6176893,
+              "lat": 48.1118759
+            }
+          ]
+        },
+        {
+          "id": 288976546,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174438,
+              "lat": 48.1130779
+            },
+            {
+              "lon": 11.6172807,
+              "lat": 48.1130701
+            },
+            {
+              "lon": 11.6171757,
+              "lat": 48.1130635
+            },
+            {
+              "lon": 11.6170899,
+              "lat": 48.113042
+            },
+            {
+              "lon": 11.6169692,
+              "lat": 48.1129883
+            },
+            {
+              "lon": 11.6168149,
+              "lat": 48.1128973
+            },
+            {
+              "lon": 11.6167982,
+              "lat": 48.1128876
+            },
+            {
+              "lon": 11.6166815,
+              "lat": 48.1128193
+            }
+          ]
+        },
+        {
+          "id": 354932088,
+          "tags": {
+            "bicycle": "yes",
+            "class:bicycle": "1",
+            "highway": "footway",
+            "lit": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6143853,
+              "lat": 48.1141392
+            },
+            {
+              "lon": 11.6144961,
+              "lat": 48.1141305
+            },
+            {
+              "lon": 11.6146041,
+              "lat": 48.114129
+            }
+          ]
+        },
+        {
+          "id": 357546478,
+          "tags": {
+            "check_date:smoothness": "2023-05-27",
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6144748,
+              "lat": 48.1137757
+            },
+            {
+              "lon": 11.6145207,
+              "lat": 48.1137898
+            },
+            {
+              "lon": 11.6146481,
+              "lat": 48.1138288
+            },
+            {
+              "lon": 11.6148271,
+              "lat": 48.1139155
+            }
+          ]
+        },
+        {
+          "id": 370613557,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "source": "bing",
+            "surface": "concrete"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165855,
+              "lat": 48.1123313
+            },
+            {
+              "lon": 11.6165917,
+              "lat": 48.112318
+            }
+          ]
+        },
+        {
+          "id": 370613558,
+          "tags": {
+            "highway": "service",
+            "layer": "-1",
+            "maxheight": "3.3",
+            "oneway": "yes",
+            "service": "driveway",
+            "tunnel": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164766,
+              "lat": 48.1119837
+            },
+            {
+              "lon": 11.6165249,
+              "lat": 48.1119936
+            },
+            {
+              "lon": 11.6168799,
+              "lat": 48.112066
+            },
+            {
+              "lon": 11.6170493,
+              "lat": 48.1121006
+            }
+          ]
+        },
+        {
+          "id": 370613559,
+          "tags": {
+            "check_date:ramp": "2023-10-06",
+            "handrail": "yes",
+            "highway": "steps",
+            "incline": "up",
+            "lit": "yes",
+            "ramp": "no",
+            "step_count": "6",
+            "surface": "concrete",
+            "tactile_paving": "no"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165917,
+              "lat": 48.112318
+            },
+            {
+              "lon": 11.6166291,
+              "lat": 48.1123257
+            }
+          ]
+        },
+        {
+          "id": 370613561,
+          "tags": {
+            "highway": "service",
+            "incline": "up",
+            "oneway": "yes",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6170493,
+              "lat": 48.1121006
+            },
+            {
+              "lon": 11.6171696,
+              "lat": 48.1121368
+            }
+          ]
+        },
+        {
+          "id": 370613562,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "surface": "metal"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165855,
+              "lat": 48.1123313
+            },
+            {
+              "lon": 11.6167378,
+              "lat": 48.1123628
+            },
+            {
+              "lon": 11.616744,
+              "lat": 48.1123495
+            },
+            {
+              "lon": 11.6166291,
+              "lat": 48.1123257
+            },
+            {
+              "lon": 11.6166333,
+              "lat": 48.1123172
+            }
+          ]
+        },
+        {
+          "id": 392318287,
+          "tags": {
+            "area": "yes",
+            "bench": "yes",
+            "bin": "yes",
+            "bus": "yes",
+            "height": "0.20",
+            "highway": "bus_stop",
+            "kerb": "raised",
+            "kerb:height": "0.20",
+            "lit": "yes",
+            "mvv:zone": "M",
+            "name": "Diakon-Kerolt-Weg",
+            "narrow": "no",
+            "network": "Münchner Verkehrs- und Tarifverbund",
+            "network:guid": "DE-BY-MVV",
+            "network:short": "MVV",
+            "network:wikidata": "Q259000",
+            "public_transport": "platform",
+            "ref:IFOPT": "de:09162:1031:1:1",
+            "shelter": "yes",
+            "tactile_paving": "yes",
+            "wheelchair": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174419,
+              "lat": 48.1122376
+            },
+            {
+              "lon": 11.6174499,
+              "lat": 48.1122259
+            },
+            {
+              "lon": 11.6175778,
+              "lat": 48.1120392
+            },
+            {
+              "lon": 11.6176135,
+              "lat": 48.1120504
+            },
+            {
+              "lon": 11.6175634,
+              "lat": 48.112128
+            },
+            {
+              "lon": 11.6175315,
+              "lat": 48.1121731
+            },
+            {
+              "lon": 11.6174859,
+              "lat": 48.1122372
+            },
+            {
+              "lon": 11.6174776,
+              "lat": 48.1122489
+            },
+            {
+              "lon": 11.6174419,
+              "lat": 48.1122376
+            }
+          ]
+        },
+        {
+          "id": 450433618,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "shoulder": "no",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22683",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150799,
+              "lat": 48.111931
+            },
+            {
+              "lon": 11.6151732,
+              "lat": 48.1120092
+            }
+          ]
+        },
+        {
+          "id": 497769956,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6171696,
+              "lat": 48.1121368
+            },
+            {
+              "lon": 11.6172834,
+              "lat": 48.1121805
+            },
+            {
+              "lon": 11.6173645,
+              "lat": 48.1122155
+            }
+          ]
+        },
+        {
+          "id": 497769957,
+          "tags": {
+            "highway": "service",
+            "incline": "down",
+            "oneway": "yes",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164448,
+              "lat": 48.1119766
+            },
+            {
+              "lon": 11.6164766,
+              "lat": 48.1119837
+            }
+          ]
+        },
+        {
+          "id": 653589573,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165559,
+              "lat": 48.1123459
+            },
+            {
+              "lon": 11.6165855,
+              "lat": 48.1123313
+            }
+          ]
+        },
+        {
+          "id": 721293786,
+          "tags": {
+            "highway": "service",
+            "service": "driveway",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6167983,
+              "lat": 48.1127364
+            },
+            {
+              "lon": 11.6167093,
+              "lat": 48.1126836
+            },
+            {
+              "lon": 11.6166362,
+              "lat": 48.1126389
+            }
+          ]
+        },
+        {
+          "id": 743443625,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "crossing",
+            "cycleway:surface": "paving_stones",
+            "foot": "designated",
+            "footway": "crossing",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163182,
+              "lat": 48.112878
+            },
+            {
+              "lon": 11.6163139,
+              "lat": 48.1128943
+            },
+            {
+              "lon": 11.6163101,
+              "lat": 48.1129235
+            }
+          ]
+        },
+        {
+          "id": 836885869,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:both": "separate",
+            "destination:lanes": "Salzburg;Nürnberg;Flughafen|Salzburg;Nürnberg;Flughafen|Salzburg;Nürnberg;Flughafen||",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "5",
+            "lit": "yes",
+            "maxspeed": "50",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22683",
+            "turn:lanes": "left|left|left|through|through",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6148831,
+              "lat": 48.1119859
+            },
+            {
+              "lon": 11.6145209,
+              "lat": 48.1117156
+            },
+            {
+              "lon": 11.6143334,
+              "lat": 48.111592
+            }
+          ]
+        },
+        {
+          "id": 929010202,
+          "tags": {
+            "highway": "path",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165233,
+              "lat": 48.112808
+            },
+            {
+              "lon": 11.6164884,
+              "lat": 48.1127881
+            },
+            {
+              "lon": 11.6163106,
+              "lat": 48.1126869
+            }
+          ]
+        },
+        {
+          "id": 929010203,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6166052,
+              "lat": 48.1128729
+            },
+            {
+              "lon": 11.6167169,
+              "lat": 48.1129476
+            },
+            {
+              "lon": 11.6167812,
+              "lat": 48.1129816
+            }
+          ]
+        },
+        {
+          "id": 929010204,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6176135,
+              "lat": 48.1120504
+            },
+            {
+              "lon": 11.6176211,
+              "lat": 48.1120524
+            }
+          ]
+        },
+        {
+          "id": 929661880,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "cycleway:left": "no",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "primary",
+            "lanes": "3",
+            "lit": "yes",
+            "maxspeed": "60",
+            "motorroad": "no",
+            "name": "Innsbrucker Ring",
+            "name:etymology:wikidata": "Q1735",
+            "oneway": "yes",
+            "ref": "B 2R",
+            "shoulder": "no",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:22681/22682",
+            "wikidata": "Q1664239"
+          },
+          "geometry": [
+            {
+              "lon": 11.6162911,
+              "lat": 48.1130963
+            },
+            {
+              "lon": 11.6163831,
+              "lat": 48.1132067
+            }
+          ]
+        },
+        {
+          "id": 929661881,
+          "tags": {
+            "button_operated": "no",
+            "crossing": "traffic_signals",
+            "footway": "crossing",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "traffic_signals:vibration": "no"
+          },
+          "geometry": [
+            {
+              "lon": 11.6164803,
+              "lat": 48.1131604
+            },
+            {
+              "lon": 11.6163831,
+              "lat": 48.1132067
+            },
+            {
+              "lon": 11.6163372,
+              "lat": 48.1132302
+            },
+            {
+              "lon": 11.6163171,
+              "lat": 48.1132405
+            },
+            {
+              "lon": 11.6162515,
+              "lat": 48.1132728
+            },
+            {
+              "lon": 11.6161672,
+              "lat": 48.1133088
+            }
+          ]
+        },
+        {
+          "id": 966020407,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174549,
+              "lat": 48.1119446
+            },
+            {
+              "lon": 11.6175304,
+              "lat": 48.1119658
+            },
+            {
+              "lon": 11.6176343,
+              "lat": 48.1119944
+            }
+          ]
+        },
+        {
+          "id": 966020408,
+          "tags": {
+            "check_date:smoothness": "2025-10-13",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "2",
+            "lanes:backward": "1",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left;through|right"
+          },
+          "geometry": [
+            {
+              "lon": 11.6169995,
+              "lat": 48.1125813
+            },
+            {
+              "lon": 11.6171624,
+              "lat": 48.1124382
+            },
+            {
+              "lon": 11.6172612,
+              "lat": 48.1123349
+            },
+            {
+              "lon": 11.6173645,
+              "lat": 48.1122155
+            },
+            {
+              "lon": 11.6173945,
+              "lat": 48.1121772
+            },
+            {
+              "lon": 11.6175081,
+              "lat": 48.1120049
+            }
+          ]
+        },
+        {
+          "id": 975575189,
+          "tags": {
+            "bicycle:lanes:backward": "yes|yes|designated|designated",
+            "class:bicycle": "-2",
+            "cycleway:lanes:backward": "none|none|lane|lane",
+            "cycleway:left": "lane",
+            "cycleway:left:lane": "exclusive",
+            "cycleway:right": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "5",
+            "lanes:backward": "4",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left;through|right|through|right",
+            "vehicle:lanes:backward": "yes|yes|no|no"
+          },
+          "geometry": [
+            {
+              "lon": 11.6167983,
+              "lat": 48.1127364
+            },
+            {
+              "lon": 11.6169136,
+              "lat": 48.1126489
+            }
+          ]
+        },
+        {
+          "id": 1026806275,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "crossing",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "crossing",
+            "footway:surface": "asphalt",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6154862,
+              "lat": 48.112589
+            },
+            {
+              "lon": 11.6154331,
+              "lat": 48.1125429
+            },
+            {
+              "lon": 11.6153683,
+              "lat": 48.112498
+            }
+          ]
+        },
+        {
+          "id": 1026806276,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6160719,
+              "lat": 48.1131979
+            },
+            {
+              "lon": 11.6160487,
+              "lat": 48.1131717
+            },
+            {
+              "lon": 11.6158785,
+              "lat": 48.1129811
+            },
+            {
+              "lon": 11.6155114,
+              "lat": 48.1126198
+            },
+            {
+              "lon": 11.6154862,
+              "lat": 48.112589
+            }
+          ]
+        },
+        {
+          "id": 1026806277,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "sidepath",
+            "foot": "designated",
+            "highway": "path",
+            "lit": "no",
+            "moped": "yes",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "segregated": "no",
+            "smoothness": "good",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150547,
+              "lat": 48.1125862
+            },
+            {
+              "lon": 11.6150681,
+              "lat": 48.1126005
+            }
+          ]
+        },
+        {
+          "id": 1026806278,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "crossing",
+            "foot": "designated",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "segregated": "no",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6149986,
+              "lat": 48.1125252
+            },
+            {
+              "lon": 11.6150317,
+              "lat": 48.1125629
+            },
+            {
+              "lon": 11.6150547,
+              "lat": 48.1125862
+            }
+          ]
+        },
+        {
+          "id": 1026807547,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "sidepath",
+            "cycleway:surface": "paving_stones",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163204,
+              "lat": 48.1128609
+            },
+            {
+              "lon": 11.6163182,
+              "lat": 48.112878
+            }
+          ]
+        },
+        {
+          "id": 1026807548,
+          "tags": {
+            "bicycle": "designated",
+            "cycleway": "sidepath",
+            "cycleway:surface": "paving_stones",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "paving_stones:material": "concrete",
+            "segregated": "no",
+            "smoothness": "intermediate",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163101,
+              "lat": 48.1129235
+            },
+            {
+              "lon": 11.6163233,
+              "lat": 48.112972
+            }
+          ]
+        },
+        {
+          "id": 1026807549,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-2",
+            "cycleway": "crossing",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "crossing",
+            "footway:surface": "asphalt",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6161672,
+              "lat": 48.1133088
+            },
+            {
+              "lon": 11.6161173,
+              "lat": 48.113249
+            },
+            {
+              "lon": 11.6160719,
+              "lat": 48.1131979
+            }
+          ]
+        },
+        {
+          "id": 1026809942,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "cycleway:surface": "asphalt",
+            "foot": "designated",
+            "footway": "sidewalk",
+            "footway:surface": "paving_stones",
+            "highway": "path",
+            "lit": "yes",
+            "moped": "yes",
+            "name": "Innsbrucker Ring",
+            "oneway": "yes",
+            "segregated": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174871,
+              "lat": 48.1153081
+            },
+            {
+              "lon": 11.6174894,
+              "lat": 48.1152552
+            },
+            {
+              "lon": 11.6173772,
+              "lat": 48.1150282
+            },
+            {
+              "lon": 11.6172303,
+              "lat": 48.114763
+            },
+            {
+              "lon": 11.6172001,
+              "lat": 48.1147135
+            },
+            {
+              "lon": 11.6170829,
+              "lat": 48.1145219
+            },
+            {
+              "lon": 11.6169036,
+              "lat": 48.1142286
+            },
+            {
+              "lon": 11.61656,
+              "lat": 48.1137572
+            },
+            {
+              "lon": 11.6164861,
+              "lat": 48.1136728
+            },
+            {
+              "lon": 11.6161672,
+              "lat": 48.1133088
+            }
+          ]
+        },
+        {
+          "id": 1041798658,
+          "tags": {
+            "bicycle": "designated",
+            "class:bicycle": "-1",
+            "cycleway": "sidepath",
+            "foot": "designated",
+            "highway": "path",
+            "lit": "no",
+            "moped": "yes",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "segregated": "no",
+            "smoothness": "excellent",
+            "surface": "paving_stones",
+            "traffic_sign": "DE:240"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150894,
+              "lat": 48.112277
+            },
+            {
+              "lon": 11.6149776,
+              "lat": 48.1124541
+            },
+            {
+              "lon": 11.6149695,
+              "lat": 48.1124731
+            },
+            {
+              "lon": 11.6149709,
+              "lat": 48.1124904
+            },
+            {
+              "lon": 11.6149986,
+              "lat": 48.1125252
+            }
+          ]
+        },
+        {
+          "id": 1102802281,
+          "tags": {
+            "check_date:smoothness": "2025-02-01",
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones",
+            "tactile_paving": "yes",
+            "wheelchair": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174961,
+              "lat": 48.1122405
+            },
+            {
+              "lon": 11.6174859,
+              "lat": 48.1122372
+            },
+            {
+              "lon": 11.6174499,
+              "lat": 48.1122259
+            }
+          ]
+        },
+        {
+          "id": 1154609185,
+          "tags": {
+            "access": "private",
+            "highway": "service"
+          },
+          "geometry": [
+            {
+              "lon": 11.6178512,
+              "lat": 48.11377
+            },
+            {
+              "lon": 11.6178793,
+              "lat": 48.1138589
+            }
+          ]
+        },
+        {
+          "id": 1190548672,
+          "tags": {
+            "handrail": "yes",
+            "highway": "steps",
+            "incline": "up",
+            "ramp": "no",
+            "smoothness": "good",
+            "step_count": "2",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6150643,
+              "lat": 48.1139249
+            },
+            {
+              "lon": 11.6150655,
+              "lat": 48.1139284
+            }
+          ]
+        },
+        {
+          "id": 1190548673,
+          "tags": {
+            "highway": "footway",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6149792,
+              "lat": 48.1138207
+            },
+            {
+              "lon": 11.6150513,
+              "lat": 48.1138858
+            },
+            {
+              "lon": 11.6150643,
+              "lat": 48.1139249
+            }
+          ]
+        },
+        {
+          "id": 1203786506,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes",
+            "smoothness": "good",
+            "surface": "paving_stones"
+          },
+          "geometry": [
+            {
+              "lon": 11.6177467,
+              "lat": 48.1120232
+            },
+            {
+              "lon": 11.6176343,
+              "lat": 48.1119944
+            }
+          ]
+        },
+        {
+          "id": 1203786508,
+          "tags": {
+            "highway": "footway",
+            "surface": "paving_stones",
+            "tunnel": "building_passage"
+          },
+          "geometry": [
+            {
+              "lon": 11.6180983,
+              "lat": 48.111882
+            },
+            {
+              "lon": 11.6180958,
+              "lat": 48.1119435
+            },
+            {
+              "lon": 11.6180941,
+              "lat": 48.1120252
+            },
+            {
+              "lon": 11.6180364,
+              "lat": 48.1120248
+            },
+            {
+              "lon": 11.6177467,
+              "lat": 48.1120232
+            }
+          ]
+        },
+        {
+          "id": 1204407353,
+          "tags": {
+            "highway": "footway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163435,
+              "lat": 48.113826
+            },
+            {
+              "lon": 11.6164133,
+              "lat": 48.1137973
+            },
+            {
+              "lon": 11.6163755,
+              "lat": 48.1137564
+            },
+            {
+              "lon": 11.6164274,
+              "lat": 48.113735
+            },
+            {
+              "lon": 11.6164019,
+              "lat": 48.1137075
+            },
+            {
+              "lon": 11.6164861,
+              "lat": 48.1136728
+            }
+          ]
+        },
+        {
+          "id": 1205527064,
+          "tags": {
+            "bicycle:lanes:forward": "yes|designated",
+            "class:bicycle": "1",
+            "cycleway:lanes:forward": "none|lane",
+            "cycleway:left": "no",
+            "cycleway:right": "lane",
+            "cycleway:right:lane": "exclusive",
+            "highway": "residential",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "30",
+            "motor_vehicle": "destination",
+            "name": "Aribonenstraße",
+            "sidewalk:left": "no",
+            "sidewalk:right": "separate",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "turn:lanes:forward": "through|through",
+            "vehicle:lanes:forward": "yes|no"
+          },
+          "geometry": [
+            {
+              "lon": 11.6161815,
+              "lat": 48.113192
+            },
+            {
+              "lon": 11.6161173,
+              "lat": 48.113249
+            }
+          ]
+        },
+        {
+          "id": 1205527065,
+          "tags": {
+            "check_date:smoothness": "2025-10-13",
+            "cycleway:both": "separate",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "3",
+            "lanes:backward": "2",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left;through|right"
+          },
+          "geometry": [
+            {
+              "lon": 11.6169136,
+              "lat": 48.1126489
+            },
+            {
+              "lon": 11.6169995,
+              "lat": 48.1125813
+            }
+          ]
+        },
+        {
+          "id": 1299366842,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6173449,
+              "lat": 48.1135966
+            },
+            {
+              "lon": 11.6173393,
+              "lat": 48.1135772
+            }
+          ]
+        },
+        {
+          "id": 1299366843,
+          "tags": {
+            "highway": "footway",
+            "lit": "yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6174998,
+              "lat": 48.1135809
+            },
+            {
+              "lon": 11.6175024,
+              "lat": 48.1135908
+            },
+            {
+              "lon": 11.6174345,
+              "lat": 48.113598
+            },
+            {
+              "lon": 11.6173915,
+              "lat": 48.1135911
+            },
+            {
+              "lon": 11.6173449,
+              "lat": 48.1135966
+            },
+            {
+              "lon": 11.6172154,
+              "lat": 48.1136117
+            },
+            {
+              "lon": 11.6170981,
+              "lat": 48.1134648
+            },
+            {
+              "lon": 11.6167745,
+              "lat": 48.1135247
+            },
+            {
+              "lon": 11.6167506,
+              "lat": 48.1135291
+            }
+          ]
+        },
+        {
+          "id": 1351535320,
+          "tags": {
+            "cycleway": "link",
+            "highway": "cycleway",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt"
+          },
+          "geometry": [
+            {
+              "lon": 11.6163749,
+              "lat": 48.113029
+            },
+            {
+              "lon": 11.616378,
+              "lat": 48.1129213
+            },
+            {
+              "lon": 11.6164049,
+              "lat": 48.1129017
+            },
+            {
+              "lon": 11.6165099,
+              "lat": 48.1128333
+            },
+            {
+              "lon": 11.6165233,
+              "lat": 48.112808
+            }
+          ]
+        },
+        {
+          "id": 1351535321,
+          "tags": {
+            "bicycle:lanes:backward": "yes|yes|designated|yes",
+            "class:bicycle": "-2",
+            "cycleway:left": "lane",
+            "cycleway:left:lane": "exclusive",
+            "cycleway:right": "no",
+            "destination:forward": "Perlach",
+            "foot": "use_sidepath",
+            "highway": "secondary",
+            "lanes": "5",
+            "lanes:backward": "4",
+            "lanes:forward": "1",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Ottobrunner Straße",
+            "sidewalk": "separate",
+            "smoothness": "good",
+            "source:maxspeed": "DE:urban",
+            "surface": "asphalt",
+            "tmc": "DE:32138/32139",
+            "turn:lanes:backward": "left|left;through|through|right",
+            "vehicle:lanes:backward": "yes|yes|no|yes"
+          },
+          "geometry": [
+            {
+              "lon": 11.6162911,
+              "lat": 48.1130963
+            },
+            {
+              "lon": 11.6163749,
+              "lat": 48.113029
+            }
+          ]
+        },
+        {
+          "id": 1402454140,
+          "tags": {
+            "bicycle": "use_sidepath",
+            "dual_carriageway": "yes",
+            "foot": "use_sidepath",
+            "hgv": "delivery",
+            "highway": "secondary",
+            "lanes": "2",
+            "lit": "yes",
+            "maxspeed": "50",
+            "name": "Rosenheimer Straße",
+            "name:etymology:wikidata": "Q4007",
+            "oneway": "yes",
+            "smoothness": "good",
+            "surface": "asphalt",
+            "tmc": "DE:35403/27993"
+          },
+          "geometry": [
+            {
+              "lon": 11.6148621,
+              "lat": 48.1125145
+            },
+            {
+              "lon": 11.614684,
+              "lat": 48.1128754
+            }
+          ]
+        },
+        {
+          "id": 1499264752,
+          "tags": {
+            "highway": "service",
+            "service": "driveway"
+          },
+          "geometry": [
+            {
+              "lon": 11.6165131,
+              "lat": 48.1139093
+            },
+            {
+              "lon": 11.6164511,
+              "lat": 48.1139352
+            }
+          ]
+        }
+      ],
+      "outgoingLanes": null,
+      "note": "Benachbarte Kreuzung: Flächentrennung prüfen · Fahren auf Straße / Radfahrstreifen: Lage schematisch auf Straßenmitte prüfen · Zweirichtungsweg / gemeinsame Entry-Exit-Positionen prüfen · Mindestens ein Straßenarm ohne vollständige Radverkehrsanschlüsse · Ausgehende Fahrspuren teilweise unbekannt; keine erfundene Spurzahl\nWiedervorlage vom 2026-12-07: OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+      "preparation": {
+        "algorithm": "osm-four-arm-v2",
+        "warnings": [
+          "Benachbarte Kreuzung: Flächentrennung prüfen",
+          "Fahren auf Straße / Radfahrstreifen: Lage schematisch auf Straßenmitte prüfen",
+          "Zweirichtungsweg / gemeinsame Entry-Exit-Positionen prüfen",
+          "Mindestens ein Straßenarm ohne vollständige Radverkehrsanschlüsse",
+          "Ausgehende Fahrspuren teilweise unbekannt; keine erfundene Spurzahl"
+        ],
+        "complexity": 5,
+        "laneEvidence": [
+          {
+            "wayId": 35078622,
+            "direction": 1,
+            "lanes": 3,
+            "sample": [
+              11.6169695,
+              48.1139252
+            ],
+            "boundaryWayId": 35078622,
+            "boundaryDirection": 1
+          },
+          {
+            "wayId": 1205527065,
+            "direction": 1,
+            "lanes": 1,
+            "sample": [
+              11.6169995,
+              48.1125813
+            ],
+            "boundaryWayId": 53298708,
+            "boundaryDirection": 1
+          },
+          {
+            "wayId": 156356254,
+            "direction": 1,
+            "lanes": null,
+            "sample": null,
+            "boundaryWayId": 156356254,
+            "boundaryDirection": 1
+          }
+        ],
+        "candidateNodes": [
+          684836,
+          8852782
+        ],
+        "candidatePoints": [
+          [
+            11.6162911,
+            48.1130963
+          ],
+          [
+            11.6161815,
+            48.113192
+          ]
+        ]
+      },
+      "provenance": {
+        "adapter": "osm-four-arm-v2"
+      },
+      "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6",
+      "priorityRank": 21,
+      "osmRetrievedAt": "2026-12-29T21:22:51Z",
+      "evidence": {
+        "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+        "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c",
+        "technical": "5/8 Links-/Geradeausbeziehungen technisch bestanden · Sonderfall: 3 Punkt(e) zur Nachbearbeitung",
+        "deployment": "Technisch geprüft · noch nicht aktiviert / deployed",
+        "deploymentStatus": "not-live",
+        "liveMovements": 0,
+        "rechecks": [],
+        "movements": [
+          {
+            "id": "north-east-left-entry-1-exit-6",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "north",
+            "exitArm": "east",
+            "entryLabel": "Entry-1",
+            "exitLabel": "Exit-6",
+            "kind": "left",
+            "enabled": false,
+            "fixture": "osm-junction-684836-north-east-left-entry-1-exit-6.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.616516272,48.113707259;11.616995277,48.112446384?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "reason": "ValueError: Route does not cross polygon exactly once",
+            "failureStage": "polygon-crossing"
+          },
+          {
+            "id": "north-south-straight-entry-1-exit-4",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "north",
+            "exitArm": "south",
+            "entryLabel": "Entry-1",
+            "exitLabel": "Exit-4",
+            "kind": "straight",
+            "enabled": true,
+            "fixture": "osm-junction-684836-north-south-straight-entry-1-exit-4.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.616516272,48.113707259;11.615624615,48.112731227?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              1026806276,
+              1026807549,
+              1026809942
+            ],
+            "headingEvidenceMeters": 10
+          },
+          {
+            "id": "north-west-right-entry-1-exit-5",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "north",
+            "exitArm": "west",
+            "entryLabel": "Entry-1",
+            "exitLabel": "Exit-5",
+            "kind": "right",
+            "enabled": false,
+            "fixture": "osm-junction-684836-north-west-right-entry-1-exit-5.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.616516272,48.113707259;11.615495388,48.113551399?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              32256067,
+              1026807549,
+              1026809942
+            ],
+            "failureStage": "runtime-matching"
+          },
+          {
+            "id": "east-north-right-entry-5-exit-1",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "east",
+            "exitArm": "north",
+            "entryLabel": "Entry-5",
+            "exitLabel": "Exit-1",
+            "kind": "right",
+            "enabled": false,
+            "fixture": "osm-junction-684836-east-north-right-entry-5-exit-1.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.617089837,48.112501944;11.616806166,48.113601859?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              53298708,
+              66461924,
+              75560283,
+              106412904
+            ],
+            "failureStage": "runtime-matching"
+          },
+          {
+            "id": "east-south-left-entry-5-exit-4",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "east",
+            "exitArm": "south",
+            "entryLabel": "Entry-5",
+            "exitLabel": "Exit-4",
+            "kind": "left",
+            "enabled": true,
+            "fixture": "osm-junction-684836-east-south-left-entry-5-exit-4.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.617089837,48.112501944;11.615624615,48.112731227?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              5832610,
+              53298708,
+              106412904,
+              1026806276,
+              1026807549,
+              1205527064,
+              1351535321
+            ],
+            "headingEvidenceMeters": 10
+          },
+          {
+            "id": "east-west-straight-entry-5-exit-5",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "east",
+            "exitArm": "west",
+            "entryLabel": "Entry-5",
+            "exitLabel": "Exit-5",
+            "kind": "straight",
+            "enabled": true,
+            "fixture": "osm-junction-684836-east-west-straight-entry-5-exit-5.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.617089837,48.112501944;11.615495388,48.113551399?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              5832610,
+              32256067,
+              53298708,
+              106412904,
+              1205527064,
+              1351535321
+            ],
+            "headingEvidenceMeters": 10
+          },
+          {
+            "id": "south-north-straight-entry-6-exit-1",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "south",
+            "exitArm": "north",
+            "entryLabel": "Entry-6",
+            "exitLabel": "Exit-1",
+            "kind": "straight",
+            "enabled": true,
+            "fixture": "osm-junction-684836-south-north-straight-entry-6-exit-1.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615840543,48.112438232;11.616806166,48.113601859?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              66461924,
+              75560283,
+              75560294,
+              743443625,
+              1026807547,
+              1026807548
+            ],
+            "headingEvidenceMeters": 10
+          },
+          {
+            "id": "south-east-right-entry-6-exit-6",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "south",
+            "exitArm": "east",
+            "entryLabel": "Entry-6",
+            "exitLabel": "Exit-6",
+            "kind": "right",
+            "enabled": false,
+            "fixture": "osm-junction-684836-south-east-right-entry-6-exit-6.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615840543,48.112438232;11.616995277,48.112446384?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              63617182,
+              75560294
+            ],
+            "failureStage": "runtime-matching"
+          },
+          {
+            "id": "south-west-left-entry-6-exit-5",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "south",
+            "exitArm": "west",
+            "entryLabel": "Entry-6",
+            "exitLabel": "Exit-5",
+            "kind": "left",
+            "enabled": true,
+            "fixture": "osm-junction-684836-south-west-left-entry-6-exit-5.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615840543,48.112438232;11.615495388,48.113551399?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              5832610,
+              32256067,
+              75560283,
+              75560294,
+              743443625,
+              1026807547,
+              1026807548,
+              1205527064,
+              1351535321
+            ],
+            "headingEvidenceMeters": 10
+          },
+          {
+            "id": "west-north-left-entry-4-exit-1",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "west",
+            "exitArm": "north",
+            "entryLabel": "Entry-4",
+            "exitLabel": "Exit-1",
+            "kind": "left",
+            "enabled": false,
+            "fixture": "osm-junction-684836-west-north-left-entry-4-exit-1.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615495388,48.113551399;11.616806166,48.113601859?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "reason": "ValueError: Wrong entry gate",
+            "failureStage": "gate-matching"
+          },
+          {
+            "id": "west-east-straight-entry-4-exit-6",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "west",
+            "exitArm": "east",
+            "entryLabel": "Entry-4",
+            "exitLabel": "Exit-6",
+            "kind": "straight",
+            "enabled": false,
+            "fixture": "osm-junction-684836-west-east-straight-entry-4-exit-6.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615495388,48.113551399;11.616995277,48.112446384?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "reason": "ValueError: Route does not cross polygon exactly once",
+            "failureStage": "polygon-crossing"
+          },
+          {
+            "id": "west-south-right-entry-4-exit-4",
+            "junctionId": "osm-junction-684836",
+            "entryArm": "west",
+            "exitArm": "south",
+            "entryLabel": "Entry-4",
+            "exitLabel": "Exit-4",
+            "kind": "right",
+            "enabled": false,
+            "fixture": "osm-junction-684836-west-south-right-entry-4-exit-4.json",
+            "url": "https://api.radlnavi.munichways.de/route/v1/bike/11.615495388,48.113551399;11.615624615,48.112731227?steps=true&overview=full&geometries=geojson&annotations=nodes%2Cdistance&alternatives=false&variant=standard",
+            "verified": true,
+            "verifiedCyclingWayIds": [
+              32256067,
+              1026806276,
+              1026807549
+            ],
+            "failureStage": "runtime-matching"
+          }
+        ],
+        "fieldTests": [],
+        "branchMovements": 0,
+        "checkedAt": "2026-12-07T12:08:36.508658+00:00",
+        "backendVersion": null,
+        "normalGuidanceGates": [],
+        "logicalArms": {
+          "north": [
+            "Exit-1",
+            "Entry-1"
+          ],
+          "east": [
+            "Entry-5",
+            "Exit-6"
+          ],
+          "south": [
+            "Exit-4",
+            "Entry-6"
+          ],
+          "west": [
+            "Entry-4",
+            "Exit-5"
+          ]
+        },
+        "appCheck": {
+          "standard": false,
+          "passed": 5,
+          "attempted": 8,
+          "rightVerified": 4,
+          "rightAttempted": 4,
+          "excluded": [],
+          "connectors": [],
+          "issues": [
+            {
+              "stage": "polygon-crossing",
+              "entryLabel": "Entry-1",
+              "exitLabel": "Exit-6",
+              "kind": "left",
+              "text": "Route führt nicht genau einmal durch die Fläche",
+              "reason": "ValueError: Route does not cross polygon exactly once"
+            },
+            {
+              "stage": "gate-matching",
+              "entryLabel": "Entry-4",
+              "exitLabel": "Exit-1",
+              "kind": "left",
+              "text": "Route trifft einen anderen Anschluss",
+              "reason": "ValueError: Wrong entry gate"
+            },
+            {
+              "stage": "polygon-crossing",
+              "entryLabel": "Entry-4",
+              "exitLabel": "Exit-6",
+              "kind": "straight",
+              "text": "Route führt nicht genau einmal durch die Fläche",
+              "reason": "ValueError: Route does not cross polygon exactly once"
+            }
+          ],
+          "variants": {
+            "exit": [],
+            "entry": []
+          },
+          "bypassingRights": [],
+          "coveredByVariant": [],
+          "twoWayGuidance": [],
+          "checkedAt": "2026-12-07T12:08:36.508658+00:00",
+          "folder": "technical\\osm-junction-684836-v2-20261207T120832Z"
+        }
+      },
+      "movementExclusions": [],
+      "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+      "editVersion": 10,
+      "decision": {
+        "status": "confirmed",
+        "note": "passt so\n\n\nOSM Korrektur 07.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+        "deferredUntil": null,
+        "at": "2026-12-30T14:23:42.284624+00:00",
+        "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+        "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+      },
+      "decisionCurrent": true,
+      "status": "confirmed",
+      "technicalStatus": "not-run",
+      "deploymentStatus": "unknown",
+      "evidenceCurrent": false,
+      "history": [
+        {
+          "at": "2026-12-07T12:02:02.736338+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+          "previousDecision": null,
+          "geometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-07T12:02:02.736338+00:00",
+            "geometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          }
+        },
+        {
+          "at": "2026-12-07T12:02:05.299883+00:00",
+          "action": "technical-check",
+          "reportFingerprint": "fe778797e4bad1e971347efd893b76046017d53fab040e6b0b403d2360d07c26"
+        },
+        {
+          "at": "2026-12-07T12:08:25.409542+00:00",
+          "action": "geometry",
+          "previousGeometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+          "previousDecision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-07T12:02:02.736338+00:00",
+            "geometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": {
+            "polygon": [
+              [
+                11.6162363,
+                48.113431609576
+              ],
+              [
+                11.616401063087325,
+                48.11340972801869
+              ],
+              [
+                11.616540742488185,
+                48.113347414615504
+              ],
+              [
+                11.616634073279997,
+                48.113254156017206
+              ],
+              [
+                11.616666846695754,
+                48.11314415
+              ],
+              [
+                11.616634073279997,
+                48.11303414398279
+              ],
+              [
+                11.616540742488185,
+                48.11294088538449
+              ],
+              [
+                11.616401063087325,
+                48.112878571981305
+              ],
+              [
+                11.6162363,
+                48.112856690423996
+              ],
+              [
+                11.616071536912676,
+                48.112878571981305
+              ],
+              [
+                11.615931857511816,
+                48.11294088538449
+              ],
+              [
+                11.615838526720005,
+                48.11303414398279
+              ],
+              [
+                11.615805753304247,
+                48.11314415
+              ],
+              [
+                11.615838526720005,
+                48.113254156017206
+              ],
+              [
+                11.615931857511816,
+                48.113347414615504
+              ],
+              [
+                11.616071536912676,
+                48.11340972801869
+              ],
+              [
+                11.6162363,
+                48.113431609576
+              ]
+            ],
+            "gates": [
+              {
+                "kind": "entry",
+                "location": [
+                  11.616270781379392,
+                  48.11342703023549
+                ],
+                "osmWayId": 1026809942,
+                "forward": [
+                  -0.5049039579151846,
+                  -0.8631755286623812
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Entry-1",
+                "id": "entry-1"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.616579262187308,
+                  48.11330892471226
+                ],
+                "osmWayId": 66461924,
+                "forward": [
+                  0.46070297481892775,
+                  0.8875543752317322
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-1",
+                "id": "exit-1"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.61652117114111,
+                  48.112932154267135
+                ],
+                "osmWayId": 53298708,
+                "forward": [
+                  0.6957946604125426,
+                  -0.7182407608465247
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": true,
+                "label": "Exit-2",
+                "id": "exit-2"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.61652117114111,
+                  48.112932154267135
+                ],
+                "osmWayId": 53298708,
+                "forward": [
+                  -0.6957946604125426,
+                  0.7182407608465247
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": true,
+                "label": "Entry-2",
+                "id": "entry-2"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.61642441290158,
+                  48.1128889887384
+                ],
+                "osmWayId": 1351535320,
+                "forward": [
+                  0.7157545020488939,
+                  -0.6983519834558644
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-3",
+                "id": "exit-3"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.616319519676829,
+                  48.11286774251192
+                ],
+                "osmWayId": 1026807547,
+                "forward": [
+                  -0.08558285267516766,
+                  0.9963310570929628
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Entry-3",
+                "id": "entry-3"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.615884682677978,
+                  48.11298802372751
+                ],
+                "osmWayId": 1026806276,
+                "forward": [
+                  -0.5120948408691274,
+                  -0.8589289108856583
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-4",
+                "id": "exit-4"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.615928207179925,
+                  48.11334376710723
+                ],
+                "osmWayId": 32256067,
+                "forward": [
+                  -0.8157507216119336,
+                  0.5784036308579068
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": false,
+                "label": "Exit-5",
+                "id": "exit-5"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.615928207179925,
+                  48.11334376710723
+                ],
+                "osmWayId": 32256067,
+                "forward": [
+                  0.8157507216119336,
+                  -0.5784036308579068
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": false,
+                "label": "Entry-4",
+                "id": "entry-4"
+              }
+            ],
+            "logicalArms": {
+              "Arm-1": [
+                "Entry-1",
+                "Exit-1",
+                "Exit-5",
+                "Entry-4"
+              ],
+              "Arm-2": [
+                "Exit-2",
+                "Entry-2",
+                "Exit-3"
+              ],
+              "Arm-3": [
+                "Entry-3"
+              ],
+              "Arm-4": [
+                "Exit-4"
+              ]
+            },
+            "geometryRevision": 1
+          },
+          "gateChanges": {
+            "added": [
+              "Entry-5",
+              "Exit-6",
+              "Entry-6"
+            ],
+            "removed": [
+              "Exit-2",
+              "Entry-2",
+              "Exit-3",
+              "Entry-3"
+            ],
+            "moved": [
+              "Entry-1",
+              "Exit-1",
+              "Exit-4",
+              "Exit-5",
+              "Entry-4"
+            ]
+          },
+          "decision": null
+        },
+        {
+          "at": "2026-12-07T12:08:31.007302+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousDecision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-07T12:02:02.736338+00:00",
+            "geometryFingerprint": "554d387fdc69a40353fd0969d8857e8ebd0cda8de1e97b8d4e6b315922efb0f4",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-07T12:08:31.007302+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          }
+        },
+        {
+          "at": "2026-12-07T12:08:36.890978+00:00",
+          "action": "technical-check",
+          "reportFingerprint": "7eb49b8719524c9c0ab215157a6a5a67adfea8e4ff10e662f697744d78e23469"
+        },
+        {
+          "at": "2026-12-07T16:38:28.581711+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousDecision": {
+            "status": "confirmed",
+            "note": "",
+            "deferredUntil": null,
+            "at": "2026-12-07T12:08:31.007302+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "deferred",
+            "note": "OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": "2026-12-14",
+            "at": "2026-12-07T16:38:28.581711+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          }
+        },
+        {
+          "at": "2026-12-30T13:41:08.752268+00:00",
+          "action": "source-refresh",
+          "previousGeometry": {
+            "polygon": [
+              [
+                11.616148549501691,
+                48.113367897180474
+              ],
+              [
+                11.616335772404993,
+                48.113337654963246
+              ],
+              [
+                11.616438443319124,
+                48.113293299663134
+              ],
+              [
+                11.616604528234756,
+                48.11319854049283
+              ],
+              [
+                11.616656059886372,
+                48.11310625884232
+              ],
+              [
+                11.616658883501955,
+                48.112998940821875
+              ],
+              [
+                11.616722736021263,
+                48.11288754352036
+              ],
+              [
+                11.616695859472706,
+                48.112809108216716
+              ],
+              [
+                11.616661886114873,
+                48.11276708171495
+              ],
+              [
+                11.61660923497793,
+                48.112757973757205
+              ],
+              [
+                11.61649677040244,
+                48.11273994940168
+              ],
+              [
+                11.61625532544381,
+                48.11273263600231
+              ],
+              [
+                11.616173391218371,
+                48.112776447642204
+              ],
+              [
+                11.616081724856755,
+                48.11282173527711
+              ],
+              [
+                11.616044038206258,
+                48.11290883437026
+              ],
+              [
+                11.61598315999391,
+                48.11297851373724
+              ],
+              [
+                11.615928079550127,
+                48.11317206683255
+              ],
+              [
+                11.615928419298616,
+                48.11326497208826
+              ],
+              [
+                11.616040766250471,
+                48.11336051871014
+              ],
+              [
+                11.616148549501691,
+                48.113367897180474
+              ]
+            ],
+            "gates": [
+              {
+                "kind": "entry",
+                "location": [
+                  11.616210244149922,
+                  48.113357931610444
+                ],
+                "osmWayId": 1026809942,
+                "forward": [
+                  -0.5049023928091981,
+                  -0.8631764441500626
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Entry-1",
+                "id": "entry-1"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.616527577479417,
+                  48.113242444478345
+                ],
+                "osmWayId": 66461924,
+                "forward": [
+                  0.46070228058529045,
+                  0.8875547355873397
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-1",
+                "id": "exit-1"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.615957308861436,
+                  48.11306935481193
+                ],
+                "osmWayId": 1026806276,
+                "forward": [
+                  -0.5120953907935086,
+                  -0.8589285830195917
+                ],
+                "shared": false,
+                "onRoad": false,
+                "lane": false,
+                "label": "Exit-4",
+                "id": "exit-4"
+              },
+              {
+                "kind": "exit",
+                "location": [
+                  11.615987862492526,
+                  48.11331552616452
+                ],
+                "osmWayId": 32256067,
+                "forward": [
+                  -0.8157498114117651,
+                  0.5784049145552531
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": false,
+                "label": "Exit-5",
+                "id": "exit-5"
+              },
+              {
+                "kind": "entry",
+                "location": [
+                  11.615987862492526,
+                  48.11331552616452
+                ],
+                "osmWayId": 32256067,
+                "forward": [
+                  0.8157498114117651,
+                  -0.5784049145552531
+                ],
+                "shared": true,
+                "onRoad": true,
+                "lane": false,
+                "label": "Entry-4",
+                "id": "entry-4"
+              },
+              {
+                "id": "manual-entry-5",
+                "label": "Entry-5",
+                "kind": "entry",
+                "location": [
+                  11.616695859472706,
+                  48.112809108216716
+                ],
+                "osmWayId": 106412904,
+                "forward": [
+                  -0.6851777331644622,
+                  0.7283759152907302
+                ],
+                "onRoad": true,
+                "lane": true,
+                "shared": false
+              },
+              {
+                "id": "manual-exit-6",
+                "label": "Exit-6",
+                "kind": "exit",
+                "location": [
+                  11.61660923497793,
+                  48.112757973757205
+                ],
+                "osmWayId": 63617182,
+                "forward": [
+                  0.668266540030099,
+                  -0.7439219256590037
+                ],
+                "onRoad": false,
+                "lane": false,
+                "shared": false
+              },
+              {
+                "id": "manual-entry-6",
+                "label": "Entry-6",
+                "kind": "entry",
+                "location": [
+                  11.616173391218371,
+                  48.112776447642204
+                ],
+                "osmWayId": 75560294,
+                "forward": [
+                  0.5491358664181961,
+                  0.8357330914910198
+                ],
+                "onRoad": false,
+                "lane": false,
+                "shared": false
+              }
+            ],
+            "logicalArms": {
+              "Arm-1": [
+                "Entry-1",
+                "Exit-1",
+                "Exit-5",
+                "Entry-4",
+                "Entry-5",
+                "Exit-6",
+                "Entry-6"
+              ],
+              "Arm-2": [],
+              "Arm-3": [],
+              "Arm-4": [
+                "Exit-4"
+              ]
+            },
+            "geometryRevision": 2
+          },
+          "previousDecision": {
+            "status": "deferred",
+            "note": "OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": "2026-12-14",
+            "at": "2026-12-07T16:38:28.581711+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          },
+          "previousSource": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+        },
+        {
+          "at": "2026-12-30T14:16:24.759101+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousDecision": {
+            "status": "deferred",
+            "note": "OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": "2026-12-14",
+            "at": "2026-12-07T16:38:28.581711+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "2aab1659b066c51b0d3ef490e230f23c6f82481d8f6e04c111f0b1c910f0c14c"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": null,
+            "at": "2026-12-30T14:16:24.759101+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+          }
+        },
+        {
+          "at": "2026-12-30T14:19:30.316784+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousDecision": {
+            "status": "confirmed",
+            "note": "OSM Korrektur ß7.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": null,
+            "at": "2026-12-30T14:16:24.759101+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "passt so\n\n\nOSM Korrektur 07.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": null,
+            "at": "2026-12-30T14:19:30.316784+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+          }
+        },
+        {
+          "at": "2026-12-30T14:23:42.284624+00:00",
+          "action": "decision",
+          "previousGeometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousDecision": {
+            "status": "confirmed",
+            "note": "passt so\n\n\nOSM Korrektur 07.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": null,
+            "at": "2026-12-30T14:19:30.316784+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+          },
+          "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+          "previousGeometry": null,
+          "gateChanges": null,
+          "decision": {
+            "status": "confirmed",
+            "note": "passt so\n\n\nOSM Korrektur 07.12.2026: Räder dürfen geradeaus/links: an Relation 96021 except=bicycle ergänzt.",
+            "deferredUntil": null,
+            "at": "2026-12-30T14:23:42.284624+00:00",
+            "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+            "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+          }
+        }
+      ],
+      "reportNumberOnly": true,
+      "reviewProjectId": "area-7df94a2cc4056c54",
+      "version": 3,
+      "polygonApproved": true,
+      "reviewBinding": {
+        "geometryFingerprint": "7e9a7c80aa722e68f76aa639925da1f3fd19fa0c9aa77185a761e94b6ade8b35",
+        "sourceFingerprint": "755c5fedf2f20501fd6710ea38beb98f31ba5de0e314bb16a11bc5314b261dc6"
+      },
+      "onRoadWayIds": [
+        32256067,
+        106412904
+      ],
+      "normalGuidanceGates": [],
+      "proposedLogicalArms": {
+        "north": [
+          "Exit-1",
+          "Entry-1"
+        ],
+        "east": [
+          "Entry-5",
+          "Exit-6"
+        ],
+        "south": [
+          "Exit-4",
+          "Entry-6"
+        ],
+        "west": [
+          "Entry-4",
+          "Exit-5"
+        ]
+      },
+      "excludedMovements": []
+    }
+  ],
+  "blocked": []
+}

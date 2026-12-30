@@ -143,7 +143,8 @@ def replay(catalog, records, fixtures):
             for move in record['movements']:
                 path = Path(fixtures(record)) / move['fixture']
                 if not path.exists():
-                    if move.get('explicitlyExcluded'):
+                    # No reference point (reference-sampling): no route was ever requested.
+                    if move.get('explicitlyExcluded') or not move.get('enabled') and 'url' not in move:
                         continue
                     raise ValueError('Missing route: ' + move['fixture'])
                 payload = read(path)

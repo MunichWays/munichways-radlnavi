@@ -19,7 +19,7 @@ ACTIVATIONS = ('review-batch-15-ba05-app', 'review-batch-16-k110-app', 'review-b
                'review-batch-20-ba10-ba12-app', 'review-batch-21-ba13-ba15-app',
                'review-batch-22-ba14-p3-app', 'review-batch-23-ba16-app',
                'review-batch-24-ba08-p1-app', 'review-batch-25-ba17-ba20-app',
-               'review-batch-26-ba19-p7-app', 'review-batch-28-ba21-ba22-app')
+               'review-batch-26-ba19-p7-app', 'review-batch-28-ba21-ba22-app', 'review-batch-29-wiedervorlage-app')
 
 
 def read(path):
@@ -344,6 +344,12 @@ class Batch28Tests(AppActivation, unittest.TestCase):
     PREFIX, BATCH = 'review-batch-28-ba21-ba22-app', 'batch-28'
     NUMBERS, VERSION = {158, 159, 160}, '2.10.0'
     REPLAY = (33, 20)
+
+
+class Batch29Tests(AppActivation, unittest.TestCase):
+    PREFIX, BATCH = 'review-batch-29-wiedervorlage-app', 'batch-29'
+    NUMBERS, VERSION = {94, 95, 161, 162, 163, 164, 165}, '2.11.1'
+    REPLAY = (68, 42)
 
 
 if __name__ == '__main__':

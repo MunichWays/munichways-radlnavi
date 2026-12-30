@@ -1,0 +1,339 @@
+{
+  "code": "Ok",
+  "routes": [
+    {
+      "legs": [
+        {
+          "annotation": {
+            "nodes": [
+              3955032344,
+              3955032343,
+              264535441,
+              1015946006,
+              1015946049,
+              607098204,
+              8622442207,
+              243060943,
+              1015946016
+            ],
+            "distance": [
+              1.55848774,
+              12.25390015,
+              19.30597407,
+              16.84799817,
+              4.140380331,
+              6.702522652,
+              16.15761773,
+              37.33522208
+            ]
+          },
+          "duration": 25.1,
+          "summary": "Leopoldstraße, Petuelring",
+          "weight": 55.1,
+          "distance": 114.3,
+          "steps": [
+            {
+              "intersections": [
+                {
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "out": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    177
+                  ],
+                  "location": [
+                    11.585014,
+                    48.178256
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    180
+                  ],
+                  "location": [
+                    11.585015,
+                    48.178242
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.585014,
+                    48.178256
+                  ],
+                  [
+                    11.585015,
+                    48.178242
+                  ],
+                  [
+                    11.585025,
+                    48.178132
+                  ],
+                  [
+                    11.585047,
+                    48.177959
+                  ],
+                  [
+                    11.585015,
+                    48.177809
+                  ],
+                  [
+                    11.584996,
+                    48.177774
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 177,
+                "bearing_before": 0,
+                "location": [
+                  11.585014,
+                  48.178256
+                ],
+                "type": "depart"
+              },
+              "name": "Leopoldstraße",
+              "mode": "cycling",
+              "weight": 28.4,
+              "duration": 13.2,
+              "distance": 54.1
+            },
+            {
+              "intersections": [
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    15,
+                    90,
+                    255
+                  ],
+                  "location": [
+                    11.584996,
+                    48.177774
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 0,
+                  "entry": [
+                    false,
+                    true,
+                    true
+                  ],
+                  "bearings": [
+                    75,
+                    180,
+                    270
+                  ],
+                  "location": [
+                    11.584908,
+                    48.177761
+                  ]
+                },
+                {
+                  "out": 2,
+                  "classes": [
+                    "cycleway"
+                  ],
+                  "in": 1,
+                  "entry": [
+                    true,
+                    false,
+                    true
+                  ],
+                  "bearings": [
+                    0,
+                    90,
+                    270
+                  ],
+                  "location": [
+                    11.584691,
+                    48.177754
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584996,
+                    48.177774
+                  ],
+                  [
+                    11.584908,
+                    48.177761
+                  ],
+                  [
+                    11.584691,
+                    48.177754
+                  ],
+                  [
+                    11.584189,
+                    48.177755
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 257,
+                "bearing_before": 192,
+                "location": [
+                  11.584996,
+                  48.177774
+                ],
+                "modifier": "right",
+                "type": "end of road"
+              },
+              "name": "Petuelring",
+              "mode": "cycling",
+              "weight": 26.7,
+              "duration": 11.9,
+              "distance": 60.2
+            },
+            {
+              "intersections": [
+                {
+                  "in": 0,
+                  "entry": [
+                    true
+                  ],
+                  "bearings": [
+                    90
+                  ],
+                  "location": [
+                    11.584189,
+                    48.177755
+                  ]
+                }
+              ],
+              "driving_side": "right",
+              "geometry": {
+                "coordinates": [
+                  [
+                    11.584189,
+                    48.177755
+                  ],
+                  [
+                    11.584189,
+                    48.177755
+                  ]
+                ],
+                "type": "LineString"
+              },
+              "maneuver": {
+                "bearing_after": 0,
+                "bearing_before": 270,
+                "location": [
+                  11.584189,
+                  48.177755
+                ],
+                "type": "arrive"
+              },
+              "name": "Petuelring",
+              "mode": "cycling",
+              "weight": 0,
+              "duration": 0,
+              "distance": 0
+            }
+          ]
+        }
+      ],
+      "weight_name": "cyclability",
+      "geometry": {
+        "coordinates": [
+          [
+            11.585014,
+            48.178256
+          ],
+          [
+            11.585015,
+            48.178242
+          ],
+          [
+            11.585025,
+            48.178132
+          ],
+          [
+            11.585047,
+            48.177959
+          ],
+          [
+            11.585015,
+            48.177809
+          ],
+          [
+            11.584996,
+            48.177774
+          ],
+          [
+            11.584908,
+            48.177761
+          ],
+          [
+            11.584691,
+            48.177754
+          ],
+          [
+            11.584189,
+            48.177755
+          ]
+        ],
+        "type": "LineString"
+      },
+      "weight": 55.1,
+      "duration": 25.1,
+      "distance": 114.3
+    }
+  ],
+  "waypoints": [
+    {
+      "hint": "f79OgP___39qAAAAcQAAAAAAAAAAAAAAMam_QYd8xz8AAAAAAAAAAC8AAAAzAAAAAAAAAAAAAACnBgAA9sWwAFAk3wL1xbAAUCTfAgAADwsF3oCG",
+      "location": [
+        11.585014,
+        48.178256
+      ],
+      "name": "Leopoldstraße",
+      "distance": 0.07437262245
+    },
+    {
+      "hint": "rA0CgOHVToClAAAALAAAAAAAAABKAAAARFcVQpDiG0EAAAAAnnKEQUoAAAAUAAAAAAAAACEAAACnBgAAvcKwAFsi3wK9wrAAWyLfAgAA7xAF3oCG",
+      "location": [
+        11.584189,
+        48.177755
+      ],
+      "name": "Petuelring",
+      "distance": 0
+    }
+  ]
+}

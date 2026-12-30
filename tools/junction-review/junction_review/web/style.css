@@ -127,3 +127,16 @@ body.sidebar-collapsed #toggle-sidebar { left:0; }
 .technical h4 { margin: 18px 0 6px; font-size: 13px; }
 .technical-standard { font-size: 13px; background: #e2f3ea; color: #1d5a3d; padding: 12px; }
 .exclusion-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+/* Overview across all projects */
+#total-panel { margin-bottom: 12px; padding: 12px; }
+#total-todo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 4px 24px; margin: 10px 0; }
+.total-group h3 { font-size: 13px; margin: 10px 0 4px; }
+.total-site { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; text-decoration: none; color: inherit; }
+.total-site:hover { background: #f7f3fa; }
+.total-site .badge { padding: 3px 8px; font-size: 11px; flex-shrink: 0; }
+.total-site.waiting { opacity: .65; }
+.total-scroll { overflow-x: auto; }
+#total-table { border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+#total-table th, #total-table td { padding: 4px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+#total-table th:first-child { text-align: left; }

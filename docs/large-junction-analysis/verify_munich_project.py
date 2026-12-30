@@ -49,6 +49,40 @@ def _bent_four_arms(site, groups, gaps):
     return len(confirmed) == 4 and sorted(map(sorted, confirmed)) == sorted(map(sorted, found))
 
 
+CLOSED_ROADS = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary'}
+
+
+def closed_arm(site, groups, center):
+    """Heading of the one arm closed to cycling (K94 Staendlerstrasse West), or None.
+
+    Four road arms confirmed in the app, exactly one of them without gates, and the
+    three direction groups are exactly the other three. The fourth arm must be proven
+    by a real road crossing the area whose carriageway OSM closes to cycling
+    (bicycle=no, motorroad=yes, or use_sidepath while the arm has no cycling gate).
+    A plain T-junction therefore stays blocked.
+    """
+    arms = [set(labels) for labels in (site.get('logicalArms') or {}).values()]
+    found = [{label for _, label in group} for group in groups]
+    if len(arms) != 4 or len(groups) != 3 or sorted(map(sorted, filter(None, arms))) != sorted(map(sorted, found)):
+        return None
+    lon, lat = site['origin']
+    headings = []
+    for way in site['ways']:
+        tags = way['tags']
+        if tags.get('highway', '').removesuffix('_link') not in CLOSED_ROADS or not (
+                tags.get('bicycle') in ('no', 'use_sidepath') or tags.get('motorroad') == 'yes'):
+            continue
+        for hit in review.check.crossings(way['coordinates'], site['polygon']):
+            x, y = hit['location']
+            heading = math.degrees(math.atan2((x-lon)*math.cos(math.radians(lat)), y-lat)) % 360
+            # Closed carriageways beside a cycling arm belong to that arm.
+            if all(abs((heading-center(g)+180) % 360 - 180) >= 45 for g in groups):
+                headings.append(heading)
+    if not headings or any(abs((h-headings[0]+180) % 360 - 180) > 40 for h in headings):
+        return None
+    return center([(h, None) for h in headings])
+
+
 def technical_arms(site):
     """Unambiguous outward gate headings, never positional quadrant guesses.
 
@@ -71,11 +105,15 @@ def technical_arms(site):
             groups[-1].append(value)
     if len(groups) > 1 and (groups[0][0][0] + 360 - groups[-1][-1][0]) <= 40:
         groups[0] = groups.pop() + groups[0]
-    if len(groups) != 4:
-        raise ValueError(f'{len(groups)} eindeutige Radverkehrsrichtungen statt vier; keine automatische Makrofreigabe')
     def center(group):
         return math.degrees(math.atan2(sum(math.sin(math.radians(a)) for a, _ in group),
                                       sum(math.cos(math.radians(a)) for a, _ in group))) % 360
+    if len(groups) == 3:
+        heading = closed_arm(site, groups, center)
+        if heading is not None:
+            groups.append([(heading, None)])  # Known direction, no gate.
+    if len(groups) != 4:
+        raise ValueError(f'{len(groups)} eindeutige Radverkehrsrichtungen statt vier; keine automatische Makrofreigabe')
     groups.sort(key=center)
     first = min(range(4), key=lambda i: min(center(groups[i]), 360-center(groups[i])))
     groups = groups[first:] + groups[:first]
@@ -83,7 +121,7 @@ def technical_arms(site):
     gaps = [(angles[(i+1)%4]-angles[i]) % 360 for i in range(4)]
     if any(not 45 <= gap <= 135 for gap in gaps) and not _bent_four_arms(site, groups, gaps):
         raise ValueError('Strassenrichtungen nicht eindeutig als vierarmige Kreuzung zuordenbar')
-    return dict(zip(review.check.ORDER, [[label for _, label in g] for g in groups]))
+    return dict(zip(review.check.ORDER, [[label for _, label in g if label is not None] for g in groups]))
 
 
 def two_way_distinct(site, exits):

@@ -26,6 +26,10 @@
     </aside>
     <main>
       <section id="overview">
+        <details id="total-panel" class="panel" open><summary id="total-summary">Gesamtübersicht · alle Bezirke</summary>
+          <div id="total-todo"><p class="muted">Alle Projekte werden gelesen …</p></div>
+          <details id="total-districts" hidden><summary>Zahlen je Bezirk</summary><div class="total-scroll"><table id="total-table"></table></div></details>
+        </details>
         <details id="area-panel" class="panel"><summary>Gebiet auswählen und Sichtprüfung vorbereiten</summary>
           <div class="area-controls"><label>Münchner Stadtbezirk<select id="munich-district"><option value="">Stadtbezirk auswählen …</option></select></label></div>
           <form id="area-search" class="area-controls input-action-row"><label>Stadt / Stadtteil (genauer OSM-Name)<input id="area-name" placeholder="z. B. Neuhausen-Nymphenburg oder Freising" required minlength="2"></label><button type="submit">Gebiet suchen</button></form>

@@ -284,6 +284,25 @@ def _equivalent_gate_partner(move, site, fixtures, enabled, verified):
     return None
 
 
+def displaced_markers(report, fixtures):
+    """Gates whose reference point makes OSRM return a marker off its own geometry.
+
+    That happens when the point almost hits a way vertex (BA15 P2). The runtime
+    rightly rejects such a response; another point on the same way is needed.
+    """
+    gates = set()
+    for record in report['junctions']:
+        for move in record['movements']:
+            path = fixtures / move.get('fixture', '')
+            if move.get('verified') or move.get('enabled') or not path.is_file():
+                continue
+            steps = [s for leg in json.loads(path.read_text(encoding='utf-8'))['routes'][0]['legs'] for s in leg['steps']]
+            for step, label in ((steps[0], move['entryLabel']), (steps[-1], move['exitLabel'])):
+                if check.meters(step['maneuver']['location'], step['geometry']['coordinates'][0]) > .75:
+                    gates.add(label)
+    return gates
+
+
 def summarize(report, site_id, connectors, variants=None, bypasses=(), covered=()):
     record = next(r for r in report['junctions'] if r['id'] == site_id)
     extra = dict(variants=variants or {'exit': [], 'entry': []}, bypassingRights=list(bypasses),
@@ -345,11 +364,19 @@ def run(project, site_id, out):
                     FIXTURES=fixtures, SELECTED={project.name: [site_id]}, POLICIES={site_id: policy} if policy else {},
                     FIRST_REPORT_NUMBER=REPORT_NUMBER, TITLE='Technische Prüfung aus der Kreuzungsapp')
     connectors = []
+    check.SAMPLE_LIMITS.clear()
     with patch.multiple(batch, PROJECTS=project.parent, INNER_ROADS=dict(batch.INNER_ROADS), **settings):
         print('PHASE Freigabe einfrieren', flush=True)
         batch.freeze()
         print('PHASE Echte Standardrouten abrufen und prüfen', flush=True)
         batch.run(collect=True)
+        for limit in (35, 25, 15):
+            displaced = displaced_markers(json.loads(settings['REPORT'].read_text(encoding='utf-8')), fixtures)
+            if not displaced:
+                break
+            print(f'PHASE Näherer Testpunkt ({limit} m): ' + ', '.join(sorted(displaced)), flush=True)
+            check.SAMPLE_LIMITS.update(dict.fromkeys(displaced, limit))
+            batch.run(collect=True)
     data = json.loads(settings['SOURCE'].read_text(encoding='utf-8'))
     report = json.loads(settings['REPORT'].read_text(encoding='utf-8'))
     if data['sites']:

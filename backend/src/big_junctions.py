@@ -42,8 +42,11 @@ def reviewed_arm_topology(junction):
         if not isinstance(gates[arm], dict):
             raise ValueError('Invalid arm gates')
         # A reviewed one-way arm may supply only entries or only exits.
-        # Both lists must be explicit; an entirely empty arm is still invalid.
-        if not gates[arm].get('entries') and not gates[arm].get('exits'):
+        # Both lists must be explicit; an entirely empty arm is still invalid,
+        # except one real road arm reviewed as closed to cycling (K94: motorroad).
+        closed = gates[arm].get('closedToCycling', False)
+        empty = not gates[arm].get('entries') and not gates[arm].get('exits')
+        if type(closed) is not bool or closed != empty:
             raise ValueError('Missing arm gates')
         for kind in ('entries', 'exits'):
             locations = gates[arm].get(kind)
@@ -54,6 +57,8 @@ def reviewed_arm_topology(junction):
                 if any(other != arm and meters(location, previous) < .5 for other, previous in assigned):
                     raise ValueError('Gate belongs to more than one arm')
                 assigned.append((arm, location))
+    if sum(gates[arm].get('closedToCycling', False) for arm in order) > 1:
+        raise ValueError('Only one arm may be closed to cycling')
     return topology
 
 

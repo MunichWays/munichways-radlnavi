@@ -182,6 +182,7 @@ quer zur Straße.
 
 **Entwürfe bleiben offen.** Die Fläche ist ein konservativer geometrischer Startvorschlag, keine automatisch bestätigte Wartefläche. Versetzte Knoten, viele Anschlüsse, benachbarte Kreuzungen, Zweirichtungswege, Straßenführung und fehlende Evidenz erscheinen als Prüfpunkte. Restriktionsrelationen werden archiviert, hier jedoch noch nicht als vollständige technische Fahrbeziehungsprüfung ausgewertet. Bestätigen, technische RadlNavi-Prüfung und Aktivieren bleiben getrennte Schritte. Es gibt keine automatische Änderung am Backend.
 
+- **Gesamtübersicht** (oben auf der Startseite): alle noch nicht erledigten Kreuzungen aller gespeicherten Projekte, nach Bezirk gruppiert und anklickbar; Zurückgestellte mit künftigem Termin stehen blass als wartend. „Zahlen je Bezirk“ zeigt den Stand aller Projekte.
 - Übersicht: neueste Nummern oben, Gruppen einklappbar, Namenssuche und anklickbare Kartenpunkte.
 - Die Kreuzungsliste links lässt sich über ☰ im kompakten Kopfbereich einklappen. Die Einstellung bleibt im Browser gespeichert. Die Karte nutzt die verfügbare Fensterhöhe und passt sich beim Ein-/Ausklappen ohne Verlust des Ausschnittmittelpunkts an.
 - Karte: Mausrad oder Plus/Minus zum Zoomen, Hintergrund ziehen zum Verschieben. Standardmäßig wird die OSM-Standardkarte aus dem Internet geladen. Mit „OSM“ ausschalten, um nur die importierten Offline-Wege anzuzeigen; die Auswahl bleibt im Browser gespeichert.

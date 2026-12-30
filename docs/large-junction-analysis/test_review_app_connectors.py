@@ -1,8 +1,10 @@
 """App technical check rules: inner connectors, road/cycleway variants, bent four-arm junctions."""
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import verify_app_site as app
 import verify_munich_project as munich
@@ -150,6 +152,55 @@ class BentFourArmTests(unittest.TestCase):
                  'Arm-4': ['Exit-4', 'Entry-3']}
         self.assertFalse(munich._bent_four_arms(dict(logicalArms=other), self.groups(15, 89, 134, 304), [74, 45, 170, 71]))
         self.assertFalse(munich._bent_four_arms(dict(logicalArms=self.ARMS), self.groups(0, 60, 100, 280), [60, 40, 180, 80]))
+
+
+class ShorterSampleTests(unittest.TestCase):
+    def test_displaced_route_marker_moves_only_that_reference_point_closer(self):
+        # BA15 P2 An der Point: the 45 m point of Entry-2/Exit-2 almost hits a way vertex.
+        def route(depart, arrive):
+            step = lambda kind, y, at: dict(maneuver=dict(type=kind, location=[X, y]), geometry=dict(coordinates=[[X, at]]))
+            return dict(routes=[dict(legs=[dict(steps=[step('depart', Y + depart, Y), step('arrive', Y + arrive, Y)])])])
+        with tempfile.TemporaryDirectory() as root:
+            moves = []
+            for name, payload in (('a', route(0, .00001)), ('b', route(.00001, 0)), ('c', route(0, .000001))):
+                (Path(root) / name).write_text(json.dumps(payload), encoding='utf-8')
+                moves.append(dict(entryLabel='Entry-' + name, exitLabel='Exit-' + name, fixture=name))
+            moves.append(dict(moves[0], entryLabel='Entry-d', exitLabel='Exit-d', verified=True))
+            report = dict(junctions=[dict(movements=moves)])
+            self.assertEqual(app.displaced_markers(report, Path(root)), {'Exit-a', 'Entry-b'})
+
+
+class ClosedArmTests(unittest.TestCase):
+    """K94 Heinrich-Wieland-/Staendlerstrasse: the western road arm is a motorroad."""
+    def site(self, tags):
+        lon, lat = 11.65, 48.1
+        def at(x, y):
+            return [lon + x / (111320 * math.cos(math.radians(lat))), lat + y / 111320]
+        gate = lambda label, x, y: dict(label=label, kind=label.split('-')[0].lower(), forward=[x, y])
+        return dict(origin=[lon, lat], polygon=[at(*p) for p in ((-50, -50), (50, -50), (50, 50), (-50, 50), (-50, -50))],
+            logicalArms={'Arm-1': ['Exit-1', 'Entry-3'], 'Arm-2': ['Exit-2', 'Entry-1'], 'Arm-3': ['Entry-2', 'Exit-3'], 'Arm-4': []},
+            gates=[gate('Exit-1', -.11, .99), gate('Entry-3', .06, -1), gate('Exit-2', .84, -.55),
+                   gate('Entry-1', -.84, .55), gate('Entry-2', .46, .89), gate('Exit-3', -.34, -.94)],
+            ways=[dict(id=1, tags=dict(tags, highway='secondary'), coordinates=[at(-90, 20), at(0, 0)])])
+
+    def arms(self, site):
+        with patch.object(munich, 'validate_direction'):
+            return munich.technical_arms(site)
+
+    def test_road_closed_to_cycling_is_the_empty_fourth_arm(self):
+        for tags in (dict(bicycle='no'), dict(motorroad='yes'), dict(bicycle='use_sidepath')):
+            arms = self.arms(self.site(tags))
+            self.assertEqual({k: sorted(v) for k, v in arms.items()}, {'north': ['Entry-3', 'Exit-1'],
+                'east': ['Entry-1', 'Exit-2'], 'south': ['Entry-2', 'Exit-3'], 'west': []})
+
+    def test_t_junction_or_cyclable_fourth_road_stays_blocked(self):
+        plain = self.site(dict(bicycle='no'))
+        plain['ways'] = []
+        three = self.site(dict(bicycle='no'))
+        del three['logicalArms']['Arm-4']
+        for site in (plain, three, self.site({})):
+            with self.assertRaisesRegex(ValueError, '3 eindeutige'):
+                self.arms(site)
 
 
 if __name__ == '__main__':

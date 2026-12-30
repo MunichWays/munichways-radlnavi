@@ -51,11 +51,19 @@ def corridor_graph(site):
     return edges
 
 
+# Gate label -> upper sample distance; filled only by verify_app_site.py for one site.
+SAMPLE_LIMITS = {}
+
+
 def gate_sample(gate, edges, ring):
     # Short approaches need not extend past an unrelated bend or side junction.
     # Each sample still follows the same legal directed graph and lies outside.
+    # 11m is the last resort (K95 Exit-2: the cycleway meets a service road after 11.5m);
+    # the runtime heading check needs 10m.
     failures = []
-    for distance in (45, 35, 25, 15, 12):
+    for distance in (45, 35, 25, 15, 12, 11):
+        if distance > SAMPLE_LIMITS.get(gate['label'], 45):
+            continue
         try:
             return {'sample': endpoint(gate, edges, gate['kind'], ring, distance),
                     'distanceMeters': distance}
@@ -72,7 +80,9 @@ def kind_for(before, after):
 def arm_topology(site):
     gates = {g['label']: g['location'] for g in site['gates']}
     return {'clockwise': ORDER, 'gates': {
-        arm: {'entries': [gates[label] for label in entries], 'exits': [gates[label] for label in exits]}
+        arm: {'entries': [gates[label] for label in entries], 'exits': [gates[label] for label in exits],
+              # Only verify_munich_project.closed_arm() yields an arm without any gate.
+              **({} if entries or exits else {'closedToCycling': True})}
         for arm, (entries, exits) in ARMS[site['number']].items()},
         'review': {'status': 'approved', 'date': datetime.now(timezone.utc).date().isoformat(),
                    'evidence': f'Technical four-arm assignment in verify_ba09_movements.ARMS; '

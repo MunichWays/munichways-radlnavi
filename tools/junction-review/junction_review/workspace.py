@@ -71,7 +71,8 @@ class Workspace:
                     items = [dict(projectId=project_id, projectName=name, id=s['id'], name=s['name'],
                                   number=s.get('number'), priorityRank=s.get('priorityRank'), status=s['status'],
                                   evidenceCurrent=s.get('evidenceCurrent'), deploymentStatus=s.get('deploymentStatus'),
-                                  technicalStatus=s.get('technicalStatus'), geometryMode=s.get('geometryMode'))
+                                  technicalStatus=s.get('technicalStatus'), geometryMode=s.get('geometryMode'),
+                                  deferredUntil=(s.get('decision') or {}).get('deferredUntil') if s['status'] == 'deferred' else None)
                              for s in snapshot['sites']]
                     cached = (stamp, items)
                     with self.lock:

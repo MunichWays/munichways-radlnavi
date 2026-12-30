@@ -81,6 +81,17 @@ class PrimaryJunctionTests(unittest.TestCase):
             broken['armTopology']['gates']['north'] = invalid
             with self.subTest(arm=invalid), self.assertRaises(ValueError):
                 reviewed_arm_topology(broken)
+        # One real road arm may be reviewed as closed to cycling (K94 motorroad), never two.
+        closed = {'entries': [], 'exits': [], 'closedToCycling': True}
+        motorroad = deepcopy(site)
+        motorroad['armTopology']['gates']['north'] = closed
+        self.assertIsNotNone(reviewed_arm_topology(motorroad))
+        for extra in (dict(east=closed), dict(north=dict(closed, closedToCycling='yes')),
+                      dict(north=dict(closed, entries=[[11.534, 48.1403]]))):
+            broken = deepcopy(motorroad)
+            broken['armTopology']['gates'].update(deepcopy(extra))
+            with self.subTest(closed=extra), self.assertRaises(ValueError):
+                reviewed_arm_topology(broken)
         movement = next(m for m in site['movements'] if m['entryArm'] == 'north')
         movement['entryArm'] = 'south'
         value = deepcopy(catalog())

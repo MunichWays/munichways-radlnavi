@@ -75,9 +75,12 @@ def main():
         return
     try:
         store = ProjectStore(args.project[0] if isinstance(args.project, list) else args.project)
-        if args.command == 'demo' and not (args.project / 'project.json').exists():
+        # A fresh checkout has no projects: the bundled example makes the app usable at once.
+        first_start = args.command == 'start' and args.project == start.get_default('project')
+        if (args.command == 'demo' or first_start) and not (args.project / 'project.json').exists():
             source = Path(__file__).resolve().parents[3] / 'docs/large-junction-analysis/review-batch-09-nine-lanes-images/review-data.json'
             store.import_dataset(import_radlnavi(source, 'munich-nine-lanes', 'München', 'K47–K50 · Neun Fahrspuren'))
+            print('Beispielprojekt mit vier Kreuzungen angelegt (K47–K50).', flush=True)
         if args.command == 'publish-map':
             from .publication import public_snapshot
             public = public_snapshot(*(ProjectStore(path).snapshot() for path in args.project), name=args.name)

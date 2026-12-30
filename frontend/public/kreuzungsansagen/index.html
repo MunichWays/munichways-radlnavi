@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Große Kreuzungen: eine Ansage statt drei – RadlNavi</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="Wie RadlNavi große Kreuzungen für die Fahrrad-Navigation mit einer klaren Ansage zusammenfasst und wie du das Werkzeug dafür selbst ausprobierst.">
+<!-- Linked from the public junction map (frontend/src/PublicJunctionReview.tsx).
+     Keep the commands in step with tools/junction-review/README.md. -->
+<style>
+  :root { --green: #298A63; --yellow: #E6B800; --red: #F44336; --black: #4D4D4D; --blue: #00769B; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #202124; background: #fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+  header img { width: 140px; height: 40px; object-fit: contain; object-position: left; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 12px 0 8px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid #ddd; }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  a { color: var(--blue); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e3e3e3; }
+  th { background: #f4f7f9; font-weight: 600; }
+  code { background: #f1f3f4; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+  .back { display: inline-block; margin: 8px 16px 0 0; }
+  .note { background: #EAF8FD; padding: 12px 14px; border-radius: 6px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .compare > div { border: 1px solid #ddd; border-radius: 6px; padding: 4px 14px 10px; }
+  .compare .new { border-color: var(--green); }
+  figure { margin: 12px 0; } figure img { width: 100%; height: auto; border: 1px solid #e3e3e3; border-radius: 6px; }
+  figcaption { color: #5f6368; font-size: 0.9rem; }
+  pre { background: #f1f3f4; padding: 12px; border-radius: 6px; overflow-x: auto; } pre code { padding: 0; }
+  li { margin: 6px 0; }
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+  footer { margin-top: 40px; color: #5f6368; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="/"><img src="/logo-munichways.svg" alt="MunichWays"></a>
+  <h1>Große Kreuzungen: eine Ansage statt drei</h1>
+  <a class="back" href="/kreuzungspruefung/">Zur Karte der Kreuzungen</a>
+  <a class="back" href="/">← zurück zu RadlNavi</a>
+</header>
+
+<p>An großen Kreuzungen besteht der Weg für Radfahrende aus vielen kurzen Stücken: Radweg, Furt, Mittelinsel, nächste Furt.
+Eine Navigation sagt dort normalerweise jedes Stück einzeln an. RadlNavi fasst die Stücke zu einer Ansage zusammen.</p>
+
+<h2 id="problem">Das Problem</h2>
+<p>Ein echtes Beispiel: links abbiegen von der Balanstraße in die Chiemgaustraße in München.</p>
+<div class="compare">
+  <div><h3>Ohne Zusammenfassung</h3>
+    <p>links abbiegen,<br>nach 4 Metern links abbiegen,<br>nach 32 Metern leicht rechts abbiegen</p></div>
+  <div class="new"><h3>Mit RadlNavi</h3>
+    <p><strong>„An der großen Kreuzung links abbiegen“</strong></p></div>
+</div>
+<p>Die Route bleibt dabei gleich. Nur die Ansage ändert sich, auf der Website und in der MunichWays App.</p>
+
+<h2 id="funktion">So funktioniert es</h2>
+<figure>
+  <img src="beispiel-k110.svg" alt="Kreuzungsplan: violette Fläche über der Kreuzung, am Rand fünf Einfahrten und fünf Ausfahrten mit Pfeilen in Fahrtrichtung">
+  <figcaption>Falkenstraße / Mariahilfplatz / Ohlmüllerstraße (K110). Kartendaten: © OpenStreetMap-Mitwirkende, ODbL.</figcaption>
+</figure>
+<ol>
+  <li><strong>Fläche:</strong> Jede Kreuzung bekommt eine Fläche (violett).</li>
+  <li><strong>Einfahrten und Ausfahrten:</strong> Am Rand liegen Punkte, an denen man mit dem Rad hineinfährt (Entry) oder herausfährt (Exit). Jeder Punkt gehört zu einem Straßenarm.</li>
+  <li><strong>Fahrbeziehung:</strong> Führt eine Route durch einen Entry hinein und durch einen Exit hinaus, steht fest, ob es insgesamt nach links oder geradeaus geht. Dafür gibt es genau eine Ansage.</li>
+</ol>
+<h3>Warum nur links und geradeaus?</h3>
+<p>Rechtsabbiegen ist mit dem Rad einfach: Du bleibst rechts und musst meist keine Fahrbahn queren. Deshalb gibt es zum Beispiel den grünen Pfeil für Radfahrende, mit dem du nach dem Anhalten auch bei Rot rechts abbiegen darfst. Hier reichen die normalen Ansagen.</p>
+<p>Linksabbiegen ist an großen Kreuzungen dagegen oft unangenehm: Du querst meist zwei Straßen nacheinander und wartest manchmal zweimal an einer roten Ampel. Umso wichtiger ist, dass du vorher weißt, wo es insgesamt hingeht.</p>
+
+<h2 id="pruefung">So wird eine Kreuzung geprüft</h2>
+<ol>
+  <li><strong>Vorschlag:</strong> Ein Programm sucht in den OpenStreetMap-Daten große Kreuzungen mit Ampel und vier Armen. Es schlägt Fläche, Entries und Exits vor. Das läuft nach festen Regeln, ohne KI.</li>
+  <li><strong>Sichtprüfung:</strong> Ein Mensch prüft den Vorschlag auf der Karte, verschiebt Punkte und bestätigt.</li>
+  <li><strong>Technische Prüfung:</strong> Echte Routen fahren jede Fahrbeziehung ab. Nur wenn die richtige Ansage herauskommt, wird sie freigegeben.</li>
+  <li><strong>Live:</strong> Nach der Veröffentlichung nutzen Website und App die neuen Ansagen.</li>
+</ol>
+<p>Auf der <a href="/kreuzungspruefung/">Karte der Kreuzungen</a> siehst du den Stand jeder Kreuzung:</p>
+<table>
+  <tr><th>Status</th><th>Bedeutung</th></tr>
+  <tr><td>Live</td><td>Die Ansagen sind in RadlNavi aktiv.</td></tr>
+  <tr><td>Technisch geprüft</td><td>Fertig geprüft, aber noch nicht veröffentlicht.</td></tr>
+  <tr><td>Bestätigt</td><td>Fläche und Punkte stimmen, die technische Prüfung fehlt noch.</td></tr>
+  <tr><td>Offen</td><td>Noch nicht geprüft.</td></tr>
+  <tr><td>Zurückgestellt</td><td>Wird später geprüft, zum Beispiel wegen einer Baustelle.</td></tr>
+  <tr><td>Ausgeschlossen</td><td>Eine zusammengefasste Ansage passt hier nicht. Es bleibt bei den normalen Ansagen.</td></tr>
+</table>
+
+<h2 id="ausprobieren">Selbst ausprobieren</h2>
+<p>Das Werkzeug läuft auf deinem Computer im Browser. Du brauchst Git und <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python</a> ab Version 3.10, sonst nichts.</p>
+<pre><code>git clone --depth 1 https://github.com/MunichWays/munichways-radlnavi.git
+cd munichways-radlnavi
+python tools/junction-review/run.py start</code></pre>
+<p>Auf Mac und Linux heißt der Befehl meist <code>python3</code>. Öffne danach <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> im Browser. <code>Strg+C</code> beendet das Programm.</p>
+<ol>
+  <li><strong>Üben:</strong> Beim ersten Start sind vier Kreuzungen aus München geladen. Öffne eine, prüfe Fläche und Punkte, wähle „Geometrie bestätigt“ und speichere. Danach kannst du die technische Prüfung starten.</li>
+  <li><strong>Eigene Stadt:</strong> Klappe „Gebiet auswählen und Sichtprüfung vorbereiten“ auf. Suche einen Stadtteil oder zeichne eine Fläche ein. Das Werkzeug lädt die OpenStreetMap-Daten und legt die gefundenen Kreuzungen als Liste an. Fang mit einem kleinen Gebiet an.</li>
+</ol>
+<p class="note">Suche und Sichtprüfung sind nicht an München gebunden. Die technische Prüfung nutzt das Routing von RadlNavi und funktioniert deshalb nur in Bayern.
+Deine Änderungen bleiben auf deinem Computer, im Ordner <code>.local/junction-review</code>. In RadlNavi ändert sich dadurch nichts.</p>
+<p>Alle Funktionen stehen in der <a href="https://github.com/MunichWays/munichways-radlnavi/blob/main/tools/junction-review/README.md" target="_blank" rel="noopener noreferrer">Anleitung auf GitHub</a>,
+das Datenformat in der <a href="https://github.com/MunichWays/munichways-radlnavi/blob/main/tools/junction-review/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Beschreibung der Architektur</a>.</p>
+
+<h2 id="weiterverwenden">Weiterverwenden</h2>
+<p>Bestätigte Kreuzungen lassen sich als JSON-Datei exportieren: Fläche, Entries, Exits und Straßenarme mit Koordinaten.
+Damit können auch andere Navigations-Apps, Städte oder Forschungsprojekte arbeiten. Der Code steht unter der
+<a href="https://github.com/MunichWays/munichways-radlnavi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>,
+die Kartendaten stammen von OpenStreetMap (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">ODbL</a>).</p>
+<p>Du hast eine falsche Ansage bemerkt, eine Frage oder eine Idee für einen anderen Einsatz?
+<a href="https://github.com/MunichWays/munichways-radlnavi/issues" target="_blank" rel="noopener noreferrer">Schreib uns auf GitHub</a>.</p>
+
+<footer>MunichWays · <a href="/kreuzungspruefung/">Karte der Kreuzungen</a> · <a href="/">RadlNavi</a></footer>
+</main>
+</body>
+</html>

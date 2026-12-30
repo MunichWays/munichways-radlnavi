@@ -1,5 +1,21 @@
 # Lokale Kreuzungsprüfung
 
+**Neu hier?** Die Seite [Große Kreuzungen: eine Ansage statt drei](https://radlnavi.munichways.de/kreuzungsansagen/)
+erklärt, worum es geht. Schnellstart mit Python ab 3.10, ohne weitere Installation:
+
+```sh
+git clone --depth 1 https://github.com/MunichWays/munichways-radlnavi.git
+cd munichways-radlnavi
+python tools/junction-review/run.py start
+```
+
+Dann <http://127.0.0.1:8765> öffnen. Beim ersten Start wird ein Beispielprojekt mit vier Münchner
+Kreuzungen (K47–K50) angelegt. Eigene Gebiete, auch in anderen Städten:
+[Neue Stadt, Stadtteil oder gezeichnete Fläche](#neue-stadt-stadtteil-oder-gezeichnete-fläche).
+Die technische Prüfung nutzt das RadlNavi-Routing und geht deshalb nur in Bayern.
+
+## Regeln der Gebietsvorbereitung
+
 Neue Gebietsvorbereitungen überspringen Kreuzungen, deren OSM-Knoten bereits in
 einem gespeicherten Projekt enthalten sind. Das gilt auch für ausgeschlossene
 oder zurückgestellte Fälle und ältere `lane-candidate`-Importe. Der Abschluss
@@ -78,7 +94,7 @@ Anschließend **http://127.0.0.1:8765** öffnen. `Strg+C` beendet den Server. Da
 
 Arbeitsdaten des Gesamtprojekts liegen in `.local/junction-review/munich/` und erscheinen nicht in Git. Diesen Ordner für eine Sicherung vollständig kopieren. Die bisherige Bildprüfung bleibt Referenz; neue Entscheidungen werden im Gesamtprojekt gespeichert. RadlNavi-Laufzeitdaten werden nicht verändert.
 
-Nach einem frischen Checkout einmalig den bisherigen Stand übernehmen:
+Statt des Beispielprojekts lässt sich nach einem frischen Checkout, vor dem ersten `start`, der ältere Münchner Gesamtstand übernehmen:
 
 ```powershell
 python tools/junction-review/run.py migrate-overview

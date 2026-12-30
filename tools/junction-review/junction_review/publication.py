@@ -26,11 +26,16 @@ def district_for(point):
     return None
 
 
+def _public_name(name):
+    """Street names only: unnamed ways appear as bare OSM ids ("25403292 / Leopoldstraße")."""
+    return ' / '.join(part for part in name.split(' / ') if not part.isdigit()) or name
+
+
 def _public_site(site, city):
     evidence = site.get('evidence', {}) if site['evidenceCurrent'] else {}
     decision = site.get('decision') or {}
     district = district_for(site['origin'])
-    return dict(id=site['id'], number=site['number'], name=site['name'],
+    return dict(id=site['id'], number=site['number'], name=_public_name(site['name']),
         city='München' if district else city, district=district,
         origin=deepcopy(site['origin']), polygon=deepcopy(site['polygon']),
         gates=[{k:deepcopy(g[k]) for k in ('label','kind','location','forward','shared') if k in g}

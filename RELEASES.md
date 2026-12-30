@@ -48,6 +48,16 @@ version.
 
 ## Releases
 
+### 2.11.1 (backend, then frontend)
+
+- Junctions (backend, catalog v37): K94, K95 and K161–K165; 136 junctions with
+  1165 movements. Open: K86, deferred until 2027-02-01.
+- New page `/kreuzungsansagen/`: how the junction announcements work and how to
+  try the review tool locally; linked from the public junction map.
+- Public junction map: current live state, coloured legend on the map, large map
+  view, review notes collapsed, no bare OSM ids in names.
+- Review tool: the first `start` in a fresh checkout creates an example project.
+
 ### 2.10.0 (frontend and backend, together)
 
 Frontend:

@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import PublicJunctionReview from './PublicJunctionReview';
 import {filterPublicJunctions, groupPublicJunctions, parsePublicJunctions, viewStatus} from './publicJunctions';
 
-jest.mock('./PublicJunctionMap',()=>()=> <div>Kartenansicht</div>);
+jest.mock('./PublicJunctionMap',()=>({onWide}:any)=> <div>Kartenansicht<button onClick={()=>onWide(true)}>Karte groß</button></div>);
 const site = {id:'one',number:1,name:'Romanplatz',origin:[11.5,48.1],polygon:[],gates:[],status:'confirmed',geometryRevision:2,
   technical:'Technisch bestanden',deployment:'Noch nicht live',branchMovements:4,movements:[],rechecks:[],note:''};
 const data = {schemaVersion:1,readOnly:true,projectName:'München',publishedAt:'2026-11-21T20:00:00Z',sites:[site,{...site,id:'two',number:2,name:'Marsstraße',status:'excluded'}]};
@@ -19,6 +19,7 @@ test('filters the published snapshot by number, street and status',()=>{
 });
 test('loads details from a read-only snapshot and returns to the filtered list',async()=>{
   render(<PublicJunctionReview/>);
+  expect(await screen.findByRole('link',{name:'Wie das funktioniert'})).toHaveAttribute('href','/kreuzungsansagen/');
   fireEvent.click(await screen.findByRole('button',{name:/K1 · Technisch geprüft/}));
   expect(screen.getByRole('heading',{name:'K1 · Romanplatz'})).toBeInTheDocument();
   expect(screen.getByText('Noch nicht live')).toBeInTheDocument();
@@ -34,6 +35,16 @@ test('derives confirmed, technically checked and live',()=>{
   expect(viewStatus({status:'confirmed',technical:'8/8 bestanden',deploymentStatus:'branch-ready'})).toBe('checked');
   expect(viewStatus({status:'confirmed',technical:'8/8 bestanden',deploymentStatus:'live'})).toBe('live');
   expect(viewStatus({status:'excluded',technical:'x',deploymentStatus:'live'})).toBe('excluded');
+});
+test('keeps the review note collapsed and enlarges the map until Escape',async()=>{
+  (fetch as jest.Mock).mockResolvedValue({ok:true,json:async()=>({...data,sites:[{...site,note:'passt so'}]})});
+  const {container}=render(<PublicJunctionReview/>);
+  fireEvent.click(await screen.findByRole('button',{name:/K1 · Technisch geprüft/}));
+  expect(screen.getByText('passt so').closest('details')).not.toHaveAttribute('open');
+  fireEvent.click(screen.getByRole('button',{name:'Karte groß'}));
+  expect(container.firstChild).toHaveClass('junction-wide');
+  fireEvent.keyDown(window,{key:'Escape'});
+  expect(container.firstChild).not.toHaveClass('junction-wide');
 });
 test('handles unavailable published data',async()=>{
   (fetch as jest.Mock).mockResolvedValue({ok:false});

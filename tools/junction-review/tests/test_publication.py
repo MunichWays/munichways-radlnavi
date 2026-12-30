@@ -1,5 +1,5 @@
 import unittest
-from junction_review.publication import district_for, public_snapshot
+from junction_review.publication import _public_name, district_for, public_snapshot
 
 
 class PublicationTests(unittest.TestCase):
@@ -19,6 +19,10 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(site['origin'][0],11)
         site['evidenceCurrent']=False
         self.assertEqual(public_snapshot(snapshot)['sites'][0]['movements'],[])
+
+    def test_unnamed_ways_do_not_appear_in_public_names(self):
+        self.assertEqual(_public_name('25403292 / Leopoldstraße'), 'Leopoldstraße')
+        self.assertEqual(_public_name('123 / 456'), '123 / 456')
 
     def test_projects_are_merged_with_city_and_district(self):
         def site(number, origin, **extra):

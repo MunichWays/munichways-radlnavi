@@ -74,11 +74,13 @@ npm run prepare:street-details
 npm start
 ```
 
-Der Build prüft die in `street-details-source.json` festgelegte SHA-256. Das dort
-hinterlegte `createdAt` bezeichnet den Datenstand der Quelldatei und wird
-unabhängig vom Downloadzeitpunkt angezeigt. Eine
-geänderte Quelldatei muss vor dem Aktualisieren dieses Hashs geprüft werden.
-Mit `npm run prepare:street-details -- --source PFAD.geojson` kann derselbe
+Der Build lädt drei Dateien, die Adressen stehen in `street-details-source.json`:
+die V20 (Streckendetails und Bewertung) sowie `MunichWays_V21.geojson` und
+`Hauptstrecken.geojson` aus dem neuesten Release von
+[munichways-daten](https://github.com/MunichWays/munichways-daten) (RadlVorrang-Netz:
+Klasse, Namen, Nummern, Verlauf). Fehlt eine davon, bricht er ab und der
+veröffentlichte Stand bleibt. Mit
+`npm run prepare:street-details -- --v20 PFAD --v21 PFAD --routes PFAD` kann ein
 Snapshot lokal eingelesen werden. Erzeugte Dateien liegen unter
 `public/street-details/` und werden nicht eingecheckt. Der Docker-Build erstellt
 sie in einer eigenen Stage. Ohne lokale Daten verwendet `npm start` den

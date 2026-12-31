@@ -27,9 +27,9 @@ const leaflet = L as unknown as {
 };
 
 // Names appear once the map is close enough to read them without a crowd.
-export const LABEL_ZOOM: Record<RvClass, number> = { main: 11, district: 13 };
+export const LABEL_ZOOM = 11;
 
-/** RadlVorrang-Netz from V20: main and district routes, route names, one emphasised route. */
+/** RadlVorrang-Netz: named Hauptstrecken, the nameless Bezirksnetz, one emphasised route. */
 export default function PriorityNetworkLayer({ map, classes, selected = null, onSelect, onRoutes, active, names = true }: {
   map: NetworkMap | null; classes: ReadonlySet<RvClass>; selected?: string | null;
   onSelect?: (name: string) => void; onRoutes?: (routes: RvRoute[]) => void;
@@ -63,7 +63,7 @@ export default function PriorityNetworkLayer({ map, classes, selected = null, on
       if (!response.ok) throw new Error('RadlVorrang-Netz nicht verfügbar');
       const collection = await response.json();
       if (disposed) return;
-      if (collection?.type !== 'FeatureCollection' || !Array.isArray(collection.features)) throw new Error('Ungültige V20-Geometrien');
+      if (collection?.type !== 'FeatureCollection' || !Array.isArray(collection.features)) throw new Error('Ungültige Netzgeometrien');
       setFeatures(collection.features);
     }
     load().catch(() => { if (!disposed) setError(true); }).finally(() => {
@@ -103,7 +103,7 @@ export default function PriorityNetworkLayer({ map, classes, selected = null, on
     if (!map || !shown.length || !names) return;
     const group = leaflet.layerGroup();
     group.addTo(map);
-    const byName = new Map(routes.map(route => [route.name, route]));
+    const known = new Set(routes.map(route => route.name));
     // One candidate position per way: its middle vertex.
     const ways = shown.map(feature => {
       const [lng, lat] = feature.geometry.coordinates[Math.floor(feature.geometry.coordinates.length / 2)];
@@ -116,8 +116,7 @@ export default function PriorityNetworkLayer({ map, classes, selected = null, on
       for (const way of ways) {
         if (!bounds.contains(way.position)) continue;
         for (const name of way.names) {
-          const route = byName.get(name);
-          if (!route || (name !== selected && (selected !== null || zoom < LABEL_ZOOM[route.class]))) continue;
+          if (!known.has(name) || (name !== selected && (selected !== null || zoom < LABEL_ZOOM))) continue;
           const entry = { position: way.position, point: map.latLngToContainerPoint(way.position) };
           const list = visible.get(name);
           if (list) list.push(entry); else visible.set(name, [entry]);
@@ -132,13 +131,10 @@ export default function PriorityNetworkLayer({ map, classes, selected = null, on
         const best = entries.reduce((a, b) => distance(b) < distance(a) ? b : a);
         positions.set(name, best.position);
         return { name, x: best.point.x, y: best.point.y, count: entries.length };
-      }).sort((a, b) => {
-        const rank = (name: string) => byName.get(name)!.class === 'main' ? 0 : 1;
-        return rank(a.name) - rank(b.name) || b.count - a.count;
-      });
+      }).sort((a, b) => b.count - a.count);
       for (const { name } of placeLabels(labels)) {
         const text = document.createElement('span');
-        text.className = `district-label rv-label rv-label--${byName.get(name)!.class}`;
+        text.className = 'district-label rv-label';
         text.textContent = name;
         leaflet.marker(positions.get(name)!, { title: name, bubblingMouseEvents: false,
           icon: leaflet.divIcon({ className: 'rv-label-anchor', html: text, iconSize: [0, 0] }) })

@@ -22,18 +22,18 @@ const originalFetch = global.fetch;
 afterEach(() => { global.fetch = originalFetch; mockLayers.length = 0; mockMarkers.length = 0; });
 
 const way = (id: string, rv_class: string, rv_names: string, lat: number, osm_class_bicycle = '1') => ({ type: 'Feature', id,
-  properties: { rv_class, rv_names, rv_numbers: 'RV04', osm_class_bicycle },
+  properties: { rv_class, rv_names, rv_numbers: rv_names ? 'RV04' : undefined, osm_class_bicycle },
   geometry: { type: 'LineString', coordinates: [[11.5, lat], [11.51, lat], [11.52, lat]] } });
 const collection = { type: 'FeatureCollection', features: [
   way('osm_1', 'main', 'Radl-Stammstrecke', 48.1, '-1'),
-  way('osm_2', 'district', 'Laim-Pasing', 48.2),
-  way('osm_3', 'district', 'Laim-Pasing|Radl-Stammstrecke', 48.3),
+  way('osm_2', 'district', '', 48.2),
+  way('osm_3', 'main', 'Ostring|Radl-Stammstrecke', 48.3),
 ] };
 const makeMap = (zoom = 12) => ({ removeLayer: jest.fn(), getZoom: () => zoom, getBounds: () => ({ contains: () => true }),
   latLngToContainerPoint: ([lat, lng]: [number, number]) => ({ x: lng * 1000, y: lat * 1000 }), on: jest.fn(), off: jest.fn() });
 const answer = (body: unknown) => ({ ok: true, json: async () => body });
 const mockData = () => { global.fetch = jest.fn().mockResolvedValueOnce(answer({ snapshot: 'a'.repeat(64) })).mockResolvedValueOnce(answer(collection)); };
-const both = new Set<RvClass>(['main', 'district']), mainOnly = new Set<RvClass>(['main']), none = new Set<RvClass>();
+const both = new Set<RvClass>(['main', 'district']), mainOnly = new Set<RvClass>(['main']), districtOnly = new Set<RvClass>(['district']), none = new Set<RvClass>();
 const drawn = () => mockLayers[mockLayers.length - 1].data.features.map((f: { id: string }) => f.id);
 
 test('supports retry, draws main routes stronger and removes everything when hidden', async () => {
@@ -62,9 +62,9 @@ test('filters by class without loading again; a selected route stays complete', 
   await waitFor(() => expect(mockLayers).toHaveLength(1));
   expect(drawn()).toEqual(['osm_1', 'osm_2', 'osm_3']);
   rerender(<PriorityNetworkLayer map={map} classes={mainOnly} />);
-  expect(drawn()).toEqual(['osm_1']);
-  rerender(<PriorityNetworkLayer map={map} classes={mainOnly} selected="Radl-Stammstrecke" />);
-  expect(drawn().sort()).toEqual(['osm_1', 'osm_3']);
+  expect(drawn()).toEqual(['osm_1', 'osm_3']);
+  rerender(<PriorityNetworkLayer map={map} classes={districtOnly} selected="Radl-Stammstrecke" />);
+  expect(drawn()).toEqual(['osm_2', 'osm_1', 'osm_3']);
   rerender(<PriorityNetworkLayer map={map} classes={both} selected="Radl-Stammstrecke" />);
   const { style } = mockLayers[mockLayers.length - 1].options;
   expect(style(collection.features[0])).toMatchObject({ weight: 6, opacity: 1 });
@@ -72,18 +72,19 @@ test('filters by class without loading again; a selected route stays complete', 
   expect(global.fetch).toHaveBeenCalledTimes(2);
 });
 
-test('names main routes from zoom 11 and district routes from zoom 13; a click selects the route', async () => {
+test('names Hauptstrecken from zoom 11, never the Bezirksnetz; a click selects the route', async () => {
   mockData();
   const select = jest.fn(), routes = jest.fn();
-  const first = render(<PriorityNetworkLayer map={makeMap(12)} classes={both} onSelect={select} onRoutes={routes} />);
-  await waitFor(() => expect(mockMarkers.map(m => m.title)).toEqual(['Radl-Stammstrecke']));
-  mockMarkers[0].click!();
+  const first = render(<PriorityNetworkLayer map={makeMap(11)} classes={both} onSelect={select} onRoutes={routes} />);
+  await waitFor(() => expect(mockMarkers.map(m => m.title).sort()).toEqual(['Ostring', 'Radl-Stammstrecke']));
+  mockMarkers.find(m => m.title === 'Radl-Stammstrecke')!.click!();
   expect(select).toHaveBeenCalledWith('Radl-Stammstrecke');
-  expect(routes.mock.calls.at(-1)[0].map((r: RvRoute) => [r.name, r.class])).toEqual([['Radl-Stammstrecke', 'main'], ['Laim-Pasing', 'district']]);
+  expect(routes.mock.calls.at(-1)[0].map((r: RvRoute) => r.name)).toEqual(['Ostring', 'Radl-Stammstrecke']);
   first.unmount();
   mockData();
-  render(<PriorityNetworkLayer map={makeMap(13)} classes={both} />);
-  await waitFor(() => expect(mockMarkers.map(m => m.title)).toEqual(['Radl-Stammstrecke', 'Laim-Pasing']));
+  render(<PriorityNetworkLayer map={makeMap(10)} classes={both} />);
+  await waitFor(() => expect(mockLayers).toHaveLength(2));
+  expect(mockMarkers).toHaveLength(0);
 });
 
 test('a response arriving after hiding cannot add an obsolete layer', async () => {

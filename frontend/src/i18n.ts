@@ -280,10 +280,6 @@ const de = {
 
   'rv.main': 'Hauptstrecke',
   'rv.district': 'Bezirksstrecke',
-  'rv.mainPlural': 'Hauptstrecken',
-  'rv.districtPlural': 'Bezirksstrecken',
-  'rv.mainShare': '{share} % als Hauptstrecke eingetragen',
-  'rv.sharedWithMain': '{share} % gemeinsam mit Hauptstrecken',
   'rv.choose': 'RadlVorrang-Strecke auswählen',
   'rv.route': 'Strecke oder Nummer',
   'rv.none': 'Keine Strecke gefunden',
@@ -639,10 +635,6 @@ const en: Record<MessageKey, string> = {
 
   'rv.main': 'Main route',
   'rv.district': 'District route',
-  'rv.mainPlural': 'Main routes',
-  'rv.districtPlural': 'District routes',
-  'rv.mainShare': '{share}% listed as main route',
-  'rv.sharedWithMain': '{share}% shared with main routes',
   'rv.choose': 'Choose a RadlVorrang route',
   'rv.route': 'Route or number',
   'rv.none': 'No route found',

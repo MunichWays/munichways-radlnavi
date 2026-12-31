@@ -230,9 +230,7 @@
 
 /* RadlVorrang routes: names on the map and the bar to choose one route. */
 .rv-label-anchor { overflow: visible; }
-.rv-label { position: absolute; transform: translate(-50%, -50%); padding: 0 8px; white-space: nowrap; }
-.rv-label--main { border-color: #00769b; color: #004d69; }
-.rv-label--district { font-weight: 400; }
+.rv-label { position: absolute; transform: translate(-50%, -50%); padding: 0 8px; white-space: nowrap; border-color: #00769b; color: #004d69; }
 .rv-route-bar { position: absolute; z-index: 1000; top: 10px; left: 50%; transform: translateX(-50%);
   box-sizing: border-box; width: min(440px, calc(100% - 128px)); padding: 10px 4px 10px 12px; }
 /* Below the round buttons where the map is narrow. */

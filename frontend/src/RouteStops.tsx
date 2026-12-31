@@ -7,7 +7,7 @@ import { useLanguage } from './useLanguage';
 import { emptySearchText, searchPlaces } from './placeSearch';
 import { placeOptionRenderer } from './PlaceOption';
 
-function Stop({ value, onChange, index }: any) {
+function Stop({ value, onChange, onRemove, index }: any) {
   useLanguage();
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<any[]>(value ? [value] : []);
@@ -28,7 +28,10 @@ function Stop({ value, onChange, index }: any) {
   const choices = value && !options.some(p => p.lat === value.lat && p.lon === value.lon) ? [value, ...options] : options;
   return <Autocomplete size="small" value={value} options={choices} filterOptions={x => x}
     getOptionLabel={(p: any) => p.display_name || ''} isOptionEqualToValue={(a, b) => a.lat === b.lat && a.lon === b.lon}
-    onChange={(_, p) => onChange(p)} onInputChange={(_, text, reason) => { if (reason === 'input') setQuery(text); }}
+    // The cross removes the stop. Emptying the text by hand keeps the field,
+    // so that another place can be typed.
+    onChange={(event, p, reason) => { if (reason === 'clear' && event.type === 'click') onRemove(); else onChange(p); }}
+    onInputChange={(_, text, reason) => { if (reason === 'input') setQuery(text); }}
     noOptionsText={emptySearchText(query, searchedFor, t('stops.searchHint'))}
     renderOption={placeOptionRenderer()}
     renderInput={params => <TextField {...params} label={t('stops.label', { n: index + 1 })} />} />;
@@ -39,11 +42,13 @@ export default function RouteStops({ stops, onChange }: { stops: any[]; onChange
   const move = (i: number, delta: number) => {
     const next = [...stops]; [next[i], next[i + delta]] = [next[i + delta], next[i]]; onChange(next);
   };
+  const remove = (i: number) => onChange(stops.filter((_, j) => j !== i));
   return <div className="route-stops">
     {stops.map((stop, i) => <div key={i}>
-      <Stop value={stop} index={i} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))} />
+      <Stop value={stop} index={i} onChange={(value: any) => onChange(stops.map((p, j) => j === i ? value : p))}
+        onRemove={() => remove(i)} />
       <div className="stop-actions">
-        <Button size="small" sx={{ px: 0, minWidth: 0 }} onClick={() => onChange(stops.filter((_, j) => j !== i))}>{t('stops.remove')}</Button>
+        <Button size="small" sx={{ px: 0, minWidth: 0 }} onClick={() => remove(i)}>{t('stops.remove')}</Button>
         <span>
           <Button size="small" sx={{ minWidth: 32 }} aria-label={t('stops.up', { n: i + 1 })} disabled={!i} onClick={() => move(i, -1)}>↑</Button>
           <Button size="small" sx={{ minWidth: 32 }} aria-label={t('stops.down', { n: i + 1 })} disabled={i === stops.length - 1} onClick={() => move(i, 1)}>↓</Button>

@@ -23,8 +23,8 @@ const mockMap = {
   setView: jest.fn(),
 };
 const mockStreetSearch = jest.fn().mockResolvedValue({ manifest: { retrievedAt: '2026-10-31' }, candidates: [] });
-jest.mock('./PriorityNetworkLayer', () => ({ __esModule: true, default: ({ visible, source }: any) =>
-  visible ? <div data-testid="v20-ratings" data-source={source} /> : null }));
+jest.mock('./PriorityNetworkLayer', () => ({ __esModule: true, default: ({ classes }: any) =>
+  classes.size ? <div data-testid="v20-ratings" data-classes={[...classes].join(',')} /> : null }));
 jest.mock('./RadkarteBackground', () => ({ __esModule: true, default: () => <div data-testid="radkarte" /> }));
 jest.mock('./cyclingRatingLayer', () => ({ createCyclingRatingLayer: (_style: any, options: any) => {
   Object.assign(mockRatingsOptions, options);
@@ -71,6 +71,15 @@ test('two intermediate stops use one ordered routing request and produce an expo
     await waitFor(() => expect(requests.some(url => url.includes('/route/v1/bike/11.54,48.15;11.55,48.16;11.56,48.17;11.57,48.18'))).toBe(true), { timeout: 5000 });
     await waitFor(() => expect(screen.getByText('GPX herunterladen')).toBeEnabled(), { timeout: 5000 });
     expect(screen.getByText('In App öffnen / teilen')).toBeEnabled();
+    // An empty stop field neither blocks nor recalculates the route.
+    const routed = () => requests.filter(url => url.includes('/route/v1/bike/'));
+    const before = routed().length;
+    fireEvent.click(screen.getByText('Zwischenziel hinzufügen'));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 700)); });
+    expect(routed()).toHaveLength(before);
+    expect(screen.getByText('GPX herunterladen')).toBeEnabled();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Zwischenziel 1' }), { target: { value: '' } });
+    await waitFor(() => expect(routed().pop()).toContain('/route/v1/bike/11.54,48.15;11.56,48.17;11.57,48.18'), { timeout: 5000 });
     unmount();
   } finally { global.fetch = original; log.mockRestore(); warn.mockRestore(); }
 });
@@ -319,13 +328,13 @@ test('background choice preserves the map and camera, persists, and restores Sta
     // Both boundaries are shown from the start.
     expect(districts()).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('menuitemcheckbox', { name: 'Bayern' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
+    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-classes', 'main,district');
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]].sort()).toEqual(['formel', 'munichways']);
     fireEvent.click(districts());
     expect(districts()).toHaveAttribute('aria-checked', 'false');
     fireEvent.click(districts());
-    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Keine Bewertungen' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Keine Bewertungen' }));
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
     expect(mockRatingsLayer.removeFrom).toHaveBeenLastCalledWith(mockMap);
     expect(districts()).toHaveAttribute('aria-checked', 'true');
@@ -333,8 +342,8 @@ test('background choice preserves the map and camera, persists, and restores Sta
     expect([...mockRatingsLayer.setSources.mock.calls.at(-1)[0]]).toEqual(['munichways']);
     expect(mockRatingsLayer.addTo).toHaveBeenLastCalledWith(mockMap);
     expect(screen.queryByTestId('v20-ratings')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'MunichWays RadlVorrang-Netz' }));
-    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-source', 'priority');
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'RadlVorrang: Hauptstrecken' }));
+    expect(screen.getByTestId('v20-ratings')).toHaveAttribute('data-classes', 'main');
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Luftbild Bayern' }));
     expect(screen.getByTestId('v20-ratings')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));

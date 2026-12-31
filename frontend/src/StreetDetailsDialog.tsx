@@ -6,6 +6,7 @@ import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
 import { language, MessageKey, t } from './i18n';
 import { RatedWay } from './cyclingRatingLayer';
+import { RV_CLASS_LABELS, rvClass } from './rvRoutes';
 import { explainRating, FORMULA_LINK, formulaPage, stepLabel } from './ratingReason';
 import { useLanguage } from './useLanguage';
 
@@ -48,8 +49,9 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
   const links = (label: string, value: unknown, hideAllWays = false) => streetLinks(value)
     .filter(link => !hideAllWays || link.title.toLowerCase() !== '-n/a-alle-wege')
     .map(link => <div className="street-detail-row" key={`${label}-${link.url}`}><dt>{label}:</dt>{' '}<dd>
-      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title}</a>
+      <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title.replace(/\s*\|-\s*\|\s*/g, ', ')}</a>
     </dd></div>);
+  const priority = rvClass(p.munichways_mw_rv_route);
   const section = (title: string, items: React.ReactNode[], expanded = false) => {
     const children = React.Children.toArray(items);
     return children.length ? <details open={expanded || undefined} className="street-detail-section">
@@ -64,7 +66,7 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
     </dl>}
     {section(t('street.current'), [
       row(t('street.currentSituation'), p.munichways_current), row(t('street.description'), p.munichways_description),
-      ...links(t('street.route'), p.munichways_route_link, true), row(t('street.priorityNetwork'), p.munichways_mw_rv_route),
+      ...links(t('street.route'), p.munichways_route_link, true), row(t('street.priorityNetwork'), priority && t(RV_CLASS_LABELS[priority])),
       row(t('street.neuralgic'), p.munichways_neuralgic_point), row(t('street.highway'), streetOsmText('osm_highway', p.osm_highway)),
       row(t('street.surface'), streetOsmText('osm_surface', p.osm_surface)), row(t('street.smoothness'), streetOsmText('osm_smoothness', p.osm_smoothness)), row(t('street.bicycle'), streetOsmText('osm_bicycle', p.osm_bicycle)),
       row(t('street.access'), streetOsmText('osm_access', p.osm_access)), row(t('street.width'), streetWidth(p.osm_width)),

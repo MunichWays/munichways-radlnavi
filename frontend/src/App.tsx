@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import "./App.css";
 import { coordinateSuggestion } from "./coordinateSuggestion";
 import { fetchRoute, fetchRouteAnalysis, normalizeRouteResponse } from "./routingRequests";
@@ -30,6 +30,8 @@ import RouteShare from './RouteShare';
 import StreetDetailsControl from './StreetDetailsDialog';
 import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
+import RvRouteBar from './RvRouteBar';
+import { RvClass, RvRoute } from './rvRoutes';
 import AboutDialog from './AboutDialog';
 import SourcesDialog from './SourcesDialog';
 import { aboutHidden } from './aboutPreference';
@@ -52,6 +54,7 @@ import { emptySearchText, insideRoutingArea, searchPlaces } from './placeSearch'
 import { placeOptionRenderer } from './PlaceOption';
 import { BRouterError, fetchBRouterRoute } from './brouterRoute';
 import { compactPlaceName } from './placeName';
+import { destinationMarkerIcon, startMarkerIcon, stopMarkerIcon } from './routeMarkers';
 
 // Closest zoom for every background. Without a limit the Radkarte could be
 // zoomed in without end: MapLibre stops at its maximum while the overlays go
@@ -295,14 +298,8 @@ const LIT_COLORS = new Map([
   ["unknown", "grey"],
 ]);
 
-const endMarkerIcon = new LeafletIcon({
-  iconUrl: "marker-end.svg",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
-
-const startMarkerIcon = new LeafletIcon({
-  iconUrl: "marker-start.svg",
+const inspectMarkerIcon = new LeafletIcon({
+  iconUrl: "marker-inspect.svg",
   iconSize: [25, 41],
   iconAnchor: [12, 41],
 });
@@ -356,6 +353,14 @@ function App() {
   const [startSearchedFor, setStartSearchedFor] = useState<string | null>(null);
   const [endSearchedFor, setEndSearchedFor] = useState<string | null>(null);
   const [stops, setStops] = useState<any[]>([]);
+  // Empty stop fields do not count. The list stays the same object while they
+  // come and go, so the route is only recalculated when a place changes.
+  const plannedStopsRef = useRef<any[]>([]);
+  const filledStops = stops.filter(Boolean);
+  if (filledStops.length !== plannedStopsRef.current.length || filledStops.some((p, i) => p !== plannedStopsRef.current[i])) {
+    plannedStopsRef.current = filledStops;
+  }
+  const plannedStops = plannedStopsRef.current;
   const [routeName, setRouteName] = useState('RadlNavi-Route');
   const [imported, setImported] = useState<any>(null);
   const [pendingImport, setPendingImport] = useState<any>(null);
@@ -419,6 +424,14 @@ function App() {
     return () => { container?.removeEventListener('click', open); control.setPrefix(leaflet || false); };
   }, [map, lang]);
   const [ratingLayers, setRatingLayers] = useState<ReadonlySet<RatingLayer>>(ALL_RATING_LAYERS);
+  // RadlVorrang routes (munich-ways-app#343): shown classes and the one chosen route.
+  const [rvRoutes, setRvRoutes] = useState<RvRoute[]>([]);
+  const [rvBarOpen, setRvBarOpen] = useState(false);
+  const [rvSelected, setRvSelected] = useState<string | null>(null);
+  const rvMain = ratingLayers.has('rvMain'), rvDistrict = ratingLayers.has('rvDistrict');
+  const rvClasses = useMemo(() => new Set<RvClass>([...(rvMain ? ['main' as const] : []),
+    ...(rvDistrict ? ['district' as const] : [])]), [rvMain, rvDistrict]);
+  const onRvLabel = useCallback((name: string) => { setRvSelected(name); setRvBarOpen(true); }, []);
   // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
@@ -498,7 +511,7 @@ function App() {
 
   useEffect(() => {
     if (!map) return;
-    const sources = new Set([...ratingLayers].filter((layer): layer is RatingSource => layer !== 'priority'));
+    const sources = new Set([...ratingLayers].filter((layer): layer is RatingSource => layer === 'formel' || layer === 'munichways'));
     if (sources.size) {
       cyclingRatingLayer.setSources(sources);
       cyclingRatingLayer.addTo(map);
@@ -725,16 +738,16 @@ function App() {
   }, []);
 
   const transfer = React.useMemo(() => {
-    if (!route?.response || !startPosition || !endPosition || stops.some(p => !p)) return null;
-    try { return createTransfer(route, [startPosition, ...stops, endPosition], imported?.variant || routingVariant, routeName); }
+    if (!route?.response || !startPosition || !endPosition) return null;
+    try { return createTransfer(route, [startPosition, ...plannedStops, endPosition], imported?.variant || routingVariant, routeName); }
     catch (_) { return null; }
-  }, [route, startPosition, endPosition, stops, routeName, imported]);
+  }, [route, startPosition, endPosition, plannedStops, routeName, imported]);
   const exportGpx = () => {
     try {
       if (transfer) download(gpxFilename(transfer.name), transferGpx(transfer));
       else if (imported?.version === 0) download(gpxFilename(routeName), trackGpx(routeName, route.geometry.coordinates, imported.plan));
       else if (route?.provider === 'brouter') download(gpxFilename(routeName), trackGpx(routeName, route.geometry.coordinates,
-        [startPosition, ...stops, endPosition].map(p => ({ name: compactPlaceName(p), coordinates: [Number(p.lon), Number(p.lat)] }))));
+        [startPosition, ...plannedStops, endPosition].map(p => ({ name: compactPlaceName(p), coordinates: [Number(p.lon), Number(p.lat)] }))));
     } catch (err) { setImportError(err.message); }
   };
   const applyImport = () => {
@@ -909,9 +922,9 @@ function App() {
     setRoutingError(null);
     setAnalysisError(null);
     setAnalysisLoading(false);
-    setRoutingLoading(Boolean(startPosition && endPosition && stops.every(Boolean)));
+    setRoutingLoading(Boolean(startPosition && endPosition));
     const controller = new AbortController();
-    const plan = [startPosition, ...stops, endPosition];
+    const plan = [startPosition, ...plannedStops, endPosition];
     if (imported && plan.every(Boolean) && JSON.stringify(plan.map(p => [Number(p.lon), Number(p.lat)])) === JSON.stringify(imported.plan.map(p => p.coordinates))) {
       const restored = normalizeRouteResponse(imported.response);
       setRoute(restored); setRouteMetadata({ distance: restored.distance, duration: restored.duration });
@@ -920,8 +933,8 @@ function App() {
     }
     if (imported) setImported(null);
     const timer = setTimeout(() => {
-      if (startPosition && endPosition && stops.every(Boolean)) {
-        void calculateRoute(startPosition, endPosition, stops, controller.signal);
+      if (startPosition && endPosition) {
+        void calculateRoute(startPosition, endPosition, plannedStops, controller.signal);
       }
     }, 500);
     return () => {
@@ -931,7 +944,7 @@ function App() {
   }, [
     startPosition,
     endPosition,
-    stops,
+    plannedStops,
     imported,
   ]);
 
@@ -1159,9 +1172,15 @@ function App() {
     setMenuMinimized(true);
     window.setTimeout(() => {
       map.invalidateSize({animate: false});
+      const panel = document.getElementById('route-summary');
       map.fitBounds(new LatLngBounds(route.geometry.coordinates.map((c: any) => {
         return [c[1], c[0]];
-      })), {padding: [20, 20], maxZoom: 17, animate: false});
+      })), {
+        // Keep the flag on top and the start above the comfort panel.
+        paddingTopLeft: [30, 60],
+        paddingBottomRight: [60, 30 + Math.min(panel ? map.getContainer().getBoundingClientRect().bottom - panel.getBoundingClientRect().top : 0, map.getSize().y / 2)],
+        maxZoom: 17, animate: false,
+      });
     }, 300);
   }, [map, route]);
 
@@ -1226,7 +1245,8 @@ function App() {
                 onClick={() => stopHere(contextMenuPosition)}>
                 {t('route.addStop')}
               </Button>
-              <StreetDetailsControl mode={ratingLayers.size === 1 && ratingLayers.has('priority') ? 'priority' : 'all'}
+              <StreetDetailsControl mode={ratingLayers.has('formel') || ratingLayers.has('munichways') || !rvClasses.size ? 'all'
+                  : rvClasses.size === 2 ? 'priority' : rvMain ? 'priority-main' : 'priority-district'}
                 query={contextMenuPosition} onHighlight={setHighlightedStreet}
                 ratedWayAt={ratingLayers.has('formel') || ratingLayers.has('munichways') ? cyclingRatingLayer.wayAt : undefined} />
             </>}
@@ -1240,7 +1260,15 @@ function App() {
           <RadkarteBackground key="aerial-labels" map={map} onFailure={onRadkarteFailure} labelsOnly />}
         <MapBackgroundControl value={mapBackground} onChange={setMapBackground} reducedLabel={t('map.reduced')}
           ratings={ratingLayers} onRatingsChange={setRatingLayers}
-          boundaries={boundaryLayers} onBoundariesChange={setBoundaryLayers} />
+          boundaries={boundaryLayers} onBoundariesChange={setBoundaryLayers}
+          onChooseRoute={() => setRvBarOpen(true)} />
+        {rvBarOpen && <RvRouteBar routes={rvRoutes} selected={rvSelected}
+          onSelect={name => {
+            setRvSelected(name);
+            const route = rvRoutes.find(item => item.name === name);
+            if (route && map) map.fitBounds(route.bounds, { padding: [30, 30] });
+          }}
+          onClose={() => { setRvBarOpen(false); setRvSelected(null); }} />}
         <DistrictLayer map={map} visible={boundaryLayers.has('districts')} streetSelection={contextMenuPosition || highlightedStreet} />
         <RegionLayer map={map} visible={boundaryLayers.has('regions')} />
 
@@ -1286,7 +1314,7 @@ function App() {
           </React.Fragment> : null}
 
         {menuMinimized && !isNavigating && route && comfortElement && surfacesElement && illuminatedElement ?
-          <div style={{
+          <div id="route-summary" style={{
             padding: 10,
             display: "flex",
             left: 15,
@@ -1463,7 +1491,9 @@ function App() {
                   <Typography variant="subtitle2">{t('menu.lighting')}</Typography>
                   {illuminatedElement}
                 </section>}
-                <PriorityNetworkLayer map={map} visible={ratingLayers.has('priority')} source="priority" />
+                <PriorityNetworkLayer map={map as any} classes={rvClasses} active={rvBarOpen} selected={rvSelected}
+                  names={rvBarOpen || !(ratingLayers.has('formel') || ratingLayers.has('munichways'))}
+                  onSelect={onRvLabel} onRoutes={setRvRoutes} />
                 <Button variant="text" size="small" sx={{ color: 'text.secondary' }} onClick={() => setShowRouteInspector(true)}>{t('menu.checkInstructions')}</Button>
                 <Link component="button" underline="hover" onClick={() => setShowAbout(true)}>
                   {t('menu.about')}
@@ -1586,7 +1616,7 @@ function App() {
             maxNativeZoom={19}
             maxZoom={MAP_MAX_ZOOM}
           />}
-          {inspectedStep?.maneuver?.location && <Marker icon={endMarkerIcon}
+          {inspectedStep?.maneuver?.location && <Marker icon={inspectMarkerIcon}
             position={[inspectedStep.maneuver.location[1], inspectedStep.maneuver.location[0]]}>
             <Popup>{t('inspect.popup')}: {inspectedStep.maneuver.type} / {inspectedStep.maneuver.modifier || '—'}
               <button onClick={() => { setInspectedStep(null); setShowRouteInspector(true); }}>{t('inspect.backToList')}</button>
@@ -1597,6 +1627,7 @@ function App() {
           {startPosition != null ? (
             <Marker
               icon={startMarkerIcon}
+              alt={t('place.start')}
               draggable={true}
               eventHandlers={{
                 drag: (e) => dragStartPosition(e),
@@ -1611,7 +1642,8 @@ function App() {
           ) : null}
           {endPosition != null ? (
             <Marker
-              icon={endMarkerIcon}
+              icon={destinationMarkerIcon}
+              alt={t('place.destination')}
               draggable={true}
               eventHandlers={{
                 drag: (e) => dragEndPosition(e),
@@ -1643,7 +1675,7 @@ function App() {
           rotationAngle={userPosition.heading || 0}
           rotationOrigin={"center center"}
         ></RotatedMarker> : null}
-          {stops.map((p, i) => p && <Marker key={`stop-${i}`} draggable position={[Number(p.lat), Number(p.lon)]}
+          {stops.map((p, i) => p && <Marker key={`stop-${i}`} icon={stopMarkerIcon(i + 1)} alt={t('stops.label', { n: i + 1 })} draggable position={[Number(p.lat), Number(p.lon)]}
             eventHandlers={{ dragend: e => { const pos = e.target.getLatLng(); setStops(stops.map((s, j) => j === i ? { ...s, lat: String(pos.lat), lon: String(pos.lng) } : s)); } }}><Popup>{t('stops.label', { n: i + 1 })}: {p.display_name}</Popup></Marker>)}
           {pendingImport && <Polyline color="#0057D9" dashArray="8 6" positions={pendingImport.response.routes[0].geometry.coordinates.map(p => [p[1], p[0]])} />}
           {route != null && startPosition != null && endPosition != null

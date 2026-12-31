@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { prepareSnapshot, buildSnapshot } from '../build_street_details.mjs';
+import { prepareSnapshot, buildSnapshot, rvProperties } from '../build_street_details.mjs';
 import { hasStreetDetailsUpdate } from '../check_street_details_update.mjs';
 
 test('weekly V20 check compares content with the deployed processor snapshot', async () => {
@@ -114,6 +114,23 @@ test('priority membership matches the App sentinel rule, including compound valu
   assert.equal(result.geometry.features[4].properties.munichways_mw_rv_route, undefined);
 });
 
+
+test('RadlVorrang routes: class, names and numbers, also for joined entries and missing names', () => {
+  const link = name => `<a href="https://www.munichways.de/" target="_blank">${name} </a>`;
+  assert.deepEqual(rvProperties({ munichways_mw_rv_route: 'Premium', munichways_id: 'LHM-Mitte.BA02_10147_MRR02|- |RV02S',
+    munichways_route_link: link('Mittlerer-Radlring|-|Hochufer-Süd') }),
+  { rv_class: 'main', rv_names: 'Mittlerer-Radlring|Hochufer-Süd', rv_numbers: 'MRR02|RV02S' });
+  assert.deepEqual(rvProperties({ munichways_mw_rv_route: 'Standard,-', munichways_id: 'LK-STA.Gilching_15247_Gilching01,LK-FFB.Germering_14132',
+    munichways_route_link: `${link('Germering-Gilching')},${link('-n/a-Alle-Wege')}` }),
+  { rv_class: 'district', rv_names: 'Germering-Gilching', rv_numbers: 'Gilching01' });
+  assert.equal(rvProperties({ munichways_route_link: link('Starnberg|-Hirschgarten-Südpark-Tierpark') }).rv_names,
+    'Starnberg|Hirschgarten-Südpark-Tierpark');
+  assert.equal(rvProperties({ munichways_route_link: link('Lochham-FFB|-|Pasing-Freiham-FFB-') }).rv_names, 'Lochham-FFB|Pasing-Freiham-FFB');
+  assert.equal(rvProperties({ munichways_mw_rv_route: 'Standard', munichways_id: 'LHM-Ost.BA17_12363_RV021SE' }).rv_names, 'RV021SE');
+  const result = prepare([feature('1', { munichways_mw_rv_route: 'Premium' })]);
+  assert.equal(result.priorityNetwork.features[0].properties.rv_class, 'main');
+  assert.equal(result.geometry.features[0].properties.rv_class, undefined);
+});
 
 test('weekly content changes get fresh content hashes without a pinned approval', () => {
   const first = prepare([feature('1')]);

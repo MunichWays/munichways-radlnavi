@@ -1,7 +1,7 @@
 import { Language, language, t } from './i18n';
 
 export type StreetProperties = Record<string, string | number | null | undefined>;
-export type StreetNetworkMode = 'all' | 'priority' | 'munichways-only';
+export type StreetNetworkMode = 'all' | 'priority' | 'priority-main' | 'priority-district' | 'munichways-only';
 export type StreetCoordinate = [number, number];
 export type StreetFeature = {
   type: 'Feature'; id: string; properties: StreetProperties;

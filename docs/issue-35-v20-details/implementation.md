@@ -209,8 +209,8 @@ verwendet `!['-', null, ''].contains(properties['munichways_mw_rv_route'])`.
 Die Regel wird exakt übernommen: zusammengesetzte Werte wie `Standard,-` und
 `-,-` sind enthalten; es wird weder getrimmt noch an Kommas aufgeteilt.
 
-Der Datenbuild erzeugt `priority-network-v1.json` (gefilterte Geometrien und kurze
-Bewertungsfelder) und `priority-ids-v1.json` (Mitgliedschaft für den Suchworker).
+Der Datenbuild erzeugt `priority-network-v2.json` (gefilterte Geometrien und kurze
+Bewertungsfelder) und `priority-ids-v2.json` (Mitgliedschaft für den Suchworker).
 Beide liegen beim bestehenden Snapshot-Hash. Bestehende `geometry.json` bleibt
 bytegleich, damit bereits immutable gecachte Daten kompatibel bleiben.
 Die Zusatzdateien werden erst bei Auswahl des RadVorrang-Netzes geladen.

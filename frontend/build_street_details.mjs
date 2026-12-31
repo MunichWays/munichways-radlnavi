@@ -18,6 +18,25 @@ export function isRadlVorrangNetz(properties) {
   return value !== undefined && value !== null && value !== '' && value !== '-';
 }
 
+// Class, names and numbers of the RadlVorrang routes of a way (munich-ways-app#343).
+// V20 joins several Masterliste entries with "," and several routes of one entry with "|-|"
+// (sometimes mistyped, such as "Starnberg|-Hirschgarten").
+export function rvProperties(p) {
+  const values = value => String(value ?? '').split(',').map(part => part.trim());
+  const decode = text => text.replace(/<[^>]*>/g, '').replace(/&#0*39;/g, "'").replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const unique = parts => [...new Set(parts.map(part => part.trim().replace(/(?<=.)-$/, '')).filter(part => part && !part.startsWith('-')))];
+  const routes = text => text.split(/\|(?:\s*-\s*\|?)?/);
+  const numbers = unique(values(p.munichways_id).flatMap(id => routes(id.match(/_\d+_(.+)$/)?.[1] || '')));
+  const names = unique([...String(p.munichways_route_link ?? '').matchAll(/<a\b[^>]*>(.*?)<\/a>/gs)]
+    .flatMap(match => routes(decode(match[1]))));
+  return {
+    rv_class: values(p.munichways_mw_rv_route).includes('Premium') ? 'main' : 'district',
+    // Without a name in the Masterliste the number still makes the route selectable.
+    rv_names: (names.length ? names : numbers).join('|'), rv_numbers: numbers.join('|'),
+  };
+}
+
 export function prepareSnapshot(raw, config, retrievedAt = new Date().toISOString()) {
   // Include the processor version so old immutable artifacts cannot hide added features.
   const snapshot = createHash('sha256').update('street-details-v2\0').update(raw).digest('hex');
@@ -64,7 +83,10 @@ export function prepareSnapshot(raw, config, retrievedAt = new Date().toISOStrin
       if (typeof p[key] === 'string' || typeof p[key] === 'number') summary[key] = String(p[key]);
     }
     features.push({ type: 'Feature', id, properties: summary, geometry: { type: 'LineString', coordinates } });
-    if (isRadlVorrangNetz(p)) priorityFeatures.push(features[features.length - 1]);
+    if (isRadlVorrangNetz(p)) {
+      const shared = features[features.length - 1];
+      priorityFeatures.push({ ...shared, properties: { ...summary, ...rvProperties(p) } });
+    }
     if (!hasOsmId) munichWaysOnlyFeatures.push(features[features.length - 1]);
     const group = hasOsmId ? osmId.slice(-2).padStart(2, '0') : `mw-${id.slice(-2)}`;
     groups[group] ??= {};
@@ -118,10 +140,11 @@ export async function buildSnapshot({ source, output = path.join(root, 'public/s
   await mkdir(path.join(versionDir, 'details'), { recursive: true });
   await writeFile(path.join(versionDir, 'geometry.json'), JSON.stringify(geometry));
   // New artifact names preserve compatibility with already cached geometry.json.
-  await writeFile(path.join(versionDir, 'priority-network-v1.json'), JSON.stringify(priorityNetwork));
+  await writeFile(path.join(versionDir, 'priority-network-v2.json'), JSON.stringify(priorityNetwork));
   await writeFile(path.join(versionDir, 'munichways-only-v1.json'), JSON.stringify(munichWaysOnly));
-  await writeFile(path.join(versionDir, 'priority-ids-v1.json'), JSON.stringify({
-    schemaVersion: 1, ids: priorityNetwork.features.map(feature => feature.id),
+  await writeFile(path.join(versionDir, 'priority-ids-v2.json'), JSON.stringify({ schemaVersion: 2,
+    main: priorityNetwork.features.filter(f => f.properties.rv_class === 'main').map(f => f.id),
+    district: priorityNetwork.features.filter(f => f.properties.rv_class !== 'main').map(f => f.id),
   }));
   let largestGroupBytes = 0;
   for (const [group, entries] of Object.entries(groups)) {

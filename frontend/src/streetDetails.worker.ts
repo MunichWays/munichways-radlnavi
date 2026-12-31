@@ -25,17 +25,19 @@ async function readJson(url: string, revalidate = false) {
 }
 
 let initialized: Promise<{ manifest: StreetManifest; index: StreetSearchIndex }> | undefined;
-let priorityIds: Promise<Set<string>> | undefined;
-function getPriorityIds(manifest: StreetManifest) {
-  if (!priorityIds) priorityIds = readJson(`/street-details/${manifest.snapshot}/priority-ids-v1.json`)
+type PriorityIds = { main: string[]; district: string[] };
+let priorityIds: Promise<PriorityIds> | undefined;
+async function getPriorityIds(manifest: StreetManifest, mode: StreetNetworkMode) {
+  if (!priorityIds) priorityIds = readJson(`/street-details/${manifest.snapshot}/priority-ids-v2.json`)
     .then(data => {
-      if (data?.schemaVersion !== 1 || !Array.isArray(data.ids) ||
-          !data.ids.every((id: unknown) => typeof id === 'string' && /^(osm_\d+|mw_[a-f0-9]{64})$/.test(id))) {
+      if (data?.schemaVersion !== 2 || ![data.main, data.district].every(ids => Array.isArray(ids) &&
+          ids.every((id: unknown) => typeof id === 'string' && /^(osm_\d+|mw_[a-f0-9]{64})$/.test(id)))) {
         throw new Error('Ungültige RadlVorrang-Netzdaten.');
       }
-      return new Set<string>(data.ids);
+      return data as PriorityIds;
     }).catch(error => { priorityIds = undefined; throw error; });
-  return priorityIds;
+  const { main, district } = await priorityIds;
+  return new Set([...(mode === 'priority-district' ? [] : main), ...(mode === 'priority-main' ? [] : district)]);
 }
 function initialize() {
   if (!initialized) {
@@ -54,8 +56,8 @@ globalThis.onmessage = async (event: MessageEvent<{ id: number; lat: number; lng
   try {
     if (!Number.isFinite(zoom) || zoom < 14 || zoom > 24) throw new Error('Für Streckendetails bitte hineinzoomen.');
     const { manifest, index } = await initialize();
-    if (mode !== 'all' && mode !== 'priority' && mode !== 'munichways-only') throw new Error('Ungültige Netzauswahl.');
-    const allowedIds = mode === 'priority' ? await getPriorityIds(manifest) : undefined;
+    if (!['all', 'priority', 'priority-main', 'priority-district', 'munichways-only'].includes(mode)) throw new Error('Ungültige Netzauswahl.');
+    const allowedIds = mode.startsWith('priority') ? await getPriorityIds(manifest, mode) : undefined;
     const candidates = index.search(lat, lng, streetSearchRadius(lat, zoom), allowedIds)
       .filter(feature => mode !== 'munichways-only' || feature.id.startsWith('mw_'));
     globalThis.postMessage({ id, result: { manifest, candidates } });

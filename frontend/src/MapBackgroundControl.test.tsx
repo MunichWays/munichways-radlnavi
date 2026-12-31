@@ -19,7 +19,7 @@ test('selects one background and closes the menu without another callback for th
   fireEvent.click(button);
   expect(screen.getByRole('menuitemradio', { name: 'Radkarte' })).toHaveAttribute('aria-checked', 'true');
   expect(screen.getAllByRole('menuitemradio').map(item => item.textContent))
-    .toEqual(['Radkarte', 'OSM', 'Reduziert', 'Luftbild Bayern']);
+    .toEqual(['Radkarte', 'OSM', 'Reduziert', 'Luftbild Bayern', 'Alle Bewertungen', 'Keine Bewertungen']);
   fireEvent.click(screen.getByRole('menuitemradio', { name: 'Reduziert' }));
   expect(changed).toHaveBeenCalledTimes(1);
   expect(changed).toHaveBeenLastCalledWith('reduced');
@@ -45,19 +45,25 @@ test('ratings are a multiple choice that keeps the menu open, with all and none 
   render(<Ratings />);
   fireEvent.click(screen.getByRole('button', { name: 'Kartenansicht auswählen' }));
   const item = (name: string) => screen.getByRole('menuitemcheckbox', { name });
-  expect(item('Alle Bewertungen')).toHaveAttribute('aria-checked', 'true');
-  expect(item('Keine Bewertungen')).toHaveAttribute('aria-checked', 'false');
+  const preset = (name: string) => screen.getByRole('menuitemradio', { name });
+  expect(preset('Alle Bewertungen')).toHaveAttribute('aria-checked', 'true');
+  expect(preset('Keine Bewertungen')).toHaveAttribute('aria-checked', 'false');
   fireEvent.click(item('MunichWays Formel'));
-  expect(screen.getByTestId('ratings')).toHaveTextContent(/^munichways,priority$/);
-  expect(item('Alle Bewertungen')).toHaveAttribute('aria-checked', 'false');
+  expect(screen.getByTestId('ratings')).toHaveTextContent(/^munichways,rvDistrict,rvMain$/);
+  // A selection of layers is neither all nor none.
+  expect(preset('Alle Bewertungen')).toHaveAttribute('aria-checked', 'false');
+  expect(preset('Keine Bewertungen')).toHaveAttribute('aria-checked', 'false');
   expect(screen.getByRole('menu')).toBeInTheDocument();
-  fireEvent.click(item('Keine Bewertungen'));
+  fireEvent.click(preset('Keine Bewertungen'));
+  expect(preset('Keine Bewertungen')).toHaveAttribute('aria-checked', 'true');
   expect(screen.getByTestId('ratings')).toHaveTextContent(/^$/);
   expect(item('OSM-Bewertungs-Level')).toHaveAttribute('aria-checked', 'false');
-  fireEvent.click(item('MunichWays RadlVorrang-Netz'));
-  expect(screen.getByTestId('ratings')).toHaveTextContent(/^priority$/);
-  fireEvent.click(item('Alle Bewertungen'));
-  expect(screen.getByTestId('ratings')).toHaveTextContent(/^formel,munichways,priority$/);
+  fireEvent.click(item('RadlVorrang: Hauptstrecken'));
+  expect(screen.getByTestId('ratings')).toHaveTextContent(/^rvMain$/);
+  fireEvent.click(item('RadlVorrang: Bezirksstrecken'));
+  expect(screen.getByTestId('ratings')).toHaveTextContent(/^rvDistrict,rvMain$/);
+  fireEvent.click(preset('Alle Bewertungen'));
+  expect(screen.getByTestId('ratings')).toHaveTextContent(/^formel,munichways,rvDistrict,rvMain$/);
 });
 
 test('boundaries are a third section below the ratings, with explanations behind an i icon', async () => {

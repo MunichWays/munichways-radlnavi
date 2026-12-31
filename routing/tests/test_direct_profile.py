@@ -116,6 +116,7 @@ def main():
         result = fetch(args.direct, f"11.0000,{lat:.4f};11.0010,{lat:.4f}")
         assert result["code"] in ("NoRoute", "NoSegment"), (lat, result)
     successful(args.direct, "11.0010,48.4400;11.0000,48.4400")
+    successful(args.direct, "11.0000,48.1150;11.0010,48.1150")  # height_restrictor
     for endpoint in (args.standard, args.direct):
         # No implicit pushing fallback against a cycling one-way, including
         # explicit dismount and the shared path seen at Lenbachplatz.

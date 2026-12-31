@@ -111,7 +111,9 @@ function setup()
       'lift_gate',
       'no',
       'block',
-      'kerb'
+      'kerb',
+      -- Limits the height of motor vehicles only; bicycles pass below.
+      'height_restrictor'
     },
 
     access_tag_whitelist = Set {

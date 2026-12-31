@@ -92,6 +92,8 @@ class AccessGraphTest(unittest.TestCase):
 
     def test_barriers_and_explicit_pedestrian_gate_access(self):
         self.assertFalse(passable({"barrier": "fence"}))
+        self.assertTrue(passable({"barrier": "height_restrictor", "maxheight": "2.2"}))
+        self.assertFalse(passable({"barrier": "height_restrictor", "access": "private"}))
         self.assertFalse(passable({"barrier": "gate", "locked": "yes"}))
         self.assertFalse(passable({"barrier": "gate", "foot": "private"}))
         self.assertTrue(passable({"barrier": "gate", "locked": "yes", "foot": "yes"}))

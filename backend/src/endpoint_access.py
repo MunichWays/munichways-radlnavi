@@ -28,7 +28,8 @@ CYCLING = {
 # Layout of access_ways.nodes, written by geo_store.build_access_ways.
 ACCESS_NODE = Struct("<qdd")
 PASSABLE_BARRIERS = {"no", "gate", "lift_gate", "entrance", "bollard",
-                     "cycle_barrier", "kerb", "block", "cattle_grid"}
+                     "cycle_barrier", "kerb", "block", "cattle_grid",
+                     "height_restrictor"}
 
 
 def meters(a, b):

@@ -56,6 +56,7 @@ const de = {
   'app.switchHint': 'Die MunichWays-App navigiert mit Sprachansagen.',
   'menu.outsideArea': 'Weltweit: Route mit BRouter, Radkarte nach Art des Wegs. Wegdetails gibt es in Bayern.',
   'error.sharedExpired': 'Dieser Link ist abgelaufen oder nicht mehr verfügbar.',
+  'error.routeLinkUnknown': 'Diese Strecke gibt es in RadlNavi nicht.',
   'error.sharedLoad': 'Route konnte nicht geladen werden. Bitte die Seite erneut öffnen.',
 
   'route.calculated': 'Berechnete Route',
@@ -411,6 +412,7 @@ const en: Record<MessageKey, string> = {
   'app.switchHint': 'The MunichWays app navigates with voice guidance.',
   'menu.outsideArea': 'Worldwide: route with BRouter, map coloured by type of way. Way details are available in Bavaria.',
   'error.sharedExpired': 'This link has expired or is no longer available.',
+  'error.routeLinkUnknown': 'RadlNavi does not have this route.',
   'error.sharedLoad': 'The route could not be loaded. Please open the page again.',
 
   'route.calculated': 'Calculated route',

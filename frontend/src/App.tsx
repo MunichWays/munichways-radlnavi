@@ -27,6 +27,7 @@ import "leaflet.vectorgrid";
 
 import RouteStops from './RouteStops';
 import RouteShare from './RouteShare';
+import { fetchLinkedRoute, linkedRouteName, opensLinkedRoute } from './routeLink';
 import StreetDetailsControl from './StreetDetailsDialog';
 import { StreetFeature, streetOsmText } from './streetDetails';
 import PriorityNetworkLayer from './PriorityNetworkLayer';
@@ -365,6 +366,8 @@ function App() {
   const [imported, setImported] = useState<any>(null);
   const [pendingImport, setPendingImport] = useState<any>(null);
   const [importError, setImportError] = useState('');
+  // Set until the route of a ?strecke link is shown as a whole.
+  const [showLinkedRoute, setShowLinkedRoute] = useState(false);
   const [route, setRoute] = useState<null | any>();
   const [showRouteInspector, setShowRouteInspector] = useState(false);
   const [inspectedStep, setInspectedStep] = useState<any>(null);
@@ -435,8 +438,9 @@ function App() {
   // Without WebGL the Radkarte cannot draw: the OSM raster map stands in.
   const [radkarteFailed, setRadkarteFailed] = useState(false);
   const onRadkarteFailure = useCallback(() => setRadkarteFailed(true), []);
-  // The start window opens unless the visitor ticked "nicht mehr anzeigen" recently.
-  const [showAbout, setShowAbout] = useState(() => !aboutHidden());
+  // The start window opens unless the visitor ticked "nicht mehr anzeigen" recently
+  // or follows a link to a route.
+  const [showAbout, setShowAbout] = useState(() => !aboutHidden() && !linkedRouteName());
   // Both boundaries are shown from the start; switched in the map view menu.
   const [boundaryLayers, setBoundaryLayers] = useState<ReadonlySet<BoundaryLayer>>(ALL_BOUNDARY_LAYERS);
   const [routingArea, setRoutingArea] = useState<RoutingArea | null>(null);
@@ -471,6 +475,8 @@ function App() {
       return;
     }
     initialPositionRequested.current = true;
+    // A linked route keeps its own start.
+    if (opensLinkedRoute()) return;
     navigator.geolocation.getCurrentPosition(setCurrentPositionAsStart, () => undefined, {
       enableHighAccuracy: true,
       maximumAge: 60000,
@@ -750,14 +756,24 @@ function App() {
         [startPosition, ...plannedStops, endPosition].map(p => ({ name: compactPlaceName(p), coordinates: [Number(p.lon), Number(p.lat)] }))));
     } catch (err) { setImportError(err.message); }
   };
-  const applyImport = () => {
-    const value = pendingImport;
-    if (!value) return;
+  const applyTransfer = (value) => {
     const plan = value.plan.map((p, i) => ({ display_name: p.name || t('place.numbered', { n: i + 1 }), place_id: -i - 1, lon: String(p.coordinates[0]), lat: String(p.coordinates[1]) }));
     setIsNavigating(false); setImported(value); setRouteName(value.name);
     setStartPosition(plan[0]); setStops(plan.slice(1, -1)); setEndPosition(plan[plan.length - 1]);
     setPendingImport(null); setImportError('');
   };
+  const applyImport = () => { if (pendingImport) applyTransfer(pendingImport); };
+  useEffect(() => {
+    const name = linkedRouteName();
+    if (!name) return;
+    const controller = new AbortController();
+    fetchLinkedRoute(name, controller.signal)
+      .then(value => { if (!controller.signal.aborted) { applyTransfer(value); setShowLinkedRoute(true); } })
+      .catch(err => { if (!controller.signal.aborted) setImportError(err.message); });
+    return () => controller.abort();
+    // Only on page load; applyTransfer uses nothing but state setters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const id = /^\/r\/([a-zA-Z0-9_-]{22,64})\/?$/.exec(window.location.pathname)?.[1];
     if (!id) return;
@@ -929,6 +945,8 @@ function App() {
       const restored = normalizeRouteResponse(imported.response);
       setRoute(restored); setRouteMetadata({ distance: restored.distance, duration: restored.duration });
       setRoutingLoading(false);
+      // RadlNavi files keep the OSM nodes of the route, other tracks have none.
+      if (imported.version === 1 && restored.analysis_legs?.every(leg => leg.nodes?.length > 1)) void analyzeRoute(restored, controller.signal);
       return () => controller.abort();
     }
     if (imported) setImported(null);
@@ -1183,6 +1201,13 @@ function App() {
       });
     }, 300);
   }, [map, route]);
+
+  useEffect(() => {
+    if (!showLinkedRoute || !map || !route) return;
+    // At once, and again when the comfort panel covers the lower part of the map.
+    if (!analysisLoading) setShowLinkedRoute(false);
+    showFullRoute();
+  }, [showLinkedRoute, map, route, showFullRoute, analysisLoading]);
 
   useEffect(() => {
     if (map != null) {

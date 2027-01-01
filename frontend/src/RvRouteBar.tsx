@@ -29,7 +29,10 @@ export default function RvRouteBar({ routes, selected, onSelect, onClose }: {
       <IconButton aria-label={t('common.close')} onClick={onClose}><Close /></IconButton>
     </div>
     {route && <div className="rv-route-facts">
-      <span>{t('rv.main')}{route.number && ` · ${route.number}`}</span>
+      <div className="rv-route-heading">
+        <span>{t('rv.main')}{route.number && ` · ${route.number}`}</span>
+        <span>{t('comfort.title')}: <strong>{route.comfort === null ? t('comfort.insufficient') : `${route.comfort}/100`}</strong></span>
+      </div>
       <div className="rv-route-shares" role="img" aria-label={t('rv.shares')}>
         {route.shares.map(item => <span key={item.color} style={{ flexGrow: item.share, backgroundColor: item.color }}
           title={`${percent(item.share)} %`}>{item.share >= 0.12 ? `${percent(item.share)} %` : ''}</span>)}

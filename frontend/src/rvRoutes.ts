@@ -14,6 +14,8 @@ export function rvNames(p: StreetProperties): string[] {
 export type RvRoute = {
   name: string; number: string;
   shares: { color: string; share: number }[];
+  // Radl-Komfort 0 to 100, null with too few ratings.
+  comfort: number | null;
   bounds: [[number, number], [number, number]]; features: StreetFeature[];
 };
 
@@ -27,6 +29,18 @@ function length(coordinates: [number, number][]) {
 }
 
 const COLOR_ORDER = ['#298A63', '#E6B800', '#F44336', '#4D4D4D'];
+// Same scores and minimum coverage as the comfort index of a route (backend COMFORT_SCORES).
+const COMFORT_SCORES: Record<string, number> = { '#298A63': 100, '#E6B800': 70, '#F44336': 35, '#4D4D4D': 0 };
+const MIN_COMFORT_COVERAGE = 0.7;
+
+/** Radl-Komfort of a Hauptstrecke from the lengths of its rating colours. */
+export function rvComfort(shares: RvRoute['shares']): number | null {
+  const rated = shares.filter(({ color }) => color in COMFORT_SCORES);
+  const coverage = rated.reduce((sum, { share }) => sum + share, 0);
+  if (coverage < MIN_COMFORT_COVERAGE) return null;
+  return Math.floor(rated.reduce((sum, { color, share }) => sum + share * COMFORT_SCORES[color], 0) / coverage + 0.5);
+}
+
 const order = (color: string) => { const i = COLOR_ORDER.indexOf(color); return i < 0 ? COLOR_ORDER.length : i; };
 
 /** One entry per Hauptstrecke; ways used by several routes count for each of them. */
@@ -51,9 +65,9 @@ export function groupRvRoutes(features: StreetFeature[]): RvRoute[] {
         bounds[1] = [Math.max(bounds[1][0], lat), Math.max(bounds[1][1], lng)];
       }
     }
-    return { name, number, features: ways, bounds,
-      shares: [...colors].map(([color, meters]) => ({ color, share: total ? meters / total : 0 }))
-        .sort((a, b) => order(a.color) - order(b.color)) };
+    const shares = [...colors].map(([color, meters]) => ({ color, share: total ? meters / total : 0 }))
+      .sort((a, b) => order(a.color) - order(b.color));
+    return { name, number, features: ways, bounds, shares, comfort: rvComfort(shares) };
   }).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 }
 

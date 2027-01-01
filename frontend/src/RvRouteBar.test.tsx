@@ -4,7 +4,7 @@ import '@testing-library/jest-dom';
 import RvRouteBar from './RvRouteBar';
 import { RvRoute } from './rvRoutes';
 
-const route = (name: string, number: string): RvRoute => ({ name, number,
+const route = (name: string, number: string): RvRoute => ({ name, number, comfort: 74,
   shares: [{ color: '#298A63', share: 0.6 }, { color: '#F44336', share: 0.4 }], bounds: [[48, 11], [49, 12]], features: [] });
 const routes = [route('Radl-Stammstrecke', 'RV04'), route('Ostring', 'RT88')];
 
@@ -20,7 +20,7 @@ test('finds a route by number, reports the choice and shows its key figures', ()
   fireEvent.click(screen.getByRole('option', { name: /Radl-Stammstrecke/ }));
   expect(select).toHaveBeenCalledWith('Radl-Stammstrecke');
   rerender(<RvRouteBar routes={routes} selected="Radl-Stammstrecke" onSelect={select} onClose={close} />);
-  expect(screen.getByRole('region')).toHaveTextContent('Hauptstrecke · RV04');
+  expect(screen.getByRole('region')).toHaveTextContent('Hauptstrecke · RV04Radl-Komfort: 74/100');
   expect(screen.getByRole('img', { name: 'Anteile der Bewertungen' })).toHaveTextContent('60 %40 %');
   fireEvent.click(screen.getByRole('button', { name: 'Schließen' }));
   expect(close).toHaveBeenCalled();

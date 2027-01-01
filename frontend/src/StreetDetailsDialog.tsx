@@ -15,6 +15,9 @@ type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature |
   // The rated way of the #57 rating map at a position, for ways without V20 data.
   ratedWayAt?: (lat: number, lng: number) => Promise<RatedWay | null> };
 
+// The Bezirksnetz has no route pages of its own.
+const PRIORITY_NETWORK_URL = 'https://www.munichways.de/unsere-radlvorrang-strecken/';
+
 const RATING_COLOR_NAMES: Record<number, string> = { 2: 'green', 1: 'yellow', [-1]: 'red', [-2]: 'black' };
 
 // Ways outside the MunichWays data (Masterliste/V20): colour, why it has this
@@ -51,6 +54,9 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
       <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title}</a>
     </dd></div>);
   const priority = RV_CLASS_LABELS[p.rv_class as RvClass];
+  const priorityRow = p.rv_class === 'district'
+    ? links(t('street.priorityNetwork'), `<a href="${PRIORITY_NETWORK_URL}">${t(priority)}</a>`)
+    : [row(t('street.priorityNetwork'), priority && t(priority))];
   const section = (title: string, items: React.ReactNode[], expanded = false) => {
     const children = React.Children.toArray(items);
     return children.length ? <details open={expanded || undefined} className="street-detail-section">
@@ -65,7 +71,7 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
     </dl>}
     {section(t('street.current'), [
       row(t('street.currentSituation'), p.munichways_current), row(t('street.description'), p.munichways_description),
-      ...links(t('street.route'), p.rv_route_link), row(t('street.priorityNetwork'), priority && t(priority)),
+      ...links(t('street.route'), p.rv_route_link), ...priorityRow,
       row(t('street.neuralgic'), p.munichways_neuralgic_point), row(t('street.highway'), streetOsmText('osm_highway', p.osm_highway)),
       row(t('street.surface'), streetOsmText('osm_surface', p.osm_surface)), row(t('street.smoothness'), streetOsmText('osm_smoothness', p.osm_smoothness)), row(t('street.bicycle'), streetOsmText('osm_bicycle', p.osm_bicycle)),
       row(t('street.access'), streetOsmText('osm_access', p.osm_access)), row(t('street.width'), streetWidth(p.osm_width)),

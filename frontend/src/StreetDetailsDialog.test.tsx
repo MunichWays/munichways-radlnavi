@@ -77,6 +77,20 @@ test('V20 data take precedence over the rated way', async () => {
   expect(await within(dialog).findByText('Altostraße')).toBeInTheDocument();
   expect(dialog).not.toHaveTextContent('Weg 4711 in OpenStreetMap');
 });
+test('a Bezirksstrecke links to the overview of the RadlVorrang routes, a Hauptstrecke keeps its own links', async () => {
+  mockDetails.mockResolvedValueOnce({ osm_name: 'Altostraße', rv_class: 'district' });
+  const view = render(<StreetDetailsControl query={query} onHighlight={jest.fn()} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  expect(await screen.findByRole('link', { name: 'Bezirksstrecke' }))
+    .toHaveAttribute('href', 'https://www.munichways.de/unsere-radlvorrang-strecken/');
+  view.unmount();
+  mockDetails.mockResolvedValueOnce({ osm_name: 'Altostraße', rv_class: 'main', rv_route_link: '<a href="https://example.org/ostring">Ostring</a>' });
+  render(<StreetDetailsControl query={query} onHighlight={jest.fn()} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  expect(await screen.findByRole('link', { name: 'Ostring' })).toBeInTheDocument();
+  expect(screen.getByText('Hauptstrecke')).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'Hauptstrecke' })).not.toBeInTheDocument();
+});
 test('requires a choice for parallel streets and fetches only the selected candidate', async () => {
   mockSearch.mockResolvedValue({ manifest, candidates: [candidate(), candidate('224', 'Nebenweg')] });
   const highlight = jest.fn();

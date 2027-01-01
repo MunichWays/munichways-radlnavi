@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import RouteStops from './RouteStops';
+
+test('the cross removes the stop, emptying the text keeps the field', () => {
+  function Harness() {
+    const [stops, setStops] = useState<any[]>([{ display_name: 'A', lat: '48.1', lon: '11.5' }, { display_name: 'B', lat: '48.2', lon: '11.6' }]);
+    return <RouteStops stops={stops} onChange={setStops} />;
+  }
+  const { container } = render(<Harness />);
+  fireEvent.click(container.querySelector('.MuiAutocomplete-clearIndicator')!);
+  expect(screen.getAllByRole('combobox')).toHaveLength(1);
+  expect(screen.getByRole('combobox', { name: 'Zwischenziel 1' })).toHaveValue('B');
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: '' } });
+  expect(screen.getByRole('combobox', { name: 'Zwischenziel 1' })).toHaveValue('');
+});
+
 test('stop selection, reordering and deletion keep ordered exact coordinates', async () => {
   const changed = jest.fn();
   function Harness() {

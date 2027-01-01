@@ -42,7 +42,8 @@ Route, Start/Ziel und Zwischenziele bleiben von der Detailsuche unabhängig.
 
 ## Datenvertrag und Build
 
-`frontend/street-details-source.json` legt nur die Quell-URL fest.
+`frontend/street-details-source.json` legt nur die Quell-URLs fest: V20, seit
+munich-ways-app#343 auch V21 und Hauptstrecken für das RadlVorrang-Netz.
 `build_street_details.mjs` lädt bei jedem Cloud-Build den aktuellen Export,
 prüft eindeutige OSM-IDs, FeatureCollection, LineString-Geometrien und WGS84-
 Koordinaten und berechnet danach die SHA-256-Snapshot-Kennung aus den Rohdaten.
@@ -86,8 +87,8 @@ revalidiert das Manifest und kann Snapshotdateien dauerhaft cachen. Der Client
 bleibt für alle Abfragen beim einmal gewählten Snapshot. Ist dieser nach einem
 Deployment nicht mehr vorhanden, nennt die Fehlermeldung das Neuladen der Seite.
 
-Lokal: `npm run prepare:street-details` vor `npm start`; alternativ `--source`
-für eine bereits heruntergeladene Datei. Ohne lokale Daten verwendet der
+Lokal: `npm run prepare:street-details` vor `npm start`; alternativ `--v20`,
+`--v21` und `--routes` für bereits heruntergeladene Dateien. Ohne lokale Daten verwendet der
 Entwicklungsproxy `/street-details` vom veröffentlichten Frontend.
 Generierte Daten, Quelldownload und Testbrowser bleiben außerhalb von Git.
 
@@ -209,8 +210,8 @@ verwendet `!['-', null, ''].contains(properties['munichways_mw_rv_route'])`.
 Die Regel wird exakt übernommen: zusammengesetzte Werte wie `Standard,-` und
 `-,-` sind enthalten; es wird weder getrimmt noch an Kommas aufgeteilt.
 
-Der Datenbuild erzeugt `priority-network-v1.json` (gefilterte Geometrien und kurze
-Bewertungsfelder) und `priority-ids-v1.json` (Mitgliedschaft für den Suchworker).
+Der Datenbuild erzeugt `priority-network-v2.json` (gefilterte Geometrien und kurze
+Bewertungsfelder) und `priority-ids-v2.json` (Mitgliedschaft für den Suchworker).
 Beide liegen beim bestehenden Snapshot-Hash. Bestehende `geometry.json` bleibt
 bytegleich, damit bereits immutable gecachte Daten kompatibel bleiben.
 Die Zusatzdateien werden erst bei Auswahl des RadVorrang-Netzes geladen.

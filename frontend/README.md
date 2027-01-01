@@ -10,6 +10,22 @@ wieder öffnen. Der Inhalt scrollt innerhalb des Fensters, die Abschlussaktion
 bleibt sichtbar. Die Farblegende steht nur im aufgeklappten Bewertungsabschnitt.
 Im Hauptmenü und im Infofenster führt „Feedback“ per E-Mail zu `mail@munichways.de`.
 
+## RadlVorrang-Strecken (munich-ways-app#343)
+
+Im Kartenmenü sind „RadlVorrang: Hauptstrecken“ und „RadlVorrang: Bezirksstrecken“
+getrennt schaltbar. In der Masterliste heißen sie weiter Premium und Standard;
+die Übersetzung steht in `build_street_details.mjs` (`rvProperties`) und
+`src/rvRoutes.ts`. Name und Nummer einer Strecke kommen aus
+`munichways_route_link` und `munichways_id` der V20. Eine Bezirksstrecke kann
+abschnittsweise gemeinsam mit einer Hauptstrecke laufen und bleibt trotzdem
+Bezirksstrecke: Für die Klasse einer Strecke zählen nur die Abschnitte, die sie
+mit keiner anderen teilt. Hat sie keine eigenen, zählt die ganze Länge.
+
+„RadlVorrang-Strecke auswählen“ öffnet eine Leiste mit Suche nach Name oder
+Nummer, hebt die ganze Strecke hervor und zeigt die Farbanteile. Streckennamen
+stehen auf der Karte, solange „MunichWays Formel“ und „OSM-Bewertungs-Level“
+ausgeschaltet sind (Hauptstrecken ab Zoom 11, Bezirksstrecken ab Zoom 13).
+
 ## Streckendetails (US #35, Version 2.3.8)
 
 Die RadlNavi-Datenquelle ist `IST_RadlVorrangNetz_Oberbayern_V20.geojson` und
@@ -58,11 +74,13 @@ npm run prepare:street-details
 npm start
 ```
 
-Der Build prüft die in `street-details-source.json` festgelegte SHA-256. Das dort
-hinterlegte `createdAt` bezeichnet den Datenstand der Quelldatei und wird
-unabhängig vom Downloadzeitpunkt angezeigt. Eine
-geänderte Quelldatei muss vor dem Aktualisieren dieses Hashs geprüft werden.
-Mit `npm run prepare:street-details -- --source PFAD.geojson` kann derselbe
+Der Build lädt drei Dateien, die Adressen stehen in `street-details-source.json`:
+die V20 (Streckendetails und Bewertung) sowie `MunichWays_V21.geojson` und
+`Hauptstrecken.geojson` aus dem neuesten Release von
+[munichways-daten](https://github.com/MunichWays/munichways-daten) (RadlVorrang-Netz:
+Klasse, Namen, Nummern, Verlauf). Fehlt eine davon, bricht er ab und der
+veröffentlichte Stand bleibt. Mit
+`npm run prepare:street-details -- --v20 PFAD --v21 PFAD --routes PFAD` kann ein
 Snapshot lokal eingelesen werden. Erzeugte Dateien liegen unter
 `public/street-details/` und werden nicht eingecheckt. Der Docker-Build erstellt
 sie in einer eigenen Stage. Ohne lokale Daten verwendet `npm start` den

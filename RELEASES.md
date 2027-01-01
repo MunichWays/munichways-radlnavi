@@ -48,6 +48,18 @@ version.
 
 ## Releases
 
+### 2.12.0 (frontend)
+
+- RadlVorrang-Netz 2.0 (munich-ways-app#343): the network comes from the V21
+  release (`MunichWays_V21.geojson`, `Hauptstrecken.geojson`). Hauptstrecken
+  with name and number, Bezirksnetz without names, both switched separately.
+- A single Hauptstrecke can be selected; its bar shows the Radl-Komfort, the
+  same value as for routes.
+- Street details: "Bezirksstrecke" links to the page of the RadlVorrang-Strecken.
+- Markers as in the app: start as a blue S, destination as a flag. The cross
+  removes a stop completely, empty stops are ignored.
+- Legend: show or hide all ratings at once.
+
 ### 2.11.1 (backend, then frontend)
 
 - Junctions (backend, catalog v37): K94, K95 and K161–K165; 136 junctions with

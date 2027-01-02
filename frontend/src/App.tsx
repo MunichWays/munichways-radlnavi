@@ -27,6 +27,7 @@ import "leaflet.vectorgrid";
 
 import RouteStops from './RouteStops';
 import RouteShare from './RouteShare';
+import RouteSummary, { summaryPadding } from './RouteSummary';
 import { fetchLinkedRoute, linkedRouteName, opensLinkedRoute } from './routeLink';
 import StreetDetailsControl from './StreetDetailsDialog';
 import { StreetFeature, streetOsmText } from './streetDetails';
@@ -969,6 +970,7 @@ function App() {
   let surfacesElement = null;
   let illuminatedElement = null;
   let comfortElement = null;
+  let comfortText = '';
 
   if (startPosition != null && endPosition != null && comfortInfo != null && routeMetadata != null) {
     const categoryPercentages = COMFORT_CATEGORIES.map(category => ({
@@ -977,12 +979,14 @@ function App() {
     }));
     const sourceParts = comfortSourceParts(comfortInfo.sources);
 
+    comfortText = comfortInfo.sufficientCoverage && comfortInfo.index != null
+      ? `${comfortInfo.index}/100`
+      : t('comfort.insufficient');
     comfortElement = <div className="comfort-index">
+      {/* The panel over the map shows this line itself. */}
       <div className="comfort-index-heading">
         <span>{t('comfort.title')}</span>
-        <strong>{comfortInfo.sufficientCoverage && comfortInfo.index != null
-          ? `${comfortInfo.index}/100`
-          : t('comfort.insufficient')}</strong>
+        <strong>{comfortText}</strong>
       </div>
       {comfortInfo.estimated && <small>{t('comfort.estimated')}</small>}
       <div className="comfort-bar" aria-label={t('comfort.aria', { value: comfortInfo.index == null ? t('comfort.insufficient') : t('comfort.outOf', { index: comfortInfo.index }) })}>
@@ -1026,7 +1030,7 @@ function App() {
 
   if (startPosition != null && endPosition != null && surfacesOnRoute != null) {
     surfacesElement =
-      <div style={{ display: 'flex', minHeight: '30px', border: '2px solid #666', borderRadius: 4 }}>{
+      <div className="route-share-bar">{
         [...surfacesOnRoute.entries()]
           .sort((a, b) => a[1] - b[1])
           .map(([k, v]) => <div key={k} onTouchStart={() => setHightlightSurface(k)} onTouchEnd={() => setHightlightSurface(null)} onMouseOver={() => setHightlightSurface(k)} onMouseOut={() => setHightlightSurface(null)} id={k} style={{ background: SURFACE_COLORS.get(k) || 'gray', flexGrow: v / ([...surfacesOnRoute.values()].reduce((p, v) => p + v, 0)) * 100 }}></div>)
@@ -1048,7 +1052,7 @@ function App() {
 
   if (startPosition != null && endPosition != null && illuminatedOnRoute != null) {
     illuminatedElement =
-      <div style={{ display: 'flex', minHeight: '30px', marginTop: 0, border: '2px solid #666', borderRadius: 4 }}>{
+      <div className="route-share-bar">{
         [...illuminatedOnRoute.entries()]
           .sort((a, b) => a[1] - b[1])
           .map(([k, v]) => <div key={k} onTouchStart={() => setHightlightLit(k)} onTouchEnd={() => setHightlightLit(null)} onMouseOver={() => setHightlightLit(k)} onMouseOut={() => setHightlightLit(null)} id={k} style={{ background: LIT_COLORS.get(k) || 'gray', flexGrow: v / ([...illuminatedOnRoute.values()].reduce((p, v) => p + v, 0)) * 100 }}></div>)
@@ -1191,12 +1195,13 @@ function App() {
     window.setTimeout(() => {
       map.invalidateSize({animate: false});
       const panel = document.getElementById('route-summary');
+      const free = summaryPadding(map.getContainer().getBoundingClientRect(), panel ? panel.getBoundingClientRect() : null);
       map.fitBounds(new LatLngBounds(route.geometry.coordinates.map((c: any) => {
         return [c[1], c[0]];
       })), {
-        // Keep the flag on top and the start above the comfort panel.
-        paddingTopLeft: [30, 60],
-        paddingBottomRight: [60, 30 + Math.min(panel ? map.getContainer().getBoundingClientRect().bottom - panel.getBoundingClientRect().top : 0, map.getSize().y / 2)],
+        // Keep the flag on top and the route clear of the comfort panel.
+        paddingTopLeft: [30 + free.left, 60],
+        paddingBottomRight: [60, 30 + free.bottom],
         maxZoom: 17, animate: false,
       });
     }, 300);
@@ -1339,26 +1344,11 @@ function App() {
           </React.Fragment> : null}
 
         {menuMinimized && !isNavigating && route && comfortElement && surfacesElement && illuminatedElement ?
-          <div id="route-summary" style={{
-            padding: 10,
-            display: "flex",
-            left: 15,
-            bottom: 15,
-            right: 15,
-            minHeight: 150,
-            position: "absolute",
-            flexDirection: 'column',
-            backgroundColor: "white",
-            boxShadow: "0 0 5px 0 black",
-            borderRadius: 10,
-            zIndex: 1,
-          }}>
+          <RouteSummary comfort={comfortText}>
             {comfortElement}
-            <div style={{ height: 10 }}></div>
             {surfacesElement}
-            <div style={{ height: 10 }}></div>
             {illuminatedElement}
-          </div> : null}
+          </RouteSummary> : null}
 
         <Drawer sx={{".MuiDrawer-paper": {overflowY: "auto", overflowX: "hidden", display: "block", width: "min(360px, 100vw)"}, width: menuMinimized ? 0 : "min(360px, 100vw)", flexShrink: 0}}
                 variant="persistent" anchor="left" open={!menuMinimized} onClose={() => setMenuMinimized(true)}

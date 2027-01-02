@@ -48,6 +48,17 @@ version.
 
 ## Releases
 
+### 2.13.0 (frontend)
+
+- `?strecke=<name>` opens a Hauptstrecke (munich-ways-app#343), for example
+  `https://radlnavi.munichways.de/?strecke=isartalbahnweg-sauerlach`. The names
+  are the GPX files of the munichways-daten release, copied into the build.
+- A linked or shared route keeps its own start instead of the current position.
+- Radl-Komfort also for imported GPX files of RadlNavi.
+- The Radl-Komfort panel over the map is smaller on wide screens and folds down
+  to one line.
+- Street details: the Status-Umsetzung links to the map of the implementation.
+
 ### 2.12.0 (frontend)
 
 - RadlVorrang-Netz 2.0 (munich-ways-app#343): the network comes from the V21

@@ -20,7 +20,7 @@ beforeEach(() => {
   mockDetails.mockResolvedValue({ osm_id: '123', osm_name: 'Altostraße', osm_class_bicycle: '-2',
     osm_highway: 'residential', osm_surface: 'asphalt', osm_smoothness: 'good', osm_lit: 'yes',
     osm_bicycle: 'designated', osm_access: 'agricultural;forestry',
-    munichways_current: 'Viel befahrene Straße', munichways_target: 'Radweg verbreitern', osm_width: '2.5',
+    munichways_status_implementation: 'offen', munichways_current: 'Viel befahrene Straße', munichways_target: 'Radweg verbreitern', osm_width: '2.5',
     munichways_links: '<a href="https://example.org">Weiterlesen</a><a href="javascript:bad()">Unsicher</a>' });
 });
 
@@ -33,6 +33,7 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   expect(dialog).toHaveTextContent('Sehr stressig · OSM-Bewertungs-Level: -2');
   expect(dialog).toHaveTextContent('Viel befahrene Straße');
   expect(dialog).toHaveTextContent('Radweg verbreitern');
+  expect(within(dialog).getByText('offen')).toHaveAttribute('href', 'https://www.munichways.de/karte-status-umsetzung/');
   expect(dialog).toHaveTextContent('2,5 Meter');
   expect(dialog).toHaveTextContent('Straßenart: Wohnstraße');
   expect(dialog).toHaveTextContent('Oberfläche: Asphalt');
@@ -184,4 +185,15 @@ test('switching the network closes old details and forwards the new mode to sear
   expect(mockSearch).toHaveBeenLastCalledWith(query.lat, query.lng, query.zoom, expect.any(AbortSignal), 'priority');
   await waitFor(() => expect(screen.queryByRole('progressbar')).not.toBeInTheDocument());
   expect(screen.queryByRole('button', { name: 'Details anzeigen' })).not.toBeInTheDocument();
+});
+test('HTML in the description is shown as a link, not as code', async () => {
+  mockDetails.mockResolvedValueOnce({ osm_name: 'Zwergerstraße',
+    munichways_description: 'siehe <a href="https://example.org/konzept" target="_blank"> Konzept: Zwergerstraße</a>' });
+  render(<StreetDetailsControl query={query} onHighlight={jest.fn()} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  const link = await screen.findByRole('link', { name: 'Konzept: Zwergerstraße' });
+  expect(link).toHaveAttribute('href', 'https://example.org/konzept');
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(screen.getByRole('dialog')).toHaveTextContent('Beschreibung: siehe Konzept: Zwergerstraße');
+  expect(screen.getByRole('dialog')).not.toHaveTextContent('<a');
 });

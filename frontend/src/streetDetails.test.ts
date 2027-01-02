@@ -1,4 +1,4 @@
-import { safeStreetUrl, streetDetailGroup, streetLinks, streetName, streetRating, streetSearchRadius, streetText, mapillaryPreview, streetSmoothness } from './streetDetails';
+import { safeStreetUrl, streetDetailGroup, streetLinks, streetName, streetRating, streetSearchRadius, streetText, streetTextParts, mapillaryPreview, streetSmoothness } from './streetDetails';
 import { StreetSearchIndex } from './streetDetailsSearch';
 import outsideMunich from './fixtures/street-outside-munich.json';
 
@@ -96,4 +96,20 @@ test('priority search excludes nearby non-network ways and all mode restores the
   expect(index.search(48.1, 11.501, 20, new Set(['osm_2'])).map(c => c.id)).toEqual(['osm_2']);
   expect(index.search(48.1, 11.501, 20, new Set())).toEqual([]);
   expect(index.search(48.1, 11.501, 20).map(c => c.id)).toEqual(['osm_1', 'osm_2']);
+});
+
+test('text fields: HTML becomes text and safe links, plain text stays as it is', () => {
+  // unique_id 14728
+  expect(streetTextParts('siehe <a href="https://docs.google.com/document/d/1/edit#heading=h.y" target="_blank"> Konzept: Zwergerstraße in Neubiberg</a>'))
+    .toEqual([{ text: 'siehe ' }, { text: 'Konzept: Zwergerstraße in Neubiberg', url: 'https://docs.google.com/document/d/1/edit#heading=h.y' }]);
+  // unique_id 11018: the image is dropped, its link stays
+  expect(streetTextParts('Musterlösung. <img src="https://example.org/a.jpg" height="300" /> <a href="https://example.org/a.jpg"> Bild</a>'))
+    .toEqual([{ text: 'Musterlösung. ' }, { text: 'Bild', url: 'https://example.org/a.jpg' }]);
+  expect(streetTextParts('<p>Siehe <b>hier</b>:<br><a href="https://example.org/">Seite</a>, danach &amp; mehr</p>'))
+    .toEqual([{ text: 'Siehe hier: ' }, { text: 'Seite', url: 'https://example.org/' }, { text: ', danach & mehr' }]);
+  for (const plain of ['Breite < 2 m & Gegenverkehr > 30', 'Zeile 1\nZeile 2']) expect(streetTextParts(plain)).toEqual([{ text: plain }]);
+  for (const empty of ['-', '', null, '<p></p>']) expect(streetTextParts(empty)).toEqual([]);
+});
+test('text fields: unsafe links and scripts are not carried over', () => {
+  expect(streetTextParts('Text <a href="javascript:bad()">Link</a><script>bad()</script>')).toEqual([{ text: 'Text Link' }]);
 });

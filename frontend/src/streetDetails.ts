@@ -192,6 +192,53 @@ export function streetLinks(value: unknown): { title: string; url: string }[] {
   });
 }
 
+export type StreetTextPart = { text: string; url?: string };
+
+const HTML_MARKUP = /<\/?[a-z][^>]*>|&(?:amp|lt|gt|quot|nbsp|#\d+);/i;
+
+/**
+ * A text field of the Masterliste may contain HTML (uMap shows it). Splits it
+ * into plain text and safe links; all other tags are dropped, their text stays.
+ * Text without HTML is returned unchanged.
+ */
+export function streetTextParts(value: unknown): StreetTextPart[] {
+  const text = streetText(value);
+  if (!text) return [];
+  if (!HTML_MARKUP.test(text)) return [{ text }];
+  const parts: StreetTextPart[] = [];
+  const add = (content: string, url?: string) => {
+    const last = parts[parts.length - 1];
+    if (last && !url && !last.url) last.text += content;
+    else parts.push({ text: content, url });
+  };
+  const walk = (node: Node) => node.childNodes.forEach(child => {
+    if (child.nodeType === Node.TEXT_NODE) { add(child.textContent || ''); return; }
+    if (child.nodeType !== Node.ELEMENT_NODE) return;
+    const element = child as Element;
+    if (/^(script|style|iframe)$/i.test(element.tagName)) return;
+    const url = element.tagName === 'A' ? safeStreetUrl(element.getAttribute('href')) : undefined;
+    if (url) {
+      // Spaces belong around the link, not into it.
+      add(' '); add(streetText(element.textContent) || url, url); add(' ');
+      return;
+    }
+    const block = /^(br|p|div|li|ul|ol)$/i.test(element.tagName);
+    if (block) add(' ');
+    walk(element);
+    if (block) add(' ');
+  });
+  // The detached document is never inserted into the live DOM.
+  walk(new DOMParser().parseFromString(text, 'text/html').body);
+  const clean = parts.map(part => ({ ...part, text: part.text.replace(/\s+/g, ' ') }));
+  if (clean.length) {
+    clean[0].text = clean[0].text.trimStart();
+    clean[clean.length - 1].text = clean[clean.length - 1].text.trimEnd();
+  }
+  // No space before punctuation that follows a link.
+  return clean.map((part, i) => i && clean[i - 1].url ? { ...part, text: part.text.replace(/^ (?=[.,;:!?)])/, '') } : part)
+    .filter(part => part.text);
+}
+
 export function streetDetailGroup(id: string): string {
   if (/^mw_[a-f0-9]{64}$/.test(id)) return `mw-${id.slice(-2)}`;
   if (!/^osm_\d+$/.test(id)) throw new Error('Ungültige Strecken-ID.');

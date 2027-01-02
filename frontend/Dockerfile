@@ -22,9 +22,9 @@ RUN node make_region.mjs ./map.poly
 
 FROM node:18.16-buster AS street-details-builder
 WORKDIR /data
-COPY build_street_details.mjs street-details-source.json ./
+COPY build_street_details.mjs build_route_files.mjs street-details-source.json ./
 ARG STREET_DETAILS_BUILD_ID=local
-RUN echo "V20 refresh: $STREET_DETAILS_BUILD_ID" && node build_street_details.mjs
+RUN echo "V20 refresh: $STREET_DETAILS_BUILD_ID" && node build_street_details.mjs && node build_route_files.mjs
 
 FROM map-builder AS app-builder
 
@@ -46,6 +46,7 @@ LABEL org.opencontainers.image.revision=$VERSION
 ENV PORT 80
 
 COPY --from=street-details-builder /data/public/street-details /var/www/html/street-details
+COPY --from=street-details-builder /data/public/strecken /var/www/html/strecken
 COPY --from=app-builder build /var/www/html
 COPY nginx-route-sharing.conf /etc/nginx/nginx.conf
 

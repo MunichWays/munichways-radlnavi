@@ -4,7 +4,7 @@ import "@testing-library/jest-dom";
 import { TextEncoder, TextDecoder } from 'util';
 import fixture from './fixtures/route-transfer.json';
 import parisRoute from './fixtures/brouter-paris.json';
-import { transferGpx } from './routeTransfer';
+import { trackGpx, transferGpx } from './routeTransfer';
 Object.assign(globalThis, { TextEncoder, TextDecoder });
 
 // Full MUI rendering plus debounced lookup/routing can exceed Jest's 5 s
@@ -20,6 +20,7 @@ const mockMap = {
   getBounds: () => ({ getWest: () => 11.5, getSouth: () => 48.1, getEast: () => 11.6, getNorth: () => 48.2 }),
   removeLayer: jest.fn(),
   invalidateSize: jest.fn(), setBearing: jest.fn(), fitBounds: jest.fn(),
+  getSize: () => ({ x: 800, y: 600 }), getContainer: () => document.body,
   setView: jest.fn(),
 };
 const mockStreetSearch = jest.fn().mockResolvedValue({ manifest: { retrievedAt: '2026-10-31' }, candidates: [] });
@@ -135,6 +136,55 @@ test('GPX import explains original-route behavior only in the preview and keeps 
     expect(requests.some(url => url.includes('/route/v1/'))).toBe(false);
     unmount();
   } finally { global.fetch = original; log.mockRestore(); }
+});
+
+test('a link with ?strecke shows the route at once, without the start window and without routing', async () => {
+  const original = global.fetch;
+  const requests: string[] = [];
+  mockMap.fitBounds.mockClear();
+  let source = transferGpx(fixture as any);
+  global.fetch = jest.fn(async (url: any) => {
+    requests.push(String(url));
+    return { ok: true, status: 200, text: async () => source,
+      json: async () => url === '/region.json' ? { features: [{ geometry: { coordinates: [[]] } }] } : {} } as Response;
+  });
+  const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  // Someone who allowed the position must still see the route from its own start.
+  const getCurrentPosition = jest.fn((done: Function) => done({ coords: { latitude: 48.2, longitude: 11.5 } }));
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition } });
+  window.history.replaceState({}, '', '/?variant=direct&strecke=isar-teststrecke');
+  try {
+    const first = render(<App />);
+    expect(screen.queryByRole('button', { name: 'Karte entdecken' })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'GPX herunterladen' })).toBeEnabled(), { timeout: 5000 });
+    expect(requests).toContain('/strecken/isar-teststrecke.gpx');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    expect(screen.getByRole('combobox', { name: 'Startposition' })).toHaveValue(fixture.plan[0].name);
+    expect(screen.getByRole('combobox', { name: 'Zwischenziel 1' })).toHaveValue(fixture.plan[1].name);
+    expect(requests.some(url => url.includes('/route/v1/'))).toBe(false);
+    await waitFor(() => expect(mockMap.fitBounds).toHaveBeenCalled(), { timeout: 5000 });
+    first.unmount();
+    // With the OSM nodes of the route its comfort is analysed, a plain track has none.
+    const withNodes = JSON.parse(JSON.stringify(fixture));
+    withNodes.response.routes[0].legs.forEach((leg: any) => { leg.annotation = { nodes: [1, 2], distance: [1] }; });
+    for (const [next, analysed] of [[transferGpx(withNodes), true], [trackGpx('Tour', fixture.response.routes[0].geometry.coordinates), false]] as const) {
+      source = next; requests.length = 0;
+      const { unmount } = render(<App />);
+      await waitFor(() => expect(screen.getByRole('button', { name: 'GPX herunterladen' })).toBeEnabled(), { timeout: 5000 });
+      expect(requests.some(url => url.includes('/tag_distribution'))).toBe(analysed);
+      unmount();
+    }
+    source = '<!DOCTYPE html><html></html>';
+    const second = render(<App />);
+    expect(await screen.findByText('Diese Strecke gibt es in RadlNavi nicht.', {}, { timeout: 5000 })).toBeInTheDocument();
+    second.unmount();
+  } finally {
+    delete (navigator as any).geolocation;
+    window.history.replaceState({}, '', '/?variant=direct');
+    global.fetch = original; log.mockRestore(); warn.mockRestore();
+  }
 });
 
 test("coordinate selections retain exact start and destination alongside address suggestions", async () => {

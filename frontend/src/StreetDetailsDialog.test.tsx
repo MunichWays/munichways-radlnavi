@@ -20,7 +20,7 @@ beforeEach(() => {
   mockDetails.mockResolvedValue({ osm_id: '123', osm_name: 'Altostraße', osm_class_bicycle: '-2',
     osm_highway: 'residential', osm_surface: 'asphalt', osm_smoothness: 'good', osm_lit: 'yes',
     osm_bicycle: 'designated', osm_access: 'agricultural;forestry',
-    munichways_current: 'Viel befahrene Straße', munichways_target: 'Radweg verbreitern', osm_width: '2.5',
+    munichways_status_implementation: 'offen', munichways_current: 'Viel befahrene Straße', munichways_target: 'Radweg verbreitern', osm_width: '2.5',
     munichways_links: '<a href="https://example.org">Weiterlesen</a><a href="javascript:bad()">Unsicher</a>' });
 });
 
@@ -33,6 +33,7 @@ test('opens details, highlights the full line, preserves fields and safe links, 
   expect(dialog).toHaveTextContent('Sehr stressig · OSM-Bewertungs-Level: -2');
   expect(dialog).toHaveTextContent('Viel befahrene Straße');
   expect(dialog).toHaveTextContent('Radweg verbreitern');
+  expect(within(dialog).getByText('offen')).toHaveAttribute('href', 'https://www.munichways.de/karte-status-umsetzung/');
   expect(dialog).toHaveTextContent('2,5 Meter');
   expect(dialog).toHaveTextContent('Straßenart: Wohnstraße');
   expect(dialog).toHaveTextContent('Oberfläche: Asphalt');

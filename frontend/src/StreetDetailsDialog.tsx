@@ -18,6 +18,9 @@ type Props = { query: StreetQuery | null; onHighlight: (feature: StreetFeature |
 // The Bezirksnetz has no route pages of its own.
 const PRIORITY_NETWORK_URL = 'https://www.munichways.de/unsere-radlvorrang-strecken/';
 
+// Map of the measures that are decided, under construction or done.
+const STATUS_MAP_URL = 'https://www.munichways.de/karte-status-umsetzung/';
+
 const RATING_COLOR_NAMES: Record<number, string> = { 2: 'green', 1: 'yellow', [-1]: 'red', [-2]: 'black' };
 
 // Ways outside the MunichWays data (Masterliste/V20): colour, why it has this
@@ -53,6 +56,9 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
     .map(link => <div className="street-detail-row" key={`${label}-${link.url}`}><dt>{label}:</dt>{' '}<dd>
       <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title}</a>
     </dd></div>);
+  const status = streetText(p.munichways_status_implementation);
+  const statusRow = status && <div className="street-detail-row" key="status"><dt>{t('street.status')}:</dt>{' '}<dd>
+    <a href={STATUS_MAP_URL} target="_blank" rel="noopener noreferrer">{status}</a></dd></div>;
   const priority = RV_CLASS_LABELS[p.rv_class as RvClass];
   const priorityRow = p.rv_class === 'district'
     ? links(t('street.priorityNetwork'), `<a href="${PRIORITY_NETWORK_URL}">${t(priority)}</a>`)
@@ -79,7 +85,7 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
     ], true)}
     {section(t('street.planning'), [
       row(t('street.target'), p.munichways_target), ...links(t('street.measureCategory'), p.munichways_measure_category_link),
-      row(t('street.status'), p.munichways_status_implementation), row(t('street.netPlan'), p.munichways_net_type_plan),
+      statusRow, row(t('street.netPlan'), p.munichways_net_type_plan),
       row(t('street.netTarget'), p.munichways_net_type_target), ...links(t('street.district'), p.munichways_district_link),
     ])}
     {section(t('street.moreLinks'), [...links(t('street.link'), p.munichways_links), ...links('Mapillary', p.munichways_mapillary_link)])}

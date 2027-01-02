@@ -88,6 +88,12 @@ Produktionsproxy; dafür muss diese Version bereits veröffentlicht sein.
 Mit `$env:RADLNAVI_API='http://localhost:8000'` vor `npm start` gehen die
 API-Anfragen an ein lokal gestartetes Backend statt an die Produktion.
 
+`?strecke=<name>` öffnet eine Hauptstrecke, zum Beispiel
+`/?strecke=isartalbahnweg-sauerlach`. Der Docker-Build kopiert dafür die GPX-Dateien
+aus dem neuesten Release von munichways-daten nach `/strecken/`; eine Strecke ohne
+Datei wird übersprungen. Lokal erzeugt `npm run prepare:routes` sie unter
+`public/strecken/` (nicht eingecheckt).
+
 Automatisierte Prüfungen:
 
 ```powershell

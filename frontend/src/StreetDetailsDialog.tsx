@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Button, LinearProgress } from '@mui/material';
-import { StreetCandidate, StreetFeature, StreetNetworkMode, StreetProperties, StreetSearchResult, streetLinks, streetName, streetRating, streetText, streetSourceLabel, streetOsmText, streetWidth } from './streetDetails';
+import { StreetCandidate, StreetFeature, StreetNetworkMode, StreetProperties, StreetSearchResult, streetLinks, streetName, streetRating, streetText, streetTextParts, streetSourceLabel, streetOsmText, streetWidth } from './streetDetails';
 import { StreetDetailsClient } from './streetDetailsClient';
 import FloatingMapWindow from './FloatingMapWindow';
 import MapillaryPreview from './MapillaryPreview';
@@ -49,8 +49,10 @@ function DetailFields({ properties: p }: { properties: StreetProperties }) {
   useLanguage();
   const rating = streetRating(p);
   const row = (label: string, value: unknown) => {
-    const text = streetText(value);
-    return text ? <div className="street-detail-row" key={label}><dt>{label}:</dt>{' '}<dd>{text}</dd></div> : null;
+    const parts = streetTextParts(value);
+    return parts.length ? <div className="street-detail-row" key={label}><dt>{label}:</dt>{' '}<dd>{parts.map((part, i) => part.url
+      ? <a key={i} href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a>
+      : <React.Fragment key={i}>{part.text}</React.Fragment>)}</dd></div> : null;
   };
   const links = (label: string, value: unknown) => streetLinks(value)
     .map(link => <div className="street-detail-row" key={`${label}-${link.url}`}><dt>{label}:</dt>{' '}<dd>

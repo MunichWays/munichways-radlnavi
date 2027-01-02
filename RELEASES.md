@@ -48,6 +48,11 @@ version.
 
 ## Releases
 
+### 2.13.1 (frontend)
+
+- Street details: HTML in the text fields of the Masterliste (for example the
+  description of Zwergerstraße) is shown as text with links, not as code.
+
 ### 2.13.0 (frontend)
 
 - `?strecke=<name>` opens a Hauptstrecke (munich-ways-app#343), for example

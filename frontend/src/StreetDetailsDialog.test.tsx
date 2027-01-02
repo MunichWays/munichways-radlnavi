@@ -186,3 +186,14 @@ test('switching the network closes old details and forwards the new mode to sear
   await waitFor(() => expect(screen.queryByRole('progressbar')).not.toBeInTheDocument());
   expect(screen.queryByRole('button', { name: 'Details anzeigen' })).not.toBeInTheDocument();
 });
+test('HTML in the description is shown as a link, not as code', async () => {
+  mockDetails.mockResolvedValueOnce({ osm_name: 'Zwergerstraße',
+    munichways_description: 'siehe <a href="https://example.org/konzept" target="_blank"> Konzept: Zwergerstraße</a>' });
+  render(<StreetDetailsControl query={query} onHighlight={jest.fn()} />);
+  fireEvent.click(await screen.findByRole('button', { name: 'Details anzeigen' }));
+  const link = await screen.findByRole('link', { name: 'Konzept: Zwergerstraße' });
+  expect(link).toHaveAttribute('href', 'https://example.org/konzept');
+  expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(screen.getByRole('dialog')).toHaveTextContent('Beschreibung: siehe Konzept: Zwergerstraße');
+  expect(screen.getByRole('dialog')).not.toHaveTextContent('<a');
+});
